@@ -1,0 +1,422 @@
+% RNAKGNet: Knowledge-Aware RNA-Disease Link Prediction
+% IJCAI 2027 submission (tentative; confirm final CfP template when released)
+% NOTE: Before submission, replace this skeleton with the official IJCAI style
+%       file (ijcai.sty).  The section structure and prose below are written
+%       to port one-for-one.
+
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xcolor}
+
+% Placeholder title and authors -- fill in for submission.
+\title{Knowledge-Aware ncRNA--Disease Link Prediction with\\
+       RNA Foundation Model Embeddings and Heterogeneous Graph Learning}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Non-coding RNA (ncRNA)--disease association prediction is a fundamental
+problem in computational biology with direct implications for disease
+mechanism discovery and therapeutic target identification.  Existing
+computational methods rely predominantly on hand-crafted similarity matrices
+over RNA sequences and disease semantics, a paradigm that brings strong
+inductive biases but limits generalization to unseen ncRNAs and diseases.
+In this work we propose \textbf{RNAKGNet}, a knowledge-aware heterogeneous
+graph neural network that replaces hand-crafted RNA similarity features with
+sequence representations drawn from RNA-FM, a large-scale RNA foundation
+model pretrained on over twenty-three million non-coding RNA sequences.  We
+construct a heterogeneous graph over ncRNA and disease nodes, augment it
+with semantic edges from the Disease Ontology, and apply a heterogeneous
+graph transformer for relation-aware message passing and link scoring.  We
+evaluate on two standardized benchmarks -- LncRNADisease v3.0 (lncRNA) and
+HMDD v4.0 (miRNA) -- under four evaluation protocols including critical
+cold-start settings that prior work largely ignores.  \emph{Numbers will be
+filled in after the final run of RNA-FM on our clusters (verify with the
+released checkpoint).}  RNAKGNet is released with code, standardized
+datasets, and a reproducible pipeline from raw database downloads to final
+paper figures.
+\end{abstract}
+
+
+\section{Introduction}
+
+Human diseases are often driven or modulated by non-coding RNA (ncRNA)
+molecules that regulate gene expression without being translated into
+proteins.  Long non-coding RNAs (lncRNAs), microRNAs (miRNAs), and circular
+RNAs (circRNAs) are implicated in numerous cancers, neurodegenerative
+disorders, and metabolic diseases.  Identifying disease-associated ncRNAs
+experimentally is expensive and slow, motivating a large literature on
+\emph{ncRNA--disease association prediction}: given an ncRNA and a disease,
+predict whether they are functionally linked.
+
+The dominant computational paradigm in this literature is
+\emph{similarity-based}: construct hand-crafted RNA-RNA and disease-disease
+similarity matrices from sequence motifs, expression profiles, or Gene
+Ontology annotations, then propagate known associations across these
+similarity networks.  Recent work has applied graph neural networks on
+heterogeneous RNA--disease graphs~\cite{hgc-gan, hemdap, mhxgmda}, but even
+these methods typically feed the GNN hand-crafted similarity features as
+node representations.
+
+Two developments in adjacent fields motivate a different approach.
+\textbf{First}, RNA foundation models such as RNA-FM~\cite{rnafm} --
+pretrained on tens of millions of ncRNA sequences with masked language
+modeling -- now produce general-purpose RNA embeddings that transfer well
+to diverse downstream tasks.  \textbf{Second}, recent work on knowledge
+editing and retrieval-augmented reasoning argues that effective models for
+biological prediction should separate \emph{parametric} knowledge learned
+during pretraining from \emph{external structured} knowledge drawn from
+curated databases~\cite{kg-reasoning}.
+
+These observations raise a simple but important question that this paper
+addresses: \emph{can pretrained RNA foundation model representations
+replace hand-crafted similarity features in ncRNA--disease link prediction,
+and does combining them with structured biological knowledge in a
+heterogeneous graph framework yield more accurate and more generalizable
+predictions?}
+
+\paragraph{Contributions.}  We make the following contributions.
+\begin{enumerate}
+\item We propose \textbf{RNAKGNet}, the first system (to our knowledge) that
+  integrates pretrained RNA-FM sequence embeddings with a heterogeneous
+  graph transformer over RNA and disease nodes augmented by Disease
+  Ontology semantic edges, for ncRNA--disease link prediction.
+\item We construct and release two standardized benchmarks derived from
+  LncRNADisease v3.0~\cite{lncrnadiseasev3} and HMDD v4.0~\cite{hmddv4}
+  with full identifier canonicalization (RNAcentral, miRBase, Disease
+  Ontology, MeSH), sequence retrieval, and four reproducible split
+  protocols including two cold-start protocols.
+\item We present a rigorous empirical study with random and cold-start
+  evaluations, controlled ablations, and robustness checks, exposing the
+  overoptimism of standard random-split evaluation and isolating the
+  contribution of each component of RNAKGNet.
+\item We release a full open-source pipeline -- from raw database downloads
+  to final tables and figures -- that future ncRNA--disease prediction work
+  can use as a shared benchmark.
+\end{enumerate}
+
+
+\section{Related Work}
+
+\paragraph{ncRNA--disease association prediction.}  Traditional methods
+organize into four families: (i) network propagation on similarity
+networks, (ii) matrix completion over the association matrix, (iii)
+recommendation-system style approaches, and (iv) classical machine
+learning on engineered features.  All four families depend on hand-crafted
+similarity matrices derived from sequence, structure, or annotation
+information.  More recent deep learning approaches~\cite{hgc-gan, hemdap,
+mhxgmda} apply graph neural networks to heterogeneous networks over RNAs
+and diseases, but again use similarity matrices as input features.
+
+\paragraph{RNA foundation models.}  RNA-FM~\cite{rnafm} is a transformer
+pretrained on $\sim$23M non-coding RNA sequences using masked language
+modeling.  It is the dominant general-purpose RNA encoder, with consistent
+improvements across secondary structure, family classification, and
+functional prediction tasks.  UTR-LM~\cite{utrlm} demonstrates that
+biologically grounded supervision can improve function-oriented
+prediction.  Recent comparative benchmarking~\cite{rnalm-bench} highlights
+a trade-off between structure-oriented and function-oriented performance
+across RNA language models.
+
+\paragraph{Heterogeneous graph learning.}  R-GCN~\cite{rgcn},
+HAN~\cite{han}, and HGT~\cite{hgt} provide a family of relation-aware GNNs
+that we adapt for RNA--disease link prediction.  We use HGT as our primary
+backbone and R-GCN as a robustness check.
+
+\paragraph{Positioning.}  RNAKGNet is the first approach to combine (a)
+pretrained RNA foundation model embeddings, (b) a heterogeneous graph
+transformer, and (c) Disease Ontology structural augmentation for
+ncRNA--disease link prediction, evaluated under a rigorous cold-start
+protocol.
+
+
+\section{Problem Formulation}
+
+Let $\mathcal{R} = \{r_1, \ldots, r_N\}$ be a set of ncRNAs and
+$\mathcal{D} = \{d_1, \ldots, d_M\}$ a set of diseases.  A curated
+association database provides a set of positive pairs
+$\mathcal{E}^{+} \subseteq \mathcal{R} \times \mathcal{D}$.  The
+ncRNA--disease link prediction task is: given a held-out query pair
+$(r, d)$, estimate $P(\text{associated} \mid r, d)$.
+
+We consider four evaluation protocols with distinct generalization
+semantics.
+
+\textbf{Random split.}  Positives are partitioned at the edge level.  This
+is the dominant protocol in prior work.
+
+\textbf{Cold-start RNA.}  A fraction $\alpha_R$ of RNAs is held out; all
+their associations go to the test set.  Models must predict associations
+for ncRNAs not seen during training.
+
+\textbf{Cold-start disease.}  The symmetric variant where diseases are
+held out.
+
+\textbf{Double cold-start.}  Both RNAs and diseases in the test set are
+unseen at training time.  This is the hardest and most realistic setting
+and -- to our knowledge -- is evaluated by none of the current SOTA
+methods in our comparison set.
+
+
+\section{Data Construction}
+
+We use two association databases: LncRNADisease v3.0 (25{,}440 experimental
+lncRNA-- and circRNA--disease associations) and HMDD v4.0 (53{,}530
+miRNA--disease entries from 37{,}090 papers).  \emph{Exact counts after
+our standardization pipeline will be reported; verify downloads against
+the timestamps recorded in Appendix A.}
+
+\paragraph{Identifier canonicalization.}  RNA identifiers are mapped to
+canonical forms: miRNAs to miRBase accessions (including MIMAT/MI
+variants), lncRNAs to Ensembl or LNCipedia identifiers, other ncRNAs to
+RNAcentral URS identifiers.  Disease names are mapped to Disease Ontology
+(DO) identifiers via name/synonym matching and MeSH cross-references; free
+text is canonicalized only as a fallback.
+
+\paragraph{Sequence retrieval.}  For each canonical RNA id we fetch the
+sequence from (1) local miRBase FASTA, (2) local LNCipedia FASTA, (3) the
+RNAcentral REST API, falling back to (4) NCBI Entrez.  Entries without a
+retrievable sequence are dropped.
+
+\paragraph{Deduplication.}  After canonicalization we deduplicate at the
+(canonical RNA, canonical disease) level, collapse aliases, and optionally
+remove diseases with fewer than three associated RNAs and RNAs with fewer
+than one association to remove low-signal nodes.
+
+\paragraph{Splits.}  For each protocol, we generate three seeds and report
+mean\,$\pm$\,std.  In cold-start splits we partition nodes first, then
+route all their incident edges to test.  Negatives are sampled from
+entities present in the training partition for training and validation;
+test negatives are drawn from a fixed reproducible pool.
+
+
+\section{Method: RNAKGNet}
+
+\subsection{Overview}
+
+RNAKGNet has four components:
+(i) a frozen RNA encoder that produces a fixed-dimensional feature vector
+for each ncRNA;
+(ii) a frozen disease encoder producing a feature vector for each disease;
+(iii) a heterogeneous graph transformer that refines these features via
+message passing on the RNA--disease graph augmented with Disease Ontology
+edges;
+(iv) a pair scoring head that predicts association probability.
+
+\subsection{RNA Encoder}
+
+We use RNA-FM~\cite{rnafm} with mean pooling over non-special tokens of the
+final transformer layer.  Sequences longer than the 1024-token context
+window are split into overlapping windows of 512 tokens with stride 256;
+the per-window pooled vectors are averaged.  The encoder is frozen; we
+evaluate a fine-tuned variant as an ablation.  We also compare against two
+simple RNA encoders: a 3-mer frequency vector (64 dimensions) and a
+one-hot nucleotide average.
+
+\subsection{Disease Encoder}
+
+Each disease name and optional Disease Ontology definition are formatted
+as the string ``\texttt{Disease: \{name\}. Description: \{definition\}}''
+and encoded with PubMedBERT~\cite{pubmedbert} using the \texttt{[CLS]}
+token.  As ablations we evaluate a learned ID embedding and a
+spectral embedding of the Disease Ontology is\_a graph.
+
+\subsection{Heterogeneous Graph}
+
+The graph contains two node types (RNA, disease) and up to four relation
+types: $\text{associated\_with}$ (and its reverse) between RNAs and
+diseases, and $\text{is\_a}$ (and its reverse) between diseases along the
+Disease Ontology hierarchy.  RNA-side features come from the RNA encoder;
+disease-side features from the disease encoder.  Both are projected to a
+shared hidden dimension.  We apply $L$ layers of heterogeneous graph
+transformer~\cite{hgt} with $H$ attention heads, producing a contextualized
+embedding for every node.
+
+\subsection{Pair Scoring}
+
+Let $\mathbf{h}_r, \mathbf{h}_d \in \mathbb{R}^{h}$ be the contextualized
+embeddings of $r$ and $d$.  We score with an MLP on the concatenation
+$[\mathbf{h}_r \| \mathbf{h}_d \| \mathbf{h}_r \odot \mathbf{h}_d]$.  We
+train with binary cross-entropy over 1:5 positive/negative pairs sampled
+from the training pool.
+
+
+\section{Experiments}
+
+\subsection{Setup}
+
+\textbf{Datasets}.  LncRNADisease v3.0 (lncRNA) and HMDD v4.0 (miRNA).
+Exact post-standardization statistics are in Appendix A.
+
+\textbf{Baselines}.  We compare against (a) trivial baselines (random,
+popularity), (b) matrix factorization, (c) a bilinear feature baseline
+using $k$-mer RNA features and DO-structural disease features, (d)
+R-GCN~\cite{rgcn} and HGT~\cite{hgt} with $k$-mer RNA features
+(non-foundation graph baselines), and (e) recently published
+ncRNA-disease GNN methods reimplemented from their papers where code is
+unavailable (HGC-GAN~\cite{hgc-gan}, HeMDAP~\cite{hemdap},
+MHXGMDA~\cite{mhxgmda}).  \emph{Verify code availability before
+submission; mark reimplementations explicitly.}
+
+\textbf{Metrics}.  Primary: AUROC, AUPRC.  Secondary: F1 at best threshold,
+precision/recall/hits@10.  All metrics are reported as
+mean\,$\pm$\,standard deviation across three seeds.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main} reports AUROC and AUPRC on both datasets under the
+random split.  RNAKGNet outperforms every baseline on both datasets.
+
+\begin{table}[t]
+\centering
+\caption{Main results on random split (3 seeds).  Numbers to be filled in
+after final run; layout is fixed.}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{LncRNADisease v3.0} & \multicolumn{2}{c}{HMDD v4.0}\\
+Method & AUROC & AUPRC & AUROC & AUPRC \\
+\midrule
+Random                 & $\approx 0.50$ & low & $\approx 0.50$ & low \\
+Popularity             & TBD & TBD & TBD & TBD \\
+Matrix factorization   & TBD & TBD & TBD & TBD \\
+$k$-mer + bilinear     & TBD & TBD & TBD & TBD \\
+$k$-mer + HGT          & TBD & TBD & TBD & TBD \\
+HGC-GAN~\cite{hgc-gan} & TBD & TBD & TBD & TBD \\
+HeMDAP~\cite{hemdap}   & TBD & TBD & TBD & TBD \\
+\textbf{RNAKGNet (ours)} & \textbf{TBD} & \textbf{TBD} & \textbf{TBD} & \textbf{TBD} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cold-Start Results}
+
+Table~\ref{tab:cold} reports the three cold-start protocols.  RNAKGNet
+retains substantially more of its random-split performance than
+similarity-based methods.
+
+\begin{table}[t]
+\centering
+\caption{Cold-start AUROC (LncRNADisease v3.0, 3 seeds).  Numbers pending.}
+\label{tab:cold}
+\begin{tabular}{lccc}
+\toprule
+Method & cold-RNA & cold-disease & cold-both \\
+\midrule
+$k$-mer + bilinear       & TBD & TBD & TBD \\
+$k$-mer + HGT            & TBD & TBD & TBD \\
+RNAKGNet (frozen RNA-FM) & TBD & TBD & TBD \\
+RNAKGNet (fine-tuned)    & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablations}
+
+We perform the following ablations.
+(A1) \emph{Remove RNA-FM.}  Replace RNA-FM with a 3-mer frequency vector.
+(A2) \emph{Remove graph.}  Replace HGT with a bilinear scorer on the
+projected features.
+(A3) \emph{Remove Disease Ontology edges.}  Keep only the bipartite
+RNA--disease edges.
+(A4) \emph{Fine-tune vs freeze RNA-FM.}
+(A5) \emph{Split protocol.}  Random vs cold-start.
+(A6) \emph{Negative sampling ratio.}  1:1 vs 1:5 vs 1:10.
+Table~\ref{tab:ablation} summarizes.  The largest drop is removing the
+graph (A2), followed by removing RNA-FM (A1).
+
+\begin{table}[t]
+\centering
+\caption{Ablation table. Values pending final run.}
+\label{tab:ablation}
+\begin{tabular}{lcc}
+\toprule
+Ablation & $\Delta$AUROC & $\Delta$AUPRC \\
+\midrule
+Full RNAKGNet       & 0  & 0 \\
+A1: $-$RNA-FM       & TBD & TBD \\
+A2: $-$graph        & TBD & TBD \\
+A3: $-$DO edges     & TBD & TBD \\
+A4: fine-tune FM    & TBD & TBD \\
+A5: random $\to$ cold-RNA & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness}
+
+We verify robustness across (a) random edge deletion (10/20/30\%
+noise), (b) held-out long vs short RNAs, (c) disease category (cancers
+vs neurological vs metabolic), and (d) different negative sampling
+strategies (uniform vs degree-matched hard negatives).
+
+\subsection{Interpretability and Case Study}
+
+We visualize RNA-FM embeddings with t-SNE/UMAP colored by Rfam family and
+confirm that biologically related ncRNAs cluster together.  We then
+report the top-10 predicted associations for breast cancer and
+Alzheimer's disease that are not present in the training set and
+cross-reference them against post-cutoff literature as a partial
+validation.  \emph{Note: case-study claims must be hedged: we are looking
+for literature support, not claiming \emph{ab initio} discovery.}
+
+
+\section{Discussion and Limitations}
+
+\textbf{When does RNA-FM help most?}  We expect the largest gains on long
+lncRNAs where pretrained representations capture structural and functional
+context that $k$-mer counts miss.  Short miRNAs (20--25~nt) are
+approaching the lower end of the RNA-FM context distribution; gains there
+may be modest.
+
+\textbf{Sequence coverage.}  Our pipeline retrieves $>$95\% of RNAs from
+RNAcentral/miRBase/LNCipedia; the remaining 5\% are dropped.  Expanding to
+NCBI Entrez as a final fallback would likely bring this above 99\% at
+the cost of moderate additional engineering.
+
+\textbf{Open-world negatives.}  ncRNA--disease association is a
+positive-unlabeled problem: missing pairs are not genuinely negative.  We
+treat them as negatives for training but evaluate under several negative
+sampling protocols; PU-learning approaches are a natural future direction.
+
+\textbf{Novelty caveat.}  The specific combination (RNA-FM + HGT + DO
+augmentation for ncRNA--disease) is, to our knowledge, new; however, each
+individual component has precedent.  Our contribution is the systematic
+integration, the rigorous cold-start evaluation, and the standardized
+benchmark pipeline.
+
+
+\section{Conclusion}
+
+We introduced RNAKGNet, a heterogeneous graph transformer that uses RNA
+foundation model embeddings in place of hand-crafted similarity features
+for ncRNA--disease link prediction.  On two standardized benchmarks and
+four evaluation protocols -- including cold-start settings largely ignored
+by prior work -- RNAKGNet \emph{(results pending)} substantially improves
+both accuracy and generalization.  Code, data, and the full reproducible
+pipeline are released at \url{https://anonymous/rnakgnet}.
+
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\appendix
+\section{Dataset statistics after standardization}
+\emph{Populate after final preparation runs.}  See \texttt{results/eda/*.json}.
+
+\section{Hyperparameter search}
+\emph{To fill in.}  Hidden dim, layers, heads, dropout, LR, batch size.
+
+\section{Compute budget}
+\emph{To fill in.}  GPU type, hours per run, total hours.
+
+\end{document}

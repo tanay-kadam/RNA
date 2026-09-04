@@ -1,0 +1,192 @@
+"""Train/val/test edge splits and negative sampling for link prediction.
+
+Supports both random edge splits and *cold-start* splits (hold out RNA and/or
+disease nodes so evaluation edges involve entities unseen at train time), plus
+random, degree-matched-hard, and type-constrained (bipartite) negatives.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+import numpy as np
+
+Edge = Tuple[int, int, int]  # (u, v, relation_index)
+
+
+@dataclass
+class LinkSplit:
+    train: List[Edge]
+    val: List[Edge]
+    test: List[Edge]
+    train_pos: Set[Tuple[int, int]]
+    all_pos: Set[Tuple[int, int]]
+
+
+def _canonical(u: int, v: int) -> Tuple[int, int]:
+    return (u, v) if u <= v else (v, u)
+
+
+def split_edges(
+    edges: Iterable[Edge],
+    train_frac: float = 0.85,
+    val_frac: float = 0.05,
+    seed: int = 0,
+) -> LinkSplit:
+    """Shuffle and split positive edges; no node is held out (random split)."""
+    rng = np.random.default_rng(seed)
+    items = list(edges)
+    rng.shuffle(items)
+    n = len(items)
+    n_train = int(n * train_frac)
+    n_val = int(n * val_frac)
+    train = items[:n_train]
+    val = items[n_train : n_train + n_val]
+    test = items[n_train + n_val :]
+    all_pos = {_canonical(u, v) for u, v, _ in items}
+    train_pos = {_canonical(u, v) for u, v, _ in train}
+    return LinkSplit(train=train, val=val, test=test, train_pos=train_pos, all_pos=all_pos)
+
+
+def select_cold_nodes(
+    candidates: Sequence[int], frac: float, rng: np.random.Generator
+) -> Set[int]:
+    """Randomly hold out ``frac`` of ``candidates`` as cold (unseen) nodes."""
+    cand = np.array(sorted(set(int(c) for c in candidates)), dtype=np.int64)
+    if cand.size == 0 or frac <= 0:
+        return set()
+    n_hold = max(1, int(round(cand.size * frac)))
+    held = rng.choice(cand, size=min(n_hold, cand.size), replace=False)
+    return set(int(x) for x in held)
+
+
+def cold_start_split(
+    edges: Iterable[Edge],
+    held_nodes: Set[int],
+    val_frac: float = 0.5,
+    seed: int = 0,
+) -> LinkSplit:
+    """Cold-start split: eval edges touch a held-out node; train edges do not.
+
+    Edges with neither endpoint held out form the training pool; edges touching a
+    held-out node are the evaluation pool, split into val/test by ``val_frac``.
+    This mirrors the realistic setting of predicting links for entities unseen
+    during training (cold RNA / cold disease / cold both).
+    """
+    rng = np.random.default_rng(seed)
+    items = list(edges)
+    train: List[Edge] = []
+    evalp: List[Edge] = []
+    for u, v, r in items:
+        if u in held_nodes or v in held_nodes:
+            evalp.append((u, v, r))
+        else:
+            train.append((u, v, r))
+    rng.shuffle(evalp)
+    n_val = int(len(evalp) * val_frac)
+    val = evalp[:n_val]
+    test = evalp[n_val:]
+    all_pos = {_canonical(u, v) for u, v, _ in items}
+    train_pos = {_canonical(u, v) for u, v, _ in train}
+    return LinkSplit(train=train, val=val, test=test, train_pos=train_pos, all_pos=all_pos)
+
+
+def _node_degrees(edges: Iterable[Edge], num_nodes: int) -> np.ndarray:
+    deg = np.zeros(num_nodes, dtype=np.int64)
+    for u, v, _ in edges:
+        deg[u] += 1
+        deg[v] += 1
+    return deg
+
+
+def sample_negatives(
+    num_nodes: int,
+    n_samples: int,
+    forbidden: Set[Tuple[int, int]],
+    rng: np.random.Generator,
+    degrees: np.ndarray | None = None,
+    hard_frac: float = 0.0,
+    src_nodes: Optional[np.ndarray] = None,
+    dst_nodes: Optional[np.ndarray] = None,
+) -> List[Tuple[int, int]]:
+    """Sample non-edges; optionally degree-matched hard and/or type-constrained.
+
+    When ``src_nodes``/``dst_nodes`` are given the negatives are drawn from that
+    bipartite pool (e.g. RNA x disease for RNA-disease link prediction); each
+    returned pair is ``(src, dst)`` with ``src`` from ``src_nodes``.  Otherwise
+    both endpoints are drawn from ``range(num_nodes)``.
+    """
+    typed = src_nodes is not None and dst_nodes is not None
+    src_pool = src_nodes if typed else np.arange(num_nodes)
+    dst_pool = dst_nodes if typed else np.arange(num_nodes)
+    if len(src_pool) == 0 or len(dst_pool) == 0:
+        return []
+
+    out: List[Tuple[int, int]] = []
+    seen: Set[Tuple[int, int]] = set()
+    n_hard = int(n_samples * hard_frac) if degrees is not None else 0
+
+    def _accept(u: int, v: int) -> None:
+        pair = _canonical(u, v)
+        if u == v or pair in forbidden or pair in seen:
+            return
+        seen.add(pair)
+        out.append((u, v))
+
+    if n_hard > 0 and degrees is not None:
+        sp = degrees[src_pool].astype(np.float64)
+        dp = degrees[dst_pool].astype(np.float64)
+        sp = sp / sp.sum() if sp.sum() > 0 else None
+        dp = dp / dp.sum() if dp.sum() > 0 else None
+        attempts = 0
+        while len(out) < n_hard and attempts < n_hard * 50:
+            attempts += 1
+            u = int(rng.choice(src_pool, p=sp))
+            v = int(rng.choice(dst_pool, p=dp))
+            _accept(u, v)
+
+    attempts = 0
+    while len(out) < n_samples and attempts < n_samples * 50:
+        attempts += 1
+        u = int(rng.choice(src_pool))
+        v = int(rng.choice(dst_pool))
+        _accept(u, v)
+    return out[:n_samples]
+
+
+def build_labeled_split(
+    pos_edges: List[Edge],
+    num_nodes: int,
+    all_pos: Set[Tuple[int, int]],
+    neg_ratio: int,
+    hard_frac: float,
+    train_degrees: np.ndarray | None,
+    rng: np.random.Generator,
+    default_relation: int = 0,
+    src_nodes: Optional[np.ndarray] = None,
+    dst_nodes: Optional[np.ndarray] = None,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Return u, v, rel, label arrays for one split (pos + sampled neg).
+
+    Negatives inherit each positive's relation index so relation-aware decoders
+    score them under the correct relation.  Pass ``src_nodes``/``dst_nodes`` to
+    constrain negatives to a bipartite pool (RNA-disease link prediction).
+    """
+    n_neg = max(len(pos_edges) * neg_ratio, len(pos_edges))
+    negs = sample_negatives(
+        num_nodes, n_neg, all_pos, rng, degrees=train_degrees, hard_frac=hard_frac,
+        src_nodes=src_nodes, dst_nodes=dst_nodes,
+    )
+    # Assign negatives a relation drawn from the positive relation distribution.
+    if pos_edges:
+        pos_rels = np.array([e[2] for e in pos_edges], dtype=np.int64)
+        neg_rels = rng.choice(pos_rels, size=len(negs)) if len(negs) else np.array([], dtype=np.int64)
+    else:
+        neg_rels = np.full(len(negs), default_relation, dtype=np.int64)
+    u = np.array([e[0] for e in pos_edges] + [a for a, _ in negs], dtype=np.int64)
+    v = np.array([e[1] for e in pos_edges] + [b for _, b in negs], dtype=np.int64)
+    rel = np.concatenate(
+        [np.array([e[2] for e in pos_edges], dtype=np.int64), neg_rels]
+    ).astype(np.int64) if (pos_edges or len(negs)) else np.array([], dtype=np.int64)
+    y = np.array([1] * len(pos_edges) + [0] * len(negs), dtype=np.float32)
+    return u, v, rel, y

@@ -1,0 +1,106 @@
+[
+  {
+    "config": "RNAKGNet / random",
+    "auroc_mean": 0.8567966579861112,
+    "auroc_std": 0.09015803683758675,
+    "auprc_mean": 0.5300851164480074,
+    "auprc_std": 0.1605502991042182,
+    "n_seeds": 3
+  },
+  {
+    "config": "RNAKGNet / cold_rna",
+    "auroc_mean": 0.9354208002949025,
+    "auroc_std": 0.0024147987996953387,
+    "auprc_mean": 0.7319820874768425,
+    "auprc_std": 0.013277990402396701,
+    "n_seeds": 3
+  },
+  {
+    "config": "RNAKGNet / cold_disease",
+    "auroc_mean": 0.8681968350464571,
+    "auroc_std": 0.0925775027153293,
+    "auprc_mean": 0.5660989205709818,
+    "auprc_std": 0.19525590650823593,
+    "n_seeds": 3
+  },
+  {
+    "config": "RNAKGNet / cold_both",
+    "auroc_mean": 0.935711966723836,
+    "auroc_std": 0.1006355470625831,
+    "auprc_mean": 0.7576416216681002,
+    "auprc_std": 0.37160158539757765,
+    "n_seeds": 3
+  },
+  {
+    "config": "A1 no-RNA-FM (kmer) / random",
+    "auroc_mean": 0.8082152054398147,
+    "auroc_std": 0.09044933283395426,
+    "auprc_mean": 0.4693869833845385,
+    "auprc_std": 0.1367522513467586,
+    "n_seeds": 3
+  },
+  {
+    "config": "A1 no-RNA-FM (kmer) / cold_rna",
+    "auroc_mean": 0.9354988032670275,
+    "auroc_std": 0.0040410142719977385,
+    "auprc_mean": 0.7345013819461977,
+    "auprc_std": 0.006603894684362713,
+    "n_seeds": 3
+  },
+  {
+    "config": "A2 no-graph (bilinear) / random",
+    "auroc_mean": 0.884648509837963,
+    "auroc_std": 0.004615239228821314,
+    "auprc_mean": 0.6609518805065472,
+    "auprc_std": 0.009407070291832494,
+    "n_seeds": 3
+  },
+  {
+    "config": "A2 no-graph (bilinear) / cold_rna",
+    "auroc_mean": 0.8950484725089375,
+    "auroc_std": 0.0127762754325949,
+    "auprc_mean": 0.6874302011801321,
+    "auprc_std": 0.021258651077086764,
+    "n_seeds": 3
+  },
+  {
+    "config": "A3 no-DO-edges / random",
+    "auroc_mean": 0.7628208188657407,
+    "auroc_std": 0.009810376880834306,
+    "auprc_mean": 0.4175018332739236,
+    "auprc_std": 0.06007874204873077,
+    "n_seeds": 3
+  },
+  {
+    "config": "A3 no-DO-edges / cold_rna",
+    "auroc_mean": 0.93647380407152,
+    "auroc_std": 0.0019012427676213558,
+    "auprc_mean": 0.739478585744466,
+    "auprc_std": 0.004539573982028698,
+    "n_seeds": 3
+  },
+  {
+    "config": "BASELINE random / random",
+    "auroc_mean": 0.5087824074074074,
+    "auroc_std": 0.009470185435517862,
+    "auprc_mean": 0.16992047997589732,
+    "auprc_std": 0.003038635881261799,
+    "n_seeds": 3
+  },
+  {
+    "config": "BASELINE popularity / random",
+    "auroc_mean": 0.9112977430555556,
+    "auroc_std": 0.0024550430012244715,
+    "auprc_mean": 0.7086127664793995,
+    "auprc_std": 0.011698831068790935,
+    "n_seeds": 3
+  },
+  {
+    "config": "BASELINE matrix_factorization / random",
+    "auroc_mean": 0.7823777488425926,
+    "auroc_std": 0.012180107059789922,
+    "auprc_mean": 0.4994042312461402,
+    "auprc_std": 0.016536985397014186,
+    "n_seeds": 3
+  }
+]

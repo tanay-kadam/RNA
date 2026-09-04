@@ -1,0 +1,200 @@
+# RNA-RNA interaction knowledge-graph configuration
+# ------------------------------------------------
+# A run is fully defined by this file.  Scripts read it, build the ncRNA-ncRNA
+# graph from structured downloads (no LLM), and write outputs under
+# results/runs/<run_name>/.
+
+run_name: rna_rna_kg
+seed: 0
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_dir: results
+
+sources:
+  # NPInter v5 distributes per-RNA-type interaction tables.  Despite the .gz
+  # suffix the files are ZIP archives; the downloader detects this from the
+  # magic bytes and extracts the inner .txt.  Each row is tab-separated with no
+  # header; see src/datasets/npinter.py for the column layout.
+  npinter:
+    base_url: http://bigdata.ibp.ac.cn/npinter5/download/file
+    files:
+      - lncRNA_interaction.txt.gz
+      - miRNA_interaction.txt.gz
+      - circRNA_interaction.txt.gz
+      - snoRNA_interaction.txt.gz
+      - snRNA_interaction.txt.gz
+    # The full dump (interaction_NPInterv5.txt.gz) maximizes coverage but is
+    # large; enable only if the per-type union is too sparse.
+    include_all: false
+    all_file: interaction_NPInterv5.txt.gz
+
+  # Rfam supplies RNA *families* (not interactions); used to categorize nodes.
+  rfam:
+    base_url: https://ftp.ebi.ac.uk/pub/databases/Rfam/CURRENT/database_files
+    files:
+      - family.txt.gz
+
+  # Optional sequence sources for featurization (not downloaded by default; run
+  # `python scripts/download_data.py --only noncode` etc.). URLs change over
+  # time -- verify at runtime; see MANUAL_INSTRUCTIONS in download_data.py.
+  noncode:
+    optional: true
+    base_url: https://v7.noncode.org/datadownload
+    files:
+      - NONCODEv6_human.fa.gz
+      - NONCODEv6_hg38.lncAndGene.bed.gz
+  circbase:
+    optional: true
+    base_url: http://www.circbase.org/download
+    files:
+      - human_hg19_circRNAs_putative_spliced_sequence.fa.gz
+
+  # miRBase mature + hairpin FASTA -- real miRNA sequences (node features) and
+  # the name<->accession crosswalk used to attach HMDD miRNA-disease edges.
+  mirbase:
+    optional: true
+    base_url: https://www.mirbase.org/download
+    files:
+      - mature.fa.gz
+      - hairpin.fa.gz
+
+  # RNA-disease association sources (only used when graph.include_disease is on
+  # or as a sparse-links fallback). Many of these live behind download forms;
+  # see MANUAL_INSTRUCTIONS in scripts/download_data.py if a GET fails.
+  hmdd:
+    optional: true
+    base_url: https://www.cuilab.cn/static/hmdd3/data
+    files:
+      - alldata_v4.txt
+  lncrna_disease:
+    optional: true
+    base_url: http://www.rnanut.net/lncrnadisease/download
+    files:
+      - all_ncrna_disease_information.tsv
+  disease_ontology:
+    optional: true
+    base_url: https://raw.githubusercontent.com/DiseaseOntology/HumanDiseaseOntology/main/src/ontology
+    files:
+      - HumanDO.obo
+
+graph:
+  organisms: ["Homo sapiens"]   # empty list keeps all organisms
+  rna_types: [lncRNA, miRNA, circRNA, snoRNA, snRNA, piRNA, tRNA, rRNA, ncRNA]
+  include_mrna: false           # keep ncRNA-mRNA edges when true (mRNA is coding)
+  min_degree: 1                 # prune nodes below this degree after build
+  dedupe_undirected: true       # interactions are symmetric (always deduped)
+  # Fold RNA-disease edges into the KG during build_graph.py (RNA-RNA stays the
+  # core; disease is optional). Uses the RNA crosswalk to attach edges to
+  # existing RNA nodes. include_do_edges adds disease-disease is_a backbone.
+  include_disease: false
+  include_do_edges: false
+
+report:
+  small_sample_threshold: 200   # fewer RNA-RNA edges than this -> suggest disease
+  top_hubs: 25
+
+fallback_disease:
+  # Per the slides ("if small interaction then include disease"): optionally
+  # fold already-processed RNA-disease edges into the same graph schema when the
+  # RNA-RNA graph is sparse (report_links.py).
+  enabled: false
+  processed_dirs:
+    - data/processed/hmdd
+    - data/processed/lncrna_disease
+
+disease:
+  # RNA-disease integration. `datasets` are built by build_disease_edges.py from
+  # raw sources; `graph_datasets` are the ones folded into the KG when
+  # graph.include_disease is true.
+  disease_ontology: data/raw/disease_ontology/HumanDO.obo
+  add_unmatched_rna: false      # drop (don't orphan) disease RNAs absent from the KG
+  graph_datasets: [hmdd, lncrna_disease]
+  datasets:
+    - {name: hmdd, parser: hmdd, raw: data/raw/hmdd/alldata_v4.txt}
+    - {name: lncrna_disease, parser: lncrna_disease,
+       raw: data/raw/lncrna_disease/all_ncrna_disease_information.tsv, category: LncRNA}
+    - {name: lncrna_disease_circrna, parser: lncrna_disease,
+       raw: data/raw/lncrna_disease/all_ncrna_disease_information.tsv, category: CircRNA}
+  # Disease-node text encoder (PubMedBERT); falls back to relation_encoder model.
+  encoder:
+    model: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract
+    max_tokens: 128
+    device: auto
+    embed_dim: 768
+
+features:
+  # Where featurization writes its outputs.
+  out_dir: data/embeddings/rna_interactions
+  seq_cache_dir: data/embeddings/seq_cache
+
+  rna_fm:
+    layer: 12                 # final layer of rna_fm_t12 (640-d)
+    max_len: 1024             # RNA-FM positional limit; longer seqs truncated
+    batch_size: 8
+    device: auto              # auto | cpu | cuda
+
+  sequences:
+    use_mirbase: true
+    mirbase_files:
+      - data/raw/mirbase/mature.fa
+      - data/raw/mirbase/hairpin.fa
+    species_prefix: hsa       # restrict miRBase index to human (empty = all)
+    # NONCODE (lncRNA) and circBase (circRNA) local FASTA sources; used only if
+    # the files exist (download via scripts/download_data.py --only noncode).
+    use_noncode: true
+    noncode_fasta: data/raw/noncode/NONCODEv6_human.fa
+    noncode_mapping: data/raw/noncode/NONCODEv6_hg38.lncAndGene.bed
+    use_circbase: true
+    circbase_fasta: data/raw/circbase/human_hg19_circRNAs_putative_spliced_sequence.fa
+    # Ensembl REST resolves ENSG ids and HGNC gene symbols (covers most
+    # ncRNA/snRNA/snoRNA and symbol-named lncRNA) to real spliced cDNA via
+    # batched POST lookups. This is the main driver of real node coverage.
+    use_ensembl: true
+    # RNAcentral adds real sequences for lncRNA/circRNA but the public search
+    # path is unreliable; left off by default.
+    use_rnacentral: false
+    limit: 0                  # 0 = all nodes; >0 caps how many nodes get sequence lookups
+
+  relation_encoder:
+    model: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract
+    max_tokens: 64
+    device: auto
+
+linkpred:
+  # Prediction target and evaluation split.
+  target: rna_rna        # rna_rna | rna_disease (requires graph.include_disease)
+  split: random          # random | cold_rna | cold_disease | cold_both
+
+  # Heterogeneous GNN encoder + decoder.
+  model: rgcn            # rgcn | sage | hgt
+  decoder: distmult      # distmult | dot | bilinear | mlp
+  num_layers: 2          # 0 = no message passing (feature-only MLP baseline)
+  hidden_dim: 256
+  heads: 4               # attention heads (hgt)
+  dropout: 0.2
+
+  # Optimization.
+  lr: 0.001
+  weight_decay: 0.0
+  epochs: 30
+  neg_ratio: 1
+  hard_neg_frac: 0.5
+  max_train_pairs: 200000   # cap labeled train pairs per epoch (memory)
+
+  # Baselines.
+  mf_dim: 64
+  mf_epochs: 30
+
+  # Ranking eval (MRR / Hits@10).
+  train_frac: 0.85
+  val_frac: 0.05
+  rank_negatives: 100
+  max_rank_pairs: 500       # cap ranking eval for runtime
+
+# Ablations are selected via CLI (scripts/train_kg.py --ablation ...):
+#   noRNAFM        replace RNA-FM node features with random vectors
+#   noDiseaseFeat  replace disease text features with random vectors
+#   noGraph        disable message passing (feature-only MLP)
+# Cold-start robustness via --split cold_rna|cold_disease|cold_both.

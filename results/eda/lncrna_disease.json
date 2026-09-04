@@ -1,0 +1,87 @@
+{
+  "dataset": "lncrna_disease",
+  "summary": {
+    "num_rnas": 5257,
+    "num_diseases": 190,
+    "num_edges": 9603,
+    "mean_rna_degree": 1.8267072474795512,
+    "mean_disease_degree": 50.54210526315789,
+    "max_rna_degree": 79,
+    "max_disease_degree": 1260
+  },
+  "rna_source_distribution": {
+    "hgnc": 5139,
+    "ensembl_tx": 73,
+    "ensembl_gene": 24,
+    "mirbase": 21
+  },
+  "rna_type_distribution": {
+    "LncRNA": 5257
+  },
+  "disease_id_source_distribution": {
+    "freetext": 97,
+    "doid": 93
+  },
+  "rna_degree_histogram": {
+    "[0,1)": 0,
+    "[1,2)": 4432,
+    "[2,3)": 308,
+    "[3,5)": 200,
+    "[5,10)": 182,
+    "[10,25)": 111,
+    "[25,50)": 19,
+    "[50,100)": 5,
+    "[100,500)": 0,
+    "[500,10000)": 0
+  },
+  "disease_degree_histogram": {
+    "[0,1)": 0,
+    "[1,2)": 0,
+    "[2,3)": 0,
+    "[3,5)": 50,
+    "[5,10)": 49,
+    "[10,25)": 43,
+    "[25,50)": 11,
+    "[50,100)": 14,
+    "[100,500)": 21,
+    "[500,10000)": 2
+  },
+  "sequence_coverage": {
+    "sampled": 200,
+    "hit": 7,
+    "rate": 0.035,
+    "length_mean": 1097.857142857143,
+    "length_median": 487.0,
+    "length_p95": 2380.6999999999994
+  },
+  "splits": {
+    "random": {
+      "train": 7683,
+      "val": 960,
+      "test": 960,
+      "held_out_rnas": 0,
+      "held_out_diseases": 0
+    },
+    "cold_rna": {
+      "train": 7886,
+      "val": 876,
+      "test": 841,
+      "held_out_rnas": 526,
+      "held_out_diseases": 0
+    },
+    "cold_disease": {
+      "train": 8215,
+      "val": 913,
+      "test": 475,
+      "held_out_rnas": 0,
+      "held_out_diseases": 19
+    },
+    "cold_both": {
+      "train": 7553,
+      "val": 839,
+      "test": 31,
+      "held_out_rnas": 526,
+      "held_out_diseases": 19
+    }
+  }
+}
