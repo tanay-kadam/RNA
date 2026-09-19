@@ -29,9 +29,11 @@ from src.models import RNAFMEncoder  # noqa: E402
 from src.preprocessing import (  # noqa: E402
     EnsemblResolver,
     SequenceFetcher,
+    build_rnacentral_fasta_index,
     load_circbase,
     load_mirbase,
     load_noncode,
+    load_rnacentral_xrefs,
     looks_like_ensg,
     looks_like_symbol,
 )
@@ -156,12 +158,55 @@ def main() -> None:
             fetcher.cache.put(f"enstried::{key}", "1")
         LOG.info("Ensembl resolved %d/%d unresolved nodes", n_new, len(unresolved))
 
+    # Fill remaining gaps via RNAcentral database_mappings (miRBase + NONCODE xrefs).
+    still_missing = [i for i, s in enumerate(seqs) if not s]
+    xref_files = [
+        REPO_ROOT / p for p in seq_cfg.get("rnacentral_xrefs", [
+            "data/raw/rnacentral/mirbase.tsv",
+            "data/raw/rnacentral/noncode.tsv",
+        ])
+    ]
+    if seq_cfg.get("use_rnacentral_xrefs", True) and still_missing and any(p.exists() for p in xref_files):
+        LOG.info("RNAcentral xref resolving %d missing nodes", len(still_missing))
+        xref_map = load_rnacentral_xrefs(*[p for p in xref_files if p.exists()])
+        needed: list[str] = []
+        for i in still_missing:
+            needed.append(nodes[i]["node_id"])
+            needed.append(nodes[i]["name"])
+        rna_idx = build_rnacentral_fasta_index(
+            xref_map, needed,
+            timeout=int(seq_cfg.get("rnacentral_timeout", 30)),
+            workers=int(seq_cfg.get("rnacentral_workers", 16)),
+        )
+        n_new = 0
+        for i in still_missing:
+            hit = rna_idx.lookup(nodes[i]["node_id"]) or rna_idx.lookup(nodes[i]["name"])
+            if not hit:
+                continue
+            seqs[i] = hit
+            source[i] = "rnacentral"
+            key = f"{nodes[i]['node_id']}::{nodes[i]['name']}"
+            fetcher.cache.put(f"seq::{key}", hit)
+            fetcher.cache.put(f"src::{key}", "rnacentral")
+            n_new += 1
+        LOG.info("RNAcentral xref filled %d/%d missing nodes", n_new, len(still_missing))
+    elif still_missing:
+        LOG.warning(
+            "%d nodes still lack sequences; place RNAcentral xref TSVs under "
+            "data/raw/rnacentral/ (mirbase.tsv, noncode.tsv) or local miRBase/NONCODE FASTAs",
+            len(still_missing),
+        )
+
     encoder = RNAFMEncoder(
         layer=int(fm_cfg.get("layer", 12)),
         max_len=int(fm_cfg.get("max_len", 1024)),
         batch_size=int(fm_cfg.get("batch_size", 8)),
         device=str(fm_cfg.get("device", "auto")),
         cache_dir=REPO_ROOT / feat_cfg["out_dir"] / "rna_fm_cache",
+        checkpoint=(
+            REPO_ROOT / fm_cfg["checkpoint"]
+            if fm_cfg.get("checkpoint") else None
+        ),
     )
     features = encoder.encode(ids, seqs)
 

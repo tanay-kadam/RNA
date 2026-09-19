@@ -6,25 +6,36 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --gres=gpu:1
-#SBATCH --array=0-11
+#SBATCH --array=0-7
+# Edit partition/account for your cluster, e.g.:
+#SBATCH --partition=gpu
+# #SBATCH --account=YOUR_ACCOUNT
 
-# Baseline + ablation sweep over (model x split x ablation) as a SLURM array.
-# Requires the integrated bundle from slurm/pipeline.slurm to exist.
+# RNA-RNA link-prediction sweep: (model x split x ablation).
+# Requires the integrated bundle from slurm/pipeline.slurm:
+#   data/embeddings/rna_interactions/integrated/rna_features.npy
 #
 #   sbatch slurm/train_array.slurm
 #
-# Edit TARGET below (rna_rna or rna_disease). For rna_disease, build the graph
-# with graph.include_disease: true first.
+# Disease cold-start / rna_disease jobs are intentionally omitted here.
+# After enabling graph.include_disease and rebuilding, add those cells manually.
 
 set -euo pipefail
-module load anaconda3 2>/dev/null || true
-source activate rnakg 2>/dev/null || true
+cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
+
+# --- edit for your cluster ---
+CONDA_ENV="${CONDA_ENV:-rnakg}"
+module load anaconda3 2>/dev/null || module load conda 2>/dev/null || true
+# shellcheck disable=SC1091
+source activate "$CONDA_ENV" 2>/dev/null || conda activate "$CONDA_ENV" 2>/dev/null || true
+# ---------------------------
+
 mkdir -p results/slurm
 
 CONFIG=configs/rna_interaction.yaml
 TARGET=rna_rna
 
-# One entry per array index: "model split ablation".
+# One entry per array index: "model split ablation"
 CONFIGS=(
   "rgcn random none"
   "sage random none"
@@ -34,16 +45,12 @@ CONFIGS=(
   "rgcn cold_rna none"
   "sage cold_rna none"
   "hgt  cold_rna none"
-  "rgcn cold_disease none"
-  "rgcn cold_both none"
-  "hgt  cold_disease none"
-  "sage cold_both none"
 )
 
 read -r MODEL SPLIT ABL <<< "${CONFIGS[$SLURM_ARRAY_TASK_ID]}"
 RUN_NAME="kg_${TARGET}_${MODEL}_${SPLIT}_${ABL}"
 
-echo "running $RUN_NAME"
+echo "running $RUN_NAME on $(hostname)"
 python scripts/train_kg.py \
   --config "$CONFIG" \
   --target "$TARGET" \

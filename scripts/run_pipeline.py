@@ -1,15 +1,15 @@
 """One entrypoint for the full ncRNA knowledge-graph pipeline.
 
-Runs the stages in order, each as a subprocess so a failure stops the pipeline:
+Primary path is RNA-RNA. Stages run in order as subprocesses:
 
-    download -> build_disease_edges -> build_graph -> extract_node_features
-    -> extract_disease_features -> build_relation_embeddings -> featurize_graph
+    download -> [build_disease_edges] -> build_graph -> extract_node_features
+    -> [extract_disease_features] -> build_relation_embeddings -> featurize_graph
     -> report_links -> train_kg
 
-Disease stages are skipped automatically when ``graph.include_disease`` is false.
-Use ``--from``/``--to`` or ``--only`` to run a subset (e.g. skip the heavy
-``train_kg`` step and launch it on HPC separately), and ``--skip-download`` when
-raw data is already present.
+Bracketed disease stages are skipped when ``graph.include_disease`` is false
+(the default). Use ``--from``/``--to`` or ``--only`` to run a subset, and
+``--skip-download`` when raw data is already present. On HPC, featurize with
+``slurm/pipeline.slurm`` then train with ``slurm/train_array.slurm``.
 
 Usage:
     python scripts/run_pipeline.py

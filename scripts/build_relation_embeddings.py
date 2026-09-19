@@ -117,7 +117,7 @@ def main() -> None:
         }, f, indent=2)
 
     print("\n==== Relation embeddings ====")
-    print(f"relations: {len(RELATION_TYPES)}  dim: {embeddings.shape[1]}  "
+    print(f"relations: {len(KG_RELATION_TYPES)}  dim: {embeddings.shape[1]}  "
           f"encoder_used: {not encoder._load_failed}")  # noqa: SLF001
     for v in vocab:
         print(f"  {v['canonical_id']:>14}: {v['num_edges_primary']:>7,} edges  "

@@ -6,8 +6,19 @@ requests>=2.31
 # Graph construction / analysis
 networkx>=3.2
 
-# Featurization: RNA-FM node embeddings + BioBERT/PubMedBERT text embeddings
-torch>=2.1
+# ---------------------------------------------------------------------------
+# PyTorch -- CUDA GPU build (required for RNA-FM featurization + training).
+# Plain `pip install torch` from PyPI often pulls the CPU-only wheel; pin the
+# cu130 local version and resolve it from the PyTorch CUDA index.
+# Driver note: CUDA 13.0 wheels work with newer drivers (this machine reports
+# CUDA 13.2). For older clusters stuck on CUDA 12.x, swap cu130 -> cu126:
+#   --extra-index-url https://download.pytorch.org/whl/cu126
+#   torch==2.14.0+cu126
+# ---------------------------------------------------------------------------
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0+cu130
+
+# Featurization: RNA-FM node embeddings + BiomedBERT relation/text embeddings
 transformers>=4.38
 scikit-learn>=1.3
 matplotlib>=3.7

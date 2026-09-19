@@ -1,3 +1,14 @@
+> **Status (pivot):** This document is a historical research charter aimed at
+> **RNA–disease** link prediction for IJCAI. The **active codebase** has pivoted
+> to an **RNA–RNA knowledge graph** (NPInter) with disease as an optional later
+> layer (`graph.include_disease`). Prefer `README.md` and
+> `configs/rna_interaction.yaml` for what actually runs today. Keep the sections
+> below for ideas when disease is re-enabled; do not treat unimplemented items
+> (UTR-LM, k-mer baselines, sliding-window RNA-FM, knowledge-editing modules)
+> as current deliverables.
+
+---
+
 You are my end-to-end research lead, senior ML engineer, and scientific writing partner for a paper-targeted project. I am not an expert in this topic, so you must take high ownership of problem formulation, literature-grounded design choices, implementation planning, evaluation rigor, and paper drafting quality.
 
 ## Project mission

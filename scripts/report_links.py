@@ -1,12 +1,11 @@
 """Report the RNA-RNA links found in the knowledge graph.
 
-Answers the core question from the slides -- "are there links between RNAs, and
-which?" -- by loading the built graph, computing counts/hubs/components, writing
+Loads the built graph, computes counts/hubs/components, and writes
 ``results/runs/<run>/summary.json`` plus a human-readable ``links_report.txt``.
 
-If RNA-RNA links are sparse (below ``report.small_sample_threshold``) and
-``fallback_disease.enabled`` is set, disease edges are folded in per the slides'
-"if small interaction then include disease" instruction.
+If RNA-RNA links are sparse (below ``report.small_sample_threshold``) the report
+suggests expanding NPInter coverage.  When ``fallback_disease.enabled`` is set,
+optional disease edges can be folded in (disabled by default).
 
 Usage:
     python scripts/report_links.py

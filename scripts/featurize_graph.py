@@ -142,6 +142,14 @@ def main() -> None:
                 feat_row = rna_row.get(node_id, -1)
             fout.write(f"{node_id}\t{name}\t{node_kind}\t{node_type}\t{feat_row}\t{degree}\n")
 
+    # Drop stale disease features when the current graph is RNA-only.
+    if kind_counts.get("disease", 0) == 0:
+        disease_features, disease_row = None, {}
+        stale = integ_dir / "disease_features.npy"
+        if stale.exists():
+            stale.unlink()
+            LOG.info("removed stale %s (graph has no disease nodes)", stale)
+
     # Integrated edges.tsv (topology + relation id/index).
     rel_for_edge: Dict[tuple, str] = {}
     with open(feat_dir / "edges_relation.tsv", "r", encoding="utf-8") as f:

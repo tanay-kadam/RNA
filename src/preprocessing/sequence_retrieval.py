@@ -73,7 +73,34 @@ class LocalFastaIndex:
         hit = self.by_acc.get(token.upper())
         if hit:
             return hit
-        return self.by_name.get(token.lower())
+        hit = self.by_name.get(token.lower())
+        if hit:
+            return hit
+        # circBase id variants: hsa_circ-4099 / hsa_circ_4099 / hsa_circ_0004099
+        # also circRNA_100290 / hsa-circ-0001821
+        norm = token.replace("-", "_")
+        circ = _CIRC_RE.search(token) or _CIRC_RE.search(norm)
+        num = None
+        if circ:
+            raw = circ.group(0).replace("-", "_")
+            num_m = re.search(r"(\d+)$", raw)
+            num = int(num_m.group(1)) if num_m else None
+        else:
+            m2 = re.search(r"(?:circrna|circ)[_-]?(\d{4,})", token, re.IGNORECASE)
+            if m2:
+                num = int(m2.group(1))
+        if num is not None:
+            candidates = [
+                f"hsa_circ_{num:07d}",
+                f"HSA_CIRC_{num:07d}",
+                f"hsa_circ_{num}",
+                f"HSA_CIRC_{num}",
+            ]
+            for c in candidates:
+                hit = self.by_acc.get(c.upper()) or self.by_name.get(c.lower())
+                if hit:
+                    return hit
+        return None
 
     def add_acc(self, acc: str, seq: str, keep_longest: bool = False) -> None:
         acc = acc.upper()
@@ -161,7 +188,11 @@ def load_noncode(
 
 
 def load_circbase(fasta_path: Path | str) -> LocalFastaIndex:
-    """Index circBase spliced circRNA sequences by circBase id (``hsa_circ_...``)."""
+    """Index circBase spliced circRNA sequences by circBase id (``hsa_circ_...``).
+
+    Also registers zero-padded / hyphen variants so ``hsa_circ-4099`` and
+    ``hsa_circ_0004099`` resolve to the same entry.
+    """
     index = LocalFastaIndex()
     p = Path(fasta_path)
     if not p.exists():
@@ -172,12 +203,182 @@ def load_circbase(fasta_path: Path | str) -> LocalFastaIndex:
         if not rna or not _VALID_RNA.match(rna):
             continue
         first = header.split()[0].split("|")[0]
-        index.add_acc(first, rna, keep_longest=True)
-        index.by_name[first.lower()] = rna
-        m = _CIRC_RE.search(header)
+        keys = {first, first.lower(), first.upper().replace("-", "_")}
+        m = _CIRC_RE.search(header) or _CIRC_RE.search(first)
         if m:
-            index.add_acc(m.group(0).replace("-", "_"), rna, keep_longest=True)
+            raw = m.group(0).replace("-", "_")
+            keys.add(raw)
+            keys.add(raw.lower())
+            # Zero-pad numeric suffix to 7 digits (circBase canonical width).
+            num = re.search(r"(\d+)$", raw)
+            if num:
+                padded = f"hsa_circ_{int(num.group(1)):07d}"
+                keys.add(padded)
+                keys.add(padded.upper())
+                keys.add(f"hsa_circ_{int(num.group(1))}")  # unpadded
+        for key in keys:
+            if key.upper().startswith("HSA_CIRC") or key.lower().startswith("hsa_circ"):
+                index.add_acc(key, rna, keep_longest=True)
+            index.by_name[key.lower()] = rna
     LOG.info("circBase index: %d entries", len(index.by_acc))
+    return index
+
+
+def load_rnacentral_xrefs(
+    *tsv_paths: Path | str, taxids: Optional[Sequence[int]] = (9606,)
+) -> Dict[str, str]:
+    """Build external-id -> URS map from RNAcentral database_mappings TSVs.
+
+    TSV columns: ``URS  DATABASE  EXTERNAL_ID  TAXID  RNA_TYPE  NAME``.
+    For NONCODE, the NAME column often holds the gene id (``NONHSAGxxxx.N``).
+    """
+    taxid_set = {str(t) for t in (taxids or [])} if taxids is not None else None
+    mapping: Dict[str, str] = {}
+    for path in tsv_paths:
+        p = Path(path)
+        if not p.exists():
+            LOG.warning("RNAcentral xref TSV missing: %s", p)
+            continue
+        n = 0
+        with open(p, "r", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) < 3:
+                    continue
+                urs, _db, ext = parts[0], parts[1], parts[2]
+                tax = parts[3] if len(parts) > 3 else ""
+                if taxid_set is not None and tax and tax not in taxid_set:
+                    if not ext.lower().startswith(("hsa-", "nonhsa")):
+                        continue
+                for token in _xref_tokens(ext, parts[5] if len(parts) > 5 else ""):
+                    mapping.setdefault(token, urs)
+                    n += 1
+        LOG.info("RNAcentral xrefs from %s: %d tokens -> %d unique ids",
+                 p.name, n, len(mapping))
+    return mapping
+
+
+def _xref_tokens(external_id: str, name: str = "") -> List[str]:
+    """Normalize xref identifiers into lookup keys (upper, strip versions)."""
+    out: List[str] = []
+    for raw in (external_id, name):
+        if not raw:
+            continue
+        token = raw.strip()
+        out.append(token.upper())
+        # Strip version suffix: NONHSAG048195.2 -> NONHSAG048195
+        base = re.sub(r"\.\d+$", "", token)
+        out.append(base.upper())
+        # miRNA name forms
+        out.append(token.lower())
+        out.append(base.lower())
+    # dedupe preserve order
+    seen: set[str] = set()
+    uniq: List[str] = []
+    for t in out:
+        if t and t not in seen:
+            seen.add(t)
+            uniq.append(t)
+    return uniq
+
+
+def fetch_urs_sequences(
+    urs_ids: Sequence[str],
+    timeout: int = 30,
+    workers: int = 16,
+) -> Dict[str, str]:
+    """Fetch RNA sequences for URS accessions from the RNAcentral REST API."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    def _one(urs: str) -> Tuple[str, Optional[str]]:
+        u = urs.split("_")[0]
+        try:
+            resp = requests.get(
+                f"https://rnacentral.org/api/v1/rna/{u}.json", timeout=timeout
+            )
+            if resp.status_code != 200:
+                return urs, None
+            seq = _to_rna(resp.json().get("sequence", ""))
+            if seq and _VALID_RNA.match(seq):
+                return urs, seq
+        except (requests.RequestException, ValueError, KeyError):
+            return urs, None
+        return urs, None
+
+    uniq = sorted({u.split("_")[0] for u in urs_ids if u})
+    out: Dict[str, str] = {}
+    done = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = [pool.submit(_one, u) for u in uniq]
+        for fut in as_completed(futs):
+            urs, seq = fut.result()
+            done += 1
+            if seq:
+                out[urs] = seq
+            if done % 500 == 0 or done == len(uniq):
+                LOG.info("RNAcentral sequences fetched %d/%d (hits %d)",
+                         done, len(uniq), len(out))
+    return out
+
+
+def _mirna_name_aliases(name: str) -> List[str]:
+    """Expand loose miRNA labels (``miR-379``) to miRBase-style names."""
+    if not name:
+        return []
+    raw = name.strip()
+    out = [raw]
+    m = re.match(r"^(?:hsa-)?(mir|miR|MI)[-_]?(.+)$", raw, re.IGNORECASE)
+    if not m:
+        return out
+    rest = m.group(2)
+    out.extend([
+        f"hsa-miR-{rest}",
+        f"hsa-mir-{rest}",
+        f"hsa-miR-{rest.lower()}",
+        f"hsa-mir-{rest.lower()}",
+        f"miR-{rest}",
+        f"mir-{rest}",
+    ])
+    return out
+
+
+def build_rnacentral_fasta_index(
+    xref_map: Dict[str, str],
+    needed_keys: Sequence[str],
+    timeout: int = 30,
+    workers: int = 16,
+) -> LocalFastaIndex:
+    """Resolve needed node ids/names via RNAcentral xrefs into a local index."""
+    want_urs: Dict[str, List[str]] = {}
+    expanded: List[str] = []
+    for key in needed_keys:
+        if not key:
+            continue
+        expanded.append(key)
+        expanded.extend(_mirna_name_aliases(key))
+    for key in expanded:
+        for token in _xref_tokens(key, ""):
+            urs = xref_map.get(token)
+            if urs:
+                want_urs.setdefault(urs.split("_")[0], []).append(key)
+                break
+    LOG.info("RNAcentral xref hits for keys -> %d URS (from %d input keys)",
+             len(want_urs), len(needed_keys))
+    seqs = fetch_urs_sequences(list(want_urs), timeout=timeout, workers=workers)
+    index = LocalFastaIndex()
+    for urs, keys in want_urs.items():
+        seq = seqs.get(urs)
+        if not seq:
+            continue
+        for key in keys:
+            index.add_acc(key, seq, keep_longest=True)
+            index.by_name[key.lower()] = seq
+            for token in _xref_tokens(key, ""):
+                index.add_acc(token, seq, keep_longest=True)
+                index.by_name[token.lower()] = seq
+            for alias in _mirna_name_aliases(key):
+                index.by_name[alias.lower()] = seq
+    LOG.info("RNAcentral sequence index: %d accessions", len(index.by_acc))
     return index
 
 

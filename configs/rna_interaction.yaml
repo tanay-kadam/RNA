@@ -79,6 +79,15 @@ sources:
     files:
       - HumanDO.obo
 
+  # RNAcentral id mappings (EBI FTP) -- used to resolve miRBase / NONCODE node
+  # ids to sequences when local FASTAs cannot be downloaded.
+  rnacentral:
+    optional: true
+    base_url: https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/id_mapping/database_mappings
+    files:
+      - mirbase.tsv
+      - noncode.tsv
+
 graph:
   organisms: ["Homo sapiens"]   # empty list keeps all organisms
   rna_types: [lncRNA, miRNA, circRNA, snoRNA, snRNA, piRNA, tRNA, rRNA, ncRNA]
@@ -92,13 +101,15 @@ graph:
   include_do_edges: false
 
 report:
-  small_sample_threshold: 200   # fewer RNA-RNA edges than this -> suggest disease
+  # If RNA-RNA edges fall below this, report_links.py suggests expanding NPInter
+  # coverage (include_all) or optionally enabling the disease fallback below.
+  small_sample_threshold: 200
   top_hubs: 25
 
 fallback_disease:
-  # Per the slides ("if small interaction then include disease"): optionally
-  # fold already-processed RNA-disease edges into the same graph schema when the
-  # RNA-RNA graph is sparse (report_links.py).
+  # Optional later: fold processed RNA-disease edges into the graph only when
+  # the RNA-RNA graph is sparse (report_links.py). Off by default for the
+  # RNA-RNA primary project.
   enabled: false
   processed_dirs:
     - data/processed/hmdd
@@ -117,7 +128,7 @@ disease:
        raw: data/raw/lncrna_disease/all_ncrna_disease_information.tsv, category: LncRNA}
     - {name: lncrna_disease_circrna, parser: lncrna_disease,
        raw: data/raw/lncrna_disease/all_ncrna_disease_information.tsv, category: CircRNA}
-  # Disease-node text encoder (PubMedBERT); falls back to relation_encoder model.
+  # Disease-node text encoder (optional later); falls back to relation_encoder model.
   encoder:
     model: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract
     max_tokens: 128
@@ -131,9 +142,14 @@ features:
 
   rna_fm:
     layer: 12                 # final layer of rna_fm_t12 (640-d)
-    max_len: 1024             # RNA-FM positional limit; longer seqs truncated
+    # RNA-FM positional table is 1024 tokens including <cls>/<eos>, so content
+    # must be <= 1022 nt (1023+ overflows and crashes CUDA).
+    max_len: 1022
     batch_size: 8
     device: auto              # auto | cpu | cuda
+    # Local weights (CUHK hub often 403). Download once from
+    # https://huggingface.co/cuhkaih/rnafm -> RNA-FM_pretrained.pth
+    checkpoint: data/models/RNA-FM_pretrained.pth
 
   sequences:
     use_mirbase: true
@@ -150,10 +166,18 @@ features:
     circbase_fasta: data/raw/circbase/human_hg19_circRNAs_putative_spliced_sequence.fa
     # Ensembl REST resolves ENSG ids and HGNC gene symbols (covers most
     # ncRNA/snRNA/snoRNA and symbol-named lncRNA) to real spliced cDNA via
-    # batched POST lookups. This is the main driver of real node coverage.
+    # batched POST lookups.
     use_ensembl: true
-    # RNAcentral adds real sequences for lncRNA/circRNA but the public search
-    # path is unreliable; left off by default.
+    # RNAcentral database_mappings (EBI FTP) fill miRBase MI* and NONCODE
+    # NONHSAG* when local FASTAs are unavailable. Download with:
+    #   python scripts/download_data.py --only rnacentral
+    use_rnacentral_xrefs: true
+    rnacentral_xrefs:
+      - data/raw/rnacentral/mirbase.tsv
+      - data/raw/rnacentral/noncode.tsv
+    rnacentral_workers: 16
+    rnacentral_timeout: 30
+    # Legacy one-by-one RNAcentral search (slow); prefer xrefs above.
     use_rnacentral: false
     limit: 0                  # 0 = all nodes; >0 caps how many nodes get sequence lookups
 
@@ -163,9 +187,11 @@ features:
     device: auto
 
 linkpred:
-  # Prediction target and evaluation split.
+  # Prediction target and evaluation split (RNA-RNA is primary).
   target: rna_rna        # rna_rna | rna_disease (requires graph.include_disease)
-  split: random          # random | cold_rna | cold_disease | cold_both
+  # RNA-only valid splits: random | cold_rna
+  # Disease splits (need disease nodes): cold_disease | cold_both
+  split: random
 
   # Heterogeneous GNN encoder + decoder.
   model: rgcn            # rgcn | sage | hgt
@@ -186,6 +212,8 @@ linkpred:
   # Baselines.
   mf_dim: 64
   mf_epochs: 30
+  # Adamic-Adar is auto-skipped above this many train edges (too slow on NPInter).
+  adamic_adar_max_train_edges: 20000
 
   # Ranking eval (MRR / Hits@10).
   train_frac: 0.85
@@ -193,8 +221,8 @@ linkpred:
   rank_negatives: 100
   max_rank_pairs: 500       # cap ranking eval for runtime
 
-# Ablations are selected via CLI (scripts/train_kg.py --ablation ...):
+# Ablations via CLI (scripts/train_kg.py --ablation ...):
 #   noRNAFM        replace RNA-FM node features with random vectors
-#   noDiseaseFeat  replace disease text features with random vectors
 #   noGraph        disable message passing (feature-only MLP)
-# Cold-start robustness via --split cold_rna|cold_disease|cold_both.
+#   noDiseaseFeat  replace disease text features with random (no-op if RNA-only)
+# Cold-start: --split cold_rna (RNA-RNA). Add cold_disease/cold_both later with disease.

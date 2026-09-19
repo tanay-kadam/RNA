@@ -1,17 +1,19 @@
 """Train and evaluate link prediction on the featurized ncRNA knowledge graph.
 
-Loads the integrated heterogeneous bundle (RNA-FM RNA features, PubMedBERT
-disease features, BioBERT relation embeddings, typed edges) and trains a
-heterogeneous GNN (R-GCN / GraphSAGE / HGT) with a relation-aware decoder,
-against classical and feature baselines.  Supports random and cold-start splits
-and RNA-RNA or RNA-disease targets.  Everything is config-driven; CLI flags
-override the config so a single script powers baseline + ablation sweeps (e.g.
-via a SLURM array).
+Primary target is **RNA-RNA** link prediction on the integrated bundle
+(RNA-FM node features, BioBERT/BiomedBERT relation embeddings, typed edges).
+Disease nodes / ``rna_disease`` targets are optional and only valid when the
+graph was built with ``graph.include_disease: true``.
+
+Trains a heterogeneous GNN (R-GCN / GraphSAGE / HGT) with a relation-aware
+decoder against classical and feature baselines.  RNA-only splits: ``random``,
+``cold_rna``.  Disease cold-start splits require disease nodes in the bundle.
 
 Usage:
     python scripts/train_kg.py
-    python scripts/train_kg.py --model hgt --split cold_rna --target rna_disease
+    python scripts/train_kg.py --model hgt --split cold_rna
     python scripts/train_kg.py --ablation noRNAFM --run-name ablation_noRNAFM
+    python scripts/train_kg.py --no-baselines   # skip slow Adamic-Adar etc.
 """
 from __future__ import annotations
 
@@ -51,8 +53,36 @@ _TYPE_ID = {"rna": 0, "disease": 1}
 # bundle loading
 # ---------------------------------------------------------------------------
 
+_BUNDLE_REQUIRED = (
+    "nodes.tsv",
+    "edges.tsv",
+    "rna_features.npy",
+    "relation_embeddings.npy",
+)
+
+
+def _require_bundle(integ_dir: Path) -> None:
+    if not integ_dir.is_dir():
+        raise SystemExit(
+            f"integrated bundle not found at {integ_dir}.\n"
+            "Run featurization first:\n"
+            "  python scripts/extract_node_features.py\n"
+            "  python scripts/build_relation_embeddings.py\n"
+            "  python scripts/featurize_graph.py\n"
+            "Or: python scripts/run_pipeline.py --to featurize_graph"
+        )
+    missing = [name for name in _BUNDLE_REQUIRED if not (integ_dir / name).exists()]
+    if missing:
+        raise SystemExit(
+            f"integrated bundle at {integ_dir} is incomplete; missing: {missing}.\n"
+            "Re-run scripts/featurize_graph.py after extract_node_features.py and "
+            "build_relation_embeddings.py."
+        )
+
+
 class Bundle:
     def __init__(self, integ_dir: Path) -> None:
+        _require_bundle(integ_dir)
         node_ids: List[str] = []
         node_kind: List[str] = []
         feat_row: List[int] = []
@@ -367,7 +397,18 @@ def baseline_popularity(split, bundle, rng, lp) -> dict:
     return _evaluate(split, bundle, score_fn, rng, lp)
 
 
-def baseline_adamic_adar(split, bundle, rng, lp) -> dict:
+def baseline_adamic_adar(split, bundle, rng, lp) -> Optional[dict]:
+    # Common-neighbor scoring is O(|E| * deg^2) and too slow on the full
+    # NPInter graph (~100k+ edges, hubs with degree >1k). Skip automatically.
+    max_edges = int(lp.get("adamic_adar_max_train_edges", 20_000))
+    if len(split.train) > max_edges:
+        LOG.warning(
+            "skipping Adamic-Adar baseline (%d train edges > %d); "
+            "raise linkpred.adamic_adar_max_train_edges to force",
+            len(split.train), max_edges,
+        )
+        return None
+
     g = nx.Graph()
     g.add_nodes_from(range(bundle.n))
     for u, v, _ in split.train:
@@ -450,14 +491,23 @@ def build_split(bundle: Bundle, target_kind: str, lp: dict, seed: int):
     pos = [(u, v, r) for (u, v, r, k) in bundle.edges if k == target_kind]
     if not pos:
         raise SystemExit(
-            f"no '{target_kind}' edges in the bundle. For RNA-disease targets, build "
-            f"the graph with graph.include_disease: true first."
+            f"no '{target_kind}' edges in the bundle. "
+            "Default target is rna_rna. For rna_disease, rebuild with "
+            "graph.include_disease: true and re-featurize."
         )
     setting = str(lp.get("split", "random"))
     train_frac = float(lp.get("train_frac", 0.85))
     val_frac = float(lp.get("val_frac", 0.05))
     if setting == "random":
         return split_edges(pos, train_frac=train_frac, val_frac=val_frac, seed=seed), setting
+
+    needs_disease = setting in ("cold_disease", "cold_both")
+    if needs_disease and not bundle.has_disease:
+        raise SystemExit(
+            f"split {setting!r} requires disease nodes in the integrated bundle. "
+            "Use split=random or split=cold_rna for the default RNA-RNA graph, "
+            "or rebuild with graph.include_disease: true."
+        )
 
     rng = np.random.default_rng(seed)
     hold_frac = 1.0 - train_frac
@@ -471,6 +521,8 @@ def build_split(bundle: Bundle, target_kind: str, lp: dict, seed: int):
         )
     else:
         raise SystemExit(f"unknown split setting {setting!r}")
+    if not held:
+        raise SystemExit(f"split {setting!r} selected no held-out nodes; check the bundle.")
     return cold_start_split(pos, held, val_frac=0.5, seed=seed), setting
 
 
@@ -519,8 +571,32 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     integ_dir = REPO_ROOT / cfg["features"]["out_dir"] / "integrated"
     bundle = Bundle(integ_dir)
-    LOG.info("bundle: %d nodes (%d disease), %d edges, %d relations",
-             bundle.n, len(bundle.disease_nodes), len(bundle.edges), bundle.rel_emb.shape[0])
+    LOG.info("device=%s bundle: %d nodes (%d disease), %d edges, %d relations",
+             device, bundle.n, len(bundle.disease_nodes), len(bundle.edges),
+             bundle.rel_emb.shape[0])
+
+    coverage_path = REPO_ROOT / cfg["features"]["out_dir"] / "feature_coverage.json"
+    if coverage_path.exists():
+        cov = json.loads(coverage_path.read_text("utf-8"))
+        if not cov.get("rna_fm_used", True):
+            LOG.warning(
+                "feature_coverage.json reports rna_fm_used=false -- training will use "
+                "fallback/hash vectors, not real RNA-FM embeddings"
+            )
+        LOG.info(
+            "RNA feature coverage: %.1f%% real sequences (rna_fm_used=%s)",
+            100.0 * float(cov.get("coverage_fraction", 0.0)),
+            cov.get("rna_fm_used"),
+        )
+
+    if args.ablation == "noDiseaseFeat" and not bundle.has_disease:
+        LOG.warning("ablation noDiseaseFeat is a no-op on an RNA-only graph")
+
+    if target_kind == "rna_disease" and not bundle.has_disease:
+        raise SystemExit(
+            "target=rna_disease requires disease nodes. Rebuild with "
+            "graph.include_disease: true, then re-featurize."
+        )
 
     split, setting = build_split(bundle, target_kind, lp, seed)
     LOG.info("target=%s split=%s train=%d val=%d test=%d",
@@ -541,7 +617,9 @@ def main() -> None:
             baseline_matrix_factorization(split, bundle, lp, seed, device)
         )
         results["popularity"] = baseline_popularity(split, bundle, rng, lp)
-        results["adamic_adar"] = baseline_adamic_adar(split, bundle, rng, lp)
+        aa = baseline_adamic_adar(split, bundle, rng, lp)
+        if aa is not None:
+            results["adamic_adar"] = aa
         cos = baseline_cosine(split, bundle, rng, lp)
         if cos is not None:
             results["cosine"] = cos

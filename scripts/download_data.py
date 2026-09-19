@@ -78,7 +78,7 @@ Disease Ontology (disease grounding, optional):
 """
 
 
-def _download_bytes(url: str, timeout: int = 120, retries: int = 3) -> Optional[bytes]:
+def _download_bytes(url: str, timeout: int = 300, retries: int = 3) -> Optional[bytes]:
     """GET a URL and return the raw body, or None after exhausting retries."""
     for attempt in range(retries):
         try:

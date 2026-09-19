@@ -10,8 +10,8 @@ parsers stay source-faithful:
   * optionally keep ncRNA-mRNA edges (mRNA is coding, off by default);
   * optionally prune low-degree nodes.
 
-Disease nodes can be folded in afterwards (the slides' "if small interaction
-then include disease" fallback) via :func:`add_disease_edges`.
+Disease nodes can be folded in afterwards (optional; enable via
+``graph.include_disease``) via :func:`add_disease_edges`.
 """
 from __future__ import annotations
 
