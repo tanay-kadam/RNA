@@ -64,6 +64,51 @@ def scatter_softmax(scores: torch.Tensor, index: torch.Tensor, num_nodes: int) -
 # input projection
 # ---------------------------------------------------------------------------
 
+class NoSequenceEmbedding(nn.Module):
+    """Learned per-RNA-subtype fallback vector for nodes with no sequence.
+
+    Backprop-updated (unlike a precomputed hash vector), and shared across all
+    no-sequence nodes of the same fine-grained RNA subtype (miRNA/lncRNA/...).
+    """
+
+    def __init__(self, num_types: int, dim: int, init_std: float = 0.02) -> None:
+        super().__init__()
+        self.embedding = nn.Embedding(num_types, dim)
+        nn.init.normal_(self.embedding.weight, std=init_std)
+
+    def forward(self, subtype_id: torch.Tensor) -> torch.Tensor:
+        return self.embedding(subtype_id)
+
+
+class SequenceFeatureBlock(nn.Module):
+    """Assemble RNA input features from real sequence content plus a learned
+    fallback for nodes with no sequence, with an explicit indicator column.
+
+    Given raw per-node sequence features ``(N, seq_dim)`` (zeros where
+    ``has_sequence == 0``), a ``has_sequence`` mask ``(N,)``, and an integer
+    ``subtype_id`` ``(N,)``, returns ``(N, seq_dim + 1)``: rows with a real
+    sequence pass their feature unchanged; rows without one get the learned
+    per-subtype fallback. The indicator is appended as an explicit last
+    column rather than left implicit in the vector norm.
+    """
+
+    def __init__(self, num_subtypes: int, seq_dim: int, init_std: float = 0.02) -> None:
+        super().__init__()
+        self.seq_dim = seq_dim
+        self.no_seq_embedding = NoSequenceEmbedding(num_subtypes, seq_dim, init_std)
+
+    def forward(
+        self,
+        seq_features: torch.Tensor,
+        has_sequence: torch.Tensor,
+        subtype_id: torch.Tensor,
+    ) -> torch.Tensor:
+        has_seq = has_sequence.to(seq_features.dtype).view(-1, 1)
+        fallback = self.no_seq_embedding(subtype_id)
+        content = torch.where(has_seq.bool(), seq_features, fallback)
+        return torch.cat([content, has_seq], dim=-1)
+
+
 class TypedInputProjection(nn.Module):
     """Project per-node-type features into a shared hidden space."""
 
@@ -201,11 +246,22 @@ class HeteroGNNEncoder(nn.Module):
         model: str = "rgcn",
         heads: int = 4,
         dropout: float = 0.2,
+        rna_num_subtypes: Optional[int] = None,
+        no_seq_init_std: float = 0.02,
     ) -> None:
         super().__init__()
         if model not in _LAYERS:
             raise ValueError(f"unknown model {model!r}; choose from {sorted(_LAYERS)}")
         self.model = model
+        # When given, "rna" inputs are seq_dim + 1 wide (real/fallback content
+        # plus a has_sequence indicator); see SequenceFeatureBlock. Callers
+        # that don't need this (e.g. non-RNA-only graphs, toy tests) simply
+        # don't pass rna_num_subtypes and get the plain per-type Linear path.
+        self.seq_feature_block: Optional[SequenceFeatureBlock] = None
+        if rna_num_subtypes is not None and "rna" in type_dims:
+            self.seq_feature_block = SequenceFeatureBlock(
+                rna_num_subtypes, type_dims["rna"] - 1, no_seq_init_std
+            )
         self.input_proj = TypedInputProjection(type_dims, hidden_dim)
         self.layers = nn.ModuleList()
         for _ in range(num_layers):
@@ -218,7 +274,27 @@ class HeteroGNNEncoder(nn.Module):
             else:
                 self.layers.append(SAGELayer(hidden_dim, num_relations, dropout))
 
-    def forward(self, x_by_type, type_index, edge_index, edge_type, node_type, num_nodes):
+    def forward(
+        self,
+        x_by_type,
+        type_index,
+        edge_index,
+        edge_type,
+        node_type,
+        num_nodes,
+        rna_has_sequence: Optional[torch.Tensor] = None,
+        rna_subtype_id: Optional[torch.Tensor] = None,
+    ):
+        if (
+            self.seq_feature_block is not None
+            and "rna" in x_by_type
+            and rna_has_sequence is not None
+            and rna_subtype_id is not None
+        ):
+            x_by_type = dict(x_by_type)
+            x_by_type["rna"] = self.seq_feature_block(
+                x_by_type["rna"], rna_has_sequence, rna_subtype_id
+            )
         h = self.input_proj(x_by_type, type_index, num_nodes)
         for layer in self.layers:
             h = layer(h, edge_index, edge_type, node_type) + h  # residual
@@ -283,16 +359,32 @@ class HeteroLinkPredictor(nn.Module):
         rel_dim: Optional[int] = None,
         heads: int = 4,
         dropout: float = 0.2,
+        rna_num_subtypes: Optional[int] = None,
+        no_seq_init_std: float = 0.02,
     ) -> None:
         super().__init__()
         self.encoder = HeteroGNNEncoder(
             type_dims, hidden_dim, num_layers, num_relations,
             num_node_types, model, heads, dropout,
+            rna_num_subtypes, no_seq_init_std,
         )
         self.decoder = KGDecoder(hidden_dim, num_relations, rel_dim, decoder)
 
-    def encode(self, x_by_type, type_index, edge_index, edge_type, node_type, num_nodes):
-        return self.encoder(x_by_type, type_index, edge_index, edge_type, node_type, num_nodes)
+    def encode(
+        self,
+        x_by_type,
+        type_index,
+        edge_index,
+        edge_type,
+        node_type,
+        num_nodes,
+        rna_has_sequence: Optional[torch.Tensor] = None,
+        rna_subtype_id: Optional[torch.Tensor] = None,
+    ):
+        return self.encoder(
+            x_by_type, type_index, edge_index, edge_type, node_type, num_nodes,
+            rna_has_sequence, rna_subtype_id,
+        )
 
     def score(self, z, u, v, rel, rel_emb=None):
         return self.decoder(z[u], z[v], rel, rel_emb)

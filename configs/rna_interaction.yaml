@@ -204,22 +204,84 @@ linkpred:
   # Optimization.
   lr: 0.001
   weight_decay: 0.0
-  epochs: 30
+  epochs: 150
   neg_ratio: 1
   hard_neg_frac: 0.5
   max_train_pairs: 200000   # cap labeled train pairs per epoch (memory)
 
+  # Validation-based model selection (GNN only; classical baselines are convex/
+  # closed-loop enough not to need it). Every epoch evaluates val AUROC under
+  # model_selection_scheme; training stops after early_stop_patience epochs
+  # without improvement (never before early_stop_min_epochs) and the
+  # best-val-AUROC checkpoint is restored before final test evaluation.
+  early_stopping: true
+  early_stop_patience: 15
+  early_stop_min_delta: 0.0
+  early_stop_min_epochs: 20
+  model_selection_scheme: degree_and_type_matched
+
+  # Degree-bin granularity for matched-negative sampling and matched ranking
+  # pools (src/graph/splits.py::degree_bins). "log" (base degree_bin_base) was
+  # coarse enough on this heavy-tailed degree distribution (median degree 1)
+  # that a popularity baseline still beat chance under degree_and_type_matched
+  # ranking (measured H@1 0.134 vs ~0.0099 chance). MEASURED on the rebuilt
+  # graph (15,427 nodes): the degree-sum shortcut AUROC under
+  # degree_and_type_matched is 0.5131 with strategy=log/base=2 (20 bins), but
+  # WORSE (0.5683) with the originally-tried strategy=quantile/20 bins -- with
+  # only 20 bins and 15,427 nodes each bin averages ~770 nodes, coarse enough
+  # that the equal-*count* quantile scheme actually widens the degree range
+  # inside the sparsely-populated high-degree bins relative to log-spaced
+  # bins, worsening exactly the hub-degree matching this scheme exists to
+  # fix. A quantile sweep (20/50/100/200/500 bins) found the shortcut AUROC
+  # falls back below the log-bin baseline only at >=200 bins (0.5108 at 200,
+  # 0.5043 at 500); degree_bin_quantiles=200 is used as a resolution high
+  # enough to beat "log" without over-fragmenting bins on this node count.
+  # Re-run this sweep (see the shortcut check in scripts/train_kg.py) if the
+  # graph's node count changes materially.
+  degree_bin_strategy: quantile
+  degree_bin_base: 2.0
+  degree_bin_quantiles: 200
+
+  # KGE-family baselines (src/models/node_embeddings.py has no learned RNA-FM
+  # features and no message passing; entity/relation embeddings only).
+  kge_dim: 64
+  kge_lr: 0.001
+  kge_epochs: 50
+
+  # node2vec/DeepWalk baselines (structure only, no features, no relations).
+  # DeepWalk is p=1,q=1; node2vec here uses p=0.25,q=4 (biased toward BFS-like
+  # local exploration, the opposite end of the node2vec bias spectrum).
+  node2vec_dim: 128
+  node2vec_epochs: 3
+
+  # Adamic-Adar: edge subsample size + per-node degree cap within that
+  # subsample (this graph has miRNA hubs with thousands of targets; without a
+  # degree cap the O(deg^2) common-neighbor computation does not finish in
+  # practical time even when vectorized via sparse matmul).
+  adamic_adar_max_train_edges: 20000
+  adamic_adar_max_node_degree: 200
+  adamic_adar_max_rank_pairs: 500
+
   # Baselines.
   mf_dim: 64
   mf_epochs: 30
-  # Adamic-Adar is auto-skipped above this many train edges (too slow on NPInter).
-  adamic_adar_max_train_edges: 20000
 
-  # Ranking eval (MRR / Hits@10).
+  # Evaluation negative sampling. Uniform negatives are almost all low-degree
+  # same-type pairs while positives are hub-attached and cross-type, so uniform
+  # alone is solvable by degree and node type; it is kept only to quantify that
+  # inflation. The first entry is the primary scheme reported in flat keys.
+  eval_neg_schemes:
+    - degree_and_type_matched
+    - type_matched
+    - degree_matched
+    - uniform
+
+  # Ranking eval (MRR / Hits@1/3/10).
   train_frac: 0.85
   val_frac: 0.05
   rank_negatives: 100
-  max_rank_pairs: 500       # cap ranking eval for runtime
+  max_rank_pairs: 5000      # cap ranking eval for runtime; 500 was too few to
+                            # resolve the differences these tables need
 
 # Ablations via CLI (scripts/train_kg.py --ablation ...):
 #   noRNAFM        replace RNA-FM node features with random vectors

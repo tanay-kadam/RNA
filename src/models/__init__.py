@@ -6,8 +6,11 @@ from .hetero_gnn import (
     HeteroGNNEncoder,
     HeteroLinkPredictor,
     KGDecoder,
+    NoSequenceEmbedding,
+    SequenceFeatureBlock,
     TypedInputProjection,
 )
+from .node_embeddings import Node2VecConfig, train_node_embeddings
 
 __all__ = [
     "RNAFMEncoder",
@@ -18,5 +21,9 @@ __all__ = [
     "HeteroGNNEncoder",
     "HeteroLinkPredictor",
     "KGDecoder",
+    "NoSequenceEmbedding",
+    "SequenceFeatureBlock",
     "TypedInputProjection",
+    "Node2VecConfig",
+    "train_node_embeddings",
 ]

@@ -10,12 +10,14 @@ repeated runs do not re-hit the network.
 """
 from __future__ import annotations
 
+import bisect
 import json
 import re
 import time
+from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterator, List, Optional, Sequence, Tuple
+from typing import Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
 
 import requests
 
@@ -140,15 +142,19 @@ def load_mirbase(*fasta_paths: Path | str, species_prefix: str = "") -> MiRBaseI
 
 
 def load_noncode(
-    fasta_path: Path | str, mapping_path: Optional[Path | str] = None
+    fasta_path: Path | str,
+    mapping_path: Optional[Path | str] = None,
+    xref_paths: Iterable[Path | str] = (),
 ) -> LocalFastaIndex:
     """Index NONCODE lncRNA sequences, exposing lookups by gene (NONHSAG) id.
 
     The FASTA is keyed by transcript (``NONHSAT``); node ids in the graph are
-    genes (``NONHSAG``).  We index transcripts directly, and also map each gene
-    to its longest transcript sequence -- using gene ids embedded in the FASTA
-    header when present, and/or a gene<->transcript mapping file (any layout;
-    we regex ``NONHSAG``/``NONHSAT`` tokens per line).
+    genes (``NONHSAG``).  We index transcripts directly, then attach each gene
+    to its longest transcript.  The gene<->transcript link is recovered from
+    the BED annotation, which stores gene and transcript records on *separate*
+    lines, so it has to be joined on genomic interval rather than by finding
+    both ids on one line.  Extra ``xref_paths`` (e.g. the RNAcentral NONCODE
+    id-mapping TSV) are joined per line where both id types are present.
     """
     index = LocalFastaIndex()
     p = Path(fasta_path)
@@ -162,29 +168,96 @@ def load_noncode(
             continue
         m = _NONHSAT_RE.search(header)
         tid = (m.group(0) if m else header.split()[0]).upper()
-        tx_seq[tid] = rna
+        tx_seq[_strip_version(tid)] = rna
         index.add_acc(tid, rna)
+        index.add_acc(_strip_version(tid), rna)
         g = _NONHSAG_RE.search(header)
         if g:
-            index.add_acc(g.group(0), rna, keep_longest=True)
+            index.add_acc(_strip_version(g.group(0)), rna, keep_longest=True)
 
-    if mapping_path and Path(mapping_path).exists():
-        with open(mapping_path, "r", encoding="utf-8", errors="replace") as handle:
-            for line in handle:
-                genes = _NONHSAG_RE.findall(line)
-                txs = _NONHSAT_RE.findall(line)
-                if not genes or not txs:
-                    continue
-                best = ""
-                for t in txs:
-                    s = tx_seq.get(t.upper(), "")
-                    if len(s) > len(best):
-                        best = s
-                if best:
-                    for gid in genes:
-                        index.add_acc(gid, best, keep_longest=True)
-    LOG.info("NONCODE index: %d entries (%d transcripts)", len(index.by_acc), len(tx_seq))
+    gene_to_tx = _noncode_gene_to_transcripts(mapping_path, xref_paths)
+    linked = 0
+    for gid, tids in gene_to_tx.items():
+        best = ""
+        for t in tids:
+            s = tx_seq.get(t, "")
+            if len(s) > len(best):
+                best = s
+        if best:
+            index.add_acc(gid, best, keep_longest=True)
+            linked += 1
+    LOG.info(
+        "NONCODE index: %d entries (%d transcripts, %d genes linked to a transcript)",
+        len(index.by_acc), len(tx_seq), linked,
+    )
     return index
+
+
+def _strip_version(acc: str) -> str:
+    return acc.split(".")[0].upper()
+
+
+def _noncode_gene_to_transcripts(
+    bed_path: Optional[Path | str] = None,
+    xref_paths: Iterable[Path | str] = (),
+) -> Dict[str, List[str]]:
+    """Map ``NONHSAG`` gene ids to their ``NONHSAT`` transcript ids.
+
+    Two independent sources are unioned: genomic-interval containment in the
+    NONCODE BED, and any id-mapping file that lists a gene and a transcript on
+    the same line.
+    """
+    gene_to_tx: Dict[str, List[str]] = defaultdict(list)
+
+    if bed_path and Path(bed_path).exists():
+        genes: List[Tuple[str, str, int, int, str]] = []
+        tx_by_locus: Dict[Tuple[str, str], List[Tuple[int, int, str]]] = defaultdict(list)
+        with open(bed_path, "r", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) < 6:
+                    continue
+                chrom, name, strand = parts[0], parts[3], parts[5]
+                try:
+                    start, end = int(parts[1]), int(parts[2])
+                except ValueError:
+                    continue
+                if _NONHSAG_RE.match(name):
+                    genes.append((chrom, strand, start, end, _strip_version(name)))
+                elif _NONHSAT_RE.match(name):
+                    tx_by_locus[(chrom, strand)].append((start, end, _strip_version(name)))
+        for key in tx_by_locus:
+            tx_by_locus[key].sort()
+        for chrom, strand, gstart, gend, gid in genes:
+            arr = tx_by_locus.get((chrom, strand))
+            if not arr:
+                continue
+            # Transcripts are sorted by start; scan from the first that could
+            # overlap and stop once starts run past the gene end.
+            lo = bisect.bisect_left(arr, (gstart, -1, ""))
+            while lo > 0 and arr[lo - 1][1] >= gstart:
+                lo -= 1
+            for tstart, tend, tid in arr[lo:]:
+                if tstart > gend:
+                    break
+                # Containment, not overlap: neighbouring loci on the same strand
+                # overlap often enough that a looser rule attaches transcripts
+                # from the wrong gene.
+                if tstart >= gstart and tend <= gend:
+                    gene_to_tx[gid].append(tid)
+
+    for xref in xref_paths:
+        path = Path(xref)
+        if not path.exists():
+            continue
+        with open(path, "r", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                g = _NONHSAG_RE.search(line)
+                t = _NONHSAT_RE.search(line)
+                if g and t:
+                    gene_to_tx[_strip_version(g.group(0))].append(_strip_version(t.group(0)))
+
+    return gene_to_tx
 
 
 def load_circbase(fasta_path: Path | str) -> LocalFastaIndex:

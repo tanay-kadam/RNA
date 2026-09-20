@@ -90,7 +90,11 @@ def main() -> None:
         if fasta.exists():
             mapping = seq_cfg.get("noncode_mapping", "")
             mapping_path = REPO_ROOT / mapping if mapping else None
-            noncode = load_noncode(fasta, mapping_path)
+            noncode = load_noncode(
+                fasta,
+                mapping_path,
+                xref_paths=[REPO_ROOT / p for p in seq_cfg.get("rnacentral_xrefs", [])],
+            )
         else:
             LOG.warning("NONCODE FASTA missing (%s); skipping. See download_data.py.", fasta)
 
@@ -234,6 +238,14 @@ def main() -> None:
             f.write(f"{i}\t{node['node_id']}\t{node['rna_type']}\t{int(has)}\t"
                     f"{seq_len}\t{source[i] or 'fallback'}\n")
 
+    encoded_mask = getattr(encoder, "encoded_mask", None)
+    n_encoded = int(encoded_mask.sum()) if encoded_mask is not None else 0
+    encoded_by_type: Counter = Counter()
+    if encoded_mask is not None:
+        for i, node in enumerate(nodes):
+            if encoded_mask[i]:
+                encoded_by_type[node["rna_type"]] += 1
+
     real = int(sum(by_type_real.values()))
     coverage = {
         "num_nodes": len(nodes),
@@ -241,6 +253,11 @@ def main() -> None:
         "with_real_sequence": real,
         "with_fallback": len(nodes) - real,
         "coverage_fraction": round(real / max(len(nodes), 1), 4),
+        # A resolved sequence does not imply a genuine RNA-FM forward pass;
+        # report the encoded count separately so the two cannot diverge silently.
+        "rna_fm_encoded": n_encoded,
+        "rna_fm_encoded_fraction": round(n_encoded / max(len(nodes), 1), 4),
+        "rna_fm_encoded_by_rna_type": dict(encoded_by_type),
         "truncated_over_max_len": truncated,
         "max_len": max_len,
         "by_source": dict(by_source),
@@ -257,6 +274,7 @@ def main() -> None:
     print(f"nodes: {len(nodes)}  dim: {features.shape[1]}")
     print(f"real sequences: {real} ({coverage['coverage_fraction']*100:.1f}%)  "
           f"fallback: {len(nodes) - real}")
+    print(f"RNA-FM encoded: {n_encoded} ({coverage['rna_fm_encoded_fraction']*100:.1f}%)")
     print(f"RNA-FM used: {coverage['rna_fm_used']}  truncated>{max_len}: {truncated}")
     print(f"saved -> {out_dir / 'node_features.npy'}")
 

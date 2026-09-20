@@ -27,6 +27,14 @@ from ..datasets.rfam import RfamCatalog
 from ..preprocessing.id_normalization import is_noncoding_rna_type
 from ..preprocessing.id_reconcile import RnaCrosswalk, _read_canonical_ids
 from ..utils.logging_utils import get_logger
+from .evidence import (
+    best_tier,
+    classify_evidence,
+    normalize_case_fold_set,
+    normalize_data_source_set,
+    normalize_display_set,
+    normalize_token_set,
+)
 
 LOG = get_logger(__name__)
 
@@ -126,26 +134,28 @@ def build_graph(
         _annotate_node(graph, key_a, edge.mol_a_name, edge.mol_a_type, rfam)
         _annotate_node(graph, key_b, edge.mol_b_name, edge.mol_b_type, rfam)
 
-        if graph.has_edge(key_a, key_b):
-            data = graph.edges[key_a, key_b]
-            data["n_sources"] = data.get("n_sources", 1) + 1
-            _append_set(data, "interaction_class", edge.interaction_class)
-            _append_set(data, "level", edge.level)
-            _append_set(data, "pubmed", edge.pubmed)
-            _append_set(data, "data_source", edge.data_source)
-        else:
+        if not graph.has_edge(key_a, key_b):
             graph.add_edge(
                 key_a,
                 key_b,
                 edge_kind="rna_rna",
                 pair_category=_derived_pair_category(edge),
-                interaction_class=edge.interaction_class,
-                level=edge.level,
+                interaction_class="",
+                level="",
                 organism=edge.organism,
-                pubmed=edge.pubmed,
-                data_source=edge.data_source,
-                n_sources=1,
+                pubmed="",
+                methods="",
+                tissue_or_cell="",
+                data_source="",
             )
+        data = graph.edges[key_a, key_b]
+        _append_set(data, "interaction_class", edge.interaction_class, normalize_case_fold_set)
+        _append_set(data, "level", edge.level, normalize_case_fold_set)
+        _append_set(data, "pubmed", edge.pubmed, normalize_token_strip)
+        _append_set(data, "methods", edge.methods, normalize_case_fold_set)
+        _append_set(data, "tissue_or_cell", edge.tissue_or_cell, normalize_display_set)
+        _append_set(data, "data_source", edge.data_source, normalize_data_source_set)
+        _merge_evidence(data, edge)
         kept += 1
 
     LOG.info(
@@ -154,19 +164,59 @@ def build_graph(
     )
     if cfg.min_degree > 1:
         _prune_min_degree(graph, cfg.min_degree)
+    _finalize_evidence(graph)
     LOG.info(
         "graph: nodes=%d edges=%d", graph.number_of_nodes(), graph.number_of_edges()
     )
     return graph
 
 
-def _append_set(data: dict, key: str, value: str) -> None:
-    """Maintain a ';'-joined set of values on an edge attribute."""
+def normalize_token_strip(raw: str) -> str:
+    return raw.strip()
+
+
+def _append_set(data: dict, key: str, value: str, token_norm=normalize_token_strip) -> None:
+    """Maintain a ';'-joined, normalized, deduplicated set of tokens.
+
+    Both the already-accumulated value and the incoming value are re-tokenized
+    and normalized on every call, so merging is idempotent regardless of the
+    order dumps are processed in and regardless of whitespace/case noise in
+    the raw NPInter fields (see ``src.graph.evidence`` normalizers).
+    """
     if not value:
         return
     existing = set(filter(None, str(data.get(key, "")).split(";")))
     existing.add(value)
-    data[key] = ";".join(sorted(existing))
+    combined = ";".join(existing)
+    data[key] = normalize_token_set(combined, token_norm)
+
+
+def _merge_evidence(data: dict, edge: InteractionEdge) -> None:
+    """Track de-duplicated (pubmed, method, data_source) evidence tuples.
+
+    ``n_sources`` in the released ``edges.tsv`` counts distinct evidence
+    tuples, not raw NPInter rows: the same undirected pair is emitted once per
+    per-RNA-type dump it appears in (e.g. once from the miRNA dump, once from
+    the lncRNA dump), so counting rows double-counts identical evidence and
+    cannot be used as a confidence signal.
+    """
+    key = (
+        edge.pubmed or "",
+        normalize_case_fold_set(edge.methods),
+        normalize_data_source_set(edge.data_source),
+    )
+    data.setdefault("_evidence", set()).add(key)
+    tier = classify_evidence(edge.data_source, edge.methods, edge.level)
+    data.setdefault("_tiers", set()).add(tier)
+
+
+def _finalize_evidence(graph: nx.Graph) -> None:
+    """Collapse the per-edge evidence bookkeeping into serializable fields."""
+    for _, _, data in graph.edges(data=True):
+        evidence = data.pop("_evidence", None)
+        data["n_sources"] = len(evidence) if evidence else 1
+        tiers = data.pop("_tiers", None)
+        data["evidence_tier"] = best_tier(tiers) if tiers else "unspecified"
 
 
 def _prune_min_degree(graph: nx.Graph, min_degree: int) -> None:
@@ -280,6 +330,7 @@ def add_disease_edges(
                     pubmed="",
                     data_source=str(d.name),
                     n_sources=1,
+                    evidence_tier="curated_association",
                 )
                 stats.edges_added += 1
 
@@ -334,6 +385,7 @@ def add_disease_ontology_edges(graph: nx.Graph, ontology) -> int:
                     interaction_class="is_a",
                     level="", organism="", pubmed="",
                     data_source="disease_ontology", n_sources=1,
+                    evidence_tier="ontology",
                 )
                 added += 1
     LOG.info("disease ontology: added %d is_a edges", added)
@@ -368,7 +420,8 @@ def save_graph(graph: nx.Graph, out_dir: Path | str) -> None:
     with open(out_dir / "edges.tsv", "w", encoding="utf-8") as f:
         f.write(
             "node_a\tnode_b\tedge_kind\tpair_category\tinteraction_class\tlevel\t"
-            "organism\tpubmed\tdata_source\tn_sources\n"
+            "organism\tpubmed\tmethods\ttissue_or_cell\tdata_source\tn_sources\t"
+            "evidence_tier\n"
         )
         for a, b, attrs in graph.edges(data=True):
             f.write(
@@ -382,8 +435,11 @@ def save_graph(graph: nx.Graph, out_dir: Path | str) -> None:
                         str(attrs.get("level", "")),
                         str(attrs.get("organism", "")),
                         str(attrs.get("pubmed", "")),
+                        str(attrs.get("methods", "")),
+                        str(attrs.get("tissue_or_cell", "")),
                         str(attrs.get("data_source", "")),
                         str(attrs.get("n_sources", 1)),
+                        str(attrs.get("evidence_tier", "unspecified")),
                     ]
                 )
                 + "\n"

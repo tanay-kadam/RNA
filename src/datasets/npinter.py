@@ -56,6 +56,8 @@ class InteractionEdge:
     organism: str
     pubmed: str
     data_source: str
+    methods: str = ""
+    tissue_or_cell: str = ""
     source_db: str = "npinter"
 
     def node_key(self, which: str) -> str:
@@ -105,8 +107,10 @@ def iter_npinter_rows(path: Path | str) -> Iterator[InteractionEdge]:
                 level=parts[13].strip(),
                 pair_category=pair_category,
                 organism=parts[10].strip(),
-                pubmed=parts[9].strip(),
+                pubmed=_clean(parts[9]),
                 data_source=data_source,
+                methods=_clean(parts[8]),
+                tissue_or_cell=_clean(parts[11]),
             )
     if malformed:
         LOG.warning("%s: skipped %d malformed rows", path.name, malformed)

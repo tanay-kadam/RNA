@@ -3,7 +3,13 @@ from __future__ import annotations
 
 import numpy as np
 
-from src.graph.splits import build_labeled_split, sample_negatives, split_edges
+from src.graph.splits import (
+    build_labeled_split,
+    degree_bins,
+    sample_matched_negatives,
+    sample_negatives,
+    split_edges,
+)
 
 
 def test_split_no_overlap():
@@ -36,3 +42,91 @@ def test_labeled_split_balanced():
     u, v, rel, y = build_labeled_split(pos, 6, all_pos, neg_ratio=2, hard_frac=0.0, train_degrees=None, rng=rng)
     assert len(y) == 2 + 4  # 2 pos + 4 neg
     assert int(y.sum()) == 2
+
+
+def test_degree_bins_separate_hubs_from_tail():
+    bins = degree_bins(np.array([0, 1, 2, 3, 500, 1000]))
+    assert bins[0] < bins[4]
+    assert bins[1] == bins[2]  # deg 1 and 2 share the low bin
+    assert bins[4] < bins[5]
+
+
+def test_degree_bins_quantile_strategy_balances_bin_counts():
+    rng = np.random.default_rng(0)
+    degrees = rng.integers(1, 5, size=1000)  # heavy-tailed-ish, mostly low degree
+    bins = degree_bins(degrees, strategy="quantile", n_quantile_bins=10)
+    assert bins.min() >= 0 and bins.max() <= 9
+    counts = np.bincount(bins, minlength=10)
+    # equal-count rank buckets: no bin should dominate like log-base-2 does
+    # when almost every degree value is small.
+    assert counts.max() - counts.min() <= 1 + len(degrees) // 10
+
+
+def test_degree_bins_quantile_orders_low_before_high():
+    degrees = np.array([1, 1, 1, 500, 1000])
+    bins = degree_bins(degrees, strategy="quantile", n_quantile_bins=5)
+    assert bins[3] > bins[0]
+    assert bins[4] > bins[3]
+
+
+def test_degree_bins_unknown_strategy_raises():
+    import pytest
+
+    with pytest.raises(ValueError):
+        degree_bins(np.array([1, 2, 3]), strategy="bogus")
+
+
+def test_matched_negatives_preserve_type_pair():
+    rng = np.random.default_rng(0)
+    # types: 0..3 are type A, 4..7 are type B
+    node_type = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+    pool = np.arange(8)
+    pos = [(0, 4, 0), (1, 5, 0)]  # every positive is an A-B pair
+    forbidden = {(0, 4), (1, 5)}
+    negs = sample_matched_negatives(pos, forbidden, rng, pool, node_type=node_type)
+    assert negs
+    for u, v, _ in negs:
+        assert {int(node_type[u]), int(node_type[v])} == {0, 1}
+        assert (min(u, v), max(u, v)) not in forbidden
+
+
+def test_matched_negatives_preserve_degree_band():
+    rng = np.random.default_rng(0)
+    degrees = np.array([1, 1, 1, 1, 400, 420, 450, 470])
+    pool = np.arange(8)
+    pos = [(0, 4, 0), (1, 5, 0)]  # low-degree paired with a hub
+    negs = sample_matched_negatives(
+        pos, {(0, 4), (1, 5)}, rng, pool, degrees=degrees
+    )
+    assert negs
+    bins = degree_bins(degrees)
+    for u, v, _ in negs:
+        # one endpoint stays, the other is replaced within its own degree bin,
+        # so the pair still spans a low bin and a hub bin
+        assert {int(bins[u]), int(bins[v])} == {int(bins[0]), int(bins[4])}
+
+
+def test_matched_negatives_never_return_known_positives():
+    rng = np.random.default_rng(3)
+    pool = np.arange(30)
+    pos = [(i, i + 15, 0) for i in range(10)]
+    forbidden = {(min(u, v), max(u, v)) for u, v, _ in pos}
+    negs = sample_matched_negatives(pos, forbidden, rng, pool, neg_per_pos=2)
+    for u, v, _ in negs:
+        assert u != v
+        assert (min(u, v), max(u, v)) not in forbidden
+
+
+def test_build_labeled_split_matched_mode():
+    rng = np.random.default_rng(2)
+    node_type = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+    pos = [(0, 4, 0), (1, 5, 1)]
+    all_pos = {(0, 4), (1, 5)}
+    u, v, rel, y = build_labeled_split(
+        pos, 8, all_pos, neg_ratio=1, hard_frac=0.0, train_degrees=None, rng=rng,
+        dst_nodes=np.arange(8), match_type=node_type, matched=True,
+    )
+    assert int(y.sum()) == 2
+    assert len(y) == 4
+    # negatives inherit the relation of the positive they corrupt
+    assert set(rel[2:]).issubset({0, 1})

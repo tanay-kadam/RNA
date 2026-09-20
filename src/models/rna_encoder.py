@@ -1,15 +1,19 @@
-"""RNA-FM sequence encoder with caching and a deterministic fallback.
+"""RNA-FM sequence encoder with caching.
 
 Produces a fixed-size embedding per RNA by mean-pooling RNA-FM's final-layer
 token representations.  Sequences longer than ``max_len`` are truncated (RNA-FM
-positional limit).  When a sequence is missing or the model cannot be loaded, a
-deterministic per-id fallback vector is returned so every node gets features.
+positional limit).  When a sequence is missing, cannot be embedded (e.g. it
+reduces to an empty string after cleaning), or the model cannot be loaded, the
+feature row is left as zeros and ``encoded_mask`` is ``False`` at that index --
+a per-id hash fallback would give every no-sequence node a distinct, trivially
+separable fingerprint (see the ``has_sequence`` + learned per-subtype fallback
+embedding in ``src.models.hetero_gnn`` for how those rows are actually filled).
 """
 from __future__ import annotations
 
 import hashlib
 from pathlib import Path
-from typing import List, Optional, Sequence
+from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -19,13 +23,6 @@ from ..utils.logging_utils import get_logger
 LOG = get_logger(__name__)
 
 _EMBED_DIM = 640  # rna_fm_t12 representation width
-
-
-def _fallback_vector(identifier: str, dim: int) -> np.ndarray:
-    """Stable pseudo-random unit-scaled vector derived from the id."""
-    seed = int(hashlib.sha1(identifier.encode("utf-8")).hexdigest()[:8], 16)
-    rng = np.random.default_rng(seed)
-    return rng.standard_normal(dim).astype(np.float32) * 0.01
 
 
 class RNAFMEncoder:
@@ -51,9 +48,18 @@ class RNAFMEncoder:
         self._batch_converter = None
         self._torch = None
         self._load_failed = False
+        self.encoded_mask: Optional[np.ndarray] = None
 
-    def _cache_key(self, identifier: str) -> str:
-        return f"rnafm::L{self.layer}::M{self.max_len}::{identifier}"
+    def _cache_key(self, identifier: str, sequence: Optional[str] = None) -> str:
+        # The sequence digest is part of the key on purpose: keying on the id
+        # alone lets a vector cached while the sequence was still unavailable be
+        # served forever after the sequence is added.
+        digest = (
+            hashlib.sha1(sequence.encode("utf-8")).hexdigest()[:16]
+            if sequence
+            else "noseq"
+        )
+        return f"rnafm::L{self.layer}::M{self.max_len}::{digest}::{identifier}"
 
     def _resolve_checkpoint(self) -> Optional[Path]:
         """Prefer an explicit local checkpoint; CUHK hub URL often returns 403."""
@@ -107,12 +113,19 @@ class RNAFMEncoder:
             self._dev = dev
             LOG.info("Loaded RNA-FM (rna_fm_t12) on %s", dev)
             return True
-        except Exception as exc:  # noqa: BLE001 - any failure -> fallback path
-            LOG.warning("RNA-FM unavailable (%s); using deterministic fallback", exc)
+        except Exception as exc:  # noqa: BLE001 - any failure -> zero-row fallback
+            LOG.warning("RNA-FM unavailable (%s); affected rows will be zero", exc)
             self._load_failed = True
             return False
 
-    def _embed_batch(self, ids: Sequence[str], seqs: Sequence[str]) -> np.ndarray:
+    def _embed_batch(
+        self, ids: Sequence[str], seqs: Sequence[str]
+    ) -> Tuple[np.ndarray, np.ndarray]:
+        """Return (vectors, encoded_mask) for one batch.
+
+        ``encoded_mask[i]`` is ``False`` when the sequence reduces to empty
+        after cleaning (no valid RNA-FM tokens); that row stays zeros.
+        """
         torch = self._torch
         # Keep room for <cls> and <eos>; RNA-FM positional emb is 1024 slots.
         max_content = min(self.max_len, 1022)
@@ -126,16 +139,17 @@ class RNAFMEncoder:
         with torch.no_grad():
             out = self._model(tokens, repr_layers=[self.layer])
         reps = out["representations"][self.layer]  # (B, L, D)
-        vectors = np.empty((len(data), self.embed_dim), dtype=np.float32)
+        vectors = np.zeros((len(data), self.embed_dim), dtype=np.float32)
+        encoded = np.zeros(len(data), dtype=bool)
         for i, (_, seq) in enumerate(data):
             # Exclude BOS (pos 0) and EOS (pos len+1); average real tokens.
             length = len(seq)
             if length == 0:
-                vectors[i] = _fallback_vector(ids[i], self.embed_dim)
                 continue
             token_reps = reps[i, 1 : length + 1]
             vectors[i] = token_reps.mean(dim=0).cpu().numpy().astype(np.float32)
-        return vectors
+            encoded[i] = True
+        return vectors, encoded
 
     def encode(
         self, ids: Sequence[str], sequences: Sequence[Optional[str]]
@@ -143,19 +157,23 @@ class RNAFMEncoder:
         """Return an (N, embed_dim) matrix aligned to ``ids``."""
         n = len(ids)
         out = np.zeros((n, self.embed_dim), dtype=np.float32)
+        # Per-node provenance: True only where the vector is a genuine RNA-FM
+        # forward pass, so callers can report encoded counts rather than the
+        # weaker "a sequence was resolved" count.
+        encoded = np.zeros(n, dtype=bool)
 
         pending_idx: List[int] = []
         pending_ids: List[str] = []
         pending_seqs: List[str] = []
 
         for i, (identifier, seq) in enumerate(zip(ids, sequences)):
-            if self.cache is not None and self.cache.has(self._cache_key(identifier)):
-                out[i] = self.cache.get(self._cache_key(identifier))
+            key = self._cache_key(identifier, seq)
+            if seq and self.cache is not None and self.cache.has(key):
+                out[i] = self.cache.get(key)
+                encoded[i] = True
                 continue
             if not seq:
-                out[i] = _fallback_vector(identifier, self.embed_dim)
-                if self.cache is not None:
-                    self.cache.put(self._cache_key(identifier), out[i])
+                # No resolved sequence: leave the zero row, encoded_mask False.
                 continue
             pending_idx.append(i)
             pending_ids.append(identifier)
@@ -164,17 +182,21 @@ class RNAFMEncoder:
         if pending_ids and self._ensure_model():
             for start in range(0, len(pending_ids), self.batch_size):
                 sl = slice(start, start + self.batch_size)
-                vecs = self._embed_batch(pending_ids[sl], pending_seqs[sl])
-                for j, vec in zip(pending_idx[sl], vecs):
+                vecs, batch_encoded = self._embed_batch(pending_ids[sl], pending_seqs[sl])
+                for j, seq, vec, was_encoded in zip(
+                    pending_idx[sl], pending_seqs[sl], vecs, batch_encoded
+                ):
+                    if not was_encoded:
+                        continue  # cleaned sequence was empty; zero row stays
                     out[j] = vec
+                    encoded[j] = True
                     if self.cache is not None:
-                        self.cache.put(self._cache_key(ids[j]), vec)
+                        # Only genuine embeddings are cached; caching a zero
+                        # row would make it sticky across runs.
+                        self.cache.put(self._cache_key(ids[j], seq), vec)
                 LOG.info("RNA-FM encoded %d/%d", min(start + self.batch_size,
                          len(pending_ids)), len(pending_ids))
-        else:
-            for j in pending_idx:
-                out[j] = _fallback_vector(ids[j], self.embed_dim)
-                if self.cache is not None:
-                    self.cache.put(self._cache_key(ids[j]), out[j])
+        # else: model unavailable -- pending rows stay zero, encoded_mask False.
 
+        self.encoded_mask = encoded
         return out

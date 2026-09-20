@@ -12,11 +12,14 @@ from .stats import example_links, graph_statistics
 from .relations import (
     RELATION_TYPES,
     DISEASE_RELATION_TYPES,
-    KG_RELATION_TYPES,
+    RELATION_SCHEMA_VERSION,
     RELATION_BY_ID,
+    build_composed_relation_types,
     categorize_link_types,
+    observed_mechanism_tier_pairs,
     primary_relation,
     relation_for_edge,
+    relation_tier_crosstab,
 )
 from .splits import (
     LinkSplit,
@@ -24,6 +27,8 @@ from .splits import (
     cold_start_split,
     select_cold_nodes,
     sample_negatives,
+    sample_matched_negatives,
+    degree_bins,
     build_labeled_split,
 )
 
@@ -39,15 +44,20 @@ __all__ = [
     "example_links",
     "RELATION_TYPES",
     "DISEASE_RELATION_TYPES",
-    "KG_RELATION_TYPES",
+    "RELATION_SCHEMA_VERSION",
     "RELATION_BY_ID",
+    "build_composed_relation_types",
     "categorize_link_types",
+    "observed_mechanism_tier_pairs",
     "primary_relation",
     "relation_for_edge",
+    "relation_tier_crosstab",
     "LinkSplit",
     "split_edges",
     "cold_start_split",
     "select_cold_nodes",
     "sample_negatives",
+    "sample_matched_negatives",
+    "degree_bins",
     "build_labeled_split",
 ]
