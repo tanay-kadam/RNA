@@ -91,6 +91,109 @@ def cold_start_split(
     return LinkSplit(train=train, val=val, test=test, train_pos=train_pos, all_pos=all_pos)
 
 
+def assign_family_partitions(
+    family_edge_weight: Dict[str, int],
+    train_frac: float,
+    val_frac: float,
+    rng: np.random.Generator,
+) -> Dict[str, str]:
+    """Greedily bin-pack families into train/val/test by their edge weight.
+
+    Families are shuffled then assigned largest-first (LPT heuristic) to
+    whichever partition is currently furthest below its target share of the
+    total edge weight -- this keeps the realized train/val/test sizes close
+    to ``train_frac``/``val_frac``/``1-train_frac-val_frac`` even though whole
+    families (of very different sizes) are indivisible units, unlike a plain
+    per-edge random split.
+    """
+    total = sum(family_edge_weight.values())
+    targets = {
+        "train": train_frac * total,
+        "val": val_frac * total,
+        "test": (1.0 - train_frac - val_frac) * total,
+    }
+    assigned = {"train": 0.0, "val": 0.0, "test": 0.0}
+    families = list(family_edge_weight.keys())
+    order = rng.permutation(len(families))
+    families_shuffled = [families[i] for i in order]
+    families_shuffled.sort(key=lambda f: family_edge_weight[f], reverse=True)
+
+    out: Dict[str, str] = {}
+    for fam in families_shuffled:
+        # Furthest-below-target partition (ties broken by dict iteration order,
+        # already randomized by the shuffle above).
+        best = min(assigned, key=lambda p: assigned[p] - targets[p])
+        out[fam] = best
+        assigned[best] += family_edge_weight[fam]
+    return out
+
+
+_PARTITION_PRIORITY = {"test": 0, "val": 1, "train": 2}  # lower = wins conflicts
+
+
+def family_disjoint_split(
+    edges: Iterable[Edge],
+    node_family: Dict[int, str],
+    train_frac: float = 0.85,
+    val_frac: float = 0.05,
+    seed: int = 0,
+) -> LinkSplit:
+    """Split edges so every miRNA *family* (see ``src.graph.mirna_families``)
+    lies entirely within one of train/val/test -- unlike :func:`split_edges`,
+    which places family members on both sides and lets a model "solve" test
+    edges via a near-duplicate seen in train.
+
+    ``node_family`` maps a (miRNA) node index to its family id; nodes absent
+    from the mapping (non-miRNA endpoints) are not family-constrained. When
+    an edge's two endpoints belong to families assigned to different
+    partitions, the more eval-strict partition wins (test > val > train) so
+    the disjointness guarantee holds for every edge landing in val/test, at
+    the cost of dropping a small number of conflicting edges from train
+    rather than ever leaking a family across the train/eval boundary.
+    Edges touching no family-mapped node fall back to a plain random
+    assignment at the same target fractions.
+    """
+    rng = np.random.default_rng(seed)
+    items = list(edges)
+
+    family_weight: Dict[str, int] = {}
+    for u, v, _ in items:
+        for n in (u, v):
+            fam = node_family.get(n)
+            if fam is not None:
+                family_weight[fam] = family_weight.get(fam, 0) + 1
+
+    family_partition = (
+        assign_family_partitions(family_weight, train_frac, val_frac, rng)
+        if family_weight
+        else {}
+    )
+
+    free_edges: List[Edge] = []
+    buckets: Dict[str, List[Edge]] = {"train": [], "val": [], "test": []}
+    for u, v, r in items:
+        fams = {node_family[n] for n in (u, v) if n in node_family}
+        if not fams:
+            free_edges.append((u, v, r))
+            continue
+        parts = {family_partition[f] for f in fams}
+        winner = min(parts, key=lambda p: _PARTITION_PRIORITY[p])
+        buckets[winner].append((u, v, r))
+
+    if free_edges:
+        free_split = split_edges(free_edges, train_frac=train_frac, val_frac=val_frac, seed=seed)
+        buckets["train"].extend(free_split.train)
+        buckets["val"].extend(free_split.val)
+        buckets["test"].extend(free_split.test)
+
+    all_pos = {_canonical(u, v) for u, v, _ in items}
+    train_pos = {_canonical(u, v) for u, v, _ in buckets["train"]}
+    return LinkSplit(
+        train=buckets["train"], val=buckets["val"], test=buckets["test"],
+        train_pos=train_pos, all_pos=all_pos,
+    )
+
+
 def _node_degrees(edges: Iterable[Edge], num_nodes: int) -> np.ndarray:
     deg = np.zeros(num_nodes, dtype=np.int64)
     for u, v, _ in edges:

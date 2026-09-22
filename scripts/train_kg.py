@@ -40,6 +40,7 @@ from src.graph.splits import (  # noqa: E402
     build_labeled_split,
     cold_start_split,
     degree_bins,
+    family_disjoint_split,
     select_cold_nodes,
     split_edges,
 )
@@ -980,6 +981,32 @@ def baseline_node_embeddings(
 # split building
 # ---------------------------------------------------------------------------
 
+def _load_family_map(bundle: Bundle, path: Path) -> Dict[int, str]:
+    """Load the miRNA node_id -> family_id map and re-key it by node index.
+
+    Singleton families (a node mapped to its own id, i.e. unresolved sequence)
+    are dropped -- they carry no disjointness constraint and keeping them in
+    the dict only adds no-op bucket-of-one families.
+    """
+    if not path.exists():
+        raise SystemExit(
+            f"family map not found at {path}; run scripts/build_mirna_families.py first"
+        )
+    raw: Dict[str, str] = json.loads(path.read_text("utf-8")).get("node_family", {})
+    by_family: Dict[str, List[str]] = {}
+    for node_id, fam in raw.items():
+        by_family.setdefault(fam, []).append(node_id)
+    out: Dict[int, str] = {}
+    for fam, members in by_family.items():
+        if len(members) < 2:
+            continue
+        for node_id in members:
+            idx = bundle.id_to_idx.get(node_id)
+            if idx is not None:
+                out[idx] = fam
+    return out
+
+
 def build_split(bundle: Bundle, target_kind: str, lp: dict, seed: int):
     pos = [(u, v, r) for (u, v, r, k) in bundle.edges if k == target_kind]
     if not pos:
@@ -993,6 +1020,16 @@ def build_split(bundle: Bundle, target_kind: str, lp: dict, seed: int):
     val_frac = float(lp.get("val_frac", 0.05))
     if setting == "random":
         return split_edges(pos, train_frac=train_frac, val_frac=val_frac, seed=seed), setting
+
+    if setting == "family_disjoint":
+        family_path = REPO_ROOT / str(
+            lp.get("family_map_path", "results/runs/rna_rna_kg/mirna_families.json")
+        )
+        node_family = _load_family_map(bundle, family_path)
+        return (
+            family_disjoint_split(pos, node_family, train_frac=train_frac, val_frac=val_frac, seed=seed),
+            setting,
+        )
 
     needs_disease = setting in ("cold_disease", "cold_both")
     if needs_disease and not bundle.has_disease:
@@ -1042,7 +1079,7 @@ def main() -> None:
     parser.add_argument("--model", default=None, choices=["rgcn", "sage", "hgt"])
     parser.add_argument("--decoder", default=None, choices=["distmult", "dot", "bilinear", "mlp"])
     parser.add_argument("--split", default=None,
-                        choices=["random", "cold_rna", "cold_disease", "cold_both"])
+                        choices=["random", "cold_rna", "family_disjoint", "cold_disease", "cold_both"])
     parser.add_argument("--target", default=None, choices=["rna_rna", "rna_disease"])
     parser.add_argument("--ablation", default="none",
                         choices=["none", "noRNAFM", "noDiseaseFeat", "noGraph", "structureOnly",

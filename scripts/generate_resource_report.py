@@ -191,9 +191,10 @@ def build_limitations(overlap: Dict[str, object]) -> List[str]:
         "have no resolvable sequence and fall back to a learned, subtype-only "
         "embedding rather than RNA-FM content -- see feature_coverage.json.",
         "Sequence truncation: a majority of resolved sequences exceed RNA-FM's "
-        "1,022 nt context and are truncated rather than chunk-pooled in the "
-        "current default pipeline (Phase C chunked pooling is implemented as an "
-        "opt-in ablation, not the default).",
+        "1,022 nt context and are truncated to the first 1,022 nucleotides "
+        "before mean-pooling. Chunked / sliding-window pooling is not "
+        "implemented in the current encoder, so long lncRNAs are represented "
+        "from a prefix of the transcript only.",
         "Rfam family annotation covers a small minority of nodes (257 of "
         "15,427); most nodes have no independent family/structure annotation "
         "beyond their coarse RNA-type label.",

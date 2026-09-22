@@ -19,6 +19,7 @@ from .sequence_retrieval import (
     iter_fasta,
     looks_like_ensg,
     looks_like_symbol,
+    noncode_gene_to_transcripts,
 )
 from .id_reconcile import RnaCrosswalk, build_crosswalk, build_mirbase_name_to_acc
 
@@ -41,6 +42,7 @@ __all__ = [
     "iter_fasta",
     "looks_like_ensg",
     "looks_like_symbol",
+    "noncode_gene_to_transcripts",
     "RnaCrosswalk",
     "build_crosswalk",
     "build_mirbase_name_to_acc",

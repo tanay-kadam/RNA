@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Knowledge Graph of Non-Coding RNA Interactions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,650&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f0e8;
+      --ink: #161513;
+      --muted: #5e5a52;
+      --line: #ddd6c8;
+      --naive: #b42318;
+      --naive-soft: #f8e6e2;
+      --fair: #067647;
+      --fair-soft: #e3f3ea;
+      --navy: #1c3d52;
+      --navy-soft: #e6eef3;
+      --gold: #8a6a2a;
+      --gold-soft: #f4ead4;
+      --white: #fffcf7;
+      --stage-w: 1600px;
+      --stage-h: 900px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: #1a1916;
+      color: var(--ink);
+      font-family: Outfit, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    .viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage {
+      width: var(--stage-w);
+      height: var(--stage-h);
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    .slide {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 56px 72px 64px;
+      flex-direction: column;
+    }
+
+    .slide.is-on { display: flex; }
+
+    .slide.dark {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    h1, h2, .serif { font-family: Fraunces, Georgia, serif; font-weight: 550; letter-spacing: -0.02em; }
+
+    .kicker {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .slide.dark .kicker { color: rgba(255,252,247,0.62); }
+
+    .title {
+      font-size: 40px;
+      line-height: 1.12;
+      max-width: 1280px;
+      margin-bottom: 28px;
+    }
+
+    .lead {
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 1100px;
+    }
+
+    .body {
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .muted { color: var(--muted); }
+
+    .footer {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .slide.dark .footer { color: rgba(255,252,247,0.5); }
+
+    .legend { display: flex; gap: 18px; align-items: center; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 7px; vertical-align: middle; }
+    .dot.naive { background: var(--naive); }
+    .dot.fair { background: var(--fair); }
+
+    .progress {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 4px;
+      background: var(--line);
+    }
+
+    .slide.dark .progress { background: rgba(255,252,247,0.12); }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      background: var(--navy);
+      width: 0%;
+    }
+
+    .slide.dark .progress > span { background: #d4c4a0; }
+
+    .nav {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: rgba(255,252,247,0.12);
+      color: #fffcf7;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .nav button:hover { background: rgba(255,252,247,0.22); }
+
+    .help {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 20;
+      color: rgba(255,252,247,0.45);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Title */
+    .hero-title {
+      font-size: 52px;
+      line-height: 1.12;
+      max-width: 1280px;
+      margin-top: 120px;
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 22px;
+      font-weight: 400;
+      color: rgba(255,252,247,0.72);
+      max-width: 900px;
+    }
+
+    .hero-rule {
+      width: 72px;
+      height: 3px;
+      background: #d4c4a0;
+      margin: 36px 0 0;
+    }
+
+    /* Layout helpers */
+    .grow { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .row { display: flex; gap: 24px; }
+    .col { flex: 1; min-width: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 18px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+
+    .card.naive { background: var(--naive-soft); border-color: #efc4bc; }
+    .card.fair { background: var(--fair-soft); border-color: #b7ddc6; }
+    .card.navy { background: var(--navy-soft); border-color: #c5d6e1; }
+    .card.gold { background: var(--gold-soft); border-color: #e4d3aa; }
+    .card.pick { border: 2px solid var(--fair); background: var(--fair-soft); }
+
+    .stat {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stat.naive { color: var(--naive); }
+    .stat.fair { color: var(--fair); }
+    .stat.navy { color: var(--navy); }
+
+    .stat-label {
+      margin-top: 10px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .bullets li {
+      font-size: 20px;
+      line-height: 1.4;
+      padding-left: 22px;
+      position: relative;
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--navy);
+    }
+
+    .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .step-num {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 28px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 90px;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .bar-name { font-size: 16px; font-weight: 500; }
+    .bar-track {
+      height: 18px;
+      background: #ebe4d6;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 4px;
+    }
+    .bar-fill.naive { background: var(--naive); }
+    .bar-fill.fair { background: var(--fair); }
+    .bar-val { font-size: 18px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .score-chart { display: grid; grid-template-columns: 140px 1fr 80px; gap: 14px 14px; align-items: center; }
+    .score-chart .bar-name { font-size: 18px; font-weight: 500; }
+    .score-plot { position: relative; }
+    .score-plot .bar-track { height: 44px; background: #ebe4d6; border-radius: 4px; overflow: hidden; }
+    .score-plot .bar-fill { height: 100%; border-radius: 4px; }
+    .score-chart .bar-val { font-family: Fraunces, Georgia, serif; font-size: 32px; font-weight: 600; text-align: right; }
+    .score-gap { height: 28px; grid-column: 1 / -1; }
+    .ref-line {
+      position: absolute;
+      top: -28px;
+      bottom: -72px;
+      width: 2px;
+      background: var(--gold);
+      left: 50%;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .ref-caption {
+      position: absolute;
+      top: -48px;
+      left: calc(50% + 10px);
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .callout {
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 20px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .vs {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .vs-mid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .chip-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .chip {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .net {
+      height: 168px;
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .node {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.15;
+      padding: 6px;
+    }
+
+    .reason-num {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 28px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .option h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 22px;
+      line-height: 1.25;
+      margin: 6px 0 14px;
+    }
+
+    .option p { font-size: 16px; line-height: 1.4; margin-bottom: 10px; }
+    .option .why, .option .risk { font-size: 15px; line-height: 1.4; }
+    .option .why { color: var(--fair); }
+    .option .risk { color: var(--muted); }
+
+    .comp-bar {
+      display: flex;
+      height: 48px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .comp-bar > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .comp-giant { background: var(--navy); }
+    .comp-islands { background: #8a6a2a; }
+
+    .seq { display: grid; grid-template-columns: 72px 1fr; gap: 18px 20px; align-items: start; }
+    .seq-n {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 36px;
+      color: var(--navy);
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .seq-t { font-size: 24px; line-height: 1.35; }
+
+    @media print {
+      html, body { background: white; overflow: visible; height: auto; }
+      .viewport { display: block; height: auto; width: auto; }
+      .nav, .help { display: none !important; }
+      .stage {
+        transform: none !important;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        background: transparent;
+      }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        width: 11.7in;
+        height: 8.27in;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .slide.dark { background: var(--navy); }
+      @page { size: landscape; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage" id="stage">
+
+      <!-- 0 Title -->
+      <section class="slide dark is-on" data-title="Title">
+        <p class="kicker">Research overview</p>
+        <h1 class="hero-title">A Knowledge Graph of Non-Coding RNA Interactions: What We Built, What We Found, and Where We’re Going</h1>
+        <div class="hero-rule"></div>
+        <p class="hero-sub">Research project targeting IJCAI main track submission</p>
+        <div class="footer">
+          <span>Research overview</span>
+          <span>1 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 1 Scale -->
+      <section class="slide" data-title="Scale">
+        <p class="kicker">How the numbers fit together</p>
+        <h2 class="title">15 thousand RNAs, 127 thousand interactions — sparse, and mostly one piece</h2>
+        <div class="grow">
+          <div class="row" style="margin-bottom: 20px;">
+            <div class="card col" style="text-align:center; padding: 22px 16px;">
+              <div class="stat navy" style="font-size: 56px;">~16.5</div>
+              <p class="stat-label">average partners per RNA</p>
+            </div>
+            <div class="card col" style="text-align:center; padding: 22px 16px;">
+              <div class="stat navy" style="font-size: 56px;">~119M</div>
+              <p class="stat-label">possible pairs, if every RNA linked to every other</p>
+            </div>
+            <div class="card col" style="text-align:center; padding: 22px 16px;">
+              <div class="stat navy" style="font-size: 56px;">~0.1%</div>
+              <p class="stat-label">of those possible pairs are actually documented</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <p class="kicker">Why 15,427 can produce 127,248 links</p>
+              <p class="body" style="margin-top: 10px;">Think of a city of 15,427 people. If each person knows about 16 others, you get roughly 127,000 friendships — because each friendship is shared by two people, not counted twice in the total.</p>
+              <p class="body muted" style="margin-top: 14px;">The network is busy locally, but globally sparse: about 1 in every 1,000 possible pairs is a recorded interaction.</p>
+            </div>
+            <div class="card">
+              <p class="kicker">The biggest connected piece</p>
+              <div style="display:flex; align-items:baseline; gap: 16px; margin: 8px 0 4px;">
+                <div class="stat navy" style="font-size: 48px;">13,814</div>
+                <p class="stat-label" style="margin:0;">of 15,427 RNAs<br><strong style="color: var(--ink);">89.5%</strong> in one giant network</p>
+              </div>
+              <div class="comp-bar" aria-hidden="true">
+                <div class="comp-giant" style="width:89.5%"></div>
+                <div class="comp-islands" style="width:10.5%"></div>
+              </div>
+              <p class="body muted" style="margin-top: 12px; font-size: 16px;">Navy: giant piece &nbsp;·&nbsp; Gold: 1,613 RNAs in 657 small islands. Almost all of the 127,248 interactions live in the giant piece.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span>One graph file. One giant connected component. Not a fully connected web.</span>
+          <span>2 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 2 Resource -->
+      <section class="slide" data-title="Resource">
+        <p class="kicker">What we built</p>
+        <h2 class="title">A large, clean, human-only RNA interaction resource</h2>
+        <div class="grow">
+          <div class="row" style="margin-bottom: 22px;">
+            <div class="card col" style="display:flex; align-items:baseline; gap: 18px;">
+              <div class="stat navy">15,427</div>
+              <div class="stat-label" style="margin:0;">RNA molecules<br>in the network</div>
+            </div>
+            <div class="card col" style="display:flex; align-items:baseline; gap: 18px;">
+              <div class="stat navy">127,248</div>
+              <div class="stat-label" style="margin:0;">documented<br>interactions</div>
+            </div>
+            <div class="card col" style="display:flex; align-items:baseline; gap: 18px;">
+              <div class="stat navy">6</div>
+              <div class="stat-label" style="margin:0;">types of<br>non-coding RNA</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <p class="kicker" style="margin-bottom: 14px;">Composition</p>
+              <div class="bar-row"><div class="bar-name">lncRNA</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">12,013</div></div>
+              <div class="bar-row"><div class="bar-name">miRNA</div><div class="bar-track"><div class="bar-fill" style="width:11.5%"></div></div><div class="bar-val">1,382</div></div>
+              <div class="bar-row"><div class="bar-name">circRNA</div><div class="bar-track"><div class="bar-fill" style="width:7.2%"></div></div><div class="bar-val">861</div></div>
+              <div class="bar-row"><div class="bar-name">ncRNA</div><div class="bar-track"><div class="bar-fill" style="width:7.1%"></div></div><div class="bar-val">853</div></div>
+              <div class="bar-row"><div class="bar-name">snRNA</div><div class="bar-track"><div class="bar-fill" style="width:1.8%"></div></div><div class="bar-val">220</div></div>
+              <div class="bar-row"><div class="bar-name">snoRNA</div><div class="bar-track"><div class="bar-fill" style="width:0.8%"></div></div><div class="bar-val">98</div></div>
+            </div>
+            <div class="card">
+              <p class="kicker" style="margin-bottom: 16px;">What each molecule and pairing carries</p>
+              <ul class="bullets">
+                <li>Every interaction is tagged with how it was discovered — lab measurement versus computational prediction.</li>
+                <li>Each RNA has a machine-learning-ready fingerprint: 640 numbers summarizing its sequence, generated by RNA-FM, a pretrained RNA language model.</li>
+                <li>Human only. Built entirely from public sources.</li>
+              </ul>
+              <div class="chip-row" style="margin-top: 18px;">
+                <span class="chip">NPInter</span>
+                <span class="chip">RNAcentral</span>
+                <span class="chip">NONCODE</span>
+                <span class="chip">miRBase</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span>Single species. Public data. Ready for a fair machine-learning test.</span>
+          <span>3 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 3 Why this graph -->
+      <section class="slide" data-title="Why this graph">
+        <p class="kicker">Why this graph, why now</p>
+        <h2 class="title">Narrow on purpose — so the test can be honest</h2>
+        <div class="grow vs">
+          <div class="card">
+            <p class="kicker">Typical biomedical networks</p>
+            <h3 class="serif" style="font-size: 26px; margin-bottom: 14px;">Many biology types mixed together</h3>
+            <p class="body muted" style="margin-bottom: 22px;">Genes, drugs, diseases, proteins, and RNAs in one giant web. Impressive scale. Hard to isolate a fair question.</p>
+            <svg viewBox="0 0 520 180" width="100%" height="160" aria-hidden="true">
+              <line x1="80" y1="90" x2="200" y2="40" stroke="#ddd6c8" stroke-width="2"/>
+              <line x1="80" y1="90" x2="200" y2="140" stroke="#ddd6c8" stroke-width="2"/>
+              <line x1="200" y1="40" x2="340" y2="90" stroke="#ddd6c8" stroke-width="2"/>
+              <line x1="200" y1="140" x2="340" y2="90" stroke="#ddd6c8" stroke-width="2"/>
+              <line x1="340" y1="90" x2="460" y2="50" stroke="#ddd6c8" stroke-width="2"/>
+              <line x1="340" y1="90" x2="460" y2="130" stroke="#ddd6c8" stroke-width="2"/>
+              <circle cx="80" cy="90" r="28" fill="#9aa3ab"/>
+              <circle cx="200" cy="40" r="24" fill="#c4a574"/>
+              <circle cx="200" cy="140" r="22" fill="#8f7b9a"/>
+              <circle cx="340" cy="90" r="30" fill="#1c3d52"/>
+              <circle cx="460" cy="50" r="22" fill="#9aa3ab"/>
+              <circle cx="460" cy="130" r="24" fill="#c4a574"/>
+              <text x="80" y="94" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">drug</text>
+              <text x="200" y="44" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">disease</text>
+              <text x="200" y="144" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">protein</text>
+              <text x="340" y="94" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">RNA</text>
+              <text x="460" y="54" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">gene</text>
+              <text x="460" y="134" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">disease</text>
+            </svg>
+            <p class="body" style="margin-top: 8px;">When everything is mixed, a high score can hide a shortcut: the model may be using the wrong kind of clue.</p>
+          </div>
+          <div class="vs-mid">VS</div>
+          <div class="card fair">
+            <p class="kicker" style="color: var(--fair);">This project</p>
+            <h3 class="serif" style="font-size: 26px; margin-bottom: 14px;">Only RNA talking to RNA</h3>
+            <p class="body muted" style="margin-bottom: 22px;">One species. One relationship type. No drugs, no diseases, no proteins in the graph.</p>
+            <svg viewBox="0 0 520 180" width="100%" height="160" aria-hidden="true">
+              <line x1="90" y1="90" x2="210" y2="50" stroke="#9ccbb0" stroke-width="2"/>
+              <line x1="90" y1="90" x2="210" y2="130" stroke="#9ccbb0" stroke-width="2"/>
+              <line x1="210" y1="50" x2="340" y2="90" stroke="#9ccbb0" stroke-width="2"/>
+              <line x1="210" y1="130" x2="340" y2="90" stroke="#9ccbb0" stroke-width="3"/>
+              <line x1="340" y1="90" x2="450" y2="55" stroke="#9ccbb0" stroke-width="2"/>
+              <line x1="340" y1="90" x2="450" y2="125" stroke="#9ccbb0" stroke-width="2"/>
+              <circle cx="90" cy="90" r="28" fill="#1c3d52"/>
+              <circle cx="210" cy="50" r="22" fill="#1c3d52"/>
+              <circle cx="210" cy="130" r="20" fill="#067647"/>
+              <circle cx="340" cy="90" r="30" fill="#1c3d52"/>
+              <circle cx="450" cy="55" r="22" fill="#1c3d52"/>
+              <circle cx="450" cy="125" r="20" fill="#067647"/>
+              <text x="90" y="94" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">RNA</text>
+              <text x="210" y="54" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">RNA</text>
+              <text x="210" y="134" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">RNA</text>
+              <text x="340" y="94" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">RNA</text>
+              <text x="450" y="59" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">RNA</text>
+              <text x="450" y="129" text-anchor="middle" fill="#fffcf7" font-size="11" font-family="Outfit">RNA</text>
+            </svg>
+            <p class="body" style="margin-top: 8px;">That narrow focus is what makes a rigorous evaluation possible — the next slides show why that matters.</p>
+          </div>
+        </div>
+        <div class="footer">
+          <span>Purity is not a limitation here. It is the experimental design.</span>
+          <span>4 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 4 Naive test -->
+      <section class="slide" data-title="Naive test">
+        <p class="kicker">The naive test</p>
+        <h2 class="title">The usual comparison makes everything look like a success</h2>
+        <div class="grow row">
+          <div class="card naive col" style="display:flex; flex-direction:column; justify-content:center; padding: 40px;">
+            <p class="kicker" style="color: var(--naive);">Easy test score</p>
+            <div class="stat naive" style="font-size: 168px;">0.99</div>
+            <p class="stat-label" style="font-size: 20px; color: var(--ink); margin-top: 16px;">out of 1.0 &nbsp;·&nbsp; near-perfect</p>
+          </div>
+          <div class="col" style="display:flex; flex-direction:column; gap: 18px; justify-content:center;">
+            <div class="card">
+              <p class="body">The “normal” way to test: show the model real interactions, and compare them to random non-interactions — pairs that were never reported.</p>
+            </div>
+            <div class="card">
+              <p class="body">Our best model scores <strong style="color: var(--naive);">0.99</strong>. That is the grade of a student who almost never misses a question.</p>
+            </div>
+            <div class="card naive">
+              <p class="body" style="font-weight: 600;">It sounds like a huge success.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="legend"><span><i class="dot naive"></i>Misleading / naive result</span></span>
+          <span>5 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 5 The catch -->
+      <section class="slide" data-title="The catch">
+        <p class="kicker">The catch</p>
+        <h2 class="title">That 0.99 is a shortcut — not a biological discovery</h2>
+        <div class="grow row">
+          <div class="col" style="display:flex; flex-direction:column; gap: 16px;">
+            <div class="card">
+              <p class="body">Random “non-interactions” are easy to spot. They tend to involve RNAs that almost nobody studies — molecules with very few known connections.</p>
+            </div>
+            <div class="card naive">
+              <p class="body">The model is not learning biology. It is learning <strong>“popular RNAs have more real interactions.”</strong> That rule has no scientific value.</p>
+            </div>
+            <div class="card fair">
+              <p class="body">Fairer test: compare real interactions only against fake ones that involve RNAs of <strong>similar popularity</strong> and <strong>similar type</strong>.</p>
+            </div>
+          </div>
+          <div class="card col" style="padding: 28px 32px;">
+            <p class="kicker">Same model, two tests</p>
+            <div class="score-chart" style="margin-top: 56px;">
+              <div class="bar-name">Easy test</div>
+              <div class="score-plot">
+                <div class="ref-line"></div>
+                <div class="ref-caption">Coin flip · 0.50</div>
+                <div class="bar-track"><div class="bar-fill naive" style="width:99%"></div></div>
+              </div>
+              <div class="bar-val naive">0.99</div>
+              <div class="score-gap"></div>
+              <div class="bar-name">Fair test</div>
+              <div class="score-plot">
+                <div class="bar-track"><div class="bar-fill fair" style="width:54%"></div></div>
+              </div>
+              <div class="bar-val fair">0.54</div>
+            </div>
+            <p class="body muted" style="margin-top: 20px;">Under the fair test, the same “0.99” model drops to 0.54 — barely better than guessing.</p>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="legend"><span><i class="dot naive"></i>Misleading / naive result</span><span><i class="dot fair"></i>Honest / fair result</span></span>
+          <span>6 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 6 Three checks -->
+      <section class="slide" data-title="Three checks">
+        <p class="kicker">Making sure it is not a fluke</p>
+        <h2 class="title">Three independent tests agree on the same number</h2>
+        <div class="grow">
+          <div class="grid-3" style="margin-bottom: 20px;">
+            <div class="card fair" style="text-align:center; padding: 28px 20px;">
+              <p class="kicker" style="color: var(--fair);">Check 1</p>
+              <p class="serif" style="font-size: 20px; margin: 6px 0 10px;">Random split</p>
+              <div class="stat fair">0.54</div>
+              <p class="stat-label">Ordinary train / test split, with the fair comparison</p>
+            </div>
+            <div class="card fair" style="text-align:center; padding: 28px 20px;">
+              <p class="kicker" style="color: var(--fair);">Check 2</p>
+              <p class="serif" style="font-size: 20px; margin: 6px 0 10px;">Family-disjoint split</p>
+              <div class="stat fair">0.54</div>
+              <p class="stat-label">Genetically related RNAs never leak between train and test</p>
+            </div>
+            <div class="card fair" style="text-align:center; padding: 28px 20px;">
+              <p class="kicker" style="color: var(--fair);">Check 3</p>
+              <p class="serif" style="font-size: 20px; margin: 6px 0 10px;">Cold-RNA split</p>
+              <div class="stat fair">0.54</div>
+              <p class="stat-label">Tested only on RNAs the model has never seen in any form</p>
+            </div>
+          </div>
+          <div class="callout" style="background: var(--white); border: 1px solid var(--line);">
+            Completely different setups. Same result. That is strong evidence the 0.54 is real and honest — not an accident of one particular test.
+          </div>
+          <div class="card naive" style="margin-top: 16px; display:flex; align-items:center; gap: 28px;">
+            <div>
+              <div class="stat naive" style="font-size: 56px;">73%</div>
+            </div>
+            <p class="body">of test examples in the naive random test had a near-duplicate already sitting in the training data — a “sibling” RNA from the same family. That is why the easy test looked so much better than it should have.</p>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="legend"><span><i class="dot naive"></i>Misleading / naive result</span><span><i class="dot fair"></i>Honest / fair result</span></span>
+          <span>7 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 7 Ablation -->
+      <section class="slide" data-title="Ablation">
+        <p class="kicker">What actually helps the model</p>
+        <h2 class="title">Sequence information carries signal. Graph shape does not clearly help yet.</h2>
+        <div class="grow row">
+          <div class="card col">
+            <p class="kicker" style="margin-bottom: 18px;">Fair-test score after removing each ingredient</p>
+            <div class="bar-row" style="grid-template-columns: 210px 1fr 70px; margin-bottom: 22px;">
+              <div class="bar-name">Full model</div>
+              <div class="bar-track" style="height: 32px;"><div class="bar-fill fair" style="width:55%"></div></div>
+              <div class="bar-val fair">0.55</div>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 210px 1fr 70px; margin-bottom: 22px;">
+              <div class="bar-name">No sequence fingerprint</div>
+              <div class="bar-track" style="height: 32px;"><div class="bar-fill naive" style="width:50%"></div></div>
+              <div class="bar-val naive">0.50</div>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 210px 1fr 70px; margin-bottom: 22px;">
+              <div class="bar-name">No network structure</div>
+              <div class="bar-track" style="height: 32px;"><div class="bar-fill" style="width:54%"></div></div>
+              <div class="bar-val">0.54</div>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 210px 1fr 70px;">
+              <div class="bar-name">Network structure only</div>
+              <div class="bar-track" style="height: 32px;"><div class="bar-fill" style="width:52%"></div></div>
+              <div class="bar-val">0.52</div>
+            </div>
+            <p class="muted" style="font-size: 14px; margin-top: 18px;">Coin flip is 0.50. The last two bars sit too close to the full model to count as a clear effect with current data.</p>
+          </div>
+          <div class="col" style="display:flex; flex-direction:column; gap: 16px;">
+            <div class="card fair">
+              <p class="kicker" style="color: var(--fair);">Clear result</p>
+              <p class="serif" style="font-size: 28px; margin: 8px 0 12px;">0.55 → 0.50</p>
+              <p class="body">Removing the sequence fingerprint drops the model to chance. Sequence is the single most useful ingredient.</p>
+            </div>
+            <div class="card">
+              <p class="kicker">Inconclusive</p>
+              <p class="body" style="margin-top: 8px;">Removing network structure, or using only network structure, does not clearly separate from the full model. We cannot claim the graph topology helps — or that it does not — with the data we have now.</p>
+            </div>
+            <div class="callout" style="background: var(--navy); color: var(--white);">
+              Takeaway: sequence carries real signal. Topology alone does not clearly help yet.
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="legend"><span><i class="dot naive"></i>Drop to chance</span><span><i class="dot fair"></i>Honest / fair result</span></span>
+          <span>8 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 8 Limitations -->
+      <section class="slide" data-title="Limitations">
+        <p class="kicker">An honest datasheet</p>
+        <h2 class="title">The resource is clean. It is not complete, and it is not unbiased.</h2>
+        <div class="grow grid-2">
+          <div class="card">
+            <div class="stat navy" style="font-size: 48px;">1 source</div>
+            <p class="body" style="margin-top: 12px;">Almost everything flows from a single public interaction catalog. The graph inherits whatever research bias exists in what scientists chose to study.</p>
+          </div>
+          <div class="card">
+            <div style="display:flex; align-items:baseline; gap: 18px;">
+              <div class="stat naive" style="font-size: 48px;">93%</div>
+              <div class="stat-label" style="margin:0;">computationally<br>predicted</div>
+            </div>
+            <p class="body" style="margin-top: 12px;">Only about <strong>2%</strong> of interactions are true direct laboratory measurements of that specific pair. Most of the graph is a computational guess, not a bench result.</p>
+          </div>
+          <div class="card">
+            <div class="stat navy" style="font-size: 48px;">1 in 4</div>
+            <p class="body" style="margin-top: 12px;">About one in four RNAs — mostly the long ones — have no usable sequence on record at all. For those molecules, the “fingerprint” cannot be computed from real letters.</p>
+          </div>
+          <div class="card">
+            <div class="stat navy" style="font-size: 48px;">~1,022</div>
+            <p class="body" style="margin-top: 12px;">Long sequences are cut off at about 1,022 letters before they are turned into a fingerprint. Very long RNAs are only partly represented.</p>
+          </div>
+        </div>
+        <div class="footer">
+          <span>Stating the limits is part of the contribution — not a footnote.</span>
+          <span>9 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 9 Where we stand -->
+      <section class="slide" data-title="Where we stand">
+        <p class="kicker">Where this stands right now</p>
+        <h2 class="title">A strong resource and an honest benchmark. Not yet a main-track method.</h2>
+        <div class="grow" style="gap: 18px; display:flex; flex-direction:column;">
+          <div class="grid-2">
+            <div class="card fair">
+              <p class="kicker" style="color: var(--fair);">What we have</p>
+              <ul class="bullets" style="margin-top: 8px;">
+                <li>A large, clean, well-documented ncRNA interaction resource.</li>
+                <li>An honest, leakage-checked benchmark: today’s standard methods barely beat guessing under a fair test.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <p class="kicker">Why that is not enough</p>
+              <p class="body" style="margin-top: 8px;">A new dataset plus a careful audit of existing methods is valuable. Reviewers at a top AI conference’s main track still want a new method — not only a new testbed.</p>
+            </div>
+          </div>
+          <div class="card" style="padding: 28px 32px; background: var(--navy); color: var(--white); border: 0;">
+            <p class="kicker" style="color: rgba(255,252,247,0.62);">The open question</p>
+            <p class="serif" style="font-size: 32px; line-height: 1.3; margin-top: 8px;">What new method can we build — and prove works — on top of this resource?</p>
+          </div>
+        </div>
+        <div class="footer">
+          <span>The evaluation story is finished. The method story is not.</span>
+          <span>10 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 10 Worse idea -->
+      <section class="slide" data-title="Not more data types">
+        <p class="kicker">A tempting idea that would actually make things worse</p>
+        <h2 class="title">Adding disease or protein data looks like progress. It is not.</h2>
+        <div class="grow">
+          <p class="lead" style="margin-bottom: 22px; font-size: 20px;">More data types feel like a bigger paper. For this project, they would make the paper broader — and weaker.</p>
+          <div class="grid-3">
+            <div class="card">
+              <div class="reason-num">1</div>
+              <h3 class="serif" style="font-size: 22px; margin-bottom: 10px;">Crowded space</h3>
+              <p class="body" style="font-size: 18px;">Large RNA–disease and RNA–protein networks already exist at massive scale, including general biomedical graphs with millions of relationships. Adding those node types moves us into a space that is already heavily studied, and throws away our narrow-focus advantage.</p>
+            </div>
+            <div class="card">
+              <div class="reason-num">2</div>
+              <h3 class="serif" style="font-size: 22px; margin-bottom: 10px;">Does not fix the problem</h3>
+              <p class="body" style="font-size: 18px;">The actual gap is “we have no new method.” Extra node types do not create a method. They add more data to describe — the same “dataset-only” bucket, just a bigger dataset.</p>
+            </div>
+            <div class="card">
+              <div class="reason-num">3</div>
+              <h3 class="serif" style="font-size: 22px; margin-bottom: 10px;">Re-opens leakage</h3>
+              <p class="body" style="font-size: 18px;">Disease and protein data bring their own family and similarity structures. Those can leak between train and test in new, uncontrolled ways — undoing our strongest result, the 0.54 across three independent tests.</p>
+            </div>
+          </div>
+          <div class="callout" style="margin-top: 18px; background: var(--naive-soft); color: var(--naive); border: 1px solid #efc4bc;">
+            More data types ≠ more novelty. It would make the paper bigger, not stronger.
+          </div>
+        </div>
+        <div class="footer">
+          <span>Protect the 0.54 convergence. Do not spend it on a larger, leakier graph.</span>
+          <span>11 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 11 Three options -->
+      <section class="slide" data-title="Three directions">
+        <p class="kicker">Plan going forward</p>
+        <h2 class="title">Three candidate directions for a real method</h2>
+        <div class="grow">
+          <div class="grid-3" style="align-items: stretch;">
+            <div class="card pick option">
+              <p class="kicker" style="color: var(--fair);">Option A · strongest candidate</p>
+              <h3>Learning from RNAs with no data at all</h3>
+              <p>Build a method for RNAs that are both brand new and have no usable sequence — the true worst case. Our data shows this affects about 1 in 4 RNAs.</p>
+              <p class="why"><strong>Why promising.</strong> Published methods assume you always have some feature to fall back on. None directly target a totally blank RNA.</p>
+              <p class="risk"><strong>Main risk.</strong> Must beat existing structure-based methods in this hard case, using the fair tests we already built.</p>
+            </div>
+            <div class="card option">
+              <p class="kicker">Option B</p>
+              <h3>Trust good evidence more than shaky evidence</h3>
+              <p>Use our evidence-quality labels — direct lab measurement versus computational guess — so the model pays more attention to higher-quality interactions while learning.</p>
+              <p class="why"><strong>Why promising.</strong> Intuitive, and grounded in the structure of our own resource.</p>
+              <p class="risk"><strong>Main risk.</strong> Similar ideas already exist for other biological networks. Needs a clearly different angle to count as new.</p>
+            </div>
+            <div class="card option">
+              <p class="kicker">Option C</p>
+              <h3>Do findings transfer across species?</h3>
+              <p>Train on human RNA interactions, then test on another species. That asks whether the model learned real biology, or only human-specific patterns.</p>
+              <p class="why"><strong>Why promising.</strong> Directly tests generalization — a core concern in AI.</p>
+              <p class="risk"><strong>Main risk.</strong> Very recent work has already done something similar for plant RNAs, so this option currently has the least room left.</p>
+            </div>
+          </div>
+          <div class="callout" style="margin-top: 16px; background: var(--fair-soft); border: 1px solid #b7ddc6;">
+            Option A currently looks strongest: it targets a gap in the published literature and reuses almost all of the rigorous testing we have already built.
+          </div>
+        </div>
+        <div class="footer">
+          <span>Pick one. Prove it on the fair test. Do not reopen the easy 0.99.</span>
+          <span>12 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+      <!-- 12 Next steps -->
+      <section class="slide" data-title="Next steps">
+        <p class="kicker">Closing</p>
+        <h2 class="title">Decide. Prototype. Test honestly. Iterate fast.</h2>
+        <div class="grow" style="justify-content: center; gap: 8px;">
+          <div class="seq">
+            <div class="seq-n">01</div>
+            <div class="seq-t">Choose one direction — currently Option A — and build a small proof of concept quickly.</div>
+            <div class="seq-n">02</div>
+            <div class="seq-t">Test it immediately on the existing fair-evaluation pipeline. Same 0.54-style honest testing. Not the misleading 0.99-style easy test.</div>
+            <div class="seq-n">03</div>
+            <div class="seq-t">If it does not beat existing methods, iterate quickly. Do not commit months to a direction that does not work.</div>
+          </div>
+          <div class="row" style="margin-top: 36px;">
+            <div class="card naive col" style="text-align:center;">
+              <p class="kicker" style="color: var(--naive);">Do not optimize</p>
+              <div class="stat naive" style="font-size: 56px;">0.99</div>
+              <p class="stat-label">Easy test · already explained away</p>
+            </div>
+            <div class="card fair col" style="text-align:center;">
+              <p class="kicker" style="color: var(--fair);">The bar to beat</p>
+              <div class="stat fair" style="font-size: 56px;">0.54</div>
+              <p class="stat-label">Fair test · three independent checks</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="legend"><span><i class="dot naive"></i>Misleading / naive result</span><span><i class="dot fair"></i>Honest / fair result</span></span>
+          <span>13 / 13</span>
+        </div>
+        <div class="progress"><span></span></div>
+      </section>
+
+    </div>
+  </div>
+
+  <p class="help">Arrows or click · F fullscreen · P print to PDF</p>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Previous slide">‹</button>
+    <button type="button" id="next" aria-label="Next slide">›</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const stage = document.getElementById("stage");
+      let i = 0;
+
+      function scale() {
+        const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+        stage.style.transform = "scale(" + s + ")";
+      }
+
+      function show(n) {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach(function (s, k) {
+          s.classList.toggle("is-on", k === i);
+        });
+        const pct = (i / (slides.length - 1)) * 100;
+        document.querySelectorAll(".progress > span").forEach(function (el) {
+          el.style.width = pct + "%";
+        });
+        if (location.hash !== "#" + (i + 1)) {
+          history.replaceState(null, "", "#" + (i + 1));
+        }
+      }
+
+      function fromHash() {
+        const n = parseInt(location.hash.replace("#", ""), 10);
+        if (!isNaN(n)) show(n - 1);
+      }
+
+      document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+      document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          show(i + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "Backspace") {
+          e.preventDefault();
+          show(i - 1);
+        } else if (e.key === "Home") {
+          show(0);
+        } else if (e.key === "End") {
+          show(slides.length - 1);
+        } else if (e.key === "f" || e.key === "F") {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        } else if (e.key === "p" || e.key === "P") {
+          e.preventDefault();
+          window.print();
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".nav") || e.target.closest("button")) return;
+        if (e.clientX > window.innerWidth * 0.28) show(i + 1);
+        else show(i - 1);
+      });
+
+      window.addEventListener("resize", scale);
+      window.addEventListener("hashchange", fromHash);
+      scale();
+      fromHash();
+      show(i);
+    })();
+  </script>
+</body>
+</html>

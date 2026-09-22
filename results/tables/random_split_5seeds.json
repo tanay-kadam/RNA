@@ -1,0 +1,3133 @@
+{
+  "runs": [
+    "rna_rna_random_seed0",
+    "rna_rna_random_seed1",
+    "rna_rna_random_seed2",
+    "rna_rna_random_seed3",
+    "rna_rna_random_seed4"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_seeds": 5,
+  "aggregate": {
+    "rgcn_distmult": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5378,
+          "std": 0.0215,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5344,
+          "std": 0.019,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6656,
+          "std": 0.0028,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5421,
+          "std": 0.0225,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.538,
+          "std": 0.0201,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6654,
+          "std": 0.0027,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.1229,
+          "std": 0.01,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0491,
+          "std": 0.006,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.1063,
+          "std": 0.012,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2468,
+          "std": 0.0213,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.7545,
+          "std": 0.0432,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6778,
+          "std": 0.0339,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.7682,
+          "std": 0.0311,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.7581,
+          "std": 0.0431,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6811,
+          "std": 0.0356,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.7694,
+          "std": 0.031,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.0958,
+          "std": 0.0138,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.025,
+          "std": 0.0052,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0748,
+          "std": 0.0149,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2218,
+          "std": 0.0399,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.583,
+          "std": 0.0234,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5688,
+          "std": 0.0254,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6834,
+          "std": 0.0034,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.5805,
+          "std": 0.0227,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5667,
+          "std": 0.025,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6833,
+          "std": 0.0032,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.1223,
+          "std": 0.0155,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0492,
+          "std": 0.0103,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.1049,
+          "std": 0.0188,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2469,
+          "std": 0.0288,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.983,
+          "std": 0.0109,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9697,
+          "std": 0.0163,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.963,
+          "std": 0.0154,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.9825,
+          "std": 0.0108,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9697,
+          "std": 0.0154,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.9618,
+          "std": 0.015,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.1639,
+          "std": 0.0265,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0747,
+          "std": 0.016,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.165,
+          "std": 0.0289,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.3172,
+          "std": 0.0517,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.5378,
+          "std": 0.0215,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5344,
+          "std": 0.019,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6656,
+          "std": 0.0028,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.5421,
+          "std": 0.0225,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.538,
+          "std": 0.0201,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6654,
+          "std": 0.0027,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.1229,
+          "std": 0.01,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0491,
+          "std": 0.006,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.1063,
+          "std": 0.012,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2468,
+          "std": 0.0213,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "_model_selection": {
+        "best_epoch": {
+          "mean": 75.2,
+          "std": 38.8608,
+          "n": 5
+        },
+        "best_val_auroc": {
+          "mean": 0.5553,
+          "std": 0.0209,
+          "n": 5
+        },
+        "stopped_epoch": {
+          "mean": 90.2,
+          "std": 38.8608,
+          "n": 5
+        },
+        "requested_epochs": {
+          "mean": 150.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "matrix_factorization": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5084,
+          "std": 0.0035,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5075,
+          "std": 0.003,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5205,
+          "std": 0.0035,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5083,
+          "std": 0.0038,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.509,
+          "std": 0.0034,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5188,
+          "std": 0.004,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.1015,
+          "std": 0.0032,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.035,
+          "std": 0.0024,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0784,
+          "std": 0.0048,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2105,
+          "std": 0.0065,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.5243,
+          "std": 0.0059,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5255,
+          "std": 0.0058,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5258,
+          "std": 0.0052,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.521,
+          "std": 0.0053,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.521,
+          "std": 0.0045,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5222,
+          "std": 0.0048,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.0576,
+          "std": 0.0031,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.012,
+          "std": 0.0017,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0364,
+          "std": 0.0042,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.1172,
+          "std": 0.0076,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.5094,
+          "std": 0.0042,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5077,
+          "std": 0.0042,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5206,
+          "std": 0.0043,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.5094,
+          "std": 0.0033,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5088,
+          "std": 0.0044,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5179,
+          "std": 0.0036,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.076,
+          "std": 0.0021,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0168,
+          "std": 0.0019,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0506,
+          "std": 0.0033,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.1633,
+          "std": 0.005,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.5275,
+          "std": 0.0058,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5334,
+          "std": 0.0049,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.527,
+          "std": 0.0051,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.5253,
+          "std": 0.0055,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5317,
+          "std": 0.0061,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5239,
+          "std": 0.0044,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.0573,
+          "std": 0.0019,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0124,
+          "std": 0.0009,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0359,
+          "std": 0.0028,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.112,
+          "std": 0.0065,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.5084,
+          "std": 0.0035,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5075,
+          "std": 0.003,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5205,
+          "std": 0.0035,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.5083,
+          "std": 0.0038,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.509,
+          "std": 0.0034,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.5188,
+          "std": 0.004,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.1015,
+          "std": 0.0032,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.035,
+          "std": 0.0024,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0784,
+          "std": 0.0048,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2105,
+          "std": 0.0065,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "popularity": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5109,
+          "std": 0.0013,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5243,
+          "std": 0.0016,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0003,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5103,
+          "std": 0.0004,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5229,
+          "std": 0.0012,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0002,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.5521,
+          "std": 0.0159,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.5099,
+          "std": 0.0152,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.5434,
+          "std": 0.0185,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.6239,
+          "std": 0.0144,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.7303,
+          "std": 0.0025,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6736,
+          "std": 0.0034,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.7284,
+          "std": 0.0017,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.673,
+          "std": 0.0021,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.2441,
+          "std": 0.0053,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1308,
+          "std": 0.0055,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2549,
+          "std": 0.006,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4871,
+          "std": 0.004,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.5081,
+          "std": 0.0007,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.514,
+          "std": 0.0014,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.5081,
+          "std": 0.0005,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5147,
+          "std": 0.0015,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.5183,
+          "std": 0.0149,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.4836,
+          "std": 0.0143,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.5055,
+          "std": 0.0192,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.5691,
+          "std": 0.0127,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.9686,
+          "std": 0.0019,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9656,
+          "std": 0.0015,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.9677,
+          "std": 0.001,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9657,
+          "std": 0.0018,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.2144,
+          "std": 0.0037,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0763,
+          "std": 0.0024,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.232,
+          "std": 0.0047,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.5372,
+          "std": 0.0057,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.5109,
+          "std": 0.0013,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5243,
+          "std": 0.0016,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0003,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.5103,
+          "std": 0.0004,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5229,
+          "std": 0.0012,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0002,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.5521,
+          "std": 0.0159,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.5099,
+          "std": 0.0152,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.5434,
+          "std": 0.0185,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.6239,
+          "std": 0.0144,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "adamic_adar": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5001,
+          "std": 0.0002,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5016,
+          "std": 0.0003,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0003,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5001,
+          "std": 0.0002,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5016,
+          "std": 0.0003,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0002,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.9908,
+          "std": 0.0034,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.9844,
+          "std": 0.006,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.9956,
+          "std": 0.0029,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 500.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.5004,
+          "std": 0.0002,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5004,
+          "std": 0.0001,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.5004,
+          "std": 0.0002,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5004,
+          "std": 0.0001,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.9901,
+          "std": 0.0023,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.9832,
+          "std": 0.0027,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.9964,
+          "std": 0.0034,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.9988,
+          "std": 0.0016,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 500.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.4848,
+          "std": 0.001,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.4996,
+          "std": 0.0002,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.4856,
+          "std": 0.0007,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.4996,
+          "std": 0.0002,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.8401,
+          "std": 0.016,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.7832,
+          "std": 0.0205,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.8696,
+          "std": 0.0165,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.9324,
+          "std": 0.0112,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 500.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.4975,
+          "std": 0.0007,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5,
+          "std": 0.0001,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.4976,
+          "std": 0.0002,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5001,
+          "std": 0.0001,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.4921,
+          "std": 0.0053,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.2512,
+          "std": 0.0072,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.588,
+          "std": 0.0083,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.9656,
+          "std": 0.0075,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 500.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.5001,
+          "std": 0.0002,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5016,
+          "std": 0.0003,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0003,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.5001,
+          "std": 0.0002,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5016,
+          "std": 0.0003,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0002,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.9908,
+          "std": 0.0034,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.9844,
+          "std": 0.006,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.9956,
+          "std": 0.0029,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 500.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "_meta": {
+        "n_edges_used": {
+          "mean": 19879.6,
+          "std": 12.3061,
+          "n": 5
+        },
+        "n_edges_total": {
+          "mean": 108160.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "max_node_degree": {
+          "mean": 200.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "ranking_max_pairs": {
+          "mean": 500.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "cosine": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.4986,
+          "std": 0.0037,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5013,
+          "std": 0.0028,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0003,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.4984,
+          "std": 0.0024,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5004,
+          "std": 0.0015,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0002,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.1304,
+          "std": 0.0043,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0611,
+          "std": 0.0046,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.1116,
+          "std": 0.0064,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2508,
+          "std": 0.0051,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.503,
+          "std": 0.0031,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.4769,
+          "std": 0.0027,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.5012,
+          "std": 0.0018,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.4757,
+          "std": 0.0016,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.0791,
+          "std": 0.0023,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0327,
+          "std": 0.0024,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0569,
+          "std": 0.0027,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.1375,
+          "std": 0.0014,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.4717,
+          "std": 0.0045,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.4597,
+          "std": 0.003,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.4694,
+          "std": 0.0023,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.4584,
+          "std": 0.0011,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.0893,
+          "std": 0.0008,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0336,
+          "std": 0.0017,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0633,
+          "std": 0.0032,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.165,
+          "std": 0.0022,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.4428,
+          "std": 0.0047,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.4191,
+          "std": 0.0018,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.4424,
+          "std": 0.0038,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.4188,
+          "std": 0.0015,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.0559,
+          "std": 0.0013,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0277,
+          "std": 0.0017,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.0295,
+          "std": 0.0013,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.0519,
+          "std": 0.003,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.4986,
+          "std": 0.0037,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5013,
+          "std": 0.0028,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0003,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.4984,
+          "std": 0.0024,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5004,
+          "std": 0.0015,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6679,
+          "std": 0.0002,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.1304,
+          "std": 0.0043,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0611,
+          "std": 0.0046,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.1116,
+          "std": 0.0064,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2508,
+          "std": 0.0051,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "kge_distmult": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5712,
+          "std": 0.0108,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.565,
+          "std": 0.0138,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6625,
+          "std": 0.001,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5722,
+          "std": 0.0116,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5657,
+          "std": 0.0154,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6623,
+          "std": 0.0015,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.2385,
+          "std": 0.0193,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1463,
+          "std": 0.0175,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2411,
+          "std": 0.0232,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4149,
+          "std": 0.0231,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.8616,
+          "std": 0.0053,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.8443,
+          "std": 0.0082,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.7606,
+          "std": 0.0065,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.8618,
+          "std": 0.0057,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.8452,
+          "std": 0.0094,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.7591,
+          "std": 0.0052,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.311,
+          "std": 0.0174,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1897,
+          "std": 0.0195,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.3398,
+          "std": 0.0184,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.5664,
+          "std": 0.011,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.6075,
+          "std": 0.0094,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5956,
+          "std": 0.0156,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6708,
+          "std": 0.0052,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.6098,
+          "std": 0.0095,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5982,
+          "std": 0.0155,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6703,
+          "std": 0.0062,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.228,
+          "std": 0.0175,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1374,
+          "std": 0.0158,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2283,
+          "std": 0.0213,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.3991,
+          "std": 0.0198,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.9862,
+          "std": 0.0032,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9865,
+          "std": 0.0022,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.9417,
+          "std": 0.014,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.9864,
+          "std": 0.0028,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9866,
+          "std": 0.002,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.9418,
+          "std": 0.0133,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.3938,
+          "std": 0.0166,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.2653,
+          "std": 0.0207,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.4462,
+          "std": 0.0167,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.6488,
+          "std": 0.0104,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.5712,
+          "std": 0.0108,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.565,
+          "std": 0.0138,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6625,
+          "std": 0.001,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.5722,
+          "std": 0.0116,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5657,
+          "std": 0.0154,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6623,
+          "std": 0.0015,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.2385,
+          "std": 0.0193,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1463,
+          "std": 0.0175,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2411,
+          "std": 0.0232,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4149,
+          "std": 0.0231,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "kge_complex": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.6283,
+          "std": 0.0115,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6144,
+          "std": 0.0192,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6711,
+          "std": 0.0021,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.6285,
+          "std": 0.0117,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6148,
+          "std": 0.0175,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6705,
+          "std": 0.0018,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.3223,
+          "std": 0.011,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.217,
+          "std": 0.0104,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.3465,
+          "std": 0.014,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.527,
+          "std": 0.0106,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.872,
+          "std": 0.0046,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.8648,
+          "std": 0.0066,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.7563,
+          "std": 0.0049,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.8728,
+          "std": 0.0036,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.8654,
+          "std": 0.0057,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.7553,
+          "std": 0.0042,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.3858,
+          "std": 0.0121,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.2648,
+          "std": 0.0154,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.4314,
+          "std": 0.0116,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.6241,
+          "std": 0.0056,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.658,
+          "std": 0.0097,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6414,
+          "std": 0.0172,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6797,
+          "std": 0.005,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.6604,
+          "std": 0.0105,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6452,
+          "std": 0.018,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6791,
+          "std": 0.0061,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.3135,
+          "std": 0.0153,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.21,
+          "std": 0.0138,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.3339,
+          "std": 0.0183,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.5174,
+          "std": 0.0169,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.9901,
+          "std": 0.0021,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9909,
+          "std": 0.0019,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.9477,
+          "std": 0.0136,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.99,
+          "std": 0.0025,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9908,
+          "std": 0.0016,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.9484,
+          "std": 0.0132,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.4442,
+          "std": 0.0138,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.3319,
+          "std": 0.0161,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.483,
+          "std": 0.0161,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.6687,
+          "std": 0.009,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.6283,
+          "std": 0.0115,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6144,
+          "std": 0.0192,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6711,
+          "std": 0.0021,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.6285,
+          "std": 0.0117,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6148,
+          "std": 0.0175,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6705,
+          "std": 0.0018,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.3223,
+          "std": 0.011,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.217,
+          "std": 0.0104,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.3465,
+          "std": 0.014,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.527,
+          "std": 0.0106,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "kge_rotate": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5326,
+          "std": 0.0017,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5276,
+          "std": 0.0018,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.5337,
+          "std": 0.0014,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5292,
+          "std": 0.0022,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.1372,
+          "std": 0.0022,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0538,
+          "std": 0.0015,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.1284,
+          "std": 0.0047,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2912,
+          "std": 0.0045,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.8195,
+          "std": 0.0025,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.8115,
+          "std": 0.0027,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.8204,
+          "std": 0.002,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.8128,
+          "std": 0.0028,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.2578,
+          "std": 0.0039,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1297,
+          "std": 0.0052,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2915,
+          "std": 0.0031,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.5248,
+          "std": 0.004,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.5538,
+          "std": 0.0025,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5461,
+          "std": 0.0025,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.5562,
+          "std": 0.0014,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5495,
+          "std": 0.0035,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.1307,
+          "std": 0.0056,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0516,
+          "std": 0.005,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.12,
+          "std": 0.0072,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2735,
+          "std": 0.0074,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.9314,
+          "std": 0.0016,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9434,
+          "std": 0.0008,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.9322,
+          "std": 0.0015,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.9444,
+          "std": 0.0014,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.3214,
+          "std": 0.0078,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.2004,
+          "std": 0.0095,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.3499,
+          "std": 0.0082,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.5798,
+          "std": 0.0092,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.5326,
+          "std": 0.0017,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5276,
+          "std": 0.0018,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.5337,
+          "std": 0.0014,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.5292,
+          "std": 0.0022,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.1372,
+          "std": 0.0022,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.0538,
+          "std": 0.0015,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.1284,
+          "std": 0.0047,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.2912,
+          "std": 0.0045,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "deepwalk": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.644,
+          "std": 0.0057,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6484,
+          "std": 0.0058,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6633,
+          "std": 0.0002,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.6494,
+          "std": 0.004,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6546,
+          "std": 0.0028,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6639,
+          "std": 0.0004,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.2204,
+          "std": 0.0029,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.119,
+          "std": 0.0031,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2266,
+          "std": 0.0032,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4211,
+          "std": 0.0045,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.7809,
+          "std": 0.0049,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7695,
+          "std": 0.004,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6725,
+          "std": 0.0006,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.7845,
+          "std": 0.0027,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7745,
+          "std": 0.0035,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6731,
+          "std": 0.0008,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.2209,
+          "std": 0.0081,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1182,
+          "std": 0.0062,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2299,
+          "std": 0.0107,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4297,
+          "std": 0.0144,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.6497,
+          "std": 0.003,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6578,
+          "std": 0.0027,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6633,
+          "std": 0.0004,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.6533,
+          "std": 0.0045,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6615,
+          "std": 0.0046,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6629,
+          "std": 0.0006,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.196,
+          "std": 0.0037,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1025,
+          "std": 0.0033,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.1959,
+          "std": 0.0038,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.377,
+          "std": 0.0036,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.8215,
+          "std": 0.0093,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7786,
+          "std": 0.0109,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6805,
+          "std": 0.0005,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.826,
+          "std": 0.0068,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7822,
+          "std": 0.0074,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6806,
+          "std": 0.0009,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.2251,
+          "std": 0.0062,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1159,
+          "std": 0.0045,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2404,
+          "std": 0.0103,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4474,
+          "std": 0.0117,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.644,
+          "std": 0.0057,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6484,
+          "std": 0.0058,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6633,
+          "std": 0.0002,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.6494,
+          "std": 0.004,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6546,
+          "std": 0.0028,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6639,
+          "std": 0.0004,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.2204,
+          "std": 0.0029,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.119,
+          "std": 0.0031,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2266,
+          "std": 0.0032,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4211,
+          "std": 0.0045,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "node2vec": {
+      "val@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.6739,
+          "std": 0.0026,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6904,
+          "std": 0.0029,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6644,
+          "std": 0.0005,
+          "n": 5
+        }
+      },
+      "test@degree_and_type_matched": {
+        "auroc": {
+          "mean": 0.6755,
+          "std": 0.0048,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6911,
+          "std": 0.0054,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6641,
+          "std": 0.0006,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_and_type_matched": {
+        "mrr": {
+          "mean": 0.2594,
+          "std": 0.002,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1539,
+          "std": 0.0015,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2746,
+          "std": 0.0037,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.468,
+          "std": 0.0028,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@type_matched": {
+        "auroc": {
+          "mean": 0.7824,
+          "std": 0.0098,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7815,
+          "std": 0.0087,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6727,
+          "std": 0.001,
+          "n": 5
+        }
+      },
+      "test@type_matched": {
+        "auroc": {
+          "mean": 0.7821,
+          "std": 0.0084,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7808,
+          "std": 0.0071,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6721,
+          "std": 0.0013,
+          "n": 5
+        }
+      },
+      "test_ranking@type_matched": {
+        "mrr": {
+          "mean": 0.2534,
+          "std": 0.0078,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.15,
+          "std": 0.007,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2714,
+          "std": 0.0079,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4601,
+          "std": 0.0108,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@degree_matched": {
+        "auroc": {
+          "mean": 0.6823,
+          "std": 0.0029,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7024,
+          "std": 0.0034,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6632,
+          "std": 0.0007,
+          "n": 5
+        }
+      },
+      "test@degree_matched": {
+        "auroc": {
+          "mean": 0.6777,
+          "std": 0.003,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6962,
+          "std": 0.0036,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6629,
+          "std": 0.0006,
+          "n": 5
+        }
+      },
+      "test_ranking@degree_matched": {
+        "mrr": {
+          "mean": 0.235,
+          "std": 0.0062,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1367,
+          "std": 0.0066,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2421,
+          "std": 0.0077,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4263,
+          "std": 0.0071,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val@uniform": {
+        "auroc": {
+          "mean": 0.7958,
+          "std": 0.0135,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7497,
+          "std": 0.0103,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6789,
+          "std": 0.0015,
+          "n": 5
+        }
+      },
+      "test@uniform": {
+        "auroc": {
+          "mean": 0.7976,
+          "std": 0.0149,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.7516,
+          "std": 0.0129,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.679,
+          "std": 0.0016,
+          "n": 5
+        }
+      },
+      "test_ranking@uniform": {
+        "mrr": {
+          "mean": 0.2547,
+          "std": 0.0078,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1465,
+          "std": 0.0069,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2731,
+          "std": 0.0101,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.4739,
+          "std": 0.0104,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      },
+      "val": {
+        "auroc": {
+          "mean": 0.6739,
+          "std": 0.0026,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6904,
+          "std": 0.0029,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6644,
+          "std": 0.0005,
+          "n": 5
+        }
+      },
+      "test": {
+        "auroc": {
+          "mean": 0.6755,
+          "std": 0.0048,
+          "n": 5
+        },
+        "auprc": {
+          "mean": 0.6911,
+          "std": 0.0054,
+          "n": 5
+        },
+        "f1": {
+          "mean": 0.6641,
+          "std": 0.0006,
+          "n": 5
+        }
+      },
+      "test_ranking": {
+        "mrr": {
+          "mean": 0.2594,
+          "std": 0.002,
+          "n": 5
+        },
+        "hits_at_1": {
+          "mean": 0.1539,
+          "std": 0.0015,
+          "n": 5
+        },
+        "hits_at_3": {
+          "mean": 0.2746,
+          "std": 0.0037,
+          "n": 5
+        },
+        "hits_at_10": {
+          "mean": 0.468,
+          "std": 0.0028,
+          "n": 5
+        },
+        "n_ranked": {
+          "mean": 5000.0,
+          "std": 0.0,
+          "n": 5
+        }
+      }
+    }
+  }
+}

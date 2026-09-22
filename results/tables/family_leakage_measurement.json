@@ -1,0 +1,94 @@
+{
+  "n_mirna_family_mapped_nodes": 892,
+  "n_multi_member_families": 197,
+  "per_seed_split_leakage": [
+    {
+      "seed": 0,
+      "n_train": 108160,
+      "n_val": 6362,
+      "n_test": 12726,
+      "n_test_touching_family_mapped_node": 9298,
+      "n_test_edges_family_leaked": 9227,
+      "frac_test_edges_family_leaked": 0.725051076536225,
+      "frac_of_family_touching_test_edges_leaked": 0.9923639492363949
+    },
+    {
+      "seed": 1,
+      "n_train": 108160,
+      "n_val": 6362,
+      "n_test": 12726,
+      "n_test_touching_family_mapped_node": 9335,
+      "n_test_edges_family_leaked": 9335,
+      "frac_test_edges_family_leaked": 0.7335376394782336,
+      "frac_of_family_touching_test_edges_leaked": 1.0
+    },
+    {
+      "seed": 2,
+      "n_train": 108160,
+      "n_val": 6362,
+      "n_test": 12726,
+      "n_test_touching_family_mapped_node": 9395,
+      "n_test_edges_family_leaked": 9395,
+      "frac_test_edges_family_leaked": 0.7382523966682383,
+      "frac_of_family_touching_test_edges_leaked": 1.0
+    },
+    {
+      "seed": 3,
+      "n_train": 108160,
+      "n_val": 6362,
+      "n_test": 12726,
+      "n_test_touching_family_mapped_node": 9278,
+      "n_test_edges_family_leaked": 9275,
+      "frac_test_edges_family_leaked": 0.7288228822882288,
+      "frac_of_family_touching_test_edges_leaked": 0.9996766544513904
+    },
+    {
+      "seed": 4,
+      "n_train": 108160,
+      "n_val": 6362,
+      "n_test": 12726,
+      "n_test_touching_family_mapped_node": 9420,
+      "n_test_edges_family_leaked": 9343,
+      "frac_test_edges_family_leaked": 0.7341662737702341,
+      "frac_of_family_touching_test_edges_leaked": 0.9918259023354564
+    }
+  ],
+  "mean_frac_test_edges_family_leaked": 0.731966053748232,
+  "embedding_and_target_overlap": {
+    "n_multi_member_families_with_sequence": 197,
+    "n_within_family_pairs": 4048,
+    "n_across_family_pairs_sampled": 20000,
+    "cosine_within_family": {
+      "n": 4048,
+      "mean": 0.9814379379860027,
+      "std": 0.012193668543510491,
+      "p10": 0.9668510317802429,
+      "p50": 0.9844941198825836,
+      "p90": 0.9924197494983673
+    },
+    "cosine_across_family": {
+      "n": 20000,
+      "mean": 0.9782835142493248,
+      "std": 0.013770871130567694,
+      "p10": 0.9604328691959381,
+      "p50": 0.9817593991756439,
+      "p90": 0.9915579974651336
+    },
+    "target_jaccard_within_family": {
+      "n": 4048,
+      "mean": 0.02571374834072549,
+      "std": 0.08494589981041684,
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.07178193700020068
+    },
+    "target_jaccard_across_family": {
+      "n": 20000,
+      "mean": 0.02026555802361409,
+      "std": 0.06300970829688156,
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0690166241223015
+    }
+  }
+}

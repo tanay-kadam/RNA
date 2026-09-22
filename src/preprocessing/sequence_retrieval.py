@@ -175,7 +175,7 @@ def load_noncode(
         if g:
             index.add_acc(_strip_version(g.group(0)), rna, keep_longest=True)
 
-    gene_to_tx = _noncode_gene_to_transcripts(mapping_path, xref_paths)
+    gene_to_tx = noncode_gene_to_transcripts(mapping_path, xref_paths)
     linked = 0
     for gid, tids in gene_to_tx.items():
         best = ""
@@ -197,7 +197,7 @@ def _strip_version(acc: str) -> str:
     return acc.split(".")[0].upper()
 
 
-def _noncode_gene_to_transcripts(
+def noncode_gene_to_transcripts(
     bed_path: Optional[Path | str] = None,
     xref_paths: Iterable[Path | str] = (),
 ) -> Dict[str, List[str]]:

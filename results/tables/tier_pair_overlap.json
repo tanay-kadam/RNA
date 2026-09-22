@@ -1,0 +1,39 @@
+{
+  "n_raw_rows_parsed": 2734562,
+  "n_rows_in_scope": 253601,
+  "n_rows_dropped_selfloop_or_empty_id": 7,
+  "cross_tier_pair_overlap": {
+    "n_pairs": 127248,
+    "n_pairs_multi_tier": 383,
+    "frac_pairs_multi_tier": 0.003009870489123601,
+    "tier_combination_counts": {
+      "clip_anchored_prediction + literature_curated": 383
+    }
+  },
+  "experimental_or_literature_surviving_clip_removal": {
+    "n_pairs_with_target_tier": 9510,
+    "n_surviving_after_removing_clip_overlap": 9127,
+    "n_dropped": 383
+  },
+  "reverse_edge_duplication": {
+    "n_rows": 253594,
+    "n_distinct_pairs": 127248,
+    "n_pairs_with_both_orders_present": 345
+  },
+  "transcript_gene_redundancy": {
+    "n_genes_with_transcript_mapping": 98499,
+    "n_redundant_edge_triples": 2,
+    "examples": [
+      [
+        "NONHSAG041905",
+        "NONHSAT104512",
+        "MI0019142"
+      ],
+      [
+        "NONHSAG041905",
+        "NONHSAT104512",
+        "MI0019142"
+      ]
+    ]
+  }
+}

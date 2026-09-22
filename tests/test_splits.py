@@ -4,8 +4,10 @@ from __future__ import annotations
 import numpy as np
 
 from src.graph.splits import (
+    assign_family_partitions,
     build_labeled_split,
     degree_bins,
+    family_disjoint_split,
     sample_matched_negatives,
     sample_negatives,
     split_edges,
@@ -130,3 +132,49 @@ def test_build_labeled_split_matched_mode():
     assert len(y) == 4
     # negatives inherit the relation of the positive they corrupt
     assert set(rel[2:]).issubset({0, 1})
+
+
+def test_assign_family_partitions_hits_targets_approximately():
+    rng = np.random.default_rng(0)
+    weights = {f"fam{i}": 10 for i in range(100)}  # 100 equal-size families
+    parts = assign_family_partitions(weights, train_frac=0.8, val_frac=0.1, rng=rng)
+    counts = {"train": 0, "val": 0, "test": 0}
+    for p in parts.values():
+        counts[p] += 1
+    # equal-weight families -> LPT bin-packing should land close to 80/10/10
+    assert 70 <= counts["train"] <= 90
+    assert 5 <= counts["val"] <= 15
+    assert 5 <= counts["test"] <= 15
+
+
+def test_family_disjoint_split_keeps_families_out_of_multiple_partitions():
+    # miRNA nodes 0-5 in two families {0,1,2} and {3,4,5}; lncRNA targets 6-15.
+    node_family = {0: "famA", 1: "famA", 2: "famA", 3: "famB", 4: "famB", 5: "famB"}
+    rng = np.random.default_rng(0)
+    edges = []
+    for mirna in range(6):
+        for target in range(6, 16):
+            edges.append((mirna, target, 0))
+    sp = family_disjoint_split(edges, node_family, train_frac=0.7, val_frac=0.15, seed=1)
+    # for every family, all its edges land in exactly one partition
+    fam_partitions: dict = {}
+    for name, edges_ in (("train", sp.train), ("val", sp.val), ("test", sp.test)):
+        for u, v, _ in edges_:
+            for n in (u, v):
+                fam = node_family.get(n)
+                if fam is None:
+                    continue
+                fam_partitions.setdefault(fam, set()).add(name)
+    for fam, parts in fam_partitions.items():
+        assert len(parts) == 1, f"family {fam} split across {parts}"
+    assert len(sp.train) + len(sp.val) + len(sp.test) == len(edges)
+
+
+def test_family_disjoint_split_handles_edges_with_no_family_info():
+    node_family: dict = {}  # nothing is family-mapped
+    edges = [(i, i + 100, 0) for i in range(50)]
+    sp = family_disjoint_split(edges, node_family, train_frac=0.8, val_frac=0.1, seed=2)
+    assert len(sp.train) + len(sp.val) + len(sp.test) == 50
+    train_set = {(min(u, v), max(u, v)) for u, v, _ in sp.train}
+    test_set = {(min(u, v), max(u, v)) for u, v, _ in sp.test}
+    assert train_set.isdisjoint(test_set)

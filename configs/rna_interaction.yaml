@@ -189,9 +189,13 @@ features:
 linkpred:
   # Prediction target and evaluation split (RNA-RNA is primary).
   target: rna_rna        # rna_rna | rna_disease (requires graph.include_disease)
-  # RNA-only valid splits: random | cold_rna
+  # RNA-only valid splits: random | cold_rna | family_disjoint
   # Disease splits (need disease nodes): cold_disease | cold_both
   split: random
+  # family_disjoint: path (repo-relative) to the node_family map emitted by
+  # scripts/build_mirna_families.py; whole miRNA families are kept inside one
+  # of train/val/test to remove seed-family near-duplicate leakage.
+  family_map_path: results/runs/rna_rna_kg/mirna_families.json
 
   # Heterogeneous GNN encoder + decoder.
   model: rgcn            # rgcn | sage | hgt
