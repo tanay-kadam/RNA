@@ -403,8 +403,13 @@
       font-weight: 600;
       color: var(--white);
     }
-    .comp-giant { background: var(--navy); }
-    .comp-islands { background: #8a6a2a; }
+    .kg-shot {
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      display: block;
+      background: var(--bg);
+    }
 
     .seq { display: grid; grid-template-columns: 72px 1fr; gap: 18px 20px; align-items: start; }
     .seq-n {
@@ -462,44 +467,33 @@
       <!-- 1 Scale -->
       <section class="slide" data-title="Scale">
         <p class="kicker">How the numbers fit together</p>
-        <h2 class="title">15 thousand RNAs, 127 thousand interactions — sparse, and mostly one piece</h2>
-        <div class="grow">
-          <div class="row" style="margin-bottom: 20px;">
-            <div class="card col" style="text-align:center; padding: 22px 16px;">
-              <div class="stat navy" style="font-size: 56px;">~16.5</div>
-              <p class="stat-label">average partners per RNA</p>
-            </div>
-            <div class="card col" style="text-align:center; padding: 22px 16px;">
-              <div class="stat navy" style="font-size: 56px;">~119M</div>
-              <p class="stat-label">possible pairs, if every RNA linked to every other</p>
-            </div>
-            <div class="card col" style="text-align:center; padding: 22px 16px;">
-              <div class="stat navy" style="font-size: 56px;">~0.1%</div>
-              <p class="stat-label">of those possible pairs are actually documented</p>
-            </div>
+        <h2 class="title">This is the knowledge graph</h2>
+        <div class="grow row">
+          <div class="card" style="flex: 1.25; padding: 8px 8px 6px; display:flex; flex-direction:column;">
+            <img class="kg-shot" src="figures/rna_knowledge_graph.png" alt="The RNA interaction knowledge graph. A dense core of connected RNAs sits in the center; small disconnected islands form a ring around it." />
+            <p class="muted" style="font-size: 13px; padding: 4px 10px 6px;">Each dot is one RNA. Each line is a documented interaction. Color is RNA type. The dense core — including the smaller cluster attached to it — is one connected network. The ring of dots is small disconnected islands.</p>
           </div>
-          <div class="grid-2">
-            <div class="card">
-              <p class="kicker">Why 15,427 can produce 127,248 links</p>
-              <p class="body" style="margin-top: 10px;">Think of a city of 15,427 people. If each person knows about 16 others, you get roughly 127,000 friendships — because each friendship is shared by two people, not counted twice in the total.</p>
-              <p class="body muted" style="margin-top: 14px;">The network is busy locally, but globally sparse: about 1 in every 1,000 possible pairs is a recorded interaction.</p>
+          <div class="col" style="flex: 0.85; display:flex; flex-direction:column; gap: 14px;">
+            <div class="card" style="display:flex; align-items:baseline; gap: 16px; padding: 18px 20px;">
+              <div class="stat navy" style="font-size: 40px;">15,427</div>
+              <p class="stat-label" style="margin:0;">RNAs, with <strong style="color:var(--ink);">127,248</strong> interactions</p>
             </div>
-            <div class="card">
-              <p class="kicker">The biggest connected piece</p>
-              <div style="display:flex; align-items:baseline; gap: 16px; margin: 8px 0 4px;">
-                <div class="stat navy" style="font-size: 48px;">13,814</div>
-                <p class="stat-label" style="margin:0;">of 15,427 RNAs<br><strong style="color: var(--ink);">89.5%</strong> in one giant network</p>
-              </div>
-              <div class="comp-bar" aria-hidden="true">
-                <div class="comp-giant" style="width:89.5%"></div>
-                <div class="comp-islands" style="width:10.5%"></div>
-              </div>
-              <p class="body muted" style="margin-top: 12px; font-size: 16px;">Navy: giant piece &nbsp;·&nbsp; Gold: 1,613 RNAs in 657 small islands. Almost all of the 127,248 interactions live in the giant piece.</p>
+            <div class="card" style="padding: 18px 20px;">
+              <div class="stat navy" style="font-size: 40px;">~16.5</div>
+              <p class="stat-label">average partners per RNA — that is why 15 thousand molecules produce 127 thousand links. Each link is shared by two RNAs, so it is counted once.</p>
+            </div>
+            <div class="card" style="padding: 18px 20px;">
+              <div class="stat navy" style="font-size: 40px;">13,814</div>
+              <p class="stat-label"><strong style="color:var(--ink);">89.5%</strong> sit in the giant connected core. The remaining 1,613 RNAs are the 657 small islands around the rim.</p>
+            </div>
+            <div class="card" style="padding: 18px 20px;">
+              <div class="stat navy" style="font-size: 40px;">~0.1%</div>
+              <p class="stat-label">of all possible pairs are documented. If every RNA linked to every other, there would be about 119 million links.</p>
             </div>
           </div>
         </div>
         <div class="footer">
-          <span>One graph file. One giant connected component. Not a fully connected web.</span>
+          <span>One graph. One giant connected piece. Not a fully connected web.</span>
           <span>2 / 13</span>
         </div>
         <div class="progress"><span></span></div>
