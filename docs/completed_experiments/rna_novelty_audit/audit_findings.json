@@ -1,0 +1,61 @@
+{
+  "status": "completed_with_novelty_claim_withdrawal",
+  "checked_date": "2026-11-03",
+  "ctd": {
+    "classification": "previously_catalogued_association_not_novel",
+    "node_id": "NONHSAG016771.2",
+    "raw_source_id": "NONHSAG016771",
+    "raw_interaction_id": "ncRI-40001062",
+    "pmids": [
+      "25531890"
+    ],
+    "rnacentral_id": "URS000006E1E3",
+    "ensembl_gene": "ENSG00000260035",
+    "ensembl_transcript": "ENST00000563103.1",
+    "sequence_length": 308,
+    "sequence_matches_public_reference": true,
+    "site_characterization": {
+      "mature_arm": "hsa-miR-106a-3p",
+      "mature_accession": "MIMAT0004517",
+      "motif": "CAUUGCAA",
+      "start_1based": 75,
+      "end_1based": 82,
+      "interpretation": "sequence motif only; raw database arm annotation is not independent validation of this site"
+    }
+  },
+  "casc21": {
+    "classification": "identity_quarantined_novelty_unverified",
+    "node_id": "NONHSAG051250",
+    "stored_rnacentral_id": "URS0002338A7B",
+    "stored_length": 2938,
+    "stored_reference_description": "Homo sapiens (human) HSALNT0143599",
+    "stored_sequence_matches_public_record": true,
+    "refseq_accession": "NR_117099.1",
+    "refseq_rnacentral_id": "URS000075BF52",
+    "refseq_length": 585,
+    "stored_sequence_equals_refseq": false,
+    "refseq_is_substring_of_stored_sequence": false,
+    "interpretation": "different reference transcript assignments; alternate-isoform/gene identity not resolved; do not treat as validated CASC21 input"
+  },
+  "source_pool_audit": {
+    "frozen_graph_or_training_changed": false,
+    "interpretation": "Source screening only; unmatched pairs are not established novel interactions.",
+    "old_metrics_recomputed": false,
+    "pair_status_counts": {
+      "identifier_sequence_quarantine": 2,
+      "not_matched_in_checked_raw_sources": 3499,
+      "prior_raw_source_evidence": 94
+    },
+    "remaining_shortlist_size": 20,
+    "source_rows_scanned": 2734562,
+    "status": "completed",
+    "unique_pilot_pairs": 3595
+  },
+  "claim_new_biological_interaction_established": false,
+  "search_limits": [
+    "Exact-name and Europe PMC searches can miss supplementary tables; zero hits is not novelty proof.",
+    "ENCORI miR-106a-3p query returned an unavailable/invalid-parameter response, not a valid zero-result query.",
+    "Current LncBase v3 was not fully inspected; v2 is deprecated.",
+    "All remaining candidates need broader identity and prior-evidence review."
+  ]
+}

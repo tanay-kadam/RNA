@@ -1,0 +1,1951 @@
+{
+  "status": "locked",
+  "selected": [
+    {
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.7464250003311822,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "b5a97ec18b4e5a9bd5f98121f5db94b76d4c27715d59d1d2c7d06b78c69d611a",
+          "validation_ap": 0.742144242301133
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "ccf109f0b95d76bfff0bc440c8ee59f5efe1f18f27c6bcdec98398d8fa35f546",
+          "validation_ap": 0.7477859411910249
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "7a5f9aa5616db19ffc9270941334930e0fb35f7bc84ac221001b159774335112",
+          "validation_ap": 0.749344817501389
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.7844559790748901,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "e141f24769c0276bdfc4f5644c0e893c477d17423b36c91b988267a71b33ec2f",
+          "validation_ap": 0.7835555280704416
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "bcc442fafa8cc3af86671ab3dded5829f5d9be3860331fabb0121ce99525a1e3",
+          "validation_ap": 0.7850709058997569
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "7c4a09dd0e6d3c628fefd8d312c6dee9eed39bfce2d95ae2d5331e82d3069d40",
+          "validation_ap": 0.7847415032544717
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.7483802512072897,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "62b169f77e88de07ffa76614ab7b6541dd1197e0e65666667274150216de7f60",
+          "validation_ap": 0.756429958138272
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "583afa8b9376fd70349becd6594ea0685ae0a02e8339fb61ce21d24ffd62e8b5",
+          "validation_ap": 0.7421937111615365
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "ea00d17af9c64d276ce52fb1d7ffd80643355fee25415eb32e5f9f9c55a594d5",
+          "validation_ap": 0.7465170843220608
+        }
+      ]
+    }
+  ],
+  "search": [
+    {
+      "condition": "unary",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "mean_validation_ap": 0.6823226278449553,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "7bc27aefd6852052363ade0c054fd6d7c687ef44a840a66e2cb49f419ad5ce59",
+          "validation_ap": 0.694922160366898
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "0678ffc5834b37f67b0f01dc5074c09ce36bb14260d1db352bfe67b33bf6a31f",
+          "validation_ap": 0.6809535232874364
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "c2db3877733fe725974670813c9526d0f9d5d74628ba390b4d216c1fb4e9c4ec",
+          "validation_ap": 0.6710921998805316
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 128,
+      "mean_validation_ap": 0.6915703568582968,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "43de7a54d076f3cf17a7d272fe4cc63b585c83f0bc72a79a62f70fc453c07443",
+          "validation_ap": 0.6883726854871401
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "5be7e7fedfa693d8a24f501aa5170bf8cbefb80e005a98387ded0adf6020cba5",
+          "validation_ap": 0.6940846439776871
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "125b773db69092ff4371431cf48c287be41d1c90181e456d8fe8ff1c2d0a5cbc",
+          "validation_ap": 0.6922537411100632
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.6903236010885715,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "f7afd0915c91c69b8ab75ec5bcc2687bfdb9709db60babdf237f17eca4aee10c",
+          "validation_ap": 0.6864476529233872
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "cf0fb9af3e0de924ca3b55719640aebe65ffd02e589421c10726d76ba96eba9f",
+          "validation_ap": 0.6992023809235909
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "6b46be4301d116e2b1a29604700f03a293b4f9feeadb2f2085082e7cd1f90235",
+          "validation_ap": 0.6853207694187364
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 128,
+      "mean_validation_ap": 0.6941189735827474,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "a529720033b1c21b66df5ea30bb2bf86a36874f629aeb885c0e97a5bcb7a09c0",
+          "validation_ap": 0.6968240623713791
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "9fbf673b384bf0b5ad5109f437f49156b388f8404d5893d1f2de963a1a7c9cdc",
+          "validation_ap": 0.6963705516309889
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "90c1b5d13fc1f8d42904442137b86b754e7b25ce59af6c702e08d25c5779f287",
+          "validation_ap": 0.6891623067458746
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "mean_validation_ap": 0.7167394258308403,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "ee1dde368a25529513f748a3437cd9bc826a488c2ff179fb782a45d2b15c5276",
+          "validation_ap": 0.7323240932102187
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "1cd87e2b1a06a4d95e80839bfc20f778049a6be12d1ff577a984f1d68c4c378f",
+          "validation_ap": 0.7142926174734765
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "239b14cd9b201ebdb3a4b18202031129213176c8c43f164ba548f91499cc4de0",
+          "validation_ap": 0.7036015668088257
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 128,
+      "mean_validation_ap": 0.7231715505607409,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "be03dbf80c6007c160f3c3d425a30b7d7a9da6d17bd39785b69c02669bdcfffe",
+          "validation_ap": 0.7236576156289809
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "0714956469d4934266d63eac9a35f7066fcbbb69b952780e304ecbd08dc8bef4",
+          "validation_ap": 0.7299951273072822
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "baa27fd580873b1bd2af2ab85bf6e44577601a72fcf5cc257d7e749124968f27",
+          "validation_ap": 0.7158619087459598
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.7464250003311822,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "b5a97ec18b4e5a9bd5f98121f5db94b76d4c27715d59d1d2c7d06b78c69d611a",
+          "validation_ap": 0.742144242301133
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "ccf109f0b95d76bfff0bc440c8ee59f5efe1f18f27c6bcdec98398d8fa35f546",
+          "validation_ap": 0.7477859411910249
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "7a5f9aa5616db19ffc9270941334930e0fb35f7bc84ac221001b159774335112",
+          "validation_ap": 0.749344817501389
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 128,
+      "mean_validation_ap": 0.7402859253593355,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "7379491a141affdef32713b59352c6f16fcfd1ef17263af1cfbd66cb4f31c978",
+          "validation_ap": 0.7411220723386416
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "2d742b99709fb634a7e52d293d59bf44bb4e515a5a75e66df2b526c413a2efa7",
+          "validation_ap": 0.7383158084382568
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "unary",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "b54b40694a9f1e8b4b14e44c387be39a228a0d6507c5385c94baaf8f3f290836",
+          "validation_ap": 0.741419895301108
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "mean_validation_ap": 0.7331804895826318,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "2c9346a2358737fdc3d13e7eeb3f1692244dc2f0464b8e7ed948285ba0cb5fee",
+          "validation_ap": 0.7261741679345898
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "7736592e367efcbcd5584a88b21f5d3432372dac45b84bc47ee84400ee744c6b",
+          "validation_ap": 0.7382608683635907
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "161b0e248dbe930062ee74329c7f7af43a91c41b2f417789a4f14863af060cb9",
+          "validation_ap": 0.7351064324497152
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 128,
+      "mean_validation_ap": 0.7225846996313102,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "d682800a52c61a11c08495617d8df8d7dffd1e84e075da29bcfc0f642ce29588",
+          "validation_ap": 0.7049625302554625
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "d195c28df6fea6fc749c748c22767ae4561704ce0d9e1cd88ac0fe59228bd02c",
+          "validation_ap": 0.7312578294268239
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "6433666429b1ed7d1e52c57cf4c566accb8325adbb8e3060561484c7cea37f75",
+          "validation_ap": 0.7315337392116446
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.7477281378792277,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "8d621847dd084f32b6e132f36f0c4f7fe7a8a292d21bac274c1b18dd9ad71695",
+          "validation_ap": 0.7506263506817821
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "2979ebb6b48bba588c4b327ce761346be8fcb1b06450004d905a625e3f39cb25",
+          "validation_ap": 0.7465367316857361
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "aa107cd52415c2d3321980c67b7fd24fe900c7cced6bd610673f2b3cf9e4b9bf",
+          "validation_ap": 0.7460213312701648
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 128,
+      "mean_validation_ap": 0.7439360195867936,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "d17b8b0ce7e690178710bb52b356d873f2aab6d5cd3836f128df07960f11852d",
+          "validation_ap": 0.7364001510735221
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "b96a1f35fe3c7e74283b72762359382785a37e88d799bcb85d87ce7d35f09238",
+          "validation_ap": 0.7494684308135942
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "2e5d26f67672f9f22a7fb3d487ce1ab158f3d6bb68db9aa062da020159c5f33c",
+          "validation_ap": 0.7459394768732643
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "mean_validation_ap": 0.7616954687418777,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "b1e46197fcd7492243c198f91bd62bcd14890d4731b9f9b04e8f97d2e538fc54",
+          "validation_ap": 0.7727640630799876
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "90f2b458921314a4a79e4cf2a4177adbb11d5b70da156b62f79d1bab11804ddc",
+          "validation_ap": 0.7678716399456873
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "f8f9d513b832591ed398196682c263911a160f13a35678da7996d3a43adcc70f",
+          "validation_ap": 0.7444507031999578
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 128,
+      "mean_validation_ap": 0.7448520409626699,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "e659ac423b1c4d8d12d5485f400d629b4a7c0011b82afec808bcef83c04e02d1",
+          "validation_ap": 0.7680675646337639
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "fdd927de8b31e9359ef9699eb7b8a73f653070d9428bbdc28adb6a82d18dd132",
+          "validation_ap": 0.734329658158051
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "f0c3c345baaf0c94796bf86c66795c2ff285cb4f55bfe65d9349ff74581704eb",
+          "validation_ap": 0.7321589000961943
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.7844559790748901,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "e141f24769c0276bdfc4f5644c0e893c477d17423b36c91b988267a71b33ec2f",
+          "validation_ap": 0.7835555280704416
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "bcc442fafa8cc3af86671ab3dded5829f5d9be3860331fabb0121ce99525a1e3",
+          "validation_ap": 0.7850709058997569
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "7c4a09dd0e6d3c628fefd8d312c6dee9eed39bfce2d95ae2d5331e82d3069d40",
+          "validation_ap": 0.7847415032544717
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 128,
+      "mean_validation_ap": 0.7822373835379345,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "6ee341ba967d613c986d644466c469c1fe4904f6ffb823491ba2cf419d278339",
+          "validation_ap": 0.7755654592894157
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "e84db8f7bbd47b4a26cd943627ec4fc8e75c7aabcf8749fd5a8c221fea6d5948",
+          "validation_ap": 0.7888378021588223
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "raw_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "564ee28175dca31d0e90e862a9bc1ebef0b15f51cc2cf2a6f036783f68b51644",
+          "validation_ap": 0.7823088891655655
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "mean_validation_ap": 0.681043290107716,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "72e2cdb98004755e02e1fd7cb55342e6e1aa671ef912bea78cf0f5cc40aa5e7c",
+          "validation_ap": 0.6697667221052033
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "713dc382c268ea5b8ba70bca45cb0dee7f2ca9718fc548c92018995b83c4f70d",
+          "validation_ap": 0.6861911187388166
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "d7352c2ded208fc71ac0bb348a1a2f96ce43868f44c4384c398fa86b7d2487e3",
+          "validation_ap": 0.6871720294791286
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 128,
+      "mean_validation_ap": 0.6884973001235855,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "8a6889467b0697bb6985dbba0bea0a32ad48442ba3a48a3a936ceba485f7f9ed",
+          "validation_ap": 0.6796944597679997
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "5ed5d291b3e3f009591f1a2c5be090f484f549991bee492caeb19df6fe119047",
+          "validation_ap": 0.6867972703365066
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "56f4382b99fc597fcd872fffafd26589ffd93bcbde6df3341ff83b5703309797",
+          "validation_ap": 0.6990001702662498
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.6990001842964367,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "de33844964fe6d1dec63fcb2db4c7eef7a8727fe8ad7fc3246ca85a393f6bece",
+          "validation_ap": 0.7038579228771689
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "e607ab998d8c451610b72703ac6181c1166058b1b71b8b90ca44bd9e9cf2ef24",
+          "validation_ap": 0.6947499498654711
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "19119d665a07bbbe7d00e139eb433f506c2818ede6c80cd902d0ef499bcbd0fe",
+          "validation_ap": 0.6983926801466702
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 128,
+      "mean_validation_ap": 0.7033910351976053,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "f016899d497d48f530ad1e8fe1140abc846b29f810b8c4ace05b9adf9336e501",
+          "validation_ap": 0.697451847664866
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "952cdbf24c344c5126d3d6124ba4d0b7859386c4ee4ba8476f4fb119810c7ed6",
+          "validation_ap": 0.7087178206048192
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "legacy",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "1483fdeeb75c9990f8e5b39cc1209234cc4628911b3f2fafe3387415755c9a9e",
+          "validation_ap": 0.704003437323131
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "mean_validation_ap": 0.6876689168084315,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "a9ab5f5f0c71308045f69dfc01db8ebfe739c430cd8507d12e31f3d8cf18d67e",
+          "validation_ap": 0.7209168230067782
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "b63f3d84b268ddde2b44622c51d08f9ba8a95807f8394b18b36834c16b339617",
+          "validation_ap": 0.6778714767321505
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "26783bca8bf33a5df9f5701f24b73d0c50ea3ee0c1acb0c303d7be96a8a3893c",
+          "validation_ap": 0.6642184506863658
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 128,
+      "mean_validation_ap": 0.7181258251772151,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "a3b3479171d7a260c9c7a109abe7b308dc1c6341921f86549851783cbb0c2f83",
+          "validation_ap": 0.7212688204552747
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "3ed36a019a0a557ef881229df7cf504fb0c8d3fc48254d8fa64b5f692138b11b",
+          "validation_ap": 0.7173374428209505
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "intact",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "f325d0c2b2c3638e147e51354d8d47048237741a88e10526ebebb2a1abdd20bf",
+          "validation_ap": 0.7157712122554202
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "mean_validation_ap": 0.7483802512072897,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 11
+          },
+          "checkpoint_sha256": "62b169f77e88de07ffa76614ab7b6541dd1197e0e65666667274150216de7f60",
+          "validation_ap": 0.756429958138272
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 23
+          },
+          "checkpoint_sha256": "583afa8b9376fd70349becd6594ea0685ae0a02e8339fb61ce21d24ffd62e8b5",
+          "validation_ap": 0.7421937111615365
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 64,
+            "seed": 37
+          },
+          "checkpoint_sha256": "ea00d17af9c64d276ce52fb1d7ffd80643355fee25415eb32e5f9f9c55a594d5",
+          "validation_ap": 0.7465170843220608
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 128,
+      "mean_validation_ap": 0.7481348168923364,
+      "runs": [
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 11
+          },
+          "checkpoint_sha256": "7cc1326b10876c76d7a0b2a73f8a241169ea305642714f12d0da7b5c53127100",
+          "validation_ap": 0.7520803618413242
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 23
+          },
+          "checkpoint_sha256": "42b2357b07ec01d08e07a56e2c3b873bc9a3428d6a42545430fcb8dc4f1afbfd",
+          "validation_ap": 0.7461097430356931
+        },
+        {
+          "job": {
+            "partition": 20261117,
+            "condition": "decoy_seed",
+            "labels": "expanded",
+            "recipe": "masked",
+            "hidden": 128,
+            "seed": 37
+          },
+          "checkpoint_sha256": "00e85f2d8b46de1f1df403f8801adda9b07c2e5f4615b357433d96160778f2f1",
+          "validation_ap": 0.7462143457999919
+        }
+      ]
+    }
+  ],
+  "proceed_to_test": true,
+  "replication_jobs": [
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    }
+  ],
+  "final_jobs": [
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261117,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261117,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261117,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261117,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261117,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261117,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261117,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261119,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261119,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261119,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "legacy",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "intact",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "raw_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "unary",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    },
+    {
+      "partition": 20261120,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 11
+    },
+    {
+      "partition": 20261120,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 23
+    },
+    {
+      "partition": 20261120,
+      "condition": "decoy_seed",
+      "labels": "expanded",
+      "recipe": "masked",
+      "hidden": 64,
+      "seed": 37
+    }
+  ],
+  "plan_sha256": "c8f619ff153a4a06b5aa38b8a815c23c53b1e7d0b41b398f4185432466d74073",
+  "prior_raw_validation_ap": 0.7637243904677359,
+  "selected_at_utc": "2026-11-02T19:50:28.563789+00:00",
+  "new_test_scored": false
+}

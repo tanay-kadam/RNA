@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "caches": [
+    {
+      "graph_sha256": "439c3b91d320d19b130a89a40bbce586c006b43dca5a6db9d3f8998a17e5312a",
+      "protocol_sha256": "95979df6bf291912196c7e3956ecc38fe3272995abcf6fcac8075dfb7d5790de",
+      "author_source_sha256": "2b725499e4a23d8da5ca0a8a37c539135e1bffdb20fac9b7fd4f05831e51f168",
+      "options": {
+        "num_hops": 1,
+        "max_nodes_per_hop": null,
+        "workers": 8,
+        "chunk_size": 512,
+        "directory": "results/runs/leaderboard_variants_20261024/subgraphs",
+        "include_validation_input_cache": true
+      },
+      "queries": 32,
+      "nodes": 26173,
+      "status": "completed",
+      "cache_sha256": "3a12ce647dda183a47a64dffd1856ef3cb64e1801c5550f35ad4402c5ede0660",
+      "cache_bytes": 100889,
+      "elapsed_seconds": 5.06100606918335,
+      "subgraph_nodes_total": 18910,
+      "subgraph_edges_total": 102010,
+      "maximum_label": 4,
+      "maximum_nodes": 1020
+    },
+    {
+      "graph_sha256": "15b99d67c57f10813b204ac0d43689fe7efc7c2b5183c6bb83c67f6c64e688d1",
+      "protocol_sha256": "95979df6bf291912196c7e3956ecc38fe3272995abcf6fcac8075dfb7d5790de",
+      "author_source_sha256": "2b725499e4a23d8da5ca0a8a37c539135e1bffdb20fac9b7fd4f05831e51f168",
+      "options": {
+        "num_hops": 1,
+        "max_nodes_per_hop": null,
+        "workers": 8,
+        "chunk_size": 512,
+        "directory": "results/runs/leaderboard_variants_20261024/subgraphs",
+        "include_validation_input_cache": true
+      },
+      "queries": 32,
+      "nodes": 26173,
+      "status": "completed",
+      "cache_sha256": "725604e9613c2789b47f5249c21d2a7122eaf84ea4b88c8cb6d02d93fd16209a",
+      "cache_bytes": 110777,
+      "elapsed_seconds": 5.16127872467041,
+      "subgraph_nodes_total": 19959,
+      "subgraph_edges_total": 115480,
+      "maximum_label": 4,
+      "maximum_nodes": 1077
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "computed_at_utc": "2026-11-02T01:08:14.912333+00:00",
+  "source_host": "seeklab",
+  "source_root": "/home/tkadam/rna_remote",
+  "definition": "Induced subgraph retaining only nodes with verified sequence embedding coverage masks; isolates retained. Unique undirected pairs, not duplicated message-passing arcs.",
+  "nodes": 20581,
+  "rna_nodes": 9835,
+  "protein_nodes": 10746,
+  "edges": 299277,
+  "edges_by_relation": {
+    "rna_rna": 82160,
+    "rna_protein": 130598,
+    "protein_protein": 86519
+  },
+  "original_nodes": 26173,
+  "original_edges_by_relation": {
+    "rna_rna": 127248,
+    "rna_protein": 163835,
+    "protein_protein": 86519
+  },
+  "removed_rna_nodes": 5592,
+  "removed_protein_nodes": 0,
+  "removed_edges": 78325,
+  "components": 399,
+  "isolates": 140,
+  "largest_component": {
+    "nodes": 19841,
+    "edges": 298854,
+    "rna_nodes": 9566,
+    "protein_nodes": 10275,
+    "edges_by_relation": {
+      "rna_rna": 82090,
+      "rna_protein": 130598,
+      "protein_protein": 86166
+    }
+  },
+  "rna_only": {
+    "nodes": 9835,
+    "edges": 82160,
+    "isolates": 253,
+    "components": 822
+  },
+  "input_sha256": {
+    "data/processed/meeting_20261022/graph.npz": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9",
+    "data/embeddings/meeting_20261022/rna_has_sequence.npy": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "data/embeddings/meeting_20261022/protein_has_sequence.npy": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71"
+  },
+  "note": "Current benchmark bundle uses explicit zero rows and coverage flags for missing RNA sequence features. These counts remove those nodes and their incident edges; existing benchmark scores were obtained on the original full graph."
+}

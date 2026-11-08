@@ -1,0 +1,1300 @@
+{
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6459599949264526,
+      "validation_auroc": 0.5120333302514793,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610298,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "35abbb1865a73bea4e3306e5178b1b5dbf8922b959e03f9d00140e248cc05178",
+        "training_pairs_sha256": "ceb1bde6931536ebc95cc983288ea18d393b0ad188edfdf7d3302612fc3aaca4"
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5951350435638427,
+      "validation_auroc": 0.5147028193828074,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610101,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "595a192ba5fe25bceffe8253ae1a37fdd2e6e806da65cad81e4ebf91b402c828",
+        "training_pairs_sha256": "d1e54331ea1330d6a49eb252c2b6952ad58d561b59231a7253ce2c3175cf25db"
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5900506237030029,
+      "validation_auroc": 0.5120237636628862,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610469,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "c9c5fd0e04830a16d25125f39265439127d85393a62672f9417100d35b82aea1",
+        "training_pairs_sha256": "67173c33f44cd821d545136d473b245dc1dc2c793d4a22a0d48931682be38537"
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5905023116874695,
+      "validation_auroc": 0.5348573486809665,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610833,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "4b0db95a07253244a880ee8b764ecf5fcc0b6ffbccd42c66bbf22632605247e4",
+        "training_pairs_sha256": "8e9e691b6dc0f08b5f58b480dfb22858735d3e1a58a1fd51824b7dde41890349"
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5851537843894958,
+      "validation_auroc": 0.5368449519230769,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 611032,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "b524726658b582c5331162ef62181cb3c9eeeeaf6ffe937b807929afd0fc18a5",
+        "training_pairs_sha256": "f091c9f692bb4635a844d16f5c0605f5e9e2942fc2277f4507679c5bb91ec342"
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5840777029609681,
+      "validation_auroc": 0.562221965401052,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610609,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "c1517f385e351d32f7b113867cac452d361a6ee25635c124296ea8c057b0ba1a",
+        "training_pairs_sha256": "0a07dfc45879b30daa5f7911cb9eed495041c1d9a5822ab0c68088d2f678e831"
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5815004825973511,
+      "validation_auroc": 0.5877729366987179,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 611067,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "de17ad2e436582fa73391d0fa1a274c6ede863502193f44bdb4106978085d90a",
+        "training_pairs_sha256": "33eddc927a18796a00d156a4db08fe42bbf922e531127a825072eaa1c1c96c81"
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5813263061714172,
+      "validation_auroc": 0.5962494349934253,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609711,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "1cc17668eafc9d4e0d79d6fa1dd51613aa245c9d520e242935d3f11edb452a26",
+        "training_pairs_sha256": "bb787860ca00060cbe0280d63639a48b8e32bdbdfd2383850c2d931a1612a795"
+      }
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5750908493232727,
+      "validation_auroc": 0.5942647466715976,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610454,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "4884a3d253bab98000269747b8d2fa0ee16b136773dcb0484118d421d49a7dd1",
+        "training_pairs_sha256": "bcbedf632cd46e555fc828a71b107dc2d74ab2ec47c7ca9a043aa300160f1127"
+      }
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5719741229057312,
+      "validation_auroc": 0.6129417580950033,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610290,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "3ba6b226671e21feef489ccebf617da9879b1f8fc535411515eea46c5f3eedf9",
+        "training_pairs_sha256": "0d6e90dc2be2bc954a2a3e95051a6d12d4cf06fe3e601eef3cf3f401d4b8bc3d"
+      }
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.5706503542327881,
+      "validation_auroc": 0.6171864213510848,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609476,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "4760595810d9f26ef246b5b8e0869f4c6ee9dbdea6483a35a4b4048f6ff9a327",
+        "training_pairs_sha256": "44eb790c3c685687485d6a173d9dd4a7c60da51e594cd5ad9edc1f66a2557132"
+      }
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.5648152280616761,
+      "validation_auroc": 0.6294457413913543,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610446,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "a12d2f764b1850aba6d5dd77b0aeeaf597d18b953eeda316c32a56b4fc69dc27",
+        "training_pairs_sha256": "239753a8cb1ec8f658d937e585974172addc30cb72db4b8c4f66dfb9ac51fd3e"
+      }
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.5651095807647705,
+      "validation_auroc": 0.6350038908407298,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610502,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "bb24bb1feca8fd6c88296c5d42730cd001dee1f200bf7bb5ec5cb71a6827267e",
+        "training_pairs_sha256": "73bd63c0d5aac2f249975764129edd43dde3d7622dc5c24ad2fa42e81bb1d14f"
+      }
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.5611880001449585,
+      "validation_auroc": 0.6330606277736686,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610002,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "3091289870a747cdd3bd7c7a090ef95cb2b77524fc7611d3dd96edf9ca73f23f",
+        "training_pairs_sha256": "99ad6e5958953de21a7a300d7d367c74457c8838d292e84b0408aafe5ec44624"
+      }
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.5589758152580261,
+      "validation_auroc": 0.6483951887121959,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610080,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "4a90976dc5e0fae17c6e9a36c8244d744b81d38cae278e4c9520e062e2846ee2",
+        "training_pairs_sha256": "2ea954d8a701df4a5f2cbc632ffafac1b29255d340114a3dac791697b9c1d22c"
+      }
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.5584287630653382,
+      "validation_auroc": 0.6326649305555556,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610566,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "4a6b75f9f2c6891789ab01cc4668149c26eb65209399b1854cac99b48afd58bc",
+        "training_pairs_sha256": "6189ff51e56bee9f2e05478a5b4a48139d5b01846dc51974339f5d32f39a53d3"
+      }
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.5610657691955566,
+      "validation_auroc": 0.6527427345290927,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610406,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "b97fc12e9cbb430ea383e6a5017a7b64393819a2147df262c1272719c4b0642d",
+        "training_pairs_sha256": "3f783151e3cd9156a3d23d26a7ecba4133f24a245a4af97e02077073927ca37e"
+      }
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.5560261696243286,
+      "validation_auroc": 0.6418889197074293,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610182,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "837a375e39c6f6138a48d871cebe5722a995292f4cd8431343e80a9b6580fe9f",
+        "training_pairs_sha256": "1955342b0b4fdf878948862feb26129b67c08098f60c4bdd5770a69a4110218c"
+      }
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.5575551432037353,
+      "validation_auroc": 0.6522866458127876,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610007,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "004f90df05939f89127fdb0029a17b52cb2e6dd564d9cb17611944c0af7f6733",
+        "training_pairs_sha256": "8314ee8a4fd0502df75b248d1f17a21d1a475c8c0147b859f10aba30bd03846b"
+      }
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.5501056538963318,
+      "validation_auroc": 0.6593759117151545,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610609,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "9298983ee2573588d1a71139eca1ff6536916c9c2b7622a55fffdbfc63235e37",
+        "training_pairs_sha256": "c477c66ef0670e1759fc2b37dc1dde2c6bae03ede6a25f09ead3e28f1b3c24e8"
+      }
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.5480912387084961,
+      "validation_auroc": 0.6493681428747535,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610873,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "499efcc05478a4bbae7dfef8d823d9e765dfa2eeb2ae9d47897a1cfb6e4f9e21",
+        "training_pairs_sha256": "51e24820522bedb36bafe60602ae95d9e17b3556f5de2d52d0d6646863a46266"
+      }
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.5488633541679382,
+      "validation_auroc": 0.6723288415310651,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610585,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "389febd17fb1963c92af928a2a6652452a0e865ee4b9a6f2669296dfbb4a29fc",
+        "training_pairs_sha256": "82cc1e0bc2bf6e6bbba1c7e3e171c21d96796fc1ee9fee97b9199f421c4cc255"
+      }
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.5395395505142212,
+      "validation_auroc": 0.6763620639176529,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610093,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "a242b8cab321895f78007e57330a53a7c182fa278b35367b3aa71c4bb9d07ef9",
+        "training_pairs_sha256": "f107b295270f78716a59727d5399aa419f386c77f49f8ff7553a481664909b97"
+      }
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.5434720162773132,
+      "validation_auroc": 0.6753016621466141,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610659,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "cd01dc0adfa5ac593ee1f9eb17c006744dd7968039240bd357ead0312d176806",
+        "training_pairs_sha256": "475af75c27ad7bb4fea3164c301be33f276b23b21c674d82c3d409f85d08d6df"
+      }
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.5431722867584229,
+      "validation_auroc": 0.6738745711086457,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609980,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "f3ef30c8199c0f0ee3246c4c4862d044e4d051d0ee72aaf40a7c50c64b285986",
+        "training_pairs_sha256": "54a325615c1893b035f17965a848a66078e5c2dd0a7d0bcbc43c7404cec668c2"
+      }
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.5421261710929871,
+      "validation_auroc": 0.6783350283530573,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610226,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "b2b7e6d036c96ec1e980f9f0259b9ac156a001da49665d193fe2f83f87a45375",
+        "training_pairs_sha256": "050de195b43b59c96b36524d2002a3c02f5cbdb97e6edc9204082d97785978c7"
+      }
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.5337614971542358,
+      "validation_auroc": 0.6796458949704143,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610315,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "03727ca288dcfad8849fc269b51119f4e521da7224f6b02a2120e20b95452d02",
+        "training_pairs_sha256": "460cbb5b8e2418e4a78fa16005d43ebbda268817fc04c993f732bfcb5c881f21"
+      }
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.5387133694839478,
+      "validation_auroc": 0.6814035919008876,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610498,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "63a47a227fe30de7fb936363d8c89555d8cbca39266fee5ad4f07b546bd56394",
+        "training_pairs_sha256": "f35df12efa5e2be3a07c997c13566f9e155a7841a5168dd14b32afab0de49ff2"
+      }
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.5364954110717773,
+      "validation_auroc": 0.6814894600591717,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610578,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "7e44d2a418fefe17bb661e6eea0326346e525041718dac42f4408696450b72a4",
+        "training_pairs_sha256": "e23cdadd24a941e47ee82e6c857d05dad24896abbf7288898968d01309eaf27a"
+      }
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.5303453799247742,
+      "validation_auroc": 0.693358874198718,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610139,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "c2ef242db35d143b4f6c61d34da9a09647f0c7c814b20d3dd5fb7d2c59a604ed",
+        "training_pairs_sha256": "27c9b81b4dd1d3647baf660d86248ac54836490f5074551400a44059e36a3439"
+      }
+    },
+    {
+      "epoch": 31,
+      "train_loss": 0.5341036771774292,
+      "validation_auroc": 0.6855760113617685,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610084,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "a3944b1d08e71dd122447379ed52a0f7579971ce7d80bf6df3fd7859c8f16863",
+        "training_pairs_sha256": "a2a0fa67616e409fc0e0dba1d59dcaf3d7ec3bf9b5329c96705714e3e836737c"
+      }
+    },
+    {
+      "epoch": 32,
+      "train_loss": 0.5369949455833435,
+      "validation_auroc": 0.6944670318663708,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610055,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "8ec20eb030fadff6607fb5f9263fc2612430ca7895d4db4152ad85284b9435d5",
+        "training_pairs_sha256": "0861c17d186b4f04b3ef9874cb46e2b0f7a86938c245633fbfabcc0fe2ad3687"
+      }
+    },
+    {
+      "epoch": 33,
+      "train_loss": 0.5300709459114075,
+      "validation_auroc": 0.6855444223578238,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610460,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "6cfb26cd80c54c676112d6e7448baf577d98265a8d9d2ccaa137a497052ac706",
+        "training_pairs_sha256": "5adeea963ac692e4e8b4510c0d5fb98f507da7175ec90517bfa230c4724344a2"
+      }
+    },
+    {
+      "epoch": 34,
+      "train_loss": 0.5336408559989929,
+      "validation_auroc": 0.6891413954635108,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610496,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "d9cb03e49bbcdedc2b3a18e2926b70a5aaa61e204671bd09b338811ead587711",
+        "training_pairs_sha256": "d542943ed73c8710736ac0d547801a9513558ca5ddf976592e5f85890a038cf4"
+      }
+    },
+    {
+      "epoch": 35,
+      "train_loss": 0.5336486740493774,
+      "validation_auroc": 0.6931366468400724,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610379,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "abcc6e045ac8169594c090be347c9498607e313136b177b0bdc85913446434c9",
+        "training_pairs_sha256": "334965eb4c59a16623ce421ea4a9570e8b89eb10632d0ad062976493509e6fdd"
+      }
+    },
+    {
+      "epoch": 36,
+      "train_loss": 0.5339219229507446,
+      "validation_auroc": 0.6817046119945759,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610285,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "419879ca9d1f3fd87a615abda823d29cc2e309f76ba47afcbf16a101fef2483c",
+        "training_pairs_sha256": "ef0e83f6e4f7c12da3631324a4c67e971e0f56c6f6329411f735ab769975945d"
+      }
+    },
+    {
+      "epoch": 37,
+      "train_loss": 0.5304228605461121,
+      "validation_auroc": 0.687030376808021,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610581,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "a12a2cedd6bc8b11729d09fa31e017ffac054dea3b6c06da602761ae93f976bd",
+        "training_pairs_sha256": "f1701442e2c6c080cf3f4cea2fc3334e93e4c5623e0daa07ac284965385ccbb8"
+      }
+    },
+    {
+      "epoch": 38,
+      "train_loss": 0.527336615486145,
+      "validation_auroc": 0.6820085341674885,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610845,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "ca9d7bfe7b66b4471ef671e387b83729b2c497b7c14a0005e0c918ff98da3a9a",
+        "training_pairs_sha256": "ab030b0a44e2d9a4f1c92f049a062a8c2d83762ad54e22a06080e95c21a30b59"
+      }
+    },
+    {
+      "epoch": 39,
+      "train_loss": 0.5293824021530151,
+      "validation_auroc": 0.6912517335428995,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610151,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "45a8651603138a71c8ebd046bcabee10c51ed0f33274498a933a50cc4c0e9e58",
+        "training_pairs_sha256": "fff263fdcf34c9c26d9496b8133d4081e9eb9731a210f88b8c10e2e01fbd9bf6"
+      }
+    },
+    {
+      "epoch": 40,
+      "train_loss": 0.5316438779067993,
+      "validation_auroc": 0.6948465750328732,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610076,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "94e02ce300425e798933ad3c3dc03d56d8e45711a5fe57467e8015846f151b1d",
+        "training_pairs_sha256": "80074d9c11bf0d64b8d47164c73b7e2e0c0b3b3ce9302317cecdae49774678d5"
+      }
+    },
+    {
+      "epoch": 41,
+      "train_loss": 0.5227705303192138,
+      "validation_auroc": 0.6793044512245233,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610098,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "1e01020410b80a9b90cd6f224932348c9a64c4f9ece85958e81f3899bee0f548",
+        "training_pairs_sha256": "3111ac3496ca5f9f8e50df91ad1010622e887c930a3e367f16d4f78ce902d154"
+      }
+    },
+    {
+      "epoch": 42,
+      "train_loss": 0.5259327415275574,
+      "validation_auroc": 0.6903626571745561,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610664,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "3b6676134d9c35ef882e600de38e7b0cff29fdbbea117b0886b3e5b94a6c4711",
+        "training_pairs_sha256": "d297fd2fcc012c02cd8a78d7368bdb7dc7dc89450acfd0d6c1ede770ee35ad35"
+      }
+    },
+    {
+      "epoch": 43,
+      "train_loss": 0.523621211013794,
+      "validation_auroc": 0.6873347227358646,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610153,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "adc0c25c807ea78e35a55b30bc5f8107ccd62673e90be8ed62e63e6e6163b5ea",
+        "training_pairs_sha256": "3ad92eebff93cbb00bf084c2e162ab6f7f79449fe96e0ec2f9ad9c7420f168a2"
+      }
+    },
+    {
+      "epoch": 44,
+      "train_loss": 0.5239441519546508,
+      "validation_auroc": 0.6905459247616699,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610717,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "63626f7f9794b97b14069d5c21b1a94d5f58f75fe6203a708ef9f7c63fc6d5bf",
+        "training_pairs_sha256": "d5326389fb00d24ad11b6760f6d32f24b101e462a3fbd33f30457f54dc38da4d"
+      }
+    },
+    {
+      "epoch": 45,
+      "train_loss": 0.5216975342750549,
+      "validation_auroc": 0.6894302679158448,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609726,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "7508065f831a71d6750c1490f6e16640167a5348e6e2ba2b054d20dc8633ce33",
+        "training_pairs_sha256": "0dc8cb4feaff9d6c5e157549b28faf03103cc33d9da764bd936485183d9e73fb"
+      }
+    },
+    {
+      "epoch": 46,
+      "train_loss": 0.5248686833381653,
+      "validation_auroc": 0.6969316419091058,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610148,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "0797695045e051484a26127868036c6d56040e98fd4b4fcccc0a66e0102422db",
+        "training_pairs_sha256": "b2ceecd69d43bbc5ff6024a8664a7db5dc765f64cccf4cf9a4bd148bc17a4464"
+      }
+    },
+    {
+      "epoch": 47,
+      "train_loss": 0.5207595044708252,
+      "validation_auroc": 0.6786210115672255,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610182,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "05fab14bff6e864721e1e3e1d7c79b0135ee9db54556d12c07d6128311bf8ace",
+        "training_pairs_sha256": "4d8e8b3fc77e20721e2d7d8800529192ff60b9a01dc77a6c34361f7d117a304b"
+      }
+    },
+    {
+      "epoch": 48,
+      "train_loss": 0.5227474941825867,
+      "validation_auroc": 0.705159049350756,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610228,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "acfabeee49dccdcadf6248cf78157bc4b98fd2ccd5d6d134ad552db1d8bdbea1",
+        "training_pairs_sha256": "2e7a7e5bb2abd545eb1c11dbe3b2847838410fc42f495c304aae3ebe91f853c7"
+      }
+    },
+    {
+      "epoch": 49,
+      "train_loss": 0.5214791451072693,
+      "validation_auroc": 0.7053665993795201,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610092,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "f422e7ff10ae2dd19d8d7469d88731b92757bbf902ea283a99f27a43a303db98",
+        "training_pairs_sha256": "bc22b9790f3db0020fe91d07378be96d7a1ac474b7a4374df46775372a1d47ee"
+      }
+    },
+    {
+      "epoch": 50,
+      "train_loss": 0.5182392019271851,
+      "validation_auroc": 0.6996990569526627,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610532,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "bcb59004056bb22d077e5034169a29224d50a1216c4757d7f61463662937d7d1",
+        "training_pairs_sha256": "60787717c2ee8aec6b90cf12777799fa5f7680033ffe5cc852e857bbe55d4c6d"
+      }
+    },
+    {
+      "epoch": 51,
+      "train_loss": 0.5198587356948853,
+      "validation_auroc": 0.6987343339086128,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610405,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "7caf20ac9ccdb3a0e9cffba966c19e9cf8fc63840989c0cc87ce237ee847a407",
+        "training_pairs_sha256": "01651ddeee4d52aee91610400a1a8d968ba57a2befc0ea932d4c60ddda269336"
+      }
+    },
+    {
+      "epoch": 52,
+      "train_loss": 0.5204627504920959,
+      "validation_auroc": 0.6942850227029914,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610005,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "cd76d3a626148c20ec41493fe1fb88711a2fa85e48c4b6eccf6b0f18d99860b9",
+        "training_pairs_sha256": "97cc9dfbafe329d624acda1030ae6653bc6bf591df057ff2327d3592bffa651c"
+      }
+    },
+    {
+      "epoch": 53,
+      "train_loss": 0.5238264507865906,
+      "validation_auroc": 0.6938601249178172,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610228,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "ad8b526043329ccfe722cb97f2b99211eabf2b5949e04cb401fce4f98b042cd3",
+        "training_pairs_sha256": "50617cdaae47435a923305b4e49ebfbcdf4c88e64ee2ce095b642bfc164b6426"
+      }
+    },
+    {
+      "epoch": 54,
+      "train_loss": 0.5170881778240204,
+      "validation_auroc": 0.7030541815622946,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610576,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "2e8e085348efc0393ca30b1fd20e0d8ab596a794ac944754b99710cdea72d8c1",
+        "training_pairs_sha256": "ab795111a76c85dba3b3b3761d541bcb35db498640c8bccab402e7daa99ed1dd"
+      }
+    },
+    {
+      "epoch": 55,
+      "train_loss": 0.518168163318634,
+      "validation_auroc": 0.6848141898833005,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610791,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "a92bd0216f76cba57cc17ae8258353f5c29ad1019ab91b30e5ff0e6c3f631156",
+        "training_pairs_sha256": "1363913fdf121eb4d06185ecdde195b361a2006b88278149c3401224a72578c4"
+      }
+    },
+    {
+      "epoch": 56,
+      "train_loss": 0.5201293834686279,
+      "validation_auroc": 0.7002214055309007,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610321,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "b8a7423f53231167076401762c63c3c1c0acbec2132c0bdfa06b8fa377198bfd",
+        "training_pairs_sha256": "1e8d558bf8a3edec340e6682f253ca7f465be59e60b8411a1389c944cc0b8feb"
+      }
+    },
+    {
+      "epoch": 57,
+      "train_loss": 0.517428637752533,
+      "validation_auroc": 0.7065942174145299,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610004,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "6b4fd1f4bdf59b0c4b23f642706f5f4b5a64672e81678ff7462dea4b617daea8",
+        "training_pairs_sha256": "1b25a375ace46d7191789651640cc5a23af5e5a34865f79d73548ac31c43670d"
+      }
+    },
+    {
+      "epoch": 58,
+      "train_loss": 0.5163693155288697,
+      "validation_auroc": 0.7009985849153517,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610267,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "8a3269db6fb7e197c2c04962de35fbfbc67e106d1bb299aace52898ea7e5af61",
+        "training_pairs_sha256": "ed0ebc55a48819501d46f0d575d7f81e2d56981740e2430239e9aced33e88f10"
+      }
+    },
+    {
+      "epoch": 59,
+      "train_loss": 0.5162565831756591,
+      "validation_auroc": 0.6916862492809006,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610115,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "590992428e60580b255f462d87bd3e9d4f8b5d5d05a322228c1b6b49864a8cf7",
+        "training_pairs_sha256": "fa8b7dad5cb3e84cb80018da81735a98e86095ce4ce40a038e5893b4a55e2b27"
+      }
+    },
+    {
+      "epoch": 60,
+      "train_loss": 0.5189366893577576,
+      "validation_auroc": 0.7084696925336949,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609888,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "57a6e508d0633d473708036a79d3c9551b195768dc7a2fc4f53e6a757b8717f3",
+        "training_pairs_sha256": "c44446857df8820b3a132e3a5d3a4a9609a0eb73c8b50ad7412a8e459dd20bc4"
+      }
+    },
+    {
+      "epoch": 61,
+      "train_loss": 0.5150764309692383,
+      "validation_auroc": 0.7105537963305392,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610359,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "eca7db209d5c6142905df0bbe5398d038f3af45185dc2ad00695274e8aeeda96",
+        "training_pairs_sha256": "5e7e013972b366e339c435c0fe09209a59e2971797d6de7015280d530a10cefb"
+      }
+    },
+    {
+      "epoch": 62,
+      "train_loss": 0.5173896409606934,
+      "validation_auroc": 0.7073771110700198,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609844,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "093acbc0e7d8f1b7c69511d14d6e736a6d09814e70307de4473877b0fea71952",
+        "training_pairs_sha256": "35c0601676bde26bec9ea4379e135b15fadc6a30aa5d192bf1d8de9339c09581"
+      }
+    },
+    {
+      "epoch": 63,
+      "train_loss": 0.5140034885597229,
+      "validation_auroc": 0.7030451928213346,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610583,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "85617824fca6c549380a2b4730010df62e3ca03b6b23a8f8ae6553bc480c73e3",
+        "training_pairs_sha256": "bb9cdb70e97d6091802a147d43e018bca808292f6952bcea40e35bb129ec967c"
+      }
+    },
+    {
+      "epoch": 64,
+      "train_loss": 0.515637001876831,
+      "validation_auroc": 0.7066682332758054,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 611249,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "71980c56c460ff12bc552dabf5e061c18b606fa8a28c99005301f90294bfc733",
+        "training_pairs_sha256": "69fb8fa2865a26c0b9cda1d209b27f96e6c96b72c6641be095a288c1c7a14648"
+      }
+    },
+    {
+      "epoch": 65,
+      "train_loss": 0.5177330406570435,
+      "validation_auroc": 0.7174084560938527,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609993,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "1d6aafb0e7295c4ba6d72b45422baaeab5efea3063844ed9ba2f7e4a8045580b",
+        "training_pairs_sha256": "90d5dab4e51d31c3abaeeca0f47d2f8b84117949f92d4979850e859c8521bc96"
+      }
+    },
+    {
+      "epoch": 66,
+      "train_loss": 0.5104750009536743,
+      "validation_auroc": 0.7014375693417161,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610363,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "d0fe04d4ba2ae614468a4c86b4ac9f08ab84c55c52c6cd812eef5b773ae9c8d7",
+        "training_pairs_sha256": "8377100a48feb721e95ab89cd2f6bd77b78370427e166d9a7adc2bef80abeced"
+      }
+    },
+    {
+      "epoch": 67,
+      "train_loss": 0.5062233292102813,
+      "validation_auroc": 0.7055762039776463,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610554,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "eb01f2d55be2203085c7f81cd007371ed963a070ffb527de4e08fecabdf2120c",
+        "training_pairs_sha256": "3bffd0d4020004766a5e2c2aa7cd349767f1b818171d7ce303c954c42050d2b4"
+      }
+    },
+    {
+      "epoch": 68,
+      "train_loss": 0.5075700694847107,
+      "validation_auroc": 0.7047005721975673,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610308,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "09a5b8366829f8ca4403926f0942ace8b50cd05596d6ad7ad93a1bcb771e00f6",
+        "training_pairs_sha256": "30512ac9836f066105d28dba14343e2f62e8bce74ce36d961903751760bee8e3"
+      }
+    },
+    {
+      "epoch": 69,
+      "train_loss": 0.5090953045654297,
+      "validation_auroc": 0.7021066141724194,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610161,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "57eab15481217c2425bcf8b5235c4fbee57827a6ee06200a8c42659aa546e955",
+        "training_pairs_sha256": "4058a9d677b282dc1514e65d7846324b4634656f4ef3066ac3380486d0219e6d"
+      }
+    },
+    {
+      "epoch": 70,
+      "train_loss": 0.5057573920249939,
+      "validation_auroc": 0.7003619894395134,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610734,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "ed6c83729d99aebb7241ad581216cc78524398f6994c832a4b4e01e0439dc6ae",
+        "training_pairs_sha256": "3b52468ffa03afb19e628a73a24e2d5abcb1ba59161ce88dcfdb69806487da21"
+      }
+    },
+    {
+      "epoch": 71,
+      "train_loss": 0.509617214012146,
+      "validation_auroc": 0.7154188753287312,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610249,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "1ba463e941e24b4fc72b25e0175c2f202c14698070c33bd39f18d1485578daf2",
+        "training_pairs_sha256": "020922e1e437c570040ee02dc37f9fc91f1e57e40aa273a4e0dd20507977cf27"
+      }
+    },
+    {
+      "epoch": 72,
+      "train_loss": 0.5074419783782959,
+      "validation_auroc": 0.7105970450156147,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610312,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "6816ec9c1c6c03590408972462bf30dbaba4e65fc1ac423842f3c7bf77cfb9cb",
+        "training_pairs_sha256": "e7488464cf477caf5fa2da75024d2a283c4d1b1ab603925104d7ee536d5b8dd0"
+      }
+    },
+    {
+      "epoch": 73,
+      "train_loss": 0.51381342502594,
+      "validation_auroc": 0.7111765748274161,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610737,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "c0183b862fff15c51f1a8a4e87450c85fcbd8c43708aee7c8493e861106361cd",
+        "training_pairs_sha256": "84f6f448e202f7ea6cb76732aa947b46850e7674cc855729a17fcd64655b477e"
+      }
+    },
+    {
+      "epoch": 74,
+      "train_loss": 0.5096087606239319,
+      "validation_auroc": 0.7052524680514465,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610133,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "ad8d20dc34c1187b42280de37b18b56974430bbca3e78e2e62ab8907e29db3c0",
+        "training_pairs_sha256": "2fe3b3847cd6999a8e0811ed8c27ee2f278c40fa35cb5e6677740a1479f946e9"
+      }
+    },
+    {
+      "epoch": 75,
+      "train_loss": 0.5042915385055542,
+      "validation_auroc": 0.7048501191650229,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610261,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "94638f58d6e0225f6289972fea9403e5fbdede4431c2b38bc73a888c9764c4f1",
+        "training_pairs_sha256": "a834dd20ddd1282cf7461febbfcf9df6e942ac2b7d977ff359c0eb6c8d9534b5"
+      }
+    },
+    {
+      "epoch": 76,
+      "train_loss": 0.5067629628467559,
+      "validation_auroc": 0.7038842275846483,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610121,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "e80626cfb3e321c3af204a2649bbf1907b70e47d11f91570eae41e3f6acdbe46",
+        "training_pairs_sha256": "ce4066c5a3a758e92b248c3bf0dde1b14d275d8592b8b14fcb7d7aa7e45064f4"
+      }
+    },
+    {
+      "epoch": 77,
+      "train_loss": 0.5086079091072082,
+      "validation_auroc": 0.7068005732248521,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610400,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "6138a5663de7f8f71ec55683eec693154e1e1c0db7b5a84bff4426c1cba6fb5a",
+        "training_pairs_sha256": "f9328f17d30d96d94cb760f17ba3db22f70395252abd44f64b6f6d33cfd20ba9"
+      }
+    },
+    {
+      "epoch": 78,
+      "train_loss": 0.5045940225028992,
+      "validation_auroc": 0.7269184027777778,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610417,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "14e90f9fe47449f8eeceeddfb36cd394f38b698b67e18c512ba8a737eacaedda",
+        "training_pairs_sha256": "582449a3378e2c0459b7e367b332361ec8486b118024908ef09a108c30d9acf7"
+      }
+    },
+    {
+      "epoch": 79,
+      "train_loss": 0.50660753698349,
+      "validation_auroc": 0.7142569393080209,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609899,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "ee614f184603cb6b4be51cafc85b75ae97d4023185a2c00ed759c2fa9013353b",
+        "training_pairs_sha256": "d21868cbadcba7f930cea9b722ae70c5aadde89f21b23d5a024c6560355a57c7"
+      }
+    },
+    {
+      "epoch": 80,
+      "train_loss": 0.5059012864685059,
+      "validation_auroc": 0.7094948327580539,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610433,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "80999e926f9c44c31015b34cb0cf0c5a205d6b3af64064b3d3d3a2e0079fe9e7",
+        "training_pairs_sha256": "44debb771cdcdb4957b72717e25699091e5a103823502fd9dc8b12b9febd2a59"
+      }
+    },
+    {
+      "epoch": 81,
+      "train_loss": 0.5012025462818146,
+      "validation_auroc": 0.7089354762491782,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610549,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "0c0832f78c1af42669239f2bb431d908c7dce5271fc9be0edcba0d444958fd3b",
+        "training_pairs_sha256": "9ad1169b1e36d43204c755d3320663846e2773c70b325fcc942c4a23d9231c9d"
+      }
+    },
+    {
+      "epoch": 82,
+      "train_loss": 0.5083533818817139,
+      "validation_auroc": 0.7232629643326759,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610042,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "78944284b937ae1773a33e8ff227bcfe9397220cd87686d0862f4116c74f75d5",
+        "training_pairs_sha256": "2703a231a6349c75e24958231d18dfe6ab402ca6348a46caefb2277afef8ec38"
+      }
+    },
+    {
+      "epoch": 83,
+      "train_loss": 0.504209213590622,
+      "validation_auroc": 0.7161674319937541,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610643,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "cfd4dbad633250dc427758fa685719190d997aab86311eca0bf4c9dd6f973ff9",
+        "training_pairs_sha256": "017d130974dfddef2afb23ea7798d294cbb6c5e86e022a845ef9d54f2579356c"
+      }
+    },
+    {
+      "epoch": 84,
+      "train_loss": 0.5038753576564788,
+      "validation_auroc": 0.724793746918146,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610035,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "20fc2015bc830b05b0f2ac5844a63c06deecccb9e07869e841e9f0ab91500c9d",
+        "training_pairs_sha256": "ed94dd7a042c9218fbe0a30dc538b83a6431f92e4408039b833ca0234dc0223f"
+      }
+    },
+    {
+      "epoch": 85,
+      "train_loss": 0.5039495170974732,
+      "validation_auroc": 0.7226947346523669,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609946,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "54c42a95366034907dcc9ddca954e1f8643734337329aff37676d02ccabf163c",
+        "training_pairs_sha256": "6b0232edb06e599c2fd3a5c23775f1d16060d78719a49f414d888d2425063a97"
+      }
+    },
+    {
+      "epoch": 86,
+      "train_loss": 0.5033507590866089,
+      "validation_auroc": 0.7051959673939843,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610579,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "9302b46161f739b76b28ae6781ce6d1c23af32c96dc821342d869623c11383a7",
+        "training_pairs_sha256": "3c308c7594042f5a35c5740b14df669ddc57f1599a169b71c685214b291a37c4"
+      }
+    },
+    {
+      "epoch": 87,
+      "train_loss": 0.5059300583076477,
+      "validation_auroc": 0.7177342337483563,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609815,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "07002551fd2811499ee5789373c2d1c493758f67db52c52213f5f7e96c97fec8",
+        "training_pairs_sha256": "20152a21ec5153e815017876316995256fb78812d722205d4eb769832478884d"
+      }
+    },
+    {
+      "epoch": 88,
+      "train_loss": 0.5009244821357727,
+      "validation_auroc": 0.7113365615754438,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610615,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "a233ba2ffdcd695bfb29ca1a91f8fc4e0ea2ef5f269485d972edb15609699dec",
+        "training_pairs_sha256": "3895d0909a493300861e2e589f47271ab15450e999afd818183074e81c3babf7"
+      }
+    },
+    {
+      "epoch": 89,
+      "train_loss": 0.503576315574646,
+      "validation_auroc": 0.7196845979207758,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610849,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "c63371242115f9e2e5fbdfdaa0047c07114282d94474d5eaf969330bd231d427",
+        "training_pairs_sha256": "704f1957f4aeab684be63ce5dd66acdeee36f42eedead8a488c57524a4093350"
+      }
+    },
+    {
+      "epoch": 90,
+      "train_loss": 0.4998710068893433,
+      "validation_auroc": 0.725577321149737,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610148,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "be42a2a2c379244de5ffc953d7bf1f07f037a3427c52b4697be891bb7e93b3b4",
+        "training_pairs_sha256": "17652e749664c0d2e99f0604b5836326b8ee0e6b6660b703bf4beddba3c1b6f9"
+      }
+    },
+    {
+      "epoch": 91,
+      "train_loss": 0.5012298358345032,
+      "validation_auroc": 0.7155843195266272,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610708,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "8530aa7de42df57cff8318c361f96129c8bfca2396287146fe9647558b3552ab",
+        "training_pairs_sha256": "8b807bbf5aa45d4e7afaca577e7a96f33b8d81876a698f4db78ef8f916ff5f95"
+      }
+    },
+    {
+      "epoch": 92,
+      "train_loss": 0.4981264599609375,
+      "validation_auroc": 0.7230018670899079,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610922,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "5a258c2f5fcb0acc5e14504e79990dac66d5ef28c0116b3e4492d76dce7f533b",
+        "training_pairs_sha256": "2bfac2f2d07abc5affe0bdeded0748314802a15399cade68447a6b74cc45b4a1"
+      }
+    },
+    {
+      "epoch": 93,
+      "train_loss": 0.5024813731956482,
+      "validation_auroc": 0.7299058236768573,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610327,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "46da0fb5a97c1f7000af109cab71326982ed3318215c6a9e1e08af9c1f4540c5",
+        "training_pairs_sha256": "48ff926ec8e3b062f90f94e9dc6bcb45e56e2c396a590652089f2eb4900a67f9"
+      }
+    },
+    {
+      "epoch": 94,
+      "train_loss": 0.49692188077926636,
+      "validation_auroc": 0.7123872298241288,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610596,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "d45651b8c4b5078d7c4bce141cb27882303724a3433b915d137a0211e43029c1",
+        "training_pairs_sha256": "405c51260308182bb72b2754280d78d9e6e7aabecbab99ab6c5215bbf680591d"
+      }
+    },
+    {
+      "epoch": 95,
+      "train_loss": 0.4972176186943054,
+      "validation_auroc": 0.7130698219715647,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609917,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "fefb3e4caca8b4fa69c12db27c11ffeaf90360cddef3dfa6e84b3f4dcf5d2605",
+        "training_pairs_sha256": "62d2822d3576cd40814c7d06d8df8217d4d9833af378ddbc989e37ac53aef507"
+      }
+    },
+    {
+      "epoch": 96,
+      "train_loss": 0.4989611412334442,
+      "validation_auroc": 0.7250604942266601,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610252,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "fdc195a03f9b082a3cee4b713ffa1aa9faa168b7c12e8ab1ce5d25f0b724b7dc",
+        "training_pairs_sha256": "c2b44497ac2331c1af7df1054b91113e3f8ca6b9cd5563ef5c6cc912afda9a64"
+      }
+    },
+    {
+      "epoch": 97,
+      "train_loss": 0.49944222319602966,
+      "validation_auroc": 0.7234758434007232,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 611016,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "a670ba9db52dfafdae6579d5cf40efa15db1f15f9cd70da6aef85581086c0f94",
+        "training_pairs_sha256": "962379b0b69017c63430c8284536bccb0dad179731cb34957b871f038ed0d484"
+      }
+    },
+    {
+      "epoch": 98,
+      "train_loss": 0.49396442628860476,
+      "validation_auroc": 0.7222011243630835,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610276,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "8201237da265998e9caf760deee02a7245bcbc032591c1e59a42dc6d0d3340f8",
+        "training_pairs_sha256": "bc561db59f380bb4acf25999a927ee330cdd22a3c31463fb46555b58d6619ab8"
+      }
+    },
+    {
+      "epoch": 99,
+      "train_loss": 0.49887872537612915,
+      "validation_auroc": 0.7178116139669626,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610230,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "44ad470b5552e0665377ae0b577f81b4164948c11ecdd51f3ec762f657fc747d",
+        "training_pairs_sha256": "0861c6a8b387c3bacf1f6dd59da0c7a835449045d3f1a6cc2c8e073a065fe852"
+      }
+    },
+    {
+      "epoch": 100,
+      "train_loss": 0.5014518547439575,
+      "validation_auroc": 0.7214809592784353,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610583,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "65dd00f05ebf58ab6db462cb6403abe9c53ae2e7f565b69caa22c2cb35146717",
+        "training_pairs_sha256": "fab5b882a9e6ec03ad9bb7eeda55cb5ba82541dbf1029f2c4da62ae6afde59a8"
+      }
+    },
+    {
+      "epoch": 101,
+      "train_loss": 0.49753982620239257,
+      "validation_auroc": 0.7112887799967126,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610486,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "f5a134eb52089b7c26bec3f6578073e52f60e8252fa2bb0cfa4787dc10723f5c",
+        "training_pairs_sha256": "ce8814fbe7b71ac390fd3b702e247f15e6203d7611d6ebc8988eafec50508cb1"
+      }
+    },
+    {
+      "epoch": 102,
+      "train_loss": 0.5009428722763062,
+      "validation_auroc": 0.7100766354372123,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610305,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "ac7db68dcaed178ca8d43a7b06898b1e90903ed694da60eb5c1cc8b3e4bfc1c8",
+        "training_pairs_sha256": "8762290683afc8425c87bf70dac71866f18b9fd62b044f89cc429171be815639"
+      }
+    },
+    {
+      "epoch": 103,
+      "train_loss": 0.5004347865486145,
+      "validation_auroc": 0.7210647292077581,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610124,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "6ce4f46642a133857747a79e0a32ea5eadc4a04f7bca234320735e8bc4ae48f5",
+        "training_pairs_sha256": "13ef46fbcd2217a401ec8c9efda846358518105ef27e2e1bb9b2d9f9bf8b246e"
+      }
+    },
+    {
+      "epoch": 104,
+      "train_loss": 0.4965129115867615,
+      "validation_auroc": 0.7200948055350098,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610201,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "1bf55b89f715a81b0e50e4d569ff21fa7ab31051f48a7670df5cedfb38702230",
+        "training_pairs_sha256": "b5a3b1f0ee358f68ef09ad83ec738dc79fec5d9962195b5743935564748ec53c"
+      }
+    },
+    {
+      "epoch": 105,
+      "train_loss": 0.49703369539260867,
+      "validation_auroc": 0.7142064739480605,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610614,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "308347039a1572502acb28e1a11c7896ac077b65ab82ca8522c9072a48f23019",
+        "training_pairs_sha256": "907d31d0a4b7a0dfb0e0a162845029ecdfb8fc69b0f28a0007023c93b253550f"
+      }
+    },
+    {
+      "epoch": 106,
+      "train_loss": 0.49975395780563353,
+      "validation_auroc": 0.7248583631245891,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610772,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "71008763152ae3bbb58d1340804e45eee89dc756be5ea8516a1b5f32110c312b",
+        "training_pairs_sha256": "06a53d1d16681915a85bceecb4247aca97f2063ca80113a9e20dddd9d39744b8"
+      }
+    },
+    {
+      "epoch": 107,
+      "train_loss": 0.5010689783859253,
+      "validation_auroc": 0.7206589260765943,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 610330,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "28af2ccb94a1c883408603d164a80d5f57c2478ebdd8cb2afcf5af2dec46350d",
+        "training_pairs_sha256": "7d6f06710a95f115cc4385dde221a845b056c402b93b0e26b576de53194c0742"
+      }
+    },
+    {
+      "epoch": 108,
+      "train_loss": 0.4965678897571564,
+      "validation_auroc": 0.7282876320060815,
+      "examples": 100000,
+      "augmentation": {
+        "walk_positive_pool": 609898,
+        "paired_examples": 214234,
+        "positive_pool_sha256": "01122a1eb06dfc96f783cf1e2ff7d022bae1d8a5585071a68e5dd4f2185919ee",
+        "training_pairs_sha256": "fd3c7134109d7bbb926e267b3c5575d3293f9ac30515fe0b5ef8ec2f9ff7c5e0"
+      }
+    }
+  ]
+}

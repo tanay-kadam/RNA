@@ -1,0 +1,1291 @@
+{
+  "status": "completed",
+  "verification": "passed",
+  "full_runs": 60,
+  "checkpoint_replays": 60,
+  "primary_finding": "hypothesis_not_supported_under_predeclared_controls",
+  "aggregates": [
+    {
+      "split": "random",
+      "model": "sequence_mlp",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5587924993553887,
+          "sample_sd": 0.004461714373120193
+        },
+        "auroc": {
+          "mean": 0.569944043750504,
+          "sample_sd": 0.004575834586302051
+        },
+        "mrr": {
+          "mean": 0.07029461950374134,
+          "sample_sd": 0.0026531328696307683
+        },
+        "training_seconds": {
+          "mean": 0.9654726982116699,
+          "sample_sd": 0.14301455528880963
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "rna_sage",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.7094629074538125,
+          "sample_sd": 0.002209933671286024
+        },
+        "auroc": {
+          "mean": 0.7058979443982283,
+          "sample_sd": 0.0012070176696408579
+        },
+        "mrr": {
+          "mean": 0.17252716532617082,
+          "sample_sd": 0.004631738786715644
+        },
+        "training_seconds": {
+          "mean": 2.2657570838928223,
+          "sample_sd": 0.0383671435444882
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "joint_sage",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.6928067616475756,
+          "sample_sd": 0.005985147414872663
+        },
+        "auroc": {
+          "mean": 0.6904180740042216,
+          "sample_sd": 0.004815543165311696
+        },
+        "mrr": {
+          "mean": 0.15144237747162606,
+          "sample_sd": 0.007283593800602769
+        },
+        "training_seconds": {
+          "mean": 2.3297205766042075,
+          "sample_sd": 0.06927062199669311
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "fusion_mean",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.6765651645895767,
+          "sample_sd": 0.011651413638521242
+        },
+        "auroc": {
+          "mean": 0.6774906840200806,
+          "sample_sd": 0.009663737873837208
+        },
+        "mrr": {
+          "mean": 0.13407604232006207,
+          "sample_sd": 0.004803962438312522
+        },
+        "training_seconds": {
+          "mean": 3.5322457949320474,
+          "sample_sd": 0.04271474903975729
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "fusion_gate",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.6836415910162393,
+          "sample_sd": 0.006240702425594234
+        },
+        "auroc": {
+          "mean": 0.6830653843418362,
+          "sample_sd": 0.007189917278835914
+        },
+        "mrr": {
+          "mean": 0.14895670519700738,
+          "sample_sd": 0.0036085235377985607
+        },
+        "training_seconds": {
+          "mean": 3.7555087407430015,
+          "sample_sd": 0.0242028950421775
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "fusion_no_protein",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.6875339896518861,
+          "sample_sd": 0.008421322875235854
+        },
+        "auroc": {
+          "mean": 0.6860904343520547,
+          "sample_sd": 0.008296527975382672
+        },
+        "mrr": {
+          "mean": 0.15116218358901967,
+          "sample_sd": 0.004978210889240677
+        },
+        "training_seconds": {
+          "mean": 3.7611592610677085,
+          "sample_sd": 0.0664308310021926
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "fusion_shuffled",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.6758277213459075,
+          "sample_sd": 0.013888441939678633
+        },
+        "auroc": {
+          "mean": 0.6777806011125618,
+          "sample_sd": 0.011167515230329004
+        },
+        "mrr": {
+          "mean": 0.13774405451385097,
+          "sample_sd": 0.012888213410372483
+        },
+        "training_seconds": {
+          "mean": 3.822598457336426,
+          "sample_sd": 0.132491033713108
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "student_rna",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.6077444696087749,
+          "sample_sd": 0.00938469956489144
+        },
+        "auroc": {
+          "mean": 0.6114852592821817,
+          "sample_sd": 0.0075102203832538485
+        },
+        "mrr": {
+          "mean": 0.09550498513246308,
+          "sample_sd": 0.009204773216519267
+        },
+        "training_seconds": {
+          "mean": 1.5196370283762615,
+          "sample_sd": 0.027984458343647375
+        },
+        "teacher_seconds": {
+          "mean": 3.7611592610677085,
+          "sample_sd": 0.0664308310021926
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "student_protein",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.6042608460040765,
+          "sample_sd": 0.008346515490146004
+        },
+        "auroc": {
+          "mean": 0.6078935845486003,
+          "sample_sd": 0.006169943570010099
+        },
+        "mrr": {
+          "mean": 0.09913216694525062,
+          "sample_sd": 0.009861009723657976
+        },
+        "training_seconds": {
+          "mean": 1.5196395715077717,
+          "sample_sd": 0.052229390499283414
+        },
+        "teacher_seconds": {
+          "mean": 3.7555087407430015,
+          "sample_sd": 0.0242028950421775
+        }
+      }
+    },
+    {
+      "split": "random",
+      "model": "student_shuffled",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.6076391451376976,
+          "sample_sd": 0.008001422532193367
+        },
+        "auroc": {
+          "mean": 0.6111292859094465,
+          "sample_sd": 0.006138826690836993
+        },
+        "mrr": {
+          "mean": 0.09816559588917191,
+          "sample_sd": 0.014217560273344356
+        },
+        "training_seconds": {
+          "mean": 1.5143875281016033,
+          "sample_sd": 0.04752775467821896
+        },
+        "teacher_seconds": {
+          "mean": 3.822598457336426,
+          "sample_sd": 0.132491033713108
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "sequence_mlp",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5499734233255497,
+          "sample_sd": 0.0028200779306858793
+        },
+        "auroc": {
+          "mean": 0.5562515866569505,
+          "sample_sd": 0.0058825924771966215
+        },
+        "mrr": {
+          "mean": 0.0703747147297052,
+          "sample_sd": 0.006575266487381978
+        },
+        "training_seconds": {
+          "mean": 0.7423126697540283,
+          "sample_sd": 0.20627169136327822
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "rna_sage",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5559876451265244,
+          "sample_sd": 0.011011039705956405
+        },
+        "auroc": {
+          "mean": 0.562029150178346,
+          "sample_sd": 0.0090481734307041
+        },
+        "mrr": {
+          "mean": 0.0781831125401498,
+          "sample_sd": 0.001087558026954817
+        },
+        "training_seconds": {
+          "mean": 1.2847670714060466,
+          "sample_sd": 0.8438698111537518
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "joint_sage",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5568969073188242,
+          "sample_sd": 0.00979218340145121
+        },
+        "auroc": {
+          "mean": 0.5613276497115558,
+          "sample_sd": 0.005186127340598666
+        },
+        "mrr": {
+          "mean": 0.07166538566762772,
+          "sample_sd": 0.0035749901403123174
+        },
+        "training_seconds": {
+          "mean": 1.5921611785888672,
+          "sample_sd": 0.6582118046155665
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "fusion_mean",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.554367070383568,
+          "sample_sd": 0.007197221428961488
+        },
+        "auroc": {
+          "mean": 0.5641572929892673,
+          "sample_sd": 0.007847982340790921
+        },
+        "mrr": {
+          "mean": 0.07236928823466163,
+          "sample_sd": 0.0008300507343766906
+        },
+        "training_seconds": {
+          "mean": 1.6367952823638916,
+          "sample_sd": 0.02473771164331811
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "fusion_gate",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5633885295389507,
+          "sample_sd": 0.0032554423177995457
+        },
+        "auroc": {
+          "mean": 0.5738817832322513,
+          "sample_sd": 0.006369080236348048
+        },
+        "mrr": {
+          "mean": 0.0700587845595174,
+          "sample_sd": 0.0006739697438751243
+        },
+        "training_seconds": {
+          "mean": 2.373981793721517,
+          "sample_sd": 0.9291617929329185
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "fusion_no_protein",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5604341417353408,
+          "sample_sd": 0.003138673721382139
+        },
+        "auroc": {
+          "mean": 0.5710107383839734,
+          "sample_sd": 0.004177365228013613
+        },
+        "mrr": {
+          "mean": 0.0683357076695496,
+          "sample_sd": 0.001861770203604756
+        },
+        "training_seconds": {
+          "mean": 2.037748336791992,
+          "sample_sd": 0.24674585360370574
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "fusion_shuffled",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5633110473425798,
+          "sample_sd": 0.008031784753567563
+        },
+        "auroc": {
+          "mean": 0.5713815744120984,
+          "sample_sd": 0.00833048870391916
+        },
+        "mrr": {
+          "mean": 0.07104595600788068,
+          "sample_sd": 0.0021376133253461797
+        },
+        "training_seconds": {
+          "mean": 2.1547466119130454,
+          "sample_sd": 0.8075952304918416
+        },
+        "teacher_seconds": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "student_rna",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5587754482544439,
+          "sample_sd": 0.0036675715820999933
+        },
+        "auroc": {
+          "mean": 0.5655615084591282,
+          "sample_sd": 0.0021956475911277906
+        },
+        "mrr": {
+          "mean": 0.07099542019393758,
+          "sample_sd": 0.00431007157445808
+        },
+        "training_seconds": {
+          "mean": 1.1379700501759846,
+          "sample_sd": 0.22013991802714963
+        },
+        "teacher_seconds": {
+          "mean": 2.037748336791992,
+          "sample_sd": 0.24674585360370574
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "student_protein",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5575509267514981,
+          "sample_sd": 0.004737165302262525
+        },
+        "auroc": {
+          "mean": 0.5646536120683127,
+          "sample_sd": 0.003934216640162696
+        },
+        "mrr": {
+          "mean": 0.0721393804838855,
+          "sample_sd": 0.004263190823638377
+        },
+        "training_seconds": {
+          "mean": 1.0010794003804524,
+          "sample_sd": 0.0612432090730266
+        },
+        "teacher_seconds": {
+          "mean": 2.373981793721517,
+          "sample_sd": 0.9291617929329185
+        }
+      }
+    },
+    {
+      "split": "cold_sequence",
+      "model": "student_shuffled",
+      "seeds": 3,
+      "metrics": {
+        "ap": {
+          "mean": 0.5566000887094159,
+          "sample_sd": 0.0037434798794602877
+        },
+        "auroc": {
+          "mean": 0.5634937397993615,
+          "sample_sd": 0.0022578084227337257
+        },
+        "mrr": {
+          "mean": 0.06848632430069902,
+          "sample_sd": 0.004348958075205064
+        },
+        "training_seconds": {
+          "mean": 1.0178367296854656,
+          "sample_sd": 0.15861662077602404
+        },
+        "teacher_seconds": {
+          "mean": 2.1547466119130454,
+          "sample_sd": 0.8075952304918416
+        }
+      }
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "split": "random",
+      "treatment": "student_protein",
+      "control": "sequence_mlp",
+      "paired_ap_changes": [
+        0.04961806215676612,
+        0.041800682270423994,
+        0.04498629551887312
+      ],
+      "mean": 0.04546834664868774,
+      "sample_sd": 0.003930920635253689,
+      "positive_seeds": 3
+    },
+    {
+      "split": "random",
+      "treatment": "student_protein",
+      "control": "student_rna",
+      "paired_ap_changes": [
+        -0.003319985107268275,
+        -0.011265998800684907,
+        0.004135113093857501
+      ],
+      "mean": -0.0034836236046985602,
+      "sample_sd": 0.007701859844572273,
+      "positive_seeds": 1
+    },
+    {
+      "split": "random",
+      "treatment": "student_protein",
+      "control": "student_shuffled",
+      "paired_ap_changes": [
+        -0.0031430740120412803,
+        -0.007970272380659171,
+        0.0009784489918369665
+      ],
+      "mean": -0.003378299133621162,
+      "sample_sd": 0.004478995612189076,
+      "positive_seeds": 1
+    },
+    {
+      "split": "random",
+      "treatment": "fusion_gate",
+      "control": "fusion_mean",
+      "paired_ap_changes": [
+        0.005432169876248838,
+        -0.0038728178915388156,
+        0.019669927295278056
+      ],
+      "mean": 0.007076426426662692,
+      "sample_sd": 0.011857187585407065,
+      "positive_seeds": 2
+    },
+    {
+      "split": "random",
+      "treatment": "fusion_gate",
+      "control": "fusion_no_protein",
+      "paired_ap_changes": [
+        -0.0023390610540974244,
+        -7.828054227054793e-06,
+        -0.009330306798615684
+      ],
+      "mean": -0.003892398635646721,
+      "sample_sd": 0.004851473561360972,
+      "positive_seeds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "treatment": "student_protein",
+      "control": "sequence_mlp",
+      "paired_ap_changes": [
+        0.016066364335563077,
+        0.004882959085611538,
+        0.001783186856671004
+      ],
+      "mean": 0.00757750342594854,
+      "sample_sd": 0.007513169545865051,
+      "positive_seeds": 3
+    },
+    {
+      "split": "cold_sequence",
+      "treatment": "student_protein",
+      "control": "student_rna",
+      "paired_ap_changes": [
+        0.0002949323657881475,
+        -0.0028085680252474265,
+        -0.0011599288493782112
+      ],
+      "mean": -0.00122452150294583,
+      "sample_sd": 0.001552758135531954,
+      "positive_seeds": 1
+    },
+    {
+      "split": "cold_sequence",
+      "treatment": "student_protein",
+      "control": "student_shuffled",
+      "paired_ap_changes": [
+        0.00207114915466744,
+        0.0012931481434609315,
+        -0.000511783171881719
+      ],
+      "mean": 0.0009508380420822175,
+      "sample_sd": 0.0013250535857136465,
+      "positive_seeds": 2
+    },
+    {
+      "split": "cold_sequence",
+      "treatment": "fusion_gate",
+      "control": "fusion_mean",
+      "paired_ap_changes": [
+        0.002361016855025322,
+        0.02047115221837792,
+        0.004232208392744519
+      ],
+      "mean": 0.009021459155382586,
+      "sample_sd": 0.009959766205604957,
+      "positive_seeds": 3
+    },
+    {
+      "split": "cold_sequence",
+      "treatment": "fusion_gate",
+      "control": "fusion_no_protein",
+      "paired_ap_changes": [
+        -0.0012011404391987224,
+        0.008740300703458659,
+        0.0013240031465693303
+      ],
+      "mean": 0.0029543878036097557,
+      "sample_sd": 0.005167366698393374,
+      "positive_seeds": 2
+    }
+  ],
+  "per_seed": [
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "sequence_mlp",
+      "ap": 0.5638344511400957,
+      "auroc": 0.5749344843087885,
+      "mrr": 0.07317612849138594,
+      "training_seconds": 0.9694502353668213,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "rna_sage",
+      "ap": 0.7115723636123317,
+      "auroc": 0.7067540523991337,
+      "mrr": 0.17729282547641256,
+      "training_seconds": 2.3047449588775635,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "joint_sage",
+      "ap": 0.6977382537132509,
+      "auroc": 0.69415366655517,
+      "mrr": 0.15627995406861417,
+      "training_seconds": 2.277353048324585,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "fusion_mean",
+      "ap": 0.6847871326090479,
+      "auroc": 0.6845606547133276,
+      "mrr": 0.13429901794088106,
+      "training_seconds": 3.555366277694702,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "fusion_gate",
+      "ap": 0.6902193024852967,
+      "auroc": 0.6891188582184653,
+      "mrr": 0.1496002767276954,
+      "training_seconds": 3.7834532260894775,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "fusion_no_protein",
+      "ap": 0.6925583635393942,
+      "auroc": 0.6908160115863775,
+      "mrr": 0.15024247748220507,
+      "training_seconds": 3.7316038608551025,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "fusion_shuffled",
+      "ap": 0.6914869170449506,
+      "auroc": 0.6905893812207444,
+      "mrr": 0.15257171139879253,
+      "training_seconds": 3.974090576171875,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "student_rna",
+      "ap": 0.6167724984041301,
+      "auroc": 0.6188537919392372,
+      "mrr": 0.10584556856004244,
+      "training_seconds": 1.5511608123779297,
+      "teacher_seconds": 3.7316038608551025
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "student_protein",
+      "ap": 0.6134525132968618,
+      "auroc": 0.6149303367315799,
+      "mrr": 0.107512485678316,
+      "training_seconds": 1.5771007537841797,
+      "teacher_seconds": 3.7834532260894775
+    },
+    {
+      "split": "random",
+      "seed": 17,
+      "model": "student_shuffled",
+      "ap": 0.6165955873089031,
+      "auroc": 0.617713705220331,
+      "mrr": 0.11449515039792069,
+      "training_seconds": 1.48429274559021,
+      "teacher_seconds": 3.974090576171875
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "sequence_mlp",
+      "ap": 0.5553544974013418,
+      "auroc": 0.5659455306067241,
+      "mrr": 0.06795286917779342,
+      "training_seconds": 0.8205108642578125,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "rna_sage",
+      "ap": 0.7071646147932191,
+      "auroc": 0.7045174194150603,
+      "mrr": 0.16804210627026206,
+      "training_seconds": 2.26448392868042,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "joint_sage",
+      "ap": 0.6861478927829582,
+      "auroc": 0.6849832807849648,
+      "mrr": 0.1430654746934175,
+      "training_seconds": 2.4082651138305664,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "fusion_mean",
+      "ap": 0.6816767003651825,
+      "auroc": 0.6814322931851118,
+      "mrr": 0.13876463435410388,
+      "training_seconds": 3.482954502105713,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "fusion_gate",
+      "ap": 0.6778038824736436,
+      "auroc": 0.6751181290370047,
+      "mrr": 0.14506969799583191,
+      "training_seconds": 3.7412056922912598,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "fusion_no_protein",
+      "ap": 0.6778117105278707,
+      "auroc": 0.6765107165889098,
+      "mrr": 0.1467079559384122,
+      "training_seconds": 3.714635133743286,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "fusion_shuffled",
+      "ap": 0.6709949571681351,
+      "auroc": 0.6726664670504336,
+      "mrr": 0.12922954973923753,
+      "training_seconds": 3.765331506729126,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "student_rna",
+      "ap": 0.6084211784724507,
+      "auroc": 0.6117610377850256,
+      "mrr": 0.09246356653619449,
+      "training_seconds": 1.5100247859954834,
+      "teacher_seconds": 3.714635133743286
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "student_protein",
+      "ap": 0.5971551796717658,
+      "auroc": 0.6034101733833399,
+      "mrr": 0.08826614012802268,
+      "training_seconds": 1.4750480651855469,
+      "teacher_seconds": 3.7412056922912598
+    },
+    {
+      "split": "random",
+      "seed": 29,
+      "model": "student_shuffled",
+      "ap": 0.605125452052425,
+      "auroc": 0.61011067689923,
+      "mrr": 0.08853512518610791,
+      "training_seconds": 1.5691792964935303,
+      "teacher_seconds": 3.765331506729126
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "sequence_mlp",
+      "ap": 0.5571885495247286,
+      "auroc": 0.5689521163359996,
+      "mrr": 0.06975486084204466,
+      "training_seconds": 1.106456995010376,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "rna_sage",
+      "ap": 0.7096517439558867,
+      "auroc": 0.7064223613804907,
+      "mrr": 0.17224656423183782,
+      "training_seconds": 2.2280423641204834,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "joint_sage",
+      "ap": 0.6945341384465178,
+      "auroc": 0.6921172746725301,
+      "mrr": 0.15498170365284653,
+      "training_seconds": 2.3035435676574707,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "fusion_mean",
+      "ap": 0.6632316607944997,
+      "auroc": 0.6664791041618022,
+      "mrr": 0.12916447466520123,
+      "training_seconds": 3.5584166049957275,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "fusion_gate",
+      "ap": 0.6829015880897777,
+      "auroc": 0.6849591657700385,
+      "mrr": 0.15220014086749484,
+      "training_seconds": 3.7418673038482666,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "fusion_no_protein",
+      "ap": 0.6922318948883934,
+      "auroc": 0.6909445748808766,
+      "mrr": 0.15653611734644177,
+      "training_seconds": 3.8372387886047363,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "fusion_shuffled",
+      "ap": 0.665001289824637,
+      "auroc": 0.670085955066507,
+      "mrr": 0.13143090240352284,
+      "training_seconds": 3.7283732891082764,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "student_rna",
+      "ap": 0.5980397319497442,
+      "auroc": 0.6038409481222825,
+      "mrr": 0.08820582030115234,
+      "training_seconds": 1.497725486755371,
+      "teacher_seconds": 3.8372387886047363
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "student_protein",
+      "ap": 0.6021748450436017,
+      "auroc": 0.605340243530881,
+      "mrr": 0.10161787502941316,
+      "training_seconds": 1.5067698955535889,
+      "teacher_seconds": 3.7418673038482666
+    },
+    {
+      "split": "random",
+      "seed": 43,
+      "model": "student_shuffled",
+      "ap": 0.6011963960517648,
+      "auroc": 0.6055634756087784,
+      "mrr": 0.09146651208348715,
+      "training_seconds": 1.4896905422210693,
+      "teacher_seconds": 3.7283732891082764
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "sequence_mlp",
+      "ap": 0.546912223391736,
+      "auroc": 0.5494609621281421,
+      "mrr": 0.07728398738601672,
+      "training_seconds": 0.5092117786407471,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "rna_sage",
+      "ap": 0.5557047670669776,
+      "auroc": 0.5614920859103358,
+      "mrr": 0.07725599341842113,
+      "training_seconds": 2.2521798610687256,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "joint_sage",
+      "ap": 0.5626070050087546,
+      "auroc": 0.5660810254682647,
+      "mrr": 0.07232920735067845,
+      "training_seconds": 1.387197732925415,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "fusion_mean",
+      "ap": 0.5604515654359524,
+      "auroc": 0.5722709427490901,
+      "mrr": 0.0726522294332627,
+      "training_seconds": 1.6095361709594727,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "fusion_gate",
+      "ap": 0.5628125822909777,
+      "auroc": 0.5744953939404525,
+      "mrr": 0.0694156227782142,
+      "training_seconds": 2.1237056255340576,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "fusion_no_protein",
+      "ap": 0.5640137227301765,
+      "auroc": 0.5755373432933146,
+      "mrr": 0.06819938037431618,
+      "training_seconds": 2.1304802894592285,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "fusion_shuffled",
+      "ap": 0.5663179482067557,
+      "auroc": 0.5737781402317914,
+      "mrr": 0.07312729734240045,
+      "training_seconds": 1.9602241516113281,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "student_rna",
+      "ap": 0.5626836553615109,
+      "auroc": 0.5679454144466783,
+      "mrr": 0.0670173845414374,
+      "training_seconds": 0.9802672863006592,
+      "teacher_seconds": 2.1304802894592285
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "student_protein",
+      "ap": 0.562978587727299,
+      "auroc": 0.5690529980758976,
+      "mrr": 0.0713700999615518,
+      "training_seconds": 0.9322314262390137,
+      "teacher_seconds": 2.1237056255340576
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 17,
+      "model": "student_shuffled",
+      "ap": 0.5609074385726316,
+      "auroc": 0.5659352009604919,
+      "mrr": 0.06881824126196678,
+      "training_seconds": 1.1813743114471436,
+      "teacher_seconds": 1.9602241516113281
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "sequence_mlp",
+      "ap": 0.5505424460677595,
+      "auroc": 0.5595038669867056,
+      "mrr": 0.06419416701255529,
+      "training_seconds": 0.8164839744567871,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "rna_sage",
+      "ap": 0.5451207700070415,
+      "auroc": 0.5532614710536918,
+      "mrr": 0.07791310542879706,
+      "training_seconds": 0.7000625133514404,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "joint_sage",
+      "ap": 0.5624936597047356,
+      "auroc": 0.5621053208773742,
+      "mrr": 0.07486193909305533,
+      "training_seconds": 2.3284687995910645,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "fusion_mean",
+      "ap": 0.5464223554922999,
+      "auroc": 0.5566051365796492,
+      "mrr": 0.07302087654252998,
+      "training_seconds": 1.657818078994751,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "fusion_gate",
+      "ap": 0.5668935077106778,
+      "auroc": 0.5799218506893171,
+      "mrr": 0.07000090213446873,
+      "training_seconds": 3.4026479721069336,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "fusion_no_protein",
+      "ap": 0.5581532070072192,
+      "auroc": 0.5701906151434903,
+      "mrr": 0.06654584832418123,
+      "training_seconds": 2.224693536758423,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "fusion_shuffled",
+      "ap": 0.5694055227276081,
+      "auroc": 0.5782510914656888,
+      "mrr": 0.07115437385575449,
+      "training_seconds": 3.041837453842163,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "student_rna",
+      "ap": 0.5582339731786184,
+      "auroc": 0.5651169593229273,
+      "mrr": 0.07039443005928686,
+      "training_seconds": 1.3894741535186768,
+      "teacher_seconds": 2.224693536758423
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "student_protein",
+      "ap": 0.555425405153371,
+      "auroc": 0.5614730456583497,
+      "mrr": 0.06831320709360411,
+      "training_seconds": 1.049492597579956,
+      "teacher_seconds": 3.4026479721069336
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 29,
+      "model": "student_shuffled",
+      "ap": 0.5541322570099101,
+      "auroc": 0.5614810815561994,
+      "mrr": 0.0639809177344201,
+      "training_seconds": 0.8646478652954102,
+      "teacher_seconds": 3.041837453842163
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "sequence_mlp",
+      "ap": 0.5524656005171534,
+      "auroc": 0.5597899308560038,
+      "mrr": 0.06964598979054361,
+      "training_seconds": 0.9012422561645508,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "rna_sage",
+      "ap": 0.5671373983055543,
+      "auroc": 0.5713338935710103,
+      "mrr": 0.07938023877323122,
+      "training_seconds": 0.9020588397979736,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "joint_sage",
+      "ap": 0.5455900572429826,
+      "auroc": 0.5557966027890286,
+      "mrr": 0.06780501055914936,
+      "training_seconds": 1.060817003250122,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "fusion_mean",
+      "ap": 0.5562272902224519,
+      "auroc": 0.5635957996390628,
+      "mrr": 0.07143475872819219,
+      "training_seconds": 1.6430315971374512,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "fusion_gate",
+      "ap": 0.5604594986151964,
+      "auroc": 0.5672281050669841,
+      "mrr": 0.07075982876586931,
+      "training_seconds": 1.5955917835235596,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "fusion_no_protein",
+      "ap": 0.5591354954686271,
+      "auroc": 0.5673042567151152,
+      "mrr": 0.0702618943101514,
+      "training_seconds": 1.7580711841583252,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "fusion_shuffled",
+      "ap": 0.5542096710933754,
+      "auroc": 0.5621154915388148,
+      "mrr": 0.0688561968254871,
+      "training_seconds": 1.4621782302856445,
+      "teacher_seconds": 0
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "student_rna",
+      "ap": 0.5554087162232026,
+      "auroc": 0.5636221516077787,
+      "mrr": 0.07557444598108849,
+      "training_seconds": 1.0441687107086182,
+      "teacher_seconds": 1.7580711841583252
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "student_protein",
+      "ap": 0.5542487873738244,
+      "auroc": 0.5634347924706908,
+      "mrr": 0.07673483439650061,
+      "training_seconds": 1.0215141773223877,
+      "teacher_seconds": 1.5955917835235596
+    },
+    {
+      "split": "cold_sequence",
+      "seed": 43,
+      "model": "student_shuffled",
+      "ap": 0.5547605705457062,
+      "auroc": 0.5630649368813933,
+      "mrr": 0.07265981390571019,
+      "training_seconds": 1.0074880123138428,
+      "teacher_seconds": 1.4621782302856445
+    }
+  ],
+  "limits": [
+    "exact-sequence groups are not homology families",
+    "within-corpus follow-up; original data previously inspected",
+    "three seeds, fixed budgets; no significance claim",
+    "nonedges are unlabeled; balanced AP is not deployment precision",
+    "teacher plus student uses additional compute",
+    "no experimental biological validation"
+  ]
+}

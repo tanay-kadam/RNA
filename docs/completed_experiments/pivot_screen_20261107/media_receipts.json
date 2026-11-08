@@ -1,0 +1,81 @@
+{
+  "command": [
+    "scripts/fetch_rna_pivot_sources.py",
+    "--config",
+    "configs/rna_pivot_screen_20261107.yaml",
+    "--media-only"
+  ],
+  "config_sha256": "5da53bde98a6571ccf5ee67185c496d6ec5bb071f81c1b87d85cceba995021cd",
+  "sources": [
+    {
+      "name": "41592_2024_2190_MOESM4_ESM.zip",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2dd3/11009108/443a0a4fbdad/41592_2024_2190_MOESM4_ESM.zip",
+      "retrieved_utc": "2026-11-07T19:22:42.808064+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "gkac057_supplemental_files.zip",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4b07/8887481/33cf1bc8cae6/gkac057_supplemental_files.zip",
+      "retrieved_utc": "2026-11-07T19:22:42.809109+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "41467_2025_60374_MOESM3_ESM.xlsx",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3112/12144122/4156c22e20fc/41467_2025_60374_MOESM3_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:22:42.810079+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "41467_2025_60374_MOESM4_ESM.xlsx",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3112/12144122/8696a596fdce/41467_2025_60374_MOESM4_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:22:42.809875+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "41467_2025_60374_MOESM5_ESM.xlsx",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3112/12144122/736114e2a778/41467_2025_60374_MOESM5_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:22:42.979537+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "41467_2025_60374_MOESM6_ESM.xlsx",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3112/12144122/a11e9ca31844/41467_2025_60374_MOESM6_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:22:42.982900+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "41467_2025_60374_MOESM7_ESM.xlsx",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3112/12144122/2c866ae40f10/41467_2025_60374_MOESM7_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:22:42.986936+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "41467_2025_60374_MOESM10_ESM.xlsx",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3112/12144122/ad455bf85f28/41467_2025_60374_MOESM10_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:22:43.014344+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "41467_2023_43395_MOESM4_ESM.xlsx",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9ac3/10687018/76c5dfa0a640/41467_2023_43395_MOESM4_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:22:43.118898+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "41467_2023_43395_MOESM6_ESM.zip",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9ac3/10687018/89b29fd2c9e6/41467_2023_43395_MOESM6_ESM.zip",
+      "retrieved_utc": "2026-11-07T19:22:43.120841+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "status": "completed",
+  "plan": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/checkpoint_repair_v1/plan.json",
+  "stages": [
+    {
+      "name": "coverage",
+      "command": [
+        "/usr/bin/python3",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/update_leaderboard_coverage.py",
+        "--config",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/config.yaml"
+      ],
+      "status": "passed",
+      "log": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/final_verification/coverage.log",
+      "started_utc": "2026-10-28T21:38:27Z",
+      "exit_code": 0,
+      "log_sha256": "f08cc637acf2ee9ecebc283e59344bfaf56197e877258457890aa6d4a9121552",
+      "finished_utc": "2026-10-28T21:38:29Z"
+    },
+    {
+      "name": "metric_artifact_audit",
+      "command": [
+        "/usr/bin/python3",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/audit_leaderboard_variants.py",
+        "--config",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/config.yaml"
+      ],
+      "status": "passed",
+      "log": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/final_verification/metric_artifact_audit.log",
+      "started_utc": "2026-10-28T21:38:29Z",
+      "exit_code": 0,
+      "log_sha256": "922a57b2fe2f8c6d931b45e6bca3f64b52b4a6d57d7406a49f1aab505bd1d716",
+      "finished_utc": "2026-10-28T21:43:43Z"
+    },
+    {
+      "name": "checkpoint_replay",
+      "command": [
+        "/usr/bin/python3",
+        "results/runs/leaderboard_variants_20261024/checkpoint_repair_v1/replay_leaderboard_checkpoints.py",
+        "--config",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/config.yaml",
+        "--device",
+        "cuda",
+        "--resume-verified"
+      ],
+      "status": "passed",
+      "log": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/final_verification/checkpoint_replay.log",
+      "started_utc": "2026-10-28T21:43:43Z",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-10-28T21:43:46Z"
+    },
+    {
+      "name": "repository_tests",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "tests/",
+        "-q"
+      ],
+      "status": "passed",
+      "log": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/final_verification/repository_tests.log",
+      "started_utc": "2026-10-28T21:43:46Z",
+      "exit_code": 0,
+      "log_sha256": "bf287bdac17aaed274268496764879045fd28f1bfa832a21a0443cc30f81a252",
+      "finished_utc": "2026-10-28T21:44:03Z"
+    }
+  ],
+  "plan_sha256": "292ac41c409b8b913e05cd4e3b7bfc505419a221d2030227ca4da1596af9d852",
+  "verification_checks_passed": true,
+  "all_applicable_entries_complete": true,
+  "unresolved_entry_count": 0,
+  "scope": "Metric recomputation and artifact/source/split/checkpoint-selection audit of every completed run; checkpoint inference replay on declared representative seed-0 protocols; full repository tests. Failed/missing methods prevent an overall pass."
+}

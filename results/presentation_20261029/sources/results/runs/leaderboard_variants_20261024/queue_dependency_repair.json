@@ -1,0 +1,7 @@
+{
+  "stopped_waiting_pid": 2106659,
+  "command": "python3 -u /home/tkadam/rna_remote/scripts/execute_leaderboard_queue.py --config /home/tkadam/rna_remote/configs/leaderboard_variants.yaml --queue structural_node_queue --after structural_graphormer_18 --batches structural_node_19 ",
+  "reason": "SIEG smoke started before its cache finished. All twelve pair caches now complete; preserve failed attempt and retry with explicit revision and preflight.",
+  "replacement_predecessor": "structural_graphormer_18r2",
+  "time_utc": "2026-10-25T00:42:13.700295+00:00"
+}

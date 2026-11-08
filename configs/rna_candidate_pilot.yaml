@@ -1,0 +1,17 @@
+run_name: rna_candidate_pilot_20261103_v1
+seed: 20261126
+source_run: results/runs/rna_cold_training_20261102_v1
+covered_inputs: results/runs/protein_residual_20261102_v1/inputs.npz
+node_table: data/processed/meeting_20261022/nodes.tsv
+rna_registry: data/raw/meeting_20261022/rnacentral/mirbase.tsv
+taxonomy_id: 9606
+broader_assertions: results/runs/integrated_ncrna_20261102_v2/interaction_assertions.json
+protein_info: data/raw/meeting_20261022/string/9606.protein.info.v12.0.txt.gz
+design_file: docs/rna_candidate_pilot_plan.md
+partitions: [20261117, 20261119, 20261120]
+init_seeds: [11, 23, 37]
+conditions: [raw_seed, unary, decoy_seed]
+shortlist_size: 20
+max_shortlist_pairs_per_rna: 3
+context_examples: 5
+paths: {results_dir: results}

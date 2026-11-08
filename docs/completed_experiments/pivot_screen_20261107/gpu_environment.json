@@ -1,0 +1,25 @@
+{
+  "torch": "2.5.1+cu121",
+  "numpy": "2.2.6",
+  "python": "3.10.12",
+  "device": "NVIDIA L40S",
+  "cuda_visible_devices": "0",
+  "feature_coverage": {
+    "rna_fm_used": true,
+    "encoded": 9835,
+    "total_rna": 15427,
+    "coverage_fraction": 0.6375186361573864,
+    "checkpoint_sha256": "5b5d7d87b37c291ef42c140ef9edf7aea29f255fa2a4fd435f776c52e93d5e99",
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "by_source": {
+      "mirbase.fasta.gz": 1257,
+      "Homo_sapiens.GRCh38.ncrna.fa.gz": 1293,
+      "noncode.fasta.gz": 7285
+    },
+    "truncated": 5518,
+    "max_length": 1022,
+    "device": "NVIDIA L40S",
+    "note": "New forward-pass bundle. Existing unverified legacy feature matrix was not reused."
+  },
+  "note": "Existing RNA-FM receipt is a repository precondition; diagnostic models use their declared assay-specific features, not unverified RNA-FM embeddings."
+}

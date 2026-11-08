@@ -1,0 +1,51 @@
+{
+  "deduplicated_gradient_exactly_invariant": true,
+  "rows": [
+    {
+      "copies_of_first_event": 1,
+      "deduplicated_gradient": [
+        -0.15005533397197723,
+        -0.1914808601140976,
+        0.17499306797981262
+      ],
+      "deduplicated_loss": 0.7322969436645508,
+      "naive_gradient": [
+        -0.15005533397197723,
+        -0.1914808601140976,
+        0.17499306797981262
+      ],
+      "naive_loss": 0.7322969436645508
+    },
+    {
+      "copies_of_first_event": 5,
+      "deduplicated_gradient": [
+        -0.15005533397197723,
+        -0.1914808601140976,
+        0.17499306797981262
+      ],
+      "deduplicated_loss": 0.7322969436645508,
+      "naive_gradient": [
+        -0.32154715061187744,
+        -0.0820632204413414,
+        0.07499703019857407
+      ],
+      "naive_loss": 0.6556351780891418
+    },
+    {
+      "copies_of_first_event": 20,
+      "deduplicated_gradient": [
+        -0.15005533397197723,
+        -0.1914808601140976,
+        0.17499306797981262
+      ],
+      "deduplicated_loss": 0.7322969436645508,
+      "naive_gradient": [
+        -0.40924182534217834,
+        -0.026111025363206863,
+        0.023862691596150398
+      ],
+      "naive_loss": 0.6164331436157227
+    }
+  ],
+  "scope": "deterministic unit stress test; simple deduplication has this same property"
+}

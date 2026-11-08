@@ -1,0 +1,23 @@
+version: 20261102_v1
+encoder:
+  predictors: [mlp, sage]
+  layers: 2
+  supervised_warm_fraction: 0.3
+  degree_bins: 10
+  evaluate_every_epochs: 10
+disease:
+  evaluate_every_epochs: 10
+  training_examples_per_epoch: 4096
+  candidate_batch_size: 4096
+  path_cache_max_entries: 100000
+  path_cache_max_bytes: 4000000000
+  publication_product_limit: 100000
+  max_wall_seconds_per_trial: 172800
+  relation_layers: 2
+  validation_disease_rule: represented_in_all_three_partitions
+execution:
+  encoder_shards: {rna_fm: 2, rinalmo: 4, rnaernie: 2}
+  max_concurrent_trials: 8
+  timeout_hours: 336
+  extraction_timeout_hours: 96
+  fail_on_other_gpu_processes: true

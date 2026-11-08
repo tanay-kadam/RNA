@@ -1,0 +1,15 @@
+run_name: rna_candidate_source_audit_20261103_v1
+seed: 20261127
+pilot_run: results/runs/rna_candidate_pilot_20261103_v1
+covered_inputs: results/runs/protein_residual_20261102_v1/inputs.npz
+node_table: data/processed/meeting_20261022/nodes.tsv
+rna_registry: data/raw/meeting_20261022/rnacentral/mirbase.tsv
+taxonomy_id: 9606
+source_config: configs/integrated_ncrna_20261102_v2.yaml
+versioned_id_prefixes: [NONHSAG, NONHSAT, ENSG, ENST]
+shortlist_size: 20
+max_shortlist_pairs_per_rna: 3
+max_witnesses_per_pair: 5
+quarantined_nodes:
+  NONHSAG051250: stored_sequence_transcript_identity_unresolved
+paths: {results_dir: results}

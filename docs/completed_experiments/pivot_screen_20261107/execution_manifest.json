@@ -1,0 +1,141 @@
+{
+  "command": [
+    "scripts/run_rna_pivot_diagnostics.py",
+    "--config",
+    "configs/rna_pivot_screen_20261107.yaml"
+  ],
+  "files": {
+    "configs/rna_pivot_screen_20261107.yaml": "924dc5090cea4e3b450fc1e32e6ade344471d5b4d97cf288ad48cb49bfca3ba9",
+    "docs/rna_pivot_screen_plan_20261107.md": "b0b8ff23f534f6a73043aa266bc9ab2b4587b66f12f1e40739ac0b48be94de51",
+    "scripts/run_rna_pivot_diagnostics.py": "e0d027f093ea8f9c95b8760f91a62eabf886cf166eec30ed2086e9539f4878c9",
+    "src/models/pivot_diagnostics.py": "a2675f3b679d6b5be4879e6db0627151788b436a9e68f0890858612d3db4ee8c",
+    "scripts/prepare_rna_pivot_diagnostics.py": "b79f75651c6ad0383222f891b2869aa546106202a33bd23d88299e54da65792b",
+    "src/datasets/pivot_sources.py": "921198af743b1629bf788d7eeba0a3fd42ecb3b4c354e1aa3932463f8f71c9d6",
+    "results/runs/rna_pivot_screen_20261107_v1/contacts.npz": "86503f96157b69a9982899f59ea803634f557529ebba55759af2ac25bbe84de5",
+    "results/runs/rna_pivot_screen_20261107_v1/folding.npz": "93f96dc5cef713ae7615a06a79dc61e58de264d487026561ab6ee8a51b02e211"
+  },
+  "config": {
+    "run_name": "rna_pivot_screen_20261107_v1",
+    "seed": 20261107,
+    "design_file": "docs/rna_pivot_screen_plan_20261107.md",
+    "paths": {
+      "raw_dir": "data/raw/rna_pivot_screen_20261107",
+      "results_dir": "results/runs/rna_pivot_screen_20261107_v1",
+      "feature_coverage": "data/embeddings/meeting_20261022/feature_coverage.json"
+    },
+    "sources": {
+      "timeout_seconds": 45,
+      "maximum_file_bytes": 536870912,
+      "requests": {
+        "casrx_article.html": "https://www.nature.com/articles/s41592-024-02190-0",
+        "casrx_tree.json": "https://api.github.com/repos/roland-rad-lab/Genome-scale-pan-cancer-interrogation-of-lncRNA-dependencies-using-CasRx/git/trees/main?recursive=1",
+        "sprite_geo.txt": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151515&targ=self&form=text&view=full",
+        "sprite_files.html": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/",
+        "aso_geo.txt": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293987&targ=all&form=text&view=full",
+        "aso_files.html": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293987/suppl/",
+        "tdmd.xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8887481/fullTextXML",
+        "translation.xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12144122/fullTextXML",
+        "folding.xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10687018/fullTextXML",
+        "folding_zenodo.json": "https://zenodo.org/api/records/7640593",
+        "retraction.html": "https://pubmed.ncbi.nlm.nih.gov/41344327/",
+        "casrx.xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11009108/fullTextXML",
+        "folding_processed.zip": "https://zenodo.org/api/records/7640593/files/TECprobe_ZTP_F_G4P.zip/content",
+        "folding_source.zip": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-023-43395-9/MediaObjects/41467_2023_43395_MOESM6_ESM.zip",
+        "translation_data2.xlsx": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-025-60374-4/MediaObjects/41467_2025_60374_MOESM4_ESM.xlsx",
+        "translation_data3.xlsx": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-025-60374-4/MediaObjects/41467_2025_60374_MOESM5_ESM.xlsx",
+        "translation_data4.xlsx": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-025-60374-4/MediaObjects/41467_2025_60374_MOESM6_ESM.xlsx",
+        "translation_source.xlsx": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-025-60374-4/MediaObjects/41467_2025_60374_MOESM10_ESM.xlsx",
+        "tdmd_supplement.zip": "https://pmc.ncbi.nlm.nih.gov/articles/instance/8887481/bin/gkac057_supplemental_files.zip",
+        "casrx_supplements.zip": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11009108/supplementaryFiles",
+        "translation_supplements.zip": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12144122/supplementaryFiles",
+        "folding_supplements.zip": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10687018/supplementaryFiles",
+        "tdmd_supplements.zip": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8887481/supplementaryFiles",
+        "sprite_actd.txt.gz": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/GSE151515_ACTD.RDSPRITE.clusters.txt.gz",
+        "sprite_dmso.txt.gz": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/GSE151515_DMSO.RDSPRITE.clusters.txt.gz",
+        "casrx_tables.zip": "https://europepmc.org/articles/PMC11009108/bin/41592_2024_2190_MOESM4_ESM.zip"
+      }
+    },
+    "training": {
+      "gpu": 0,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "epochs": 200,
+      "learning_rates": [
+        0.001,
+        0.01
+      ],
+      "weight_decays": [
+        0.0,
+        0.001
+      ],
+      "hidden_dim": 32,
+      "threads": 4,
+      "bootstrap_replicates": 2000
+    },
+    "gates": {
+      "intervention_min_loci": 50,
+      "intervention_min_contexts": 2,
+      "contact_min_libraries": 3,
+      "contact_min_molecules": 8,
+      "aso_min_reagents_per_target": 3,
+      "aso_min_targets": 2,
+      "outcome_min_pairs": 50,
+      "outcome_min_families": 5,
+      "folding_min_sequences": 5,
+      "folding_min_schedules": 2,
+      "minimum_relative_error_gain": 0.05,
+      "minimum_nll_gain": 0.01
+    },
+    "diagnostics": {
+      "contacts": {
+        "vocabulary_size": 10,
+        "min_selected": 2,
+        "max_selected": 6,
+        "max_cluster_reads": 1000,
+        "cluster_size_bins": [
+          10,
+          30,
+          100,
+          300,
+          1000
+        ],
+        "rna_classes": [
+          "rRNA",
+          "snRNA",
+          "snoRNA",
+          "lincRNA",
+          "antisense",
+          "sense_intronic",
+          "sense_overlapping",
+          "processed_transcript",
+          "miRNA",
+          "misc_RNA",
+          "ribozyme"
+        ],
+        "partition_fractions": [
+          0.6,
+          0.2,
+          0.2
+        ]
+      },
+      "folding": {
+        "family_dirs": [
+          "ZTP",
+          "Fluoride",
+          "ppGpp"
+        ],
+        "reagent": "BzCN",
+        "min_effective_depth": 1000,
+        "history_lengths": 3,
+        "clip_absolute_reactivity": 0.1,
+        "train_fraction": 0.6,
+        "validation_fraction": 0.2
+      }
+    }
+  }
+}

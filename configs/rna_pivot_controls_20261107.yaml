@@ -1,0 +1,10 @@
+run_name: rna_pivot_controls_20261107_v1
+seed: 20261107
+parent_config: configs/rna_pivot_screen_20261107.yaml
+design_file: docs/rna_pivot_controls_plan_20261107.md
+output_dir: results/runs/rna_pivot_controls_20261107_v1
+gpu: 0
+contact_regularization: [0.0, 0.00001, 0.001, 0.01]
+contact_max_iterations: 500
+contact_gradient_tolerance: 0.0000001
+folding_ridge_regularization: [0.0, 0.00001, 0.001, 0.1]

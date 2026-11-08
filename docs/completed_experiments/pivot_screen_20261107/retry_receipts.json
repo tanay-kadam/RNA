@@ -1,0 +1,30 @@
+{
+  "command": [
+    "scripts/fetch_rna_pivot_sources.py",
+    "--config",
+    "configs/rna_pivot_screen_20261107.yaml",
+    "--only",
+    "casrx_tables.zip",
+    "casrx_supplements.zip"
+  ],
+  "config_sha256": "263bc1852867fe6c1664f96e603cdf39530a188e81194f6853b020561f3de70c",
+  "sources": [
+    {
+      "name": "casrx_supplements.zip",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11009108/supplementaryFiles",
+      "retrieved_utc": "2026-11-07T19:23:15.091362+00:00",
+      "effective_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11009108/supplementaryFiles",
+      "bytes": 536174719,
+      "content_type": "application/zip",
+      "status": "downloaded",
+      "sha256": "a7aaac1c0bbdc4280bfc473f2022132994809d33082ddf538850c236daa53774"
+    },
+    {
+      "name": "casrx_tables.zip",
+      "url": "https://europepmc.org/articles/PMC11009108/bin/41592_2024_2190_MOESM4_ESM.zip",
+      "retrieved_utc": "2026-11-07T19:23:15.092260+00:00",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ]
+}

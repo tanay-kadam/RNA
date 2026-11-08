@@ -1,0 +1,138 @@
+{
+  "run_name": "leaderboard_variants_20261024_interht_74d02a72_rri_random_seed1_r2",
+  "variant": "InterHT",
+  "model": "InterHT",
+  "target": "rri",
+  "split": "random",
+  "seed": 1,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "revision": 2,
+    "kind": "author_nodepiece",
+    "family": "InterHT",
+    "source": "destwang__InterHT/ogb_wikikg2/model.py",
+    "tokenizer_source": "migalkin__NodePiece/ogb/ogb_tokenizer.py",
+    "anchors": 512,
+    "sample_paths": 20,
+    "sample_rels": 12,
+    "note": "Native BFS tokenizer and concatenation pooler; 512 training-degree anchors replace the original OGB-specific anchor vocabulary; seven coarse/inverse/padding relation slots.",
+    "constructor": {
+      "double_entity_embedding": true,
+      "triple_relation_embedding": true
+    }
+  },
+  "training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed1",
+  "protocol_sha256": "fd5816fb535abede1fbef81c1d35a5aa2e40af5f47542d83d2d03c8b67bd2fee",
+  "command": [
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/nodepiece_10r2/run_variant.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/nodepiece_10r2/config.yaml",
+    "--variants",
+    "NodePiece + AutoSF",
+    "TripleRE + NodePiece",
+    "InterHT",
+    "TranS",
+    "--target",
+    "rri",
+    "--split",
+    "random",
+    "--seed",
+    "1"
+  ],
+  "host": "seeklab-01",
+  "torch": "2.5.1+cu121",
+  "cuda_visible_devices": "1",
+  "device": "NVIDIA L40S",
+  "official_ogb_reproduction": false,
+  "implementation": "pinned author scoring/architecture code with explicitly configured project-graph training and undirected scoring adapter",
+  "author_commit": "fe3ba51cd08c4ac892068f92db5b66923a0e61fc",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/batches/nodepiece_10r2/run_variant.py": "0ce04a82e984d0157b2393d9bef8237f19e4a3cf10b6306f96a1c6d8d16e5cd1",
+    "results/runs/leaderboard_variants_20261024/batches/nodepiece_10r2/adapters.py": "be9f406081aa6fa35f2f492f022d60bcaa2f093347feec7c8ec15b636a613a81",
+    "third_party/leaderboard/destwang__InterHT/ogb_wikikg2/model.py": "e1ede2b41ddb4bbbce7af9201d3a70b3aaf53074f2fbfde35cd9eaf2fd838d1b"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9366,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "7bc4ecdc76b7ad390840fb2c0a41e1c8abf04ec4d7f15e25090f5d43fbce6f27",
+    "scaler_fit_protein_nodes": 10746,
+    "protein_feature_dimension": 320
+  },
+  "effective_training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "metrics": {
+    "validation": {
+      "auroc": 0.8087938264687895,
+      "average_precision": 0.8107638945781188,
+      "f1_validation_threshold": 0.7502273416186723,
+      "n_positive": 6256,
+      "n_negative": 6256
+    },
+    "test_matched": {
+      "auroc": 0.7970298903077563,
+      "average_precision": 0.795547156059401,
+      "f1_validation_threshold": 0.7400693148493735,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "test_uniform": {
+      "auroc": 0.8682645588124684,
+      "average_precision": 0.8606267539485852,
+      "f1_validation_threshold": 0.7934667211106574,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "threshold": -0.5551676750183105,
+    "ranking": {
+      "mrr": 0.33215683644682614,
+      "hits_at_1": 0.23399790136411333,
+      "hits_at_10": 0.5057712486883525,
+      "queries": 953,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_interht_74d02a72_rri_random_seed1_r2/checkpoint.pt",
+  "checkpoint_sha256": "75a1c5c6490babb468ac8114d656bc558a605fb083fd3b3e83e724712bd8ff79",
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_interht_74d02a72_rri_random_seed1_r2/predictions.npz",
+  "predictions_sha256": "6bd1fac4f28e3a502381885beea05aeda63b55cfccb62a5b28de34c6bfc61189",
+  "parameter_count": 1151042,
+  "model_selection": {
+    "best_epoch": 132,
+    "best_validation_auroc": 0.8087938264687895,
+    "stopped_epoch": 147,
+    "maximum_epochs": 150
+  },
+  "elapsed_seconds": 108.0755877494812,
+  "peak_gpu_memory_mib": 621.42626953125
+}

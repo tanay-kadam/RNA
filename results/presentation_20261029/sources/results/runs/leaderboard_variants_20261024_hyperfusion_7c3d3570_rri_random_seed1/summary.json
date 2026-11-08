@@ -1,0 +1,109 @@
+{
+  "run_name": "leaderboard_variants_20261024_hyperfusion_7c3d3570_rri_random_seed1",
+  "variant": "HyperFusion",
+  "model": "HyperFusion",
+  "target": "rri",
+  "split": "random",
+  "seed": 1,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "hyperf",
+    "source": "zhangxwww__HyperFusion/HyperFusion_ddi.py",
+    "experts": [
+      "AGDN",
+      "GIDN@YITU",
+      "PSG"
+    ],
+    "trials": 1,
+    "expert_transform": "sigmoid",
+    "note": "Native hypergraph incidence and A=H@H.T fusion. Validation-positive/negative modalities only: released use of test-positive/test-negative score groups is removed to prevent test-label leakage. Published E2N prediction files are not supplied; explicitly use the audited project GIDN expert, without claiming E2N identity or original leaderboard expert reproduction."
+  },
+  "training": {
+    "kind": "hyperf",
+    "source": "zhangxwww__HyperFusion/HyperFusion_ddi.py",
+    "experts": [
+      "AGDN",
+      "GIDN@YITU",
+      "PSG"
+    ],
+    "trials": 1,
+    "expert_transform": "sigmoid",
+    "note": "Native hypergraph incidence and A=H@H.T fusion. Validation-positive/negative modalities only: released use of test-positive/test-negative score groups is removed to prevent test-label leakage. Published E2N prediction files are not supplied; explicitly use the audited project GIDN expert, without claiming E2N identity or original leaderboard expert reproduction."
+  },
+  "device": "cpu-native-objective",
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed1",
+  "protocol_sha256": "fd5816fb535abede1fbef81c1d35a5aa2e40af5f47542d83d2d03c8b67bd2fee",
+  "official_ogb_reproduction": false,
+  "author_commit": "e51de11769680b1050443fd0c55d40f1c385053d",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/auxiliary/hyperfusion/run.py": "59f556a4ef7e2503a8922ee71406a7c7ca84c6303d6c9cbb04fbda07de7a77a1",
+    "third_party/leaderboard/zhangxwww__HyperFusion/HyperFusion_ddi.py": "25dd12278670b30f8db39fc2bbc5bda3f02e43a1c07b806ec78e87a2f4832185"
+  },
+  "expert_artifacts": [
+    {
+      "variant": "AGDN",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_agdn_c4ed3661_rri_random_seed1/summary.json",
+      "summary_sha256": "e4bcc738ee08ed98a2114140cbae83c8caea1b35151c25349942d83a4c26b8a0",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_agdn_c4ed3661_rri_random_seed1/predictions.npz",
+      "predictions_sha256": "818a42f29cba5f924550f952a634cd25a258a034ff6559c4dcd75134810a6c02"
+    },
+    {
+      "variant": "GIDN@YITU",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_gidn_yitu_1d3f07e9_rri_random_seed1/summary.json",
+      "summary_sha256": "889eb8cc7bd08461832e6ed8814701497f2fa375933fc1befeb3bb731ceabe46",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_gidn_yitu_1d3f07e9_rri_random_seed1/predictions.npz",
+      "predictions_sha256": "56e17c54b2fcce6371008bd63514b6ef8e9931cd70d32c4b57f5109d7695d906"
+    },
+    {
+      "variant": "PSG",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_psg_4b1824b6_rri_random_seed1/summary.json",
+      "summary_sha256": "2d3c2f81b0a4338eaed21f008558727f089c115860eb0e6cf4e93ca682e2a214",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_psg_4b1824b6_rri_random_seed1/predictions.npz",
+      "predictions_sha256": "967f72ca7af3adb10b690e1d37be657056ce35e9200ec9a4b3133207ff05bc3c"
+    }
+  ],
+  "implementation": "Native author ensemble objective with declared validation-only project adaptation",
+  "metrics": {
+    "validation": {
+      "auroc": 0.8497936610010401,
+      "average_precision": 0.8714159329606697,
+      "f1_validation_threshold": 0.766678845451224,
+      "n_positive": 6256,
+      "n_negative": 6256
+    },
+    "test_matched": {
+      "auroc": 0.8436136812982821,
+      "average_precision": 0.8629875010090411,
+      "f1_validation_threshold": 0.7613007295523702,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "test_uniform": {
+      "auroc": 0.8670041428864832,
+      "average_precision": 0.8836338030269943,
+      "f1_validation_threshold": 0.7865611151092762,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "threshold": 5.139628112316132,
+    "ranking": {
+      "mrr": 0.4220445295320703,
+      "hits_at_1": 0.32948583420776495,
+      "hits_at_10": 0.5876180482686254,
+      "queries": 953,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "elapsed_seconds": 0.27649617195129395,
+  "weights_checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hyperfusion_7c3d3570_rri_random_seed1/ensemble_checkpoint.npz",
+  "weights_sha256": "ae645ad38129fbddbe65ddeb5af38f49a1a6db0ae0cd540314ada3273f31fb3f",
+  "trials_sha256": "14ec70d2b2f6395630db62f0af5236dc5d732a372561f26ed87253ed38dbce46",
+  "model_selection": {
+    "best_trial": 1,
+    "best_validation_auroc": 0.84979366100104
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hyperfusion_7c3d3570_rri_random_seed1/predictions.npz",
+  "predictions_sha256": "e3c602c1effdf0900543c3fec8bb7065bf12c522ff8e9d3b667f89fb716c28e5"
+}

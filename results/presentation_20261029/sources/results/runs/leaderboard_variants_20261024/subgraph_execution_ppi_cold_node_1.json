@@ -1,0 +1,55 @@
+{
+  "status": "completed",
+  "caches": [
+    {
+      "graph_sha256": "a23b33e9090e559e48682bb84745d9dea5f7ce69ae51ac0be5f8fc8abdeb3ef1",
+      "protocol_sha256": "4fb8032ce7477605b849571791924313ec9bc15f6aa4ceb3243395b164213706",
+      "author_source_sha256": "2b725499e4a23d8da5ca0a8a37c539135e1bffdb20fac9b7fd4f05831e51f168",
+      "options": {
+        "num_hops": 1,
+        "max_nodes_per_hop": null,
+        "workers": 8,
+        "chunk_size": 512,
+        "directory": "results/runs/leaderboard_variants_20261024/subgraphs",
+        "include_validation_input_cache": true,
+        "compression_level": 1,
+        "concurrent_protocols": 3
+      },
+      "queries": 266645,
+      "nodes": 26173,
+      "status": "completed",
+      "cache_sha256": "efadd3c5603f4a853a9be4e9e8a5b7918edae0f84a698cfd7c171d7e508b1850",
+      "cache_bytes": 611506306,
+      "elapsed_seconds": 172.43572545051575,
+      "subgraph_nodes_total": 17381702,
+      "subgraph_edges_total": 768710798,
+      "maximum_label": 51,
+      "maximum_nodes": 546
+    },
+    {
+      "graph_sha256": "ffdd024e7c4e6edece44aa1092653753ff1abb15f698c580f0bf1985e9416c56",
+      "protocol_sha256": "4fb8032ce7477605b849571791924313ec9bc15f6aa4ceb3243395b164213706",
+      "author_source_sha256": "2b725499e4a23d8da5ca0a8a37c539135e1bffdb20fac9b7fd4f05831e51f168",
+      "options": {
+        "num_hops": 1,
+        "max_nodes_per_hop": null,
+        "workers": 8,
+        "chunk_size": 512,
+        "directory": "results/runs/leaderboard_variants_20261024/subgraphs",
+        "include_validation_input_cache": true,
+        "compression_level": 1,
+        "concurrent_protocols": 3
+      },
+      "queries": 266645,
+      "nodes": 26173,
+      "status": "completed",
+      "cache_sha256": "b958465b7f8799ebdc988dc9a496b03d12bb1a0e65cf127b511043eea11f051d",
+      "cache_bytes": 738863164,
+      "elapsed_seconds": 186.57926273345947,
+      "subgraph_nodes_total": 19099026,
+      "subgraph_edges_total": 902177526,
+      "maximum_label": 51,
+      "maximum_nodes": 591
+    }
+  ]
+}

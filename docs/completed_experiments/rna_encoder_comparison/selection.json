@@ -1,0 +1,763 @@
+{
+  "checkpoints": [
+    {
+      "checkpoint_sha256": "48d59ecfa0f7300f9b33b6365e44a1504f95eb15e7246fcd7d1aebfccb2bda28",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7893479816494108
+    },
+    {
+      "checkpoint_sha256": "ffb245c52b29f5f8ef3d25224ca4653107fc7b1d72b45e9beeedda8088584898",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7891708743598134
+    },
+    {
+      "checkpoint_sha256": "ba9bc7fc46871503f220dadaecaf838a078de019b293a72dd5a9434efc6adf99",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7862011697921001
+    },
+    {
+      "checkpoint_sha256": "85ff655cdd3487bff4ecc5c7bec1b8bc322c3623021b0190d5ee3be667c70cd7",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7604081006640482
+    },
+    {
+      "checkpoint_sha256": "b7d5a9c7def1d0cb9f0efd53f88bb2f60ce3ec2e12ed6b66c0f54d32cda09df7",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7895135838590543
+    },
+    {
+      "checkpoint_sha256": "29d2607e898a972a6ce2144f3ba363dbd6527036589ee1575b25c12983f6d8d2",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7803916372858601
+    },
+    {
+      "checkpoint_sha256": "521f2d3c14fa7314551111762adc82e47f077e9bb62f922b9f6a25a8cef00218",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7180274414932326
+    },
+    {
+      "checkpoint_sha256": "511d4281b854157698bfce16e344477c01febe23dda163ad2f12b7ddc58ff70f",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.734506208466373
+    },
+    {
+      "checkpoint_sha256": "eb33b26b275ebcb5b4ad48f2973b2d2dc4cec2ec3003530c6cb5da9a2def852e",
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7183042426912234
+    },
+    {
+      "checkpoint_sha256": "3e25a74f83ba0647c74222b23e4ab329179b6f3f4392c6a4366b0935bb6f2e3a",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7659622860934141
+    },
+    {
+      "checkpoint_sha256": "fae357f68a33ea5a6990c6362ec606279ac5736357e7ab342bd1eab0129cced2",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7697216199622928
+    },
+    {
+      "checkpoint_sha256": "ab3f281683a77689e5dece0d6e534c2ec011d242c4f1d45a65a18c8d637bbc7d",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7685968815524021
+    },
+    {
+      "checkpoint_sha256": "94b4fbcab0472596c0cd6672b9a691c4499ecb0703894343258181aed1d657e2",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7651551523085428
+    },
+    {
+      "checkpoint_sha256": "8eb8c2cb3de9a12b9b6e02bd67f6bffa3bb7b128f89196c23430bf29543b974e",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7697316063006678
+    },
+    {
+      "checkpoint_sha256": "268ca9e6e1443b35e85f0b3ae630739d971512db81ca7e48bd8a37b9d1fad69f",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7779563048938574
+    },
+    {
+      "checkpoint_sha256": "057b21d1c9fa88d5e4434f18b8ad2b8b35c8f673b0c780ea17396a82971bdbdd",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7177196984646785
+    },
+    {
+      "checkpoint_sha256": "10569280efccf795747823abed1036f4d4e2edafc7a546a2f9dfa29a002090e5",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.72689568263014
+    },
+    {
+      "checkpoint_sha256": "d021945c5c00fab04f23c7ed8d3a748e8ef6fd7cde84c5511fcecca709a803e5",
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7150462507434971
+    },
+    {
+      "checkpoint_sha256": "d556a2b25492d56b00de25348fb90a14b97cc1e938a95e263e7eade58b075a8f",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7869019187263211
+    },
+    {
+      "checkpoint_sha256": "3e180a18311d51d63456902ba478c0f0ed09db16597eae70913733cb05c5e47a",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7607388723071291
+    },
+    {
+      "checkpoint_sha256": "1bf3da3064aaf7b124a16e6a09b2d0f0318472e3f118e8b2b84d3cf2ae9e6c8f",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7816783423189037
+    },
+    {
+      "checkpoint_sha256": "66784547d3f37ab838e3752485f1f3fe97974c961ebe48395a4356810cff35e0",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7638286045296931
+    },
+    {
+      "checkpoint_sha256": "94e8e9bbe738d176a4808c23bf79185e681a51cad7a80812b13b40d1adde6a71",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7429931044971799
+    },
+    {
+      "checkpoint_sha256": "d1e269e7eca57b510fe616003c87941b90d4e86fc1c8242c6f35150e94b2dad2",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7648744727415371
+    },
+    {
+      "checkpoint_sha256": "8508223b7ea66bb388ee90fd0ff03ab57585b221f17f92267342e48efd7b35b5",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7123201829652664
+    },
+    {
+      "checkpoint_sha256": "8ad913d6de0bab3c79bf000e6547d07958c0a8f4c96e0670d67b7bc7b73712c0",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7181581229871753
+    },
+    {
+      "checkpoint_sha256": "773f9526e460c5be613cca4627784fbb116ecd695b5512900f7c1a24faf30042",
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7042146878563953
+    },
+    {
+      "checkpoint_sha256": "d25dbee736a900679f81afb51e6b1c7bf9e3f8e19f04f16e7b3747af9b89a3ed",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7594154090707806
+    },
+    {
+      "checkpoint_sha256": "566884edfd6756c96427c34a9afeb1b503a3eb3fd42fb7ba082bba3a0e75707c",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7713593298354722
+    },
+    {
+      "checkpoint_sha256": "e4ca5e85043d89399e7d9f46edf1974d653ec70d2566bb15aaed2f616d9ac383",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7667397806752596
+    },
+    {
+      "checkpoint_sha256": "8dd0f25ac21a28273748e76d7dffe66dd2ca2a4e19faf0f2a4f749224a1c73e8",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7565800170197667
+    },
+    {
+      "checkpoint_sha256": "bbe013bc782554ffd06669579bdeb778dbb894e257b54595356c9e490c8e83a7",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7235685936289455
+    },
+    {
+      "checkpoint_sha256": "de90ae4075cc9445e0af26751b300f50e199e441fe681dceb9bd2060b5ceaa27",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7693003254933861
+    },
+    {
+      "checkpoint_sha256": "32534f4552b35f7225dc404b8a16a6317ca1c79de021d2d594030138cacfaa32",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.71461538346691
+    },
+    {
+      "checkpoint_sha256": "ed812b6c8007ddbba187cdbb8aef877b98797dc1b2f9c18ebe7a4dca4749f368",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7253532409064439
+    },
+    {
+      "checkpoint_sha256": "dbe6d52a0a697a55bb03ff6e6cc219d38c2feb614cd35b151682ab4c9021d379",
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.723858191284196
+    },
+    {
+      "checkpoint_sha256": "a376060676566d5f8aa208b245537a40307e15d6416c38a5952984b35af0c5c0",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7824409179838996
+    },
+    {
+      "checkpoint_sha256": "edd44c66b59222ec94fd712e299ec9fb5e172090b34affa53d0fc8c42ccbb5bd",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7833552951281336
+    },
+    {
+      "checkpoint_sha256": "6b3e511d2b43a20b5e955565bd5a75f2d77d8485d0db9d9dbe023467b92a3683",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7791927252517101
+    },
+    {
+      "checkpoint_sha256": "3564785b4b227fa8ea28cab7892334f6b39face92cd78129dbe5682b2f56cf44",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7728838604815857
+    },
+    {
+      "checkpoint_sha256": "496150e101e04f6c37c4173904f2f754a83d69ace4d4c3060822f815dd406485",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7788542628807892
+    },
+    {
+      "checkpoint_sha256": "722de0475c217b349006f65585594e9fcef31ec6cdd453e15f3e9c6001fbeef4",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7752431598395315
+    },
+    {
+      "checkpoint_sha256": "49094ba864a093cf0ff5fc0258645a2d502f3bd43449bcf5211ac1a6ac93fb96",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7293318602894183
+    },
+    {
+      "checkpoint_sha256": "0d54830c6af051fd10ed402fcd8646c8720d6892590d39aaa7d77c46246e7c68",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7290493469435919
+    },
+    {
+      "checkpoint_sha256": "3be1bcdb1ae9ece978c44fdaa1742584ec7eb720ccaf83877d37bb150a4384ab",
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7329419069601091
+    },
+    {
+      "checkpoint_sha256": "5d016be060b46ed1c666cacdb8b7237de14f57e302aae1d9172e9e5f6cfa3edf",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7727931226096959
+    },
+    {
+      "checkpoint_sha256": "26da0eb301f3bb6433151b54984307d10741cb1598efd5ad90bb764634bd36d0",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7729881335011612
+    },
+    {
+      "checkpoint_sha256": "eac7c69a37fa38e4b1c6dcb9a7af9585cdd6f84e249005ebdf03044b3ad22f83",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7743805792449869
+    },
+    {
+      "checkpoint_sha256": "3b6cfa6908c0ea47cf46bb3898c94f0e1c2b0a1a7606afb40019e186e13a246e",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7506736248447069
+    },
+    {
+      "checkpoint_sha256": "fbd78eb0ed1412e561d62894453a73a7ed387677fdb409f1f0d7875bd785001c",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7623060577771653
+    },
+    {
+      "checkpoint_sha256": "a5e6fc50cbb2a3e5fdf3b3cde304bd5758781d072d0142e46a690ccc229fc390",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7690542942972404
+    },
+    {
+      "checkpoint_sha256": "7aca64084ac76d2710ee77c5317f6a3f5ab19524a65a00c6480277882baa7ebc",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      },
+      "validation_ap": 0.7099588194027442
+    },
+    {
+      "checkpoint_sha256": "fd97aa96ad3b36a8bacec36d71548cdb4673d07af7f953ab68819504b2479bad",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      },
+      "validation_ap": 0.7229133366288446
+    },
+    {
+      "checkpoint_sha256": "b773993acb353a3a54548289e3f9e6b9d896ca00faa9ca7e670858aa4a765523",
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      },
+      "validation_ap": 0.7067349046346547
+    }
+  ],
+  "plan_sha256": "189df5c82cdb53bfa1176d099d7bdb38c562a54a18f204d8bbe00823fdf68574",
+  "selection": "per-fit validation AP only; no encoder filtering",
+  "status": "locked"
+}

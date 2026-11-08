@@ -1,0 +1,55 @@
+# Five-direction feasibility and baseline screen
+
+Frozen initial design: November 7, 2026, before response data inspection or model fitting. User authorized testing all five directions on Seeklab. Configuration: `configs/rna_pivot_screen_20261107.yaml`. These are bounded pilot gates, not publication-power claims or a new novelty certification.
+
+## Shared protocol
+
+First audit actual source tables and biological units for every direction. Exclude the retracted Liang et al. Cell study (retraction PMID 41344327), which the earlier brief incorrectly treated as an eligible source. Archive sources, failures, hashes, commands, resolved config and eligibility decisions. No labels may be invented to make an unavailable experiment runnable. Synthetic identifiability checks, if used, are diagnostics only.
+
+Before predictive training confirm the existing feature coverage receipt has `rna_fm_used: true`, verify CUDA explicitly and save device/library versions. Models for new assays may use assay-specific features; that receipt does not imply all new assay RNAs have RNA-FM coverage. Smoke fits precede full fits, and there is no CPU fallback for GPU fits. GPU 0 initially; avoid GPU 5, which was occupied at inspection. CPU ingestion and statistical controls are legitimate and will be reported separately from GPU learning.
+
+For eligible datasets use whole biological groups for 60/20/20 train/validation/test partitions (seed 20261107), identically across methods, and five initialization seeds (11/22/33/44/55). Fit normalization, filtering and nuisance parameters on training only. Compare validation-selected models with equal four-setting budgets (two learning rates by two weight decays), same optimizer/epochs/features. Select by the primary validation metric; access test predictions once after selection. Preserve split identifiers and raw predictions/checkpoints; re-evaluate saved checkpoints. Report individual seeds and paired group-bootstrap 95% intervals (2,000 draws); seeds are not biological replication. Require the stated practical gain and a lower confidence bound above zero for a continuation signal. A pilot pass supports further investigation only.
+
+## 1. RNA versus locus intervention
+
+Hypothesis: distinct transcript/locus modeling improves prediction of held-out intervention contrasts over a modality-conditioned model, measured by contrast MAE. Independent variable: explicit local-locus component; same features and budgets otherwise. Controls: expression, genomic distance and neighbor essentiality, RNA-targeted response where observed, modality-conditioned regression; no-KG and degree/randomized-KG controls if usable matched graph features exist. Never use the target locus's CRISPRi label as an input to its contrast prediction.
+
+Eligibility: at least 50 matched loci in each of two compatible cell contexts, quantitative effects in both modalities, common outcome direction, timing and reagent efficacy metadata sufficient to bound confounding. These minima are screening rules, not a power calculation. Hold whole loci out and reserve a study holdout when two independent studies support it. Primary contrast is defined only after common-scale comparability is verified; cross-study standardized differences alone are not causal effects. Fail eligibility if this cannot be established. Continuation: at least 5% lower contrast MAE than the strongest control with positive paired confidence interval; no claim of causal identification from disagreement alone.
+
+## 2. Multi-RNA contacts
+
+Hypothesis: higher-order residual terms improve held-out molecular-set likelihood beyond a pairwise maximum-entropy model by at least 0.01 nats per cluster. Independent variable: higher-order terms, with identical molecule vocabulary, cluster-size conditioning and train-estimated abundance/detection controls. Reproduce the originating paper's null where code/data permit; otherwise declare that comparison incomplete. Compare abundance-only, pairwise maximum entropy, and regularized higher-order residual; generic set/MATCHA baselines required before a methods claim.
+
+Eligibility: actual barcode-resolved RNA sets from at least three independent libraries, at least eight recurring molecule identities, biological replicate labels and compatible molecule annotations. Hold entire libraries out; never divide a cluster's triples across subsets. For a small predefined vocabulary enumerate all binary sets to normalize likelihood exactly; condition on observed set size. Validation tunes regularization. Assess replicate-consistent residual enrichment separately with cluster-level resampling. Failure: no residual after pairwise/marginal controls, unavailable clusters, or no independent replication. Proximity is not binding; mouse contacts do not validate a human KG.
+
+## 3. ASO direct versus downstream effects
+
+Hypothesis: sequence-constrained direct effects plus a shared intended-target response predict held-out reagent dose curves with at least 5% lower gene-averaged MAE than independent dose models and shared factors. Independent variable: direct/shared decomposition; controls include sequence-only compatibility and a DEMETER-style factor adaptation. Whole reagent/target holdouts prevent dose-row leakage. Fit library normalization and gene selection using training controls only. Use achieved target suppression only when it is available at the prediction time being claimed.
+
+Eligibility: at least three distinct ASOs per intended target across at least two targets, multiple doses, biological replicates, sequences and intended-target identities. Direct attribution additionally requires independent cleavage/direct-effect truth; expression response alone supports prediction, not mechanistic attribution. Fail the original mechanistic claim if independent truth or identifying intervention diversity is absent; a response-prediction pivot must be labeled as a narrower endpoint.
+
+## 4. Joint binding outcomes
+
+Hypothesis: joint outcome constraints improve prediction of both target response and miRNA turnover under held-out interventions by at least 5% standardized MAE relative to independent/multi-output regressors. Independent variable: mechanistic coupling. Controls: TDMDfinder-like geometry, binding plus expression, ordinary multi-output regression, no-KG. Do not force exclusive fates.
+
+Eligibility: at least 50 experimentally paired interaction/outcome records across five miRNA families, matched translation/other intervention conditions and non-positive-only sampling. Keep guide families and trigger transcripts disjoint; reserve independent study where available. Normalize outcomes using training scales and average the two outcome errors equally. Failure: missing paired measurements, uncontrolled family leakage, only positive trigger candidates, or simple geometry suffices. Static CLASH hybrid counts are not joint degradation labels.
+
+## 5. Folding history
+
+Hypothesis: a constrained latent dynamical model predicts held-out measured reactivities under an unseen transcription schedule with at least 5% lower MAE than a fixed kinetic simulator and unconstrained state-space model. Independent variable: learned transferable rate corrections; identical sequence/measurement inputs. Controls: prefix equilibrium folding, DrTransformer and appropriate R2D2 reconstruction, persistence and unconstrained dynamics.
+
+Eligibility: at least five distinct sequence constructs with at least two controlled pause/speed schedules, replicate probing observations and actual schedule metadata. Hold whole sequences and schedules out; nucleotide/length rows are correlated. Length-indexed stopped-transcript assays alone fail this schedule-transfer endpoint. If only ligand-condition matrices exist, report that narrower opportunity separately. A simulator identifiability counterexample can reject an interpretation but cannot demonstrate biological success.
+
+## Interpretation and artifacts
+
+### Pre-fit amendment: narrower diagnostics
+
+After inspecting metadata and file formats, before any fitting, add two explicitly weaker diagnostics. They do not relax or pass the original eligibility gates.
+
+Contact diagnostic: use DMSO and actinomycin-D processed clusters, whole-barcode hash partitions (60/20/20), and a ten-RNA vocabulary chosen solely by DMSO-training cluster frequency. Only unambiguous noncoding RNA annotations count. Exclude clusters with more than 1,000 reads; condition likelihood on full-cluster read-count bin and the number of selected RNAs. Retain selected-set cardinalities 2–6. Enumerate all 1,024 states for exact normalization. Fit one-body, pairwise and pairwise-plus-triple log-linear models with identical one-body bin effects, four equal optimizer settings and five seeds. Tune on DMSO validation; evaluate DMSO test and ACTD test once. Test likelihood gain over pairwise and inspect transfer. Shared treatment sources do not establish independent replicate validation, and barcode-bootstrap intervals quantify conditional sampling uncertainty only. Replication and the originating null remain required before promoting the original idea. No mouse-to-human KG claim is allowed.
+
+Folding diagnostic: forecast the next length-indexed, background-corrected HQ reactivity using the preceding three observed unsmoothed profiles. Use BzCN assays from the three family directories and each ligand condition; train on replicate 1's earliest 60% of lengths, tune on its next 20%, and evaluate only replicate 2's final 20%. Replicate 2's prior profiles are legitimate forecast inputs, not training targets. Exclude low-depth/nonfinite rates, cap absolute rate at 0.1, and fit feature/target scales on training only. Baselines: previous profile, training-mean and linear autoregression; compare a 32-unit MLP with the same four optimizer settings and seeds. Metric is MAE in raw background-corrected reactivity units, averaged equally over assay conditions. Report condition/family errors; no broad confidence claim from three families. This tests measured length-profile forecasting, not folding-state identification, equilibrium structures or unseen speed schedules. Existing kinetic simulators are not directly comparable to this narrower measurement-forecast task and remain mandatory for the original claim.
+
+Alternative explanations include assay/study-scale differences, reagent efficacy, abundance/detection biases, related sequence leakage, shared controls and indirect labels. Eligibility checks and group splits address these only to the extent metadata permit. Record unresolved confounds explicitly. No pilot winner becomes an IJCAI contribution without a separate algorithmic novelty audit and stronger external validation.
+
+Every run writes under `results/runs/<run_name>/` with `summary.json`, `links_report.txt`, script logs, input receipts, environment and the exact commands. Failures remain preserved. Amendments required by actual formats must be written before fitting, with the rationale; never silently relax eligibility after seeing results.

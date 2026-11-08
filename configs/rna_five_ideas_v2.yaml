@@ -1,0 +1,126 @@
+run_name: rna_five_ideas_20261104_v2
+seed: 20261104
+design_file: docs/rna_five_ideas_test_plan_20261104.md
+paths:
+  results_dir: results
+  raw_dir: data/raw/rna_five_ideas_20261104_v1
+  reliable_archive: results/rna_reliable_discovery_20261103_final_evidence.zip
+  encoder_archive: docs/completed_experiments/rna_encoder_comparison/verified_evidence.zip
+  remote_project: /home/tkadam/rna_remote
+sources:
+  timeout_seconds: 30
+  maximum_file_bytes: 120000000
+  npinter_base_urls:
+  - https://bigdata.ibp.ac.cn/npinter5/download/file
+  - http://bigdata.ibp.ac.cn/npinter5/download/file
+  npinter_files:
+  - lncRNA_interaction.txt.gz
+  - miRNA_interaction.txt.gz
+  - snoRNA_interaction.txt.gz
+  - snRNA_interaction.txt.gz
+  mutation_xml: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7311995/fullTextXML
+  rime_metadata: https://zenodo.org/api/records/14926723
+data:
+  organism: Homo sapiens
+  allowed_types:
+  - lncRNA
+  - miRNA
+  - ncRNA
+  - snRNA
+  - snoRNA
+  quarantine:
+  - NONHSAG051250
+  evidence_tiers:
+  - experimental_direct
+  - literature_curated
+  split_fractions:
+  - 0.7
+  - 0.15
+  - 0.15
+  split_seeds:
+  - 20261104
+  - 20261105
+  - 20261106
+  max_query_positives: 1200
+  min_query_positives: 50
+  min_message_edges: 200
+  min_publication_groups: 3
+source_robustness:
+  top_k:
+  - 20
+  - 100
+  exact_reference_seeds:
+  - 11
+  - 23
+  - 37
+  - 53
+  - 71
+  reference_nodes: 18
+  reference_groups: 6
+  reference_failures:
+  - 1
+  - 2
+  stress_largest_sources: 6
+  stress_random_sources: 6
+  minimum_gain: 0.01
+  required_positive_partition_fraction: 0.6666666667
+ranking:
+  seeds:
+  - 11
+  - 23
+  - 37
+  - 53
+  - 71
+  replicates_per_seed: 20
+  candidates: 16
+  shortlist: 4
+  source_groups: 4
+  low_capture: 0.35
+  high_capture: 0.85
+  minimum_worst_case_gain: 0.01
+  archived_partitions:
+  - 20261130
+  - 20261201
+  - 20261202
+  archived_seeds:
+  - 11
+  - 23
+  - 37
+  - 53
+  - 71
+  class_priors:
+  - 0.3
+  - 0.5
+  - 0.7
+computation:
+  encoder: rna_fm
+  partitions:
+  - 20261117
+  - 20261119
+  - 20261120
+  seeds:
+  - 11
+  - 23
+  - 37
+  node_budget_fractions:
+  - 0.25
+  - 0.5
+  - 0.75
+  minimum_full_ap_gain: 0.01
+  required_positive_partition_fraction: 0.6666666667
+  maximum_replay_examples: 5000
+mutation:
+  minimum_parent_pairs: 30
+  minimum_families: 5
+  require_measured_four_state_outcomes: true
+  require_unsuccessful_rescues: true
+assay:
+  minimum_assays_per_context: 2
+  minimum_contexts_per_assay: 2
+  minimum_same_pair_crossed_cells: 30
+evaluation:
+  bootstrap_replicates: 1000
+  device: cpu
+  threads: 2
+  allow_gpu_training_without_remote_inputs: false
+previous_attempt: results/runs/rna_five_ideas_20261104_v1

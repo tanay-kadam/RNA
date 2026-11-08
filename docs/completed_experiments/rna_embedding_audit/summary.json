@@ -1,0 +1,286 @@
+{
+  "status": "passed",
+  "claim": "Genuine pretrained RNA-FM features in the covered training cohort",
+  "checkpoint_sha256": "5b5d7d87b37c291ef42c140ef9edf7aea29f255fa2a4fd435f776c52e93d5e99",
+  "full_matrix_shape": [
+    15427,
+    640
+  ],
+  "covered_matrix_shape": [
+    9835,
+    640
+  ],
+  "unencoded_zero_rows": 5592,
+  "unencoded_rows_excluded_from_covered_cohort": true,
+  "training_input_checks": [
+    {
+      "partition": 20261117,
+      "embedding_columns": 640,
+      "max_abs_difference": 0.0,
+      "input_sha256_verified": true
+    },
+    {
+      "partition": 20261119,
+      "embedding_columns": 640,
+      "max_abs_difference": 0.0,
+      "input_sha256_verified": true
+    },
+    {
+      "partition": 20261120,
+      "embedding_columns": 640,
+      "max_abs_difference": 0.0,
+      "input_sha256_verified": true
+    }
+  ],
+  "extraction_checks": [
+    {
+      "encoder": "rna_fm",
+      "shard": 0,
+      "treatment": "prefix",
+      "shape": [
+        4918,
+        640
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rna_fm",
+      "shard": 0,
+      "treatment": "windows",
+      "shape": [
+        4918,
+        640
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rna_fm",
+      "shard": 1,
+      "treatment": "prefix",
+      "shape": [
+        4917,
+        640
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rna_fm",
+      "shard": 1,
+      "treatment": "windows",
+      "shape": [
+        4917,
+        640
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rnaernie",
+      "shard": 0,
+      "treatment": "prefix",
+      "shape": [
+        4918,
+        768
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rnaernie",
+      "shard": 0,
+      "treatment": "windows",
+      "shape": [
+        4918,
+        768
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rnaernie",
+      "shard": 1,
+      "treatment": "prefix",
+      "shape": [
+        4917,
+        768
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rnaernie",
+      "shard": 1,
+      "treatment": "windows",
+      "shape": [
+        4917,
+        768
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rinalmo",
+      "shard": 0,
+      "treatment": "prefix",
+      "shape": [
+        2459,
+        1280
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rinalmo",
+      "shard": 0,
+      "treatment": "windows",
+      "shape": [
+        2459,
+        1280
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rinalmo",
+      "shard": 1,
+      "treatment": "prefix",
+      "shape": [
+        2459,
+        1280
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rinalmo",
+      "shard": 1,
+      "treatment": "windows",
+      "shape": [
+        2459,
+        1280
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rinalmo",
+      "shard": 2,
+      "treatment": "prefix",
+      "shape": [
+        2459,
+        1280
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rinalmo",
+      "shard": 2,
+      "treatment": "windows",
+      "shape": [
+        2459,
+        1280
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rinalmo",
+      "shard": 3,
+      "treatment": "prefix",
+      "shape": [
+        2458,
+        1280
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    },
+    {
+      "encoder": "rinalmo",
+      "shard": 3,
+      "treatment": "windows",
+      "shape": [
+        2458,
+        1280
+      ],
+      "sha256_verified": true,
+      "finite_nonzero_rows": true
+    }
+  ],
+  "fresh_forward_checks": [
+    {
+      "id": "MI0000113",
+      "name": "hsa-miR-106a-3p",
+      "sequence_length": 81,
+      "encoded_length": 81,
+      "source": "mirbase.fasta.gz",
+      "sequence_sha256": "c94064a1cf1f8d13c4f6c92d2443d26f0632bf9f03c7001ca502e692583fce2c",
+      "max_abs_difference": 2.3096799850463867e-07,
+      "cosine_similarity": 1.0000001192092896,
+      "passed": true
+    },
+    {
+      "id": "NONHSAG016771.2",
+      "name": "CTD-2651B20.6",
+      "sequence_length": 308,
+      "encoded_length": 308,
+      "source": "noncode.fasta.gz",
+      "sequence_sha256": "ade7e6c64d3332146c43ac936768758de237368de5eab90df46baec2b48844b5",
+      "max_abs_difference": 9.5367431640625e-07,
+      "cosine_similarity": 1.0,
+      "passed": true
+    },
+    {
+      "id": "NONHSAG051250",
+      "name": "CASC21",
+      "sequence_length": 2938,
+      "encoded_length": 1022,
+      "source": "noncode.fasta.gz",
+      "sequence_sha256": "d8131133aaf33937c5d2cae168fb3d7754b0ce02e59468c55b5925b33225bbd7",
+      "max_abs_difference": 2.384185791015625e-07,
+      "cosine_similarity": 0.9999998807907104,
+      "passed": true
+    },
+    {
+      "id": "NONHSAG048419",
+      "name": "NONHSAG048419",
+      "sequence_length": 3194,
+      "encoded_length": 1022,
+      "source": "noncode.fasta.gz",
+      "sequence_sha256": "8bdc09d8c5ad8f610fa6f893a4d3e6ba917b4ebbbf344c9885bdf90b7ade627c",
+      "max_abs_difference": 1.1920928955078125e-07,
+      "cosine_similarity": 1.0,
+      "passed": true
+    },
+    {
+      "id": "NONHSAG021812.2",
+      "name": "RP11-358B23.1",
+      "sequence_length": 425,
+      "encoded_length": 425,
+      "source": "noncode.fasta.gz",
+      "sequence_sha256": "6a79757dad69beb005ece59b1cb4771021b5c868b4a317d7b3e3f1b84f27b39c",
+      "max_abs_difference": 1.4901161193847656e-07,
+      "cosine_similarity": 1.0,
+      "passed": true
+    },
+    {
+      "id": "MI0022640",
+      "name": "miR-6795-5p",
+      "sequence_length": 68,
+      "encoded_length": 68,
+      "source": "mirbase.fasta.gz",
+      "sequence_sha256": "8d001d0bedb992675f78403d804f7027ebe184a0dd59faa9b290e8bb63cddccc",
+      "max_abs_difference": 4.76837158203125e-07,
+      "cosine_similarity": 1.0,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Fresh forwards sample RNA-FM rows; alternative encoders checked by artifacts and provenance only.",
+    "Real encoder output does not validate the biological identity assigned to its input sequence.",
+    "Historical features truncate sequences to 1022 nucleotides."
+  ]
+}

@@ -1,0 +1,911 @@
+{
+  "status": "completed",
+  "primary_finding": "positive_preliminary_evidence",
+  "candidate_condition": "raw_seed",
+  "selected_checkpoints": 12,
+  "checkpoint_replays": 12,
+  "development_fits": 60,
+  "selection_sha256": "3e65a6665a62e6046f15cc210cce7078d3c3bc3cbfa2fbf9a60c4527a7df80ac",
+  "aggregates": [
+    {
+      "condition": "unary",
+      "family": "neural",
+      "metrics": {
+        "ap": {
+          "mean": 0.7283450593888272,
+          "sample_sd": 0.004013922678131287
+        },
+        "auroc": {
+          "mean": 0.7195339272038881,
+          "sample_sd": 0.0024710299553099384
+        }
+      }
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "metrics": {
+        "ap": {
+          "mean": 0.7517904843412105,
+          "sample_sd": 0.013630959157689939
+        },
+        "auroc": {
+          "mean": 0.7441418752075631,
+          "sample_sd": 0.008339673651622857
+        }
+      }
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "metrics": {
+        "ap": {
+          "mean": 0.7098764380233854,
+          "sample_sd": 0.014722820327499718
+        },
+        "auroc": {
+          "mean": 0.7011014507329444,
+          "sample_sd": 0.013913432293259732
+        }
+      }
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "metrics": {
+        "ap": {
+          "mean": 0.7541254363809031,
+          "sample_sd": 0.0021454525454225656
+        },
+        "auroc": {
+          "mean": 0.7413851927669737,
+          "sample_sd": 0.005909539687033856
+        }
+      }
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "control": "unary",
+      "paired_ap_changes": [
+        0.036753288365649395,
+        0.02953258627198574,
+        0.00405040021951486
+      ],
+      "mean": 0.02344542495238333,
+      "sample_sd": 0.017180217489100494,
+      "positive_seeds": 3
+    },
+    {
+      "control": "decoy_seed",
+      "paired_ap_changes": [
+        0.048795208455678196,
+        0.06145331625314032,
+        0.015493614244657117
+      ],
+      "mean": 0.041914046317825214,
+      "sample_sd": 0.023739973598399595,
+      "positive_seeds": 3
+    },
+    {
+      "control": "excess_seed",
+      "paired_ap_changes": [
+        0.010434794506640532,
+        0.0022062042958286288,
+        -0.01964585492154658
+      ],
+      "mean": -0.0023349520396924728,
+      "sample_sd": 0.015545994440791043,
+      "positive_seeds": 2
+    }
+  ],
+  "bootstrap_intervals": [
+    {
+      "control": "unary",
+      "lower": 0.005762799759422792,
+      "upper": 0.04190486221036641,
+      "replicates": 1000,
+      "query_head_clusters": 403,
+      "seed": 19001,
+      "interval": "descriptive percentile, not all graph dependence"
+    },
+    {
+      "control": "decoy_seed",
+      "lower": 0.025898631373637612,
+      "upper": 0.059132996691653186,
+      "replicates": 1000,
+      "query_head_clusters": 403,
+      "seed": 19001,
+      "interval": "descriptive percentile, not all graph dependence"
+    }
+  ],
+  "per_seed": [
+    {
+      "condition": "unary",
+      "family": "neural",
+      "seed": 11,
+      "ap": 0.7269438209635026,
+      "auroc": 0.7218062520887265
+    },
+    {
+      "condition": "unary",
+      "family": "neural",
+      "seed": 23,
+      "ap": 0.7252195874600553,
+      "auroc": 0.7169033104284941
+    },
+    {
+      "condition": "unary",
+      "family": "neural",
+      "seed": 37,
+      "ap": 0.7328717697429239,
+      "auroc": 0.7198922190944436
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "seed": 11,
+      "ap": 0.763697109329152,
+      "auroc": 0.7509389447570478
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "seed": 23,
+      "ap": 0.7547521737320411,
+      "auroc": 0.7466509660785581
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "seed": 37,
+      "ap": 0.7369221699624388,
+      "auroc": 0.7348357147870834
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "seed": 11,
+      "ap": 0.7149019008734738,
+      "auroc": 0.7074651477325467
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "seed": 23,
+      "ap": 0.6932988574789007,
+      "auroc": 0.6851441915332064
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "seed": 37,
+      "ap": 0.7214285557177816,
+      "auroc": 0.7106950129330802
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "seed": 11,
+      "ap": 0.7532623148225115,
+      "auroc": 0.7380111028580588
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "seed": 23,
+      "ap": 0.7525459694362124,
+      "auroc": 0.7379356729863629
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "seed": 37,
+      "ap": 0.7565680248839853,
+      "auroc": 0.7482088024564995
+    }
+  ],
+  "limits": [
+    "internal follow-up on a previously studied corpus",
+    "shared test partition; training-seed variation only",
+    "source evidence labels are not independent wet-lab certification",
+    "query-head bootstrap does not capture all shared-tail/source correlations",
+    "seed matching and standard classifier algorithms have prior work; no global novelty or SOTA claim"
+  ],
+  "artifact_audit": {
+    "status": "passed",
+    "audited_at_utc": "2026-11-02T19:12:51.802358+00:00",
+    "development_checkpoints_checked": 60,
+    "selected_prediction_metrics_recomputed": 12,
+    "neural_smoke_runs_checked": 48,
+    "repository_tests": 370,
+    "preflight_tests": 368,
+    "primary_positive_counts": {
+      "train": 1243,
+      "val": 623,
+      "test": 977
+    },
+    "sampling": "one saved subtype/degree-matched unlabeled nonedge per positive; 50% evaluation prevalence",
+    "grouping_correction": "protocol.json inherited an exact-sequence description; actual supplied groups are 9276 CD-HIT representative clusters of encoder prefixes, 90% identity / 80% coverage, not proven homology disjointness",
+    "source_input_sha256": "02999147b4e9a4f1fd33799ca86bfb21acc17244d72271ec838ed3131433d814",
+    "protocol_sha256": "7de0e280eb35ff6266882cb9502d2b73ff7c63089187f4c56afd628d3deeada7",
+    "report_source_sha256": "bb89e6f94ad106c378c955be9870add95f6099e03d3b0e85207d22abb1f54f4f"
+  },
+  "secondary_per_seed": [
+    {
+      "condition": "unary",
+      "seed": 11,
+      "ap": 0.7269438209635026,
+      "auroc": 0.7218062520887265,
+      "validation_f1_threshold": -0.66443932056427,
+      "test_f1": 0.6976358357527996
+    },
+    {
+      "condition": "unary",
+      "seed": 23,
+      "ap": 0.7252195874600553,
+      "auroc": 0.7169033104284941,
+      "validation_f1_threshold": -0.8803035616874695,
+      "test_f1": 0.7028834099456749
+    },
+    {
+      "condition": "unary",
+      "seed": 37,
+      "ap": 0.7328717697429239,
+      "auroc": 0.7198922190944436,
+      "validation_f1_threshold": -1.152299165725708,
+      "test_f1": 0.7027027027027027
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 11,
+      "ap": 0.763697109329152,
+      "auroc": 0.7509389447570478,
+      "validation_f1_threshold": -0.7718896269798279,
+      "test_f1": 0.7150604922820192
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 23,
+      "ap": 0.7547521737320411,
+      "auroc": 0.7466509660785581,
+      "validation_f1_threshold": -0.49910691380500793,
+      "test_f1": 0.7146401985111662
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 37,
+      "ap": 0.7369221699624388,
+      "auroc": 0.7348357147870834,
+      "validation_f1_threshold": -0.4089471399784088,
+      "test_f1": 0.7063356164383562
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 11,
+      "ap": 0.7149019008734738,
+      "auroc": 0.7074651477325467,
+      "validation_f1_threshold": -0.5063101053237915,
+      "test_f1": 0.6776145203111495
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 23,
+      "ap": 0.6932988574789007,
+      "auroc": 0.6851441915332064,
+      "validation_f1_threshold": -0.4769967794418335,
+      "test_f1": 0.6875
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 37,
+      "ap": 0.7214285557177816,
+      "auroc": 0.7106950129330802,
+      "validation_f1_threshold": -0.6210168600082397,
+      "test_f1": 0.6957955482275351
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 11,
+      "ap": 0.7532623148225115,
+      "auroc": 0.7380111028580588,
+      "validation_f1_threshold": -0.43652042746543884,
+      "test_f1": 0.6865248226950355
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 23,
+      "ap": 0.7525459694362124,
+      "auroc": 0.7379356729863629,
+      "validation_f1_threshold": -0.5446591973304749,
+      "test_f1": 0.6958350862431637
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 37,
+      "ap": 0.7565680248839853,
+      "auroc": 0.7482088024564995,
+      "validation_f1_threshold": -0.7553856372833252,
+      "test_f1": 0.7026071586389748
+    }
+  ],
+  "secondary_groups": [
+    {
+      "condition": "unary",
+      "seed": 11,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7269438209635026
+    },
+    {
+      "condition": "unary",
+      "seed": 11,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7512354728577025
+    },
+    {
+      "condition": "unary",
+      "seed": 11,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6685597303933568
+    },
+    {
+      "condition": "unary",
+      "seed": 11,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7559491484953794
+    },
+    {
+      "condition": "unary",
+      "seed": 11,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6619663401986025
+    },
+    {
+      "condition": "unary",
+      "seed": 11,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.752668401246503
+    },
+    {
+      "condition": "unary",
+      "seed": 23,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7252195874600553
+    },
+    {
+      "condition": "unary",
+      "seed": 23,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7577699941992494
+    },
+    {
+      "condition": "unary",
+      "seed": 23,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6523233949694929
+    },
+    {
+      "condition": "unary",
+      "seed": 23,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7573578535032353
+    },
+    {
+      "condition": "unary",
+      "seed": 23,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6457723775565665
+    },
+    {
+      "condition": "unary",
+      "seed": 23,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.758885956260473
+    },
+    {
+      "condition": "unary",
+      "seed": 37,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7328717697429239
+    },
+    {
+      "condition": "unary",
+      "seed": 37,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7582674611638262
+    },
+    {
+      "condition": "unary",
+      "seed": 37,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6677570611529604
+    },
+    {
+      "condition": "unary",
+      "seed": 37,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7620746669396993
+    },
+    {
+      "condition": "unary",
+      "seed": 37,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6580508161328877
+    },
+    {
+      "condition": "unary",
+      "seed": 37,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7601444967217177
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 11,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.763697109329152
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 11,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7988036665651079
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 11,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6753596629542592
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 11,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.8032885490873911
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 11,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6679446940721954
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 11,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.79995514599166
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 23,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7547521737320411
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 23,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7885248651917598
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 23,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6537272119073496
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 23,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7962299597894635
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 23,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6480650160694844
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 23,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7888689838134615
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 37,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7369221699624388
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 37,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7628039191781942
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 37,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6611190627447736
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 37,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.76488950443182
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 37,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6577203401990813
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 37,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7632967597347096
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 11,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7149019008734738
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 11,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7283575621988829
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 11,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6754919199794897
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 11,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7343672677103483
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 11,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6771250643648957
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 11,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7275778248374954
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 23,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.6932988574789007
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 23,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7089570626470993
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 23,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6594567183152645
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 23,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7096281971253158
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 23,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6619088569139759
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 23,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7074155242378212
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 37,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7214285557177816
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 37,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7409905888838064
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 37,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6641739866608909
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 37,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7505237153243948
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 37,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6574764473497211
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 37,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7421278246058822
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 11,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7532623148225115
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 11,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7882979273502471
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 11,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6627522417016642
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 11,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7906769842576609
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 11,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.662869295846842
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 11,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7877808779768511
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 23,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7525459694362124
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 23,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7861717506514564
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 23,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.64217269942979
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 23,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.791306852350166
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 23,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6398356756894878
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 23,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7854922027575382
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 37,
+      "group": "all",
+      "positive_pairs": 977,
+      "negative_pairs": 977,
+      "ap": 0.7565680248839853
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 37,
+      "group": "mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 655,
+      "negative_pairs": 655,
+      "ap": 0.7925041434588148
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 37,
+      "group": "no_mapped_mature_arm_in_positive_pair",
+      "positive_pairs": 322,
+      "negative_pairs": 322,
+      "ap": 0.6648311977367833
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 37,
+      "group": "positive_pair_has_site_beyond_prefix",
+      "positive_pairs": 503,
+      "negative_pairs": 503,
+      "ap": 0.7972121872041986
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 37,
+      "group": "source_experimental_direct",
+      "positive_pairs": 310,
+      "negative_pairs": 310,
+      "ap": 0.6600664236723587
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 37,
+      "group": "source_literature_curated",
+      "positive_pairs": 667,
+      "negative_pairs": 667,
+      "ap": 0.7926870019574022
+    }
+  ],
+  "secondary_grouping_note": "Each subgroup is defined by its observed positive; the saved paired negative accompanies it. Descriptive only, no selection."
+}

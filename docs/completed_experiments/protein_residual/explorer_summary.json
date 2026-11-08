@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "counts": {
+    "nodes": 20581,
+    "rna": 9835,
+    "protein": 10746,
+    "edges": 299277,
+    "relations": [
+      82160,
+      130598,
+      86519
+    ]
+  },
+  "cases": [
+    {
+      "id": "NONHSAG008675",
+      "name": "MALAT1",
+      "originalName": "MALAT1",
+      "kind": "rna",
+      "type": "lncRNA",
+      "degrees": [
+        389,
+        790,
+        0
+      ]
+    },
+    {
+      "id": "NONHSAG008670",
+      "name": "NEAT1",
+      "originalName": "NEAT1",
+      "kind": "rna",
+      "type": "lncRNA",
+      "degrees": [
+        312,
+        1517,
+        0
+      ]
+    },
+    {
+      "id": "NONHSAG011264",
+      "name": "HOTAIR",
+      "originalName": "HOTAIR",
+      "kind": "rna",
+      "type": "lncRNA",
+      "degrees": [
+        34,
+        41,
+        0
+      ]
+    }
+  ],
+  "registry_display_name_changes": 1187,
+  "rna_pairs_with_exported_annotations": 82160,
+  "html_sha256": "8816b03b6fb5e48e50e5810ca02b83388c34be9957ff68f2526a69724b1ac5e7",
+  "source_covered_bundle_sha256": "aa7d2858b6e78e3a7eb61c8d19e433af1616b2f1c555d65089ae783083a01cfe",
+  "template_sha256": "7075d0081d9a45a02fc0b883869ce019f39918fd7030f2f59441c6584673fe64",
+  "explorer_config_sha256": "75c972567756c24ab253db86bd0ce1c48f1700d0a0c8a231653c32d0baefd298"
+}

@@ -1,0 +1,88 @@
+{
+  "run_name": "leaderboard_variants_20261024_ra_edge_proposal_set_c1e039c7_rri_random_seed2",
+  "variant": "RA+Edge Proposal Set",
+  "model": "RA+Edge Proposal Set",
+  "target": "rri",
+  "split": "random",
+  "seed": 2,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "source": "CUAI__Edge-Proposal-Sets/train_and_eval.py",
+    "function": "resource_allocation",
+    "proposal_counts": [
+      0,
+      1000,
+      5000,
+      20000
+    ],
+    "note": "Native resource allocation on training structure plus frozen GCN proposals; choose the first best validation AUROC among four declared budgets. Guesses never become positive supervision."
+  },
+  "training": {
+    "source": "CUAI__Edge-Proposal-Sets/train_and_eval.py",
+    "function": "resource_allocation",
+    "proposal_counts": [
+      0,
+      1000,
+      5000,
+      20000
+    ],
+    "note": "Native resource allocation on training structure plus frozen GCN proposals; choose the first best validation AUROC among four declared budgets. Guesses never become positive supervision."
+  },
+  "device": "cpu-native-heuristic",
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed2",
+  "protocol_sha256": "a8bd2966e37d191959f698b4bc84246441fde9c490eea57fdee8c2ff77f9131a",
+  "official_ogb_reproduction": false,
+  "proposal_file": {
+    "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/edge_proposals/rri_random_seed2/proposals.npz",
+    "sha256": "0abbd3f6ac32ed2a042a843f50531bb04ba4121264af9bf3800a0e426e6bf3df"
+  },
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/auxiliary/eps_heuristics/run.py": "e6e6ca31bd734920bea226a4862808aae6b598f221c7281958010863030f7ab9",
+    "third_party/leaderboard/CUAI__Edge-Proposal-Sets/train_and_eval.py": "eefc4e37ba8592cf2ba0892227e65f241ed93fbeb04290409329c5612475e8cd"
+  },
+  "author_commit": "a633a42b1afefc5630853a51781f15fcf41d817a",
+  "implementation": "Native EPS heuristic formula on a validation-selected set of predicted training-graph edges; no proposal is a supervised positive label",
+  "metrics": {
+    "validation": {
+      "auroc": 0.5347154293022682,
+      "average_precision": 0.5300655792096762,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 6240,
+      "n_negative": 6240
+    },
+    "test_matched": {
+      "auroc": 0.531543456270925,
+      "average_precision": 0.5283586744202214,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 12419,
+      "n_negative": 12419
+    },
+    "test_uniform": {
+      "auroc": 0.47580216088197413,
+      "average_precision": 0.5017138007984038,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 12419,
+      "n_negative": 12419
+    },
+    "threshold": 0.0,
+    "ranking": {
+      "mrr": 0.07238179582935111,
+      "hits_at_1": 0.03927813163481953,
+      "hits_at_10": 0.08067940552016985,
+      "queries": 942,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "elapsed_seconds": 0.640404462814331,
+  "proposal_checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_ra_edge_proposal_set_c1e039c7_rri_random_seed2/proposal_checkpoint.npz",
+  "proposal_checkpoint_sha256": "34b637fd3f0dcc1e0f8f6bc24ba6ebc9e0da0bebdf539dd3434cfccf16ce1b93",
+  "proposal_trials_sha256": "79b95832cd100b200c3b5f08b80cac6e214f036a69a4ff3491b1626c2adc3fd9",
+  "model_selection": {
+    "selected_proposal_count": 20000,
+    "best_validation_auroc": 0.5347154293022682
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_ra_edge_proposal_set_c1e039c7_rri_random_seed2/predictions.npz",
+  "predictions_sha256": "2aef1b5724ea16248ee2e4cbbdd94611e34b324c434e310be6af441def694421"
+}

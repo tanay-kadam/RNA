@@ -1,0 +1,50 @@
+{
+  "target_matching_rows": {
+    "ctd": 201,
+    "casc21": 12
+  },
+  "candidate_pair_rows": [
+    {
+      "candidate": "ctd",
+      "source": "data/raw/meeting_20261022/npinter/lncRNA_interaction.txt",
+      "line": 1038,
+      "row": "ncRI-40001062\tCTD-2651B20.6\tNONHSAG016771\tlncRNA\thsa-miR-106a-3p\tMI0000113\tmiRNA\tmir-CLIp capture of a mirna targetome uncovers lncRNA-mirRNA interactions\tCLIP\t25531890\tHomo sapiens\tHeLa\tmiRNA target interaction;RNA-RNA interaction\tbinding\tRNA-RNA\tLiterature mining",
+      "first_data_record_not_header": "ncRI-40000001\t4.5S\tNONOTHNOBEDT000074\tlncRNA\trpoD\tP0A6M8\tprotein\tFollowing translocation, 4.5S RNA replaces 23S rRNA as a binding site for EF-G. This replacement promotes the dissociation of EF-G from the ribosome. GDP has positive effects on the RNA binding.The conserved decanucleotide sequence (5-GAAGCAGCCA-3) of 4.5S RNA, competed with the 23S rRNA region defining the EF-G-binding site.\tImmunoprecipitation experiments;EMSA;SDS-polyacrylamide gel electrophoresis\t8662727;8107852;1281314\tEscherichia coli\t-\tncRNA-protein binding\tbinding\tRNA-Protein\tLiterature mining"
+    },
+    {
+      "candidate": "ctd",
+      "source": "data/raw/meeting_20261022/npinter/miRNA_interaction.txt",
+      "line": 862,
+      "row": "ncRI-40001062\tCTD-2651B20.6\tNONHSAG016771\tlncRNA\thsa-miR-106a-3p\tMI0000113\tmiRNA\tmir-CLIp capture of a mirna targetome uncovers lncRNA-mirRNA interactions\tCLIP\t25531890\tHomo sapiens\tHeLa\tmiRNA target interaction;RNA-RNA interaction\tbinding\tRNA-RNA\tLiterature mining",
+      "first_data_record_not_header": "ncRI-40000023\tABC12-49244600F4.3\t-\tlncRNA\thsa-miR-106a-3p\tMI0000113\tmiRNA\tmir-CLIp capture of a mirna targetome uncovers lncRNA-mirRNA interactions\tCLIP\t25531890\tHomo sapiens\tHeLa\tmiRNA target interaction;RNA-RNA interaction\tbinding\tRNA-RNA\tLiterature mining"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/meeting_20261022/npinter/lncRNA_interaction.txt",
+      "rows_scanned": 839305,
+      "bytes": 215256471
+    },
+    {
+      "path": "data/raw/meeting_20261022/npinter/miRNA_interaction.txt",
+      "rows_scanned": 1819395,
+      "bytes": 772477732
+    },
+    {
+      "path": "data/raw/meeting_20261022/npinter/circRNA_interaction.txt",
+      "rows_scanned": 1368,
+      "bytes": 490449
+    },
+    {
+      "path": "data/raw/meeting_20261022/npinter/snoRNA_interaction.txt",
+      "rows_scanned": 61699,
+      "bytes": 12319554
+    },
+    {
+      "path": "data/raw/meeting_20261022/npinter/snRNA_interaction.txt",
+      "rows_scanned": 12790,
+      "bytes": 2476963
+    }
+  ],
+  "format_note": "NPInter files are headerless. The preliminary targeted search skipped the first data record in each file; its rows_scanned counts exclude that record. The subsequent complete source audit used the headerless parser and includes all records. The candidate row witnesses and original line numbers below are unchanged."
+}

@@ -1,0 +1,1035 @@
+suite:
+  run_name: leaderboard_variants_20261024
+  seed: 0
+  base_config: configs/meeting_linkpred.yaml
+  previous_suite: results/runs/meeting_linkpred_20261022
+  leaderboard_url: https://ogb.stanford.edu/docs/leader_linkprop/
+  scope:
+    datasets:
+    - rri
+    - ppi
+    splits:
+    - random
+    - cold_node
+    seeds:
+    - 0
+    - 1
+    - 2
+    context: target_only
+    objective: Every published leaderboard entry is inventoried; distinct named variants
+      receive faithful project-graph adapters where required inputs and public implementations
+      exist.
+    official_ogb_reproduction: false
+    validation_input: Select using training-only structure; add validation edges only
+      for final test scoring in explicitly named validation-input variants.
+    missing_inputs: Never invent spatial coordinates, publication times, text descriptions,
+      external pretrained checkpoints, or unavailable author algorithms.
+  sources:
+    directory: third_party/leaderboard
+    workers: 4
+    timeout_seconds: 180
+    materialize_suffixes:
+    - .py
+    - .pyx
+    - .sh
+    - .md
+    - .rst
+    - .yaml
+    - .yml
+    - .toml
+    - .cfg
+    - .ini
+    - .cpp
+    - .cc
+    - .h
+    - .hpp
+    - .c
+    materialize_names:
+    - Makefile
+    - CMakeLists.txt
+    - requirements.txt
+    - setup.py
+    - LICENSE
+    - LICENSE.txt
+    - LICENSE.md
+    - environment.yml
+    - env.yaml
+  execution:
+    gpus:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    max_concurrent_jobs: 8
+    threads: 4
+  walk_preparation_workers: 3
+  edge_proposals:
+    directory: results/runs/leaderboard_variants_20261024/edge_proposals
+    filter_variant: EPS filter GCN
+    maximum_proposals: 20000
+    scoring_batch_size: 8192
+    workers: 3
+  graphgpt_sources:
+    repository: alibaba__graph-gpt_v040
+    dependencies: .leaderboard_envs/graphgpt_deps
+    tokenization_config: examples/edge_lvl/ogbl_ppa_tokenization_config.json
+    token_directory: results/runs/leaderboard_variants_20261024/graphgpt_tokens
+    neighbors: 14
+    token_seed: 0
+    sequence_length: 1024
+  training:
+    hidden_dim: 64
+    gamma: 8.0
+    epochs: 150
+    min_epochs: 20
+    patience: 15
+    lr: 0.001
+    batch_size: 4096
+    evaluation_batch_size: 8192
+    train_pairs_per_epoch: 100000
+    loss: balanced_binary_cross_entropy_on_fixed_matched_pairs
+  subgraphs:
+    num_hops: 1
+    max_nodes_per_hop: null
+    workers: 8
+    chunk_size: 512
+    directory: results/runs/leaderboard_variants_20261024/subgraphs
+    include_validation_input_cache: true
+    compression_level: 1
+    concurrent_protocols: 3
+  adapters:
+    DistMult:
+      kind: author_kge
+      family: DistMult
+      source: snap-stanford__ogb/examples/linkproppred/biokg/model.py
+    ComplEx:
+      kind: author_kge
+      family: ComplEx
+      source: snap-stanford__ogb/examples/linkproppred/biokg/model.py
+      constructor:
+        double_entity_embedding: true
+        double_relation_embedding: true
+    RotatE:
+      kind: author_kge
+      family: RotatE
+      source: snap-stanford__ogb/examples/linkproppred/biokg/model.py
+      constructor:
+        double_entity_embedding: true
+    TransE:
+      kind: author_kge
+      family: TransE
+      source: snap-stanford__ogb/examples/linkproppred/biokg/model.py
+    DistMult (100dim):
+      extends: DistMult
+      hidden_dim: 100
+    DistMult (500dim):
+      extends: DistMult
+      hidden_dim: 500
+    ComplEx (50dim):
+      extends: ComplEx
+      hidden_dim: 50
+    ComplEx (250dim):
+      extends: ComplEx
+      hidden_dim: 250
+    RotatE (50dim):
+      extends: RotatE
+      hidden_dim: 50
+    RotatE (250dim):
+      extends: RotatE
+      hidden_dim: 250
+    TransE (100dim):
+      extends: TransE
+      hidden_dim: 100
+    TransE (500dim):
+      extends: TransE
+      hidden_dim: 500
+    PairRE:
+      kind: author_kge
+      family: PairRE
+      source: alipay__KnowledgeGraphEmbeddingsViaPairedRelationVectors_PairRE/biokg/model.py
+      constructor:
+        double_relation_embedding: true
+    PairRE (200dim):
+      extends: PairRE
+      hidden_dim: 200
+      source: alipay__KnowledgeGraphEmbeddingsViaPairedRelationVectors_PairRE/wikikg/model.py
+    tripleRE:
+      kind: author_kge
+      family: TripleRE
+      source: LongYu-360__TripleRE/wikikg/model.py
+      constructor:
+        triple_relation_embedding: true
+    TripleRE:
+      kind: author_kge
+      family: TripleRE
+      source: LongYu-360__TripleRE-biokg/biokg/model.py
+      constructor:
+        triple_relation_embedding: true
+    CompoundE3D:
+      kind: author_kge
+      family: CompoundE3D_Complete_Mix_T_H
+      source: hughxiouge__CompoundE3D/model.py
+      hidden_dim: 300
+      constructor:
+        triple_relation_embedding: true
+    TransERR:
+      kind: author_kge
+      family: TransERR
+      source: dellixx__TransERR/wikikg2/model.py
+      hidden_dim: 200
+      constructor:
+        triple_relation_embedding: true
+    Full-batch GCN:
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/citation2/gnn.py
+      encoder: GCN
+    Full-batch GraphSAGE:
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/citation2/gnn.py
+      encoder: SAGE
+    GCN (val as input):
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/collab/gnn.py
+      encoder: GCN
+      validation_input: true
+    GraphSAGE (val as input):
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/collab/gnn.py
+      encoder: SAGE
+      validation_input: true
+    GCN w/Node2Vec:
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/vessel/gnn.py
+      encoder: GCN
+      append_node2vec: true
+    GraphSAGE w/Node2VEc:
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/vessel/gnn.py
+      encoder: SAGE
+      append_node2vec: true
+    SGC:
+      kind: author_pyg
+      source: KingsleyHsu__SMPLP/encoder.py
+      encoder: SGC
+      decoder_source: KingsleyHsu__SMPLP/decoder.py
+    SAGE+JKNet:
+      kind: author_pyg
+      source: ytchx1999__ogbl-vessel/model.py
+      encoder: SAGE
+    LRGA + GCN:
+      kind: author_pyg
+      source: omri1348__LRGA/ogb/examples/linkproppred/collab/gnn.py
+      encoder: GCNWithAttention
+      encoder_kwargs:
+        k: 16
+      global_attention: true
+    LRGA:
+      kind: author_pyg
+      source: YuanchenBei__LRGA-vessel/encoder.py
+      encoder: GCNWithAttention
+      decoder_source: YuanchenBei__LRGA-vessel/decoder.py
+      global_attention: true
+    NGNN + GCN:
+      kind: author_dgl
+      source: dmlc__dgl/examples/pytorch/ogb/ngnn/main.py
+      architecture: ngnn
+      encoder: GCN
+    NGNN + GraphSAGE:
+      kind: author_dgl
+      source: dmlc__dgl/examples/pytorch/ogb/ngnn/main.py
+      architecture: ngnn
+      encoder: SAGE
+    Refined-GAE:
+      kind: author_dgl
+      source: GraphPKU__Refined-GAE/model.py
+      architecture: refined
+      node_embedding_only: true
+    Rot-Pro:
+      kind: author_kge
+      family: RotPro
+      source: Tigter__ogblwikikg2-RotPro/model.py
+      constructor:
+        double_entity_embedding: true
+        args:
+          train_pr: 1.0
+    UniBi:
+      revision: 2
+      kind: author_kbc
+      source: lrlbbzl__unibi_ogb/models.py
+      class: UniBi_3
+      constructor:
+        rel_norm: true
+        regularization: DURA_UniBi_3
+      regularizer: DURA_UniBi_3
+      regularizer_source: lrlbbzl__unibi_ogb/regularizers.py
+      regularizer_weight: 0.005
+    ComplEx-RP (50dim):
+      kind: author_kbc
+      source: facebookresearch__ssl-relation-prediction/src/models.py
+      class: ComplEx
+      hidden_dim: 50
+      relation_prediction_weight: 0.25
+      note: The coarse target-only graph contains one observed relation; RP is a degenerate
+        auxiliary task, not a 51-relation OGB reproduction.
+    ComplEx-RP (1000dim):
+      extends: ComplEx-RP (50dim)
+      hidden_dim: 1000
+    ComplEx^2:
+      kind: author_kbc
+      source: april-tools__gekcs/src/kbc/gekc_models.py
+      package_root: april-tools__gekcs/src
+      package_module: kbc.gekc_models
+      class: SquaredComplEx
+      score_transform: log_nonnegative
+      note: Native squared potential with monotone log transform for the project BCE
+        objective; not the original likelihood-training reproduction.
+    MLP+DiffPredictor:
+      kind: author_pyg
+      source: skepsun__ogbl_vessel_baselines/pyg/models.py
+      encoder: GNN
+      edge_format: tensor
+      encoder_kwargs:
+        model_type: mlp
+      decoder_kwargs:
+        method: DIFF
+      note: Architecture accepts vector features; RNA-FM/ESM channels replace the
+        original vessel coordinates with explicit project features.
+    SEAL:
+      kind: author_seal
+      source: facebookresearch__SEAL_OGB/models.py
+      use_features: true
+      layers: 3
+      max_z: 1000
+      training_override:
+        epochs: 20
+        min_epochs: 20
+        patience: 15
+        batch_size: 128
+        evaluation_batch_size: 256
+        train_pairs_per_epoch: 5000
+    SEAL-nofeat:
+      extends: SEAL
+      use_features: false
+    SEAL-nofeat (val as input):
+      extends: SEAL-nofeat
+      validation_input: true
+    SEAL (no-xfeat):
+      extends: SEAL-nofeat
+      source: ytchx1999__ogbl-vessel/SEAL_OGB/models.py
+    MPLP:
+      kind: author_mplp
+      source: Barcavin__efficient-node-labelling/models.py
+      signature_dim: 1024
+      evaluation_signature_seed: 20261024
+      mask_training_pairs: true
+      note: Native combined signature propagation; fixed random signatures at evaluation
+        and query-masked training structure.
+    MLP+CN&RA&AA:
+      kind: author_pair_mlp
+      source: lustoo__OGB_link_prediction/PPA/model.py
+      feature_source: lustoo__OGB_link_prediction/PPA/generate_feature.py
+      note: Native structural feature generator and MLP; normalized project node attributes
+        replace species-only vectors.
+    PLNLP:
+      kind: author_pyg
+      source: zhitao-wang__PLNLP/plnlp/layer.py
+      encoder: SAGE
+      decoder: MLPPredictor
+      outputs_logits: true
+      objective_source: zhitao-wang__PLNLP/plnlp/loss.py
+      objective_function: auc_loss
+      note: Native SAGE and pairwise AUC objective on the fixed matched training pairs.
+    PLNLP (val as input):
+      extends: PLNLP
+      validation_input: true
+    AGDN:
+      kind: author_dgl
+      source: skepsun__Adaptive-Graph-Diffusion-Networks/ogbl_no_sampling/src/models.py
+      architecture: agdn
+      heads: 2
+      diffusion_hops: 3
+      note: Native attention-based adaptive diffusion; project hidden dimension and
+        fixed candidate protocol.
+    AGDN (AUC loss):
+      extends: AGDN
+      objective_source: skepsun__Adaptive-Graph-Diffusion-Networks/ogbl_no_sampling/src/loss.py
+      objective_function: auc_loss
+    GCN+JKNet:
+      kind: author_pyg
+      source: Chillee__ogb_ddi/ogbl_ddi/gnn.py
+      encoder: GCN
+      normalize_adjacency: true
+      layers: 3
+      note: Native learned softmax layer aggregation; repair missing out.append(x)
+        in released pretrain method and specify softmax dimension.
+    DeeperGCN:
+      kind: author_deepergcn
+      source: lightaime__deep_gcns_torch/examples/ogb/ogbl_collab/model.py
+      layers: 28
+      training_override:
+        epochs: 60
+        min_epochs: 20
+        patience: 15
+        train_pairs_per_epoch: 20000
+      note: Native 28-layer residual GENConv with learned softmax temperature and
+        message normalization; linear projection of project attributes to 64 channels,
+        declared reduced training budget.
+    NodePiece + AutoSF:
+      revision: 2
+      kind: author_nodepiece
+      family: AutoSF
+      source: migalkin__NodePiece/ogb/ogb_wikikg2/model.py
+      tokenizer_source: migalkin__NodePiece/ogb/ogb_tokenizer.py
+      anchors: 512
+      sample_paths: 20
+      sample_rels: 12
+      note: Native BFS tokenizer and concatenation pooler; 512 training-degree anchors
+        replace the original OGB-specific anchor vocabulary; seven coarse/inverse/padding
+        relation slots.
+    TripleRE + NodePiece:
+      extends: NodePiece + AutoSF
+      family: TripleRE
+      source: LongYu-360__TripleRE-Add-NodePiece/TripleRE+Nodepiece/ogb_wikikg2/model.py
+      constructor:
+        triple_relation_embedding: true
+    InterHT:
+      extends: NodePiece + AutoSF
+      family: InterHT
+      source: destwang__InterHT/ogb_wikikg2/model.py
+      constructor:
+        double_entity_embedding: true
+        triple_relation_embedding: true
+    TranS:
+      extends: InterHT
+      family: TranS
+      source: xyznlp__trans/ogb_wikikg2/model.py
+    InterHT+:
+      extends: NodePiece + AutoSF
+      kind: author_nodepiece_plus
+      source: destwang__InterHT/ogb_wikikg2/model_plus.py
+      tokenizer_paths: 50
+      training_override:
+        batch_size: 1024
+        evaluation_batch_size: 2048
+        train_pairs_per_epoch: 20000
+      note: Native DigPiece anchor and neighbor selection cells and native typed transformer;
+        graph-aligned files regenerated from training edges, native neighbor table
+        resized to project node count.
+    InterHT+ (256dim):
+      extends: InterHT+
+      hidden_dim: 256
+    PLNLP + SIGN:
+      revision: 2
+      extends: PLNLP
+      source: yao8839836__ogb_report/plnlp/layer.py
+      sign_hops: 2
+      objective_source: yao8839836__ogb_report/plnlp/loss.py
+      preprocessing_source: yao8839836__ogb_report/plnlp_sign.py
+      note: Native SAGE and AUC objective, with the author's concatenation of x, SIGN
+        x1 and x2 computed on training edges only.
+    PLNLP+ LRGA:
+      extends: PLNLP
+      source: KingsleyHsu__OGB-LPP/plnlp/layer.py
+      encoder: GCNWithAttention
+      objective_source: KingsleyHsu__OGB-LPP/plnlp/loss.py
+      global_attention: true
+      note: Native rank-100 LRGA encoder and native pairwise AUC loss; cold identities
+        are excluded from global attention during training.
+    PLNLP (random walk aug.):
+      extends: PLNLP
+      walk_augment: true
+      walk_length: 5
+      preprocessing_source: zhitao-wang__PLNLP/main.py
+      note: Native length-five random walks from training-edge endpoints refresh positives
+        each epoch; remove self-pairs and conflicts with fixed training-negative labels.
+        AUC loss ignores native distance margins, as in the released default loss.
+    AutoSF:
+      kind: author_kge
+      family: AutoSF
+      source: AutoML-4Paradigm__AutoSF_OGB/wikikg2/model.py
+      note: Official OGB branch, native searched WikiKG2 scoring function, project
+        dimension 64.
+    AutoSF [BioKG scoring]:
+      extends: AutoSF
+      source: AutoML-4Paradigm__AutoSF_OGB/biokg/model.py
+      note: Official OGB branch, distinct native searched BioKG scoring function;
+        separate evidence for the BioKG leaderboard row.
+    MAD Learning:
+      kind: author_mad
+      source: cf020031308__mad-learning/ogbl-ddi.py
+      node_dim: 12
+      heads: 12
+      samples: 8
+      nearest: 8
+      global_attention: true
+      training_override:
+        train_pairs_per_epoch: 20000
+        epochs: 100
+        min_epochs: 20
+      note: Native fields, all-edge memory, softmin and sentinel terms. Random training
+        supports exclude held-out identities. Exact Euclidean nearest supports are
+        cached in chunks for evaluation, retaining native nearest-eight behavior.
+    GCN (node embedding):
+      kind: author_gnnhe
+      source: astroming__GNNHE/ogbl-ppa_63.54_10runs/models.py
+      note: Native GNNHE predictor with learned node embeddings and one-hop training
+        adjacency; project hidden dimension 64 and no additional random mask links.
+    GCN+HeuristicEncoding:
+      kind: author_gnnhe
+      source: astroming__GNNHE/ogbl-collab_58.05_10runs/models.py
+      heuristic_source: astroming__GNNHE/ogbl-collab_58.05_10runs/utils.py
+      heuristic_encoding: true
+      note: Native GNNHE predictor with distance/CN/AA embeddings; native heuristic
+        extraction with project max_dist=3, CN cap 100 and AA*10 cap 200, training-only
+        adjacency. Exact native graph and decoder passes are factored for batching.
+    GraphSAGE + Edge Attr:
+      kind: author_distance_sage
+      source: lustoo__OGB_link_prediction/DDI/link_pred_ddi_graphsage_edge.py
+      feature_source: lustoo__OGB_link_prediction/DDI/link_pred_ddi_graphsage_edge.py
+      preprocessing_seed: 20261024
+      anchors: 500
+      anchor_subset: 200
+      samples: 3
+      max_distance: 5
+      note: Native learned node and edge embeddings, distance edge attributes and
+        edge-aware SAGE. Anchors are drawn from training-node identities only; native
+        unreachable-distance zero convention is preserved.
+    GDNN:
+      extends: GraphSAGE + Edge Attr
+      source: zhf3564859793__GDNN/GDNN.py
+      note: Native GDNN edge-aware SAGE. Project disconnected graphs use the published
+        edge-attribute precursor's capped-five, zero-unreachable anchor distances;
+        trainable node embeddings follow the author's Xavier reset.
+    PSG:
+      extends: GraphSAGE + Edge Attr
+      source: jingsonglv__PSG/psg/layer.py
+      samples: 3
+      decoder: MLPPredictor
+      outputs_logits: true
+      objective_source: jingsonglv__PSG/psg/loss.py
+      objective_function: auc_loss
+      note: Native path-aware SAGE-edge encoder, native MLP and paired AUC loss. Training-only
+        anchor distance attributes use three sampled anchor subsets.
+    GIDN@YITU:
+      kind: author_dgl
+      architecture: agdn
+      source: WizcoxYu__ogbl_d/models.py
+      layers: 2
+      heads: 1
+      diffusion_hops: 3
+      node_embedding_only: true
+      node_embedding_init: xavier
+      agdn_kwargs:
+        dropout: 0.4
+        input_drop: 0.0
+        attn_drop: 0.0
+        edge_drop: 0.0
+        diffusion_drop: 0.0
+        hop_norm: true
+        bn: true
+      objective_source: WizcoxYu__ogbl_d/loss.py
+      objective_function: auc_loss
+      note: Released DDI GIDN configuration, native forked AGDN/layers and AUC objective.
+        Project width 64 and one fixed matched negative replace original width 512
+        and three sampled negatives.
+    EPS filter GCN:
+      kind: author_pyg
+      source: CUAI__Edge-Proposal-Sets/models.py
+      encoder: GCN
+      note: Internal native-author filtering model used to score two-hop edge proposal
+        candidates on training structure.
+    NGNN + SEAL:
+      extends: SEAL
+      source: dmlc__dgl/examples/pytorch/ogb/ngnn_seal/models.py
+      architecture: ngnn_seal
+      note: Native DGL NGNN-SEAL DGCNN with input NGNN layer; exact query-deleted
+        cached subgraphs and self-loops for native GraphConv.
+    SIEG:
+      extends: SEAL
+      revision: 2
+      source: anonymous20221001__SIEG_OGB/models.py
+      architecture: sieg
+      model_class: NGNNDGCNNGraphormer_noNeigFeat
+      dgl_subgraphs: true
+      use_feature_gt: true
+      note: Native NGNN DGCNN plus structural Graphormer with original feature routing;
+        exact enclosing graphs, native structural pair preprocessing, project hidden
+        width 64.
+    SIEG(SPG):
+      extends: SIEG
+      model_class: DGCNNGraphormer_noNeigFeat
+      dgl_subgraphs: false
+      note: Native vessel SPG PyG DGCNNGraphormer_noNeigFeat architecture; RNA/ESM
+        vectors replace the vessel node-feature vectors, topology-derived pair encodings
+        remain available.
+    SIEG w/o NF:
+      extends: SIEG
+      model_class: DGCNNGraphormer
+      dgl_subgraphs: false
+      use_features: false
+      use_feature_gt: false
+      note: Native feature-free DGCNNGraphormer; DRNL embeddings feed the graph encoder
+        and pair Graphormer instead of node attributes.
+    DEA + JKNet:
+      kind: author_dea
+      source: JeffJeffy__CS224W-OGB-DEA-JK/dea_gcn_jk.py
+      anchors: 200
+      max_distance: 5
+      walk_steps: 5
+      feature_seed: 0
+      layers: 3
+      tag_hops: 2
+      dropout: 0.5
+      note: Native DEA TAGConv and max-JK with structural statistics, exact capped-distance
+        histogram and mean random-walk landing probabilities. Sparse mean propagation
+        replaces dense powers; isolated transition rows are zero. Anchors and feature
+        scaling use training identities only.
+    LRGA+GCN(Node2Vec+Augment):
+      kind: author_augmented_lrga
+      source: chuanqichen__cs224w/ddi/gnn_augmented_node2vec.py
+      encoder: GCNWithAttention
+      layers: 2
+      decoder_layers: 2
+      dropout: 0.5
+      encoder_kwargs:
+        k: 50
+        device: cpu
+      global_attention: true
+      note: Native attention GCN, Node2Vec embedding parameters trained only by link
+        loss as released, and five native graph-statistic columns. Preserve the released
+        duplicate clustering columns in place of degree and closeness; no unsupervised
+        Node2Vec pretraining is implied.
+    S3GRL (PoS Plus):
+      kind: author_s3grl
+      source: venomouscyanide__S3GRL_OGB/models.py
+      preprocessing_source: venomouscyanide__S3GRL_OGB/tuned_SIGN.py
+      sign_hops: 2
+      dropout: 0.5
+      training_override:
+        epochs: 50
+        min_epochs: 20
+        patience: 15
+        batch_size: 64
+        evaluation_batch_size: 64
+        train_pairs_per_epoch: 5000
+      note: Native light PoSPlus operator MLP with two improved-GCN diffusion powers,
+        zero-one labels, endpoint product and mean union-neighbor pooling. Exact one-hop
+        query-deleted enclosing graphs reuse verified SEAL caches; block diagonal
+        sparse propagation is equivalent to native per-graph matrix powers.
+    SUREL:
+      kind: author_surel
+      source: Graph-COM__SUREL/models/model.py
+      native_extension: surel_gacc
+      additional_sources:
+      - Graph-COM__SUREL/models/layer.py
+      - Graph-COM__SUREL/subg_acc/graph_acc.c
+      plus: false
+      walks: 100
+      steps: 4
+      sampling_seed: 0
+      walk_cache_directory: results/runs/leaderboard_variants_20261024/walk_tokens
+      use_features: false
+      training_override:
+        epochs: 100
+        min_epochs: 20
+        patience: 15
+        batch_size: 128
+        evaluation_batch_size: 256
+        train_pairs_per_epoch: 20000
+      note: Native single-threaded seeded C walks, relative positional joins, landing
+        count normalization, RNN walk encoder and merge layer. Canonical undirected
+        queries and immutable training-graph walks use the fixed matched protocol
+        instead of native dynamic graph sampling.
+    SUREL+:
+      extends: SUREL
+      source: Graph-COM__SUREL_Plus/model.py
+      native_extension: subg_acc
+      additional_sources:
+      - Graph-COM__SUREL_Plus/subg_acc/subg_acc.c
+      - Graph-COM__SUREL_Plus/subg_acc/lib/uthash.h
+      - Graph-COM__SUREL_Plus/train.py
+      plus: true
+      gather_source: Graph-COM__SUREL_Plus/train.py
+      note: Native C walk-set sketch, native sparse set join and attention aggregation
+        model. Isolated vertices receive the mathematically absorbing walk encoding;
+        this repairs uninitialized native isolated remap IDs. Single native sampling
+        thread avoids a released shared-RNG race.
+    AutoBLM-KGBench:
+      kind: author_autoblm
+      source: AutoML-Research__KGBench/kgbench/model/autoblm.py
+      additional_sources:
+      - AutoML-Research__KGBench/example/biokg/biokg_best.yaml
+      structure:
+      - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 3
+      - 0
+      - 0
+      - 4
+      - 0
+      blocks: 4
+      hidden_dim: 2048
+      dropout: 0.15
+      training_override:
+        epochs: 100
+        min_epochs: 20
+        patience: 15
+        batch_size: 1024
+        evaluation_batch_size: 2048
+        train_pairs_per_epoch: 20000
+      note: Released BioKG searched structure, native AutoBLM scorer, 2048-dimensional
+        lookup embeddings and native initialization/dropout. Fixed project binary
+        pair supervision replaces author one-versus-all Adagrad training; this tests
+        transfer of the published structure and does not rerun architecture search
+        on RNA/PPI.
+    StarGraph + TripleRE:
+      kind: author_stargraph
+      source: hzli-ucas__StarGraph/model.py
+      additional_sources:
+      - hzli-ucas__StarGraph/transfile.py
+      anchors: 512
+      sample_anchors: 20
+      token_directory: third_party/leaderboard_builds/star_tokens
+      training_override:
+        epochs: 100
+        min_epochs: 20
+        patience: 15
+        batch_size: 512
+        evaluation_batch_size: 1024
+        train_pairs_per_epoch: 20000
+      note: Native two-hop degree-selected anchors and relation paths, reduced self-attention
+        and TripleRE-prime scorer. Project vocabulary uses 512 training-graph anchors
+        and width 64. Skip isolated vertices in native anchor selection to repair
+        division by zero; cold nodes receive native padding tokens.
+    A*Net:
+      kind: author_astar
+      source: DeepGraphLearning__AStarNet/reasoning/model.py
+      additional_sources:
+      - DeepGraphLearning__AStarNet/reasoning/layer.py
+      - DeepGraphLearning__AStarNet/reasoning/data.py
+      - DeepGraphLearning__AStarNet/reasoning/functional.py
+      hidden_dim: 32
+      layers: 6
+      node_ratio: 0.002
+      test_node_ratio: 0.01
+      python_headers: third_party/leaderboard_builds/python_headers/usr/include
+      extension_directory: third_party/leaderboard_builds/torchdrug_extensions
+      compile_workers: 2
+      cuda_arch: '8.9'
+      ninja_directory: .leaderboard_envs/astar_tools/bin
+      dependency_manifest: third_party/leaderboard_builds/torchdrug_environment.json
+      training_override:
+        epochs: 50
+        min_epochs: 20
+        patience: 15
+        batch_size: 32
+        evaluation_batch_size: 128
+        train_pairs_per_epoch: 5000
+      note: Native six-step A* frontier, PPR indicator, 32-dimensional relational
+        sum messages and published node ratios. Canonical project orientation and
+        fixed matched BCE replace original million-negative adversarial training.
+        Disable optional random tie breaking for reproducible inference. Isolated
+        TorchDrug disables an obsolete molecular plotting import unrelated to graph
+        reasoning.
+    TripleRE + NodePiece [v2]:
+      extends: TripleRE + NodePiece
+      source: LongYu-360__TripleRE-Add-NodePiece-v2/ogb_wikikg2/model.py
+      tokenizer_source: LongYu-360__TripleRE-Add-NodePiece-v2/ogb_tokenizer.py
+      constructor:
+        triple_entity_embedding: true
+        triple_relation_embedding: true
+      note: Distinct released v2 repository and native three-block entity scoring;
+        separately tested from the v1 row with the same leaderboard method name.
+    GraphSAGE+Edge Proposal Set:
+      kind: author_eps
+      source: CUAI__Edge-Proposal-Sets/models.py
+      encoder: SAGE
+      augmentation_source: CUAI__Edge-Proposal-Sets/rank.py
+      additional_sources:
+      - CUAI__Edge-Proposal-Sets/rank.py
+      - CUAI__Edge-Proposal-Sets/filter.py
+      proposal_count: 5000
+      layers: 2
+      decoder_layers: 3
+      dropout: 0.2
+      note: Native GraphSAGE and pair predictor on the native unweighted symmetrically
+        augmented graph. Add 5000 canonical two-hop guesses from a frozen training-only
+        GCN filter, as structure only; original matched labels and cold exclusions
+        remain fixed. This predetermined project proposal budget is not the original
+        OGB sweep.
+  heuristics:
+    Heterogeneity Index:
+      revision: 2
+      source: rafiepour__ClusteringEffect/OGBL/utils.py
+      function: HI
+    Homogeneity Index:
+      revision: 2
+      source: rafiepour__ClusteringEffect/OGBL/utils.py
+      function: HO
+    Jaccard Index:
+      revision: 2
+      source: rafiepour__ClusteringEffect/OGBL/utils.py
+      function: JC
+      note: Preserve published code CN/(deg_u+deg_v+epsilon); differs from conventional
+        union-denominator Jaccard.
+    AA-DC:
+      source: anmo-fish__aa-dc/aa_dc.py
+      function: aa_dc
+      calibration_top_k: 50
+      calibration_hits_k: 50
+      ext_threshold: 0.8
+      ext_penalty: 0.5
+      pos_protection_q: 0.95
+      calibration_margin: 0.1
+  ensembles:
+    ELGNN:
+      kind: elgnn
+      source: wongzhenhao__ELGNN/code/main.ipynb
+      experts:
+      - AGDN
+      - PSG
+      - GIDN@YITU
+      trials: 100
+      note: Native weighted three-expert objective and uniform/TPE search. Repair
+        the released test-index selection to validation-only AUROC under the fixed
+        project binary protocol; dummy test arrays are bound during fitting so test
+        predictions cannot affect selected weights.
+    RelEns:
+      kind: relens
+      source: LARS-research__RelEns/ogb_main.ipynb
+      experts:
+      - AutoBLM-KGBench
+      - ComplEx-RP (50dim)
+      - TripleRE
+      trials: 100
+      note: Native weighted-rank averaging and uniform/TPE search, separately per
+        target relation. Validation score distributions supply fixed label-free empirical-rank
+        references instead of original 500-negative head/tail ranks; select with project
+        validation AUROC because saved validation protocols are binary pairs. No test-set
+        ranks or labels are used to fit weights.
+  proposal_heuristics:
+    RA+Edge Proposal Set:
+      source: CUAI__Edge-Proposal-Sets/train_and_eval.py
+      function: resource_allocation
+      proposal_counts:
+      - 0
+      - 1000
+      - 5000
+      - 20000
+      note: Native resource allocation on training structure plus frozen GCN proposals;
+        choose the first best validation AUROC among four declared budgets. Guesses
+        never become positive supervision.
+    Adamic Adar+Edge Proposal Set:
+      source: CUAI__Edge-Proposal-Sets/adamic_utils.py
+      function: AA
+      proposal_counts:
+      - 0
+      - 1000
+      - 5000
+      - 20000
+      note: Native Adamic-Adar with the same validation-only proposal budget search
+        and predicted-structure policy.
+  native_embeddings:
+    HOP-REC:
+      source: cnclabs__smore/src/model/HBPR.cpp
+      binary: third_party/leaderboard_builds/smore_project_v1/smore/cli/hoprec
+      dimension: 128
+      sample_millions:
+      - 1
+      - 5
+      - 10
+      walk_steps: 5
+      learning_rate: 0.025
+      threads: 1
+      note: Native HOP-REC HBPR updates on training-only graph; one field as author
+        collab recipe, absent cold identities receive zero vectors.
+    HPE - Pre-trained Initialized:
+      source: chang861224__HPE_OGB/src/model/HPE.cpp
+      binary: third_party/leaderboard_builds/smore_project_v1/hpe/HPE
+      dimension: 128
+      sample_millions:
+      - 1
+      - 5
+      - 10
+      walk_steps: 5
+      learning_rate: 0.025
+      threads: 1
+      initialization: train_fit_pca_sequence_features
+      note: Native pretrained-initialized HPE; train-fitted PCA maps RNA-FM/ESM project
+        features to 128 dimensions. Graph-size constants and input-row ordering are
+        explicitly patched in the isolated build.
+  not_applicable:
+    GAV:
+      reason: Requires physical 3D node coordinates for vector-flow features; RNA/PPI
+        node coordinates are unavailable.
+      source: bwittmann__GAV/models.py
+    DRESS:
+      reason: The listed vessel variant weights each edge by inverse-log physical
+        endpoint distance; RNA/PPI node coordinates are unavailable.
+      source: velicast__dress-experiments/link_prediction/ogbl_vessel_dress.py
+    StarGraph + TripleRE + Text:
+      reason: Requires graph-aligned entity descriptions and their text embeddings;
+        the RNA/PPI bundle has sequence features and identifiers, not those descriptions.
+      source: yao8839836__ogb_report/StarGraph_Text/README.md
+  result_name_aliases:
+    GCN + Heuristic Encoding: GCN+HeuristicEncoding
+  entry_result_aliases:
+    246d37befeb26c11: TripleRE + NodePiece [v2]
+    2c8d30b944863879: AutoSF [BioKG scoring]
+  prior_project_methods:
+    Common Neighbor: common_neighbor
+    Common Neighbors: common_neighbor
+    Adamic Adar: adamic_adar
+    Resource Allocation: resource_allocation
+    Matrix Factorization: matrix_factorization
+    DeepWalk: deepwalk
+    Node2vec: node2vec
+    Neural Common Neighbor: ncn
+    NeuralCommonNeighbor: ncn
+    BUDDY: buddy
+    ELPH: elph
+    MLP: mlp
+    GCN: gcn
+    GraphSAGE: sage
+  batches:
+    eps_sage_25:
+    - GraphSAGE+Edge Proposal Set
+    structural_graphormer_18r2:
+    - NGNN + SEAL
+    - SIEG
+    - SIEG(SPG)
+    - SIEG w/o NF
+    nodepiece_v2_24:
+    - TripleRE + NodePiece [v2]
+    astar_23:
+    - A*Net
+    searched_star_22:
+    - AutoBLM-KGBench
+    - StarGraph + TripleRE
+    surel_21:
+    - SUREL
+    - SUREL+
+    posplus_20:
+    - S3GRL (PoS Plus)
+    structural_node_19:
+    - DEA + JKNet
+    - LRGA+GCN(Node2Vec+Augment)
+    structural_graphormer_18:
+    - NGNN + SEAL
+    - SIEG
+    - SIEG(SPG)
+    - SIEG w/o NF
+    feature_attention_12r2:
+    - PLNLP + SIGN
+    - PLNLP+ LRGA
+    gidn_filter_17:
+    - GIDN@YITU
+    - EPS filter GCN
+    distance_sage_16:
+    - GraphSAGE + Edge Attr
+    - GDNN
+    - PSG
+    heuristic_encoding_15:
+    - GCN (node embedding)
+    - GCN+HeuristicEncoding
+    mad_14:
+    - MAD Learning
+    nodepiece_10r2:
+    - NodePiece + AutoSF
+    - TripleRE + NodePiece
+    - InterHT
+    - TranS
+    walk_autosf_13:
+    - PLNLP (random walk aug.)
+    - AutoSF
+    - AutoSF [BioKG scoring]
+    feature_attention_12:
+    - PLNLP + SIGN
+    - PLNLP+ LRGA
+    digpiece_11:
+    - InterHT+
+    - InterHT+ (256dim)
+    nodepiece_10:
+    - NodePiece + AutoSF
+    - TripleRE + NodePiece
+    - InterHT
+    - TranS
+    deep_09:
+    - DeeperGCN
+    diffusion_jk_08:
+    - AGDN
+    - AGDN (AUC loss)
+    - GCN+JKNet
+    pairwise_auc_07:
+    - PLNLP
+    - PLNLP (val as input)
+    pair_predictors_06:
+    - MPLP
+    - MLP+CN&RA&AA
+    seal_05:
+    - SEAL
+    - SEAL-nofeat
+    - SEAL-nofeat (val as input)
+    - SEAL (no-xfeat)
+    native_kbc_03:
+    - Rot-Pro
+    - UniBi
+    - ComplEx-RP (50dim)
+    - ComplEx-RP (1000dim)
+    - ComplEx^2
+    - MLP+DiffPredictor
+    native_kbc_03r2:
+    - Rot-Pro
+    - UniBi
+    - ComplEx-RP (50dim)
+    - ComplEx-RP (1000dim)
+    - ComplEx^2
+    - MLP+DiffPredictor
+    graph_encoders_02:
+    - Full-batch GCN
+    - Full-batch GraphSAGE
+    - GCN (val as input)
+    - GraphSAGE (val as input)
+    - GCN w/Node2Vec
+    - GraphSAGE w/Node2VEc
+    - SGC
+    - SAGE+JKNet
+    - LRGA + GCN
+    - LRGA
+    - NGNN + GCN
+    - NGNN + GraphSAGE
+    - Refined-GAE
+  adapter_module: results/runs/leaderboard_variants_20261024/batches/nodepiece_v2_24/adapters.py
+  input_provenance:
+    rna_features_sha256: 7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d
+    protein_features_sha256: 9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990
+    rna_mask_sha256: ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4
+    protein_mask_sha256: 0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71
+    graph_sha256: 04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9
+variant:
+  revision: 2
+  kind: author_nodepiece
+  family: TripleRE
+  source: LongYu-360__TripleRE-Add-NodePiece-v2/ogb_wikikg2/model.py
+  tokenizer_source: LongYu-360__TripleRE-Add-NodePiece-v2/ogb_tokenizer.py
+  anchors: 512
+  sample_paths: 20
+  sample_rels: 12
+  note: Distinct released v2 repository and native three-block entity scoring; separately
+    tested from the v1 row with the same leaderboard method name.
+  constructor:
+    triple_entity_embedding: true
+    triple_relation_embedding: true

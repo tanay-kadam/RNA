@@ -1,0 +1,177 @@
+{
+  "run_name": "leaderboard_variants_20261024_hop_rec_115dd56e_ppi_random_seed0",
+  "variant": "HOP-REC",
+  "model": "HOP-REC",
+  "target": "ppi",
+  "split": "random",
+  "seed": 0,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "source": "cnclabs__smore/src/model/HBPR.cpp",
+    "binary": "third_party/leaderboard_builds/smore_project_v1/smore/cli/hoprec",
+    "dimension": 128,
+    "sample_millions": [
+      1,
+      5,
+      10
+    ],
+    "walk_steps": 5,
+    "learning_rate": 0.025,
+    "threads": 1,
+    "note": "Native HOP-REC HBPR updates on training-only graph; one field as author collab recipe, absent cold identities receive zero vectors."
+  },
+  "training": {
+    "source": "cnclabs__smore/src/model/HBPR.cpp",
+    "binary": "third_party/leaderboard_builds/smore_project_v1/smore/cli/hoprec",
+    "dimension": 128,
+    "sample_millions": [
+      1,
+      5,
+      10
+    ],
+    "walk_steps": 5,
+    "learning_rate": 0.025,
+    "threads": 1,
+    "note": "Native HOP-REC HBPR updates on training-only graph; one field as author collab recipe, absent cold identities receive zero vectors."
+  },
+  "device": "cpu-native",
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/ppi_random_seed0",
+  "protocol_sha256": "f95c0318eb549e65939027a36d5a6ba3bace4f08443c6112620cc4c443a4da44",
+  "implementation": "Pinned native C++ binary with recorded seed and graph-size adapters",
+  "official_ogb_reproduction": false,
+  "binary": "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/smore/cli/hoprec",
+  "binary_sha256": "178ede5e19510dac82c9293b941c7f95e6a88ff618b38cb7fa3b70dbae2623a9",
+  "build_manifest": "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/build_manifest.json",
+  "build_manifest_sha256": "3317d0c03509100d71c48c7db9d836274e7387f621df62dcfc843704dd919ae2",
+  "code_sha256": {
+    "scripts/run_leaderboard_native.py": "919cecf236d7706ae451bef88a2c54541af021ed63a4a1cb15c4a76f3c8144cc",
+    "third_party/leaderboard/cnclabs__smore/src/model/HBPR.cpp": "055f258acd02ed211591721a1c470ad1b4e6b649e39d237a1766bba568431cf4"
+  },
+  "metrics": {
+    "validation": {
+      "auroc": 0.95010618315283,
+      "average_precision": 0.9638609871568976,
+      "f1_validation_threshold": 0.9199485801098516,
+      "n_positive": 4321,
+      "n_negative": 4321
+    },
+    "test_matched": {
+      "auroc": 0.9547518081139585,
+      "average_precision": 0.9671538847327849,
+      "f1_validation_threshold": 0.9191017789442987,
+      "n_positive": 8645,
+      "n_negative": 8645
+    },
+    "test_uniform": {
+      "auroc": 0.9759184275588647,
+      "average_precision": 0.9826723759577395,
+      "f1_validation_threshold": 0.9446675858761465,
+      "n_positive": 8645,
+      "n_negative": 8645
+    },
+    "threshold": 1.120322585105896,
+    "ranking": {
+      "mrr": 0.8778330509478187,
+      "hits_at_1": 0.828,
+      "hits_at_10": 0.948,
+      "queries": 1000,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "native_trials": [
+    {
+      "sample_millions": 1,
+      "validation_auroc": 0.9007782426271786,
+      "command": [
+        "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/smore/cli/hoprec",
+        "-train",
+        "network.txt",
+        "-save",
+        "embedding.txt",
+        "-dimensions",
+        "128",
+        "-sample_times",
+        "1",
+        "-walk_steps",
+        "5",
+        "-threads",
+        "1",
+        "-alpha",
+        "0.025",
+        "-field",
+        "field.txt"
+      ],
+      "exit_code": 0,
+      "embedding": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hop_rec_115dd56e_ppi_random_seed0/embedding_1m.npy",
+      "embedding_sha256": "d5de4f051442108cee6601e551abf460f765854f66b4c1af84d1cfffbdaab054",
+      "elapsed_seconds": 14.810273170471191
+    },
+    {
+      "sample_millions": 5,
+      "validation_auroc": 0.9494443293226125,
+      "command": [
+        "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/smore/cli/hoprec",
+        "-train",
+        "network.txt",
+        "-save",
+        "embedding.txt",
+        "-dimensions",
+        "128",
+        "-sample_times",
+        "5",
+        "-walk_steps",
+        "5",
+        "-threads",
+        "1",
+        "-alpha",
+        "0.025",
+        "-field",
+        "field.txt"
+      ],
+      "exit_code": 0,
+      "embedding": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hop_rec_115dd56e_ppi_random_seed0/embedding_5m.npy",
+      "embedding_sha256": "1d9d9ced3775837a082ab489ec79c796dc92c0ace074bff6d725ec6e725d3c1b",
+      "elapsed_seconds": 67.49656081199646
+    },
+    {
+      "sample_millions": 10,
+      "validation_auroc": 0.95010618315283,
+      "command": [
+        "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/smore/cli/hoprec",
+        "-train",
+        "network.txt",
+        "-save",
+        "embedding.txt",
+        "-dimensions",
+        "128",
+        "-sample_times",
+        "10",
+        "-walk_steps",
+        "5",
+        "-threads",
+        "1",
+        "-alpha",
+        "0.025",
+        "-field",
+        "field.txt"
+      ],
+      "exit_code": 0,
+      "embedding": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hop_rec_115dd56e_ppi_random_seed0/embedding_10m.npy",
+      "embedding_sha256": "f369bca3c3fd898eb5efc63cf92bf0c5f52d498979959d42d3cc9bdbdb353b92",
+      "elapsed_seconds": 125.53310370445251
+    }
+  ],
+  "embedding_checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hop_rec_115dd56e_ppi_random_seed0/embedding_checkpoint.npy",
+  "embedding_sha256": "f369bca3c3fd898eb5efc63cf92bf0c5f52d498979959d42d3cc9bdbdb353b92",
+  "model_selection": {
+    "selected_sample_millions": 10,
+    "best_validation_auroc": 0.95010618315283
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hop_rec_115dd56e_ppi_random_seed0/predictions.npz",
+  "predictions_sha256": "9acac071187d60ca19a1d9b755de551644e152e6e351e0bf1ba4a549e2d3bf86",
+  "elapsed_seconds": 208.18192172050476,
+  "parameter_count": 3350144,
+  "cold_policy": "zero embedding for identities absent from the training graph"
+}

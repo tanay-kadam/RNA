@@ -1,0 +1,1231 @@
+{
+  "status": "failed",
+  "reports": [
+    {
+      "run_name": "leaderboard_variants_20261024_agdn_auc_loss_9432b27d_ppi_cold_node_seed0",
+      "variant": "AGDN (AUC loss)",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "84a40cdadad3b80bf3cfce49dea12ca6ae584fcf1efc54937f6c9cd405f6c05b",
+      "summary_sha256": "3d7abeebee42946bd3c28b947712539bf5644271a6043fd1a0636a6b8a70dfed",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 3.427267074584961e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 3.5762786865234375e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 3.5762786865234375e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 3.5762786865234375e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 2.421438694000244e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_agdn_auc_loss_9432b27d_rri_random_seed0",
+      "variant": "AGDN (AUC loss)",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "6aef62a8982bd14a29e978890315c1b9a961bd3af431958f029b7a0b909f6598",
+      "summary_sha256": "99a8c1a2ff26f53baea352f88f9d3a7dc065e09d96fa86b474ede82ed22d0460",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 5.364418029785156e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 5.364418029785156e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 5.364418029785156e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 6.258487701416016e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 1.1920928955078125e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_agdn_c4ed3661_ppi_cold_node_seed0",
+      "variant": "AGDN",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "9c36893884689f3a71c0a951d48543903cb0c2a29601af07c54bfe49192582b1",
+      "summary_sha256": "5f3c6b0bc7ec3377c1c676934eae18c028ce621d8311845de7c71c954626d481",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 6.67572021484375e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 6.67572021484375e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 6.67572021484375e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 5.7220458984375e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 7.62939453125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_agdn_c4ed3661_rri_random_seed0",
+      "variant": "AGDN",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "9543d25e4371b5683bea2f98b173fc736c9f5ed5f5841d9fe443af8d44842338",
+      "summary_sha256": "f3d3e4b791da6341dfca98245a46c35b0de4922ccb6aaea8804c5228254ea3fd",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 5.7220458984375e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 6.198883056640625e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 6.198883056640625e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 4.0531158447265625e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 7.62939453125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_250dim_fc70d4b9_ppi_cold_node_seed0",
+      "variant": "ComplEx (250dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_250dim_fc70d4b9_rri_random_seed0",
+      "variant": "ComplEx (250dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_2_a959fed6_ppi_cold_node_seed0",
+      "variant": "ComplEx^2",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_2_a959fed6_rri_random_seed0",
+      "variant": "ComplEx^2",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_50dim_3aa461f7_ppi_cold_node_seed0",
+      "variant": "ComplEx (50dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_50dim_3aa461f7_rri_random_seed0",
+      "variant": "ComplEx (50dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_ec229f6c_ppi_cold_node_seed0",
+      "variant": "ComplEx",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_ec229f6c_rri_random_seed0",
+      "variant": "ComplEx",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_rp_1000dim_757184e4_ppi_cold_node_seed0",
+      "variant": "ComplEx-RP (1000dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_rp_1000dim_757184e4_rri_random_seed0",
+      "variant": "ComplEx-RP (1000dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_rp_50dim_3bf91e83_ppi_cold_node_seed0",
+      "variant": "ComplEx-RP (50dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_complex_rp_50dim_3bf91e83_rri_random_seed0",
+      "variant": "ComplEx-RP (50dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_compounde3d_0d017383_ppi_cold_node_seed0",
+      "variant": "CompoundE3D",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_compounde3d_0d017383_rri_random_seed0",
+      "variant": "CompoundE3D",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_deepergcn_17f5b4d0_ppi_cold_node_seed0",
+      "variant": "DeeperGCN",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "f501eb32cc133075afa6daec679f03a85b242136de15a089269585960fb26fa5",
+      "summary_sha256": "2bdfc66f1300eab136ea7a3464da95df4603dfe2a758f8e08aabf4505cab123e",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 2.8312206268310547e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 5.960464477539062e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 5.960464477539062e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.3113021850585938e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 3.5762786865234375e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_deepergcn_17f5b4d0_rri_random_seed0",
+      "variant": "DeeperGCN",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "2773b7c4bd6fae5b3a73ccba19bd8212b2447ec853f108445a899e5a34d7ac37",
+      "summary_sha256": "2e2e7dbd34387b9e9042be9393c7a4a90f43075ce010a2a866dfdca710c96b47",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 2.398155629634857e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 4.656612873077393e-10
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 4.656612873077393e-10
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 3.594905138015747e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 3.5902485251426697e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_distmult_100dim_d1a41267_ppi_cold_node_seed0",
+      "variant": "DistMult (100dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_distmult_100dim_d1a41267_rri_random_seed0",
+      "variant": "DistMult (100dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_distmult_500dim_995802ec_ppi_cold_node_seed0",
+      "variant": "DistMult (500dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_distmult_500dim_995802ec_rri_random_seed0",
+      "variant": "DistMult (500dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_distmult_e9b035a0_ppi_cold_node_seed0",
+      "variant": "DistMult",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_distmult_e9b035a0_rri_random_seed0",
+      "variant": "DistMult",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_full_batch_gcn_f35f725f_ppi_cold_node_seed0",
+      "variant": "Full-batch GCN",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_full_batch_gcn_f35f725f_rri_random_seed0",
+      "variant": "Full-batch GCN",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_full_batch_graphsage_0f764ce5_ppi_cold_node_seed0",
+      "variant": "Full-batch GraphSAGE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_full_batch_graphsage_0f764ce5_rri_random_seed0",
+      "variant": "Full-batch GraphSAGE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_gcn_jknet_ee56ba70_ppi_cold_node_seed0",
+      "variant": "GCN+JKNet",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "2c7866b5c95e0d4bcf114931d776805289058a8c0b54966e6f2f17e09bcd9de2",
+      "summary_sha256": "3f398347c246dc22d8fdc84bb718eceb6dc4128de09603bc0e624a809f314d9e",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 4.5299530029296875e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 3.337860107421875e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 3.337860107421875e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 2.6226043701171875e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 4.76837158203125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_gcn_jknet_ee56ba70_rri_random_seed0",
+      "variant": "GCN+JKNet",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "bee908d9a67171f3b2524dd2b3f15e05a3fe300cc49476661b66165b17782e9f",
+      "summary_sha256": "95d03bd86d928766c7e5e61b56598d5e368152db6a41f4c98042b07a8586bd66",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 5.4836273193359375e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 3.814697265625e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 3.814697265625e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 7.152557373046875e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 4.76837158203125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_gcn_val_as_input_1126cc74_ppi_cold_node_seed0",
+      "variant": "GCN (val as input)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_gcn_val_as_input_1126cc74_rri_random_seed0",
+      "variant": "GCN (val as input)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_gcn_w_node2vec_ced2a3c7_ppi_cold_node_seed0",
+      "variant": "GCN w/Node2Vec",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_gcn_w_node2vec_ced2a3c7_rri_random_seed0",
+      "variant": "GCN w/Node2Vec",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_graphsage_val_as_input_dfa215c7_ppi_cold_node_seed0",
+      "variant": "GraphSAGE (val as input)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_graphsage_val_as_input_dfa215c7_rri_random_seed0",
+      "variant": "GraphSAGE (val as input)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_graphsage_w_node2vec_8fae4bde_ppi_cold_node_seed0",
+      "variant": "GraphSAGE w/Node2VEc",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_graphsage_w_node2vec_8fae4bde_rri_random_seed0",
+      "variant": "GraphSAGE w/Node2VEc",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_interht_74d02a72_ppi_cold_node_seed0_r2",
+      "variant": "InterHT",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "7aad2bed2cec6f74d3ab8bec71066c656d7ca709682a4396fad92925c46d27e2",
+      "summary_sha256": "306c15c3d218dc51a260fbac82dbabc5b4dfcc6f402c4533eca35a798a2b0b3d",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 2.384185791015625e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 2.86102294921875e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 2.86102294921875e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 2.384185791015625e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 3.814697265625e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_interht_74d02a72_rri_random_seed0_r2",
+      "variant": "InterHT",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "ca03e6ed1ee0ced813a172017268dc2bd77a92b0d7b1c5434782010b3e271663",
+      "summary_sha256": "c56c12f581a0b26162d81f78c28420ac6d164c1c82cb0a10d86912cb0439aff6",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 2.384185791015625e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 1.9073486328125e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 1.9073486328125e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.1920928955078125e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 1.9073486328125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_lrga_d13c42aa_ppi_cold_node_seed0",
+      "variant": "LRGA",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_lrga_d13c42aa_rri_random_seed0",
+      "variant": "LRGA",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_lrga_gcn_d9e0ca0c_ppi_cold_node_seed0",
+      "variant": "LRGA + GCN",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_lrga_gcn_d9e0ca0c_rri_random_seed0",
+      "variant": "LRGA + GCN",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_mlp_cn_ra_aa_955263e1_ppi_cold_node_seed0",
+      "variant": "MLP+CN&RA&AA",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "16d90cac70b506ed665782c6385ee4d4d6f6d7168f7c6725e0cede1efb7bf079",
+      "summary_sha256": "7023bd2f1f693941af76f41105e14aed17f3e8de3e71d59b57781824193d2aa7",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 8.106231689453125e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 6.67572021484375e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 6.67572021484375e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.1444091796875e-05
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 7.62939453125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_mlp_cn_ra_aa_955263e1_rri_random_seed0",
+      "variant": "MLP+CN&RA&AA",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "4f8393bc72e018fe9d2cae6e9530a6f86d346ff3c217e8a27cfe8ef7d164a5a1",
+      "summary_sha256": "9cab2790324d552cf9d57b0e79b26f63dca0d37e6530af1b57a693e2edf82d91",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 1.2889504432678223e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 1.296401023864746e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 1.296401023864746e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 8.344650268554688e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 1.3113021850585938e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_mlp_diffpredictor_11714bd9_ppi_cold_node_seed0",
+      "variant": "MLP+DiffPredictor",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_mlp_diffpredictor_11714bd9_rri_random_seed0",
+      "variant": "MLP+DiffPredictor",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_mplp_94962ae6_ppi_cold_node_seed0",
+      "variant": "MPLP",
+      "status": "requires_gpu_replay",
+      "reason": "Native random sketches differ across CPU and CUDA RNG backends."
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_mplp_94962ae6_rri_random_seed0",
+      "variant": "MPLP",
+      "status": "requires_gpu_replay",
+      "reason": "Native random sketches differ across CPU and CUDA RNG backends."
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_ngnn_gcn_08e07e70_ppi_cold_node_seed0",
+      "variant": "NGNN + GCN",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_ngnn_gcn_08e07e70_rri_random_seed0",
+      "variant": "NGNN + GCN",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_ngnn_graphsage_77a8b696_ppi_cold_node_seed0",
+      "variant": "NGNN + GraphSAGE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_ngnn_graphsage_77a8b696_rri_random_seed0",
+      "variant": "NGNN + GraphSAGE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_nodepiece_autosf_6c361b10_ppi_cold_node_seed0_r2",
+      "variant": "NodePiece + AutoSF",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "533c4fcb1beaf84f1155f4e6ad3d4b0a5c9da89c297b79c2329fadeb42fc9d8e",
+      "summary_sha256": "7c919ac81d72492a9e62ab3c0c4538bdb4de4b841f829ac5c721399067221068",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 5.960464477539062e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 5.960464477539062e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 5.960464477539062e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 3.5762786865234375e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 3.5762786865234375e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_nodepiece_autosf_6c361b10_rri_random_seed0_r2",
+      "variant": "NodePiece + AutoSF",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "6503d8bcb44c791e560abe99a57a8c71a5dc03157e9129a7eb4f5fd3251d2236",
+      "summary_sha256": "1e9bd9daa73ab3061629df19d52b1efc5f484dea0392052c85aade0545f706ee",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 8.940696716308594e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 1.811981201171875e-05
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 1.811981201171875e-05
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 5.7220458984375e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 2.288818359375e-05
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_pairre_200dim_6e29d427_ppi_cold_node_seed0",
+      "variant": "PairRE (200dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_pairre_200dim_6e29d427_rri_random_seed0",
+      "variant": "PairRE (200dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_pairre_e3bd2f72_ppi_cold_node_seed0",
+      "variant": "PairRE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_pairre_e3bd2f72_rri_random_seed0",
+      "variant": "PairRE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_plnlp_6783edfd_ppi_cold_node_seed0",
+      "variant": "PLNLP",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "d69f8435fcebdf5796c32582e6c4d999bc7b86176b6247509dda605e938d8a13",
+      "summary_sha256": "461fc857eda7dc5deef3d3fb854a59976b0aea88de2052f3be2470abad67c25b",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 1.7136335372924805e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 7.450580596923828e-08
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 7.450580596923828e-08
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.341104507446289e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 5.960464477539063e-08
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_plnlp_6783edfd_rri_random_seed0",
+      "variant": "PLNLP",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "7d4beeab876526e9fc25c653c0e0eb541ac5c1ffa333405f80743270ae0f91e8",
+      "summary_sha256": "a3f2316e0f05074c9a6c906c81eec875986f7b928532cb29bb5d0619a73a61d9",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 6.854534149169922e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 8.195638656616211e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 8.195638656616211e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 5.066394805908203e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 1.043081283569336e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_plnlp_val_as_input_701a2925_ppi_cold_node_seed0",
+      "variant": "PLNLP (val as input)",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "a6d32d30ca1bdc1afeaa0b37e0ccc76f29330543ee91495043aa7bc6633b9f16",
+      "summary_sha256": "8463064a9d585d6a0edd9c08fe2041b048764cb4ae103ff1bab098c1405b1bb9",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 1.7136335372924805e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 8.195638656616211e-08
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 8.195638656616211e-08
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.043081283569336e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 6.705522537231445e-08
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_plnlp_val_as_input_701a2925_rri_random_seed0",
+      "variant": "PLNLP (val as input)",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "3a9d568f7cb95e119843a13b8b453a3516f066f87a125b0d6b58bde41c339552",
+      "summary_sha256": "534ddb5e8c27ad4d91fd47fe4d8079d4bdb7699d6b16f4c023e40965e35163bf",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 6.854534149169922e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 5.21540641784668e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 5.21540641784668e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 5.252659320831299e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 1.1920928955078125e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_refined_gae_022a8ce2_ppi_cold_node_seed0",
+      "variant": "Refined-GAE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_refined_gae_022a8ce2_rri_random_seed0",
+      "variant": "Refined-GAE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_rot_pro_598eec77_ppi_cold_node_seed0",
+      "variant": "Rot-Pro",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_rot_pro_598eec77_rri_random_seed0",
+      "variant": "Rot-Pro",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_rotate_250dim_2c76da46_ppi_cold_node_seed0",
+      "variant": "RotatE (250dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_rotate_250dim_2c76da46_rri_random_seed0",
+      "variant": "RotatE (250dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_rotate_50dim_0e7f4325_ppi_cold_node_seed0",
+      "variant": "RotatE (50dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_rotate_50dim_0e7f4325_rri_random_seed0",
+      "variant": "RotatE (50dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_rotate_e56a82fd_ppi_cold_node_seed0",
+      "variant": "RotatE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_rotate_e56a82fd_rri_random_seed0",
+      "variant": "RotatE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_sage_jknet_70f6e408_ppi_cold_node_seed0",
+      "variant": "SAGE+JKNet",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_sage_jknet_70f6e408_rri_random_seed0",
+      "variant": "SAGE+JKNet",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_sgc_d1cfcdac_ppi_cold_node_seed0",
+      "variant": "SGC",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_sgc_d1cfcdac_rri_random_seed0",
+      "variant": "SGC",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_trans_babaf3d6_ppi_cold_node_seed0_r2",
+      "variant": "TranS",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "078df856cc110c256a625ca9be6cc5ff01bd7db634db08d90e90d99503098e88",
+      "summary_sha256": "a7cab1377ba3ec045d172fee4563e3f2c1d58235284d94cdf6f5171fdd347219",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 2.86102294921875e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 3.337860107421875e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 3.337860107421875e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 2.86102294921875e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 2.86102294921875e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_trans_babaf3d6_rri_random_seed0_r2",
+      "variant": "TranS",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "2cc39c5ad2cdbf0997c1712dbc8d5aca40b99310905cfa77c69bea40f3be81ed",
+      "summary_sha256": "add358a4f1c2af1ab1facaa4edd586f14adf5d99ef8c4fc4e711c1aae3a3d4e0",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 1.9073486328125e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 1.430511474609375e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 1.430511474609375e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 2.86102294921875e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 2.86102294921875e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_transe_100dim_88b07093_ppi_cold_node_seed0",
+      "variant": "TransE (100dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_transe_100dim_88b07093_rri_random_seed0",
+      "variant": "TransE (100dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_transe_500dim_cb9386af_ppi_cold_node_seed0",
+      "variant": "TransE (500dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_transe_500dim_cb9386af_rri_random_seed0",
+      "variant": "TransE (500dim)",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_transe_dc66bccf_ppi_cold_node_seed0",
+      "variant": "TransE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_transe_dc66bccf_rri_random_seed0",
+      "variant": "TransE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_transerr_b9b4f173_ppi_cold_node_seed0",
+      "variant": "TransERR",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_transerr_b9b4f173_rri_random_seed0",
+      "variant": "TransERR",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_triplere_0048558a_ppi_cold_node_seed0",
+      "variant": "tripleRE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_triplere_0048558a_rri_random_seed0",
+      "variant": "tripleRE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_triplere_72ae101e_ppi_cold_node_seed0",
+      "variant": "TripleRE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_triplere_72ae101e_rri_random_seed0",
+      "variant": "TripleRE",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_triplere_nodepiece_ba0332c5_ppi_cold_node_seed0_r2",
+      "variant": "TripleRE + NodePiece",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "f0b47fa93864a0c8fe37d73081f1ca91517b98faf5ef90fac5ea505bff2e1a02",
+      "summary_sha256": "ce888d3a09ca0f03dfbc4fb405583f766c5956c90c16975ef2a09eb5e54299d0",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 3.337860107421875e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 5.7220458984375e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 5.7220458984375e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 3.337860107421875e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 4.291534423828125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_triplere_nodepiece_ba0332c5_rri_random_seed0_r2",
+      "variant": "TripleRE + NodePiece",
+      "status": "passed",
+      "device": "cpu",
+      "checkpoint_sha256": "e4be5c523cab11c9587f80f4bbad2fa5c2a4aef353fccc91db66cf8d894dea0e",
+      "summary_sha256": "ae4d599d1c1971e2c9a28f4dd015bd40c78b77db66910e1ff87ce5049783490d",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 3.337860107421875e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 3.0994415283203125e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 3.0994415283203125e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.6689300537109375e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 2.384185791015625e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_unibi_382ad368_ppi_cold_node_seed0_r2",
+      "variant": "UniBi",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_unibi_382ad368_rri_random_seed0_r2",
+      "variant": "UniBi",
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 118, in main\n    report = replay(r, cfg, data, raw, mask, torch.device(args.device), args.probes)\n  File \"/home/tkadam/rna_remote/scripts/replay_leaderboard_checkpoints.py\", line 57, in replay\n    model = factory.make_adapter(ROOT, runtime, len(x), x.shape[1], record[\"effective_training\"], xt, edges, nt).to(device)\nKeyError: 'effective_training'\n"
+    }
+  ]
+}

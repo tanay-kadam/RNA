@@ -1,0 +1,260 @@
+{
+  "phase": "unified",
+  "status": "completed",
+  "pending": 0,
+  "active": [],
+  "finished": [
+    {
+      "name": "gcn_seed0",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "gcn",
+        "--seed",
+        "0"
+      ],
+      "gpu": 2,
+      "pid": 897305,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_gcn_seed0.log",
+      "started_utc": "2026-10-22T19:49:44Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:49:59Z"
+    },
+    {
+      "name": "gcn_seed1",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "gcn",
+        "--seed",
+        "1"
+      ],
+      "gpu": 3,
+      "pid": 897306,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_gcn_seed1.log",
+      "started_utc": "2026-10-22T19:49:44Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:49:59Z"
+    },
+    {
+      "name": "gcn_seed2",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "gcn",
+        "--seed",
+        "2"
+      ],
+      "gpu": 4,
+      "pid": 897307,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_gcn_seed2.log",
+      "started_utc": "2026-10-22T19:49:44Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:49:59Z"
+    },
+    {
+      "name": "sage_seed0",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "sage",
+        "--seed",
+        "0"
+      ],
+      "gpu": 5,
+      "pid": 897308,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_sage_seed0.log",
+      "started_utc": "2026-10-22T19:49:44Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:50:04Z"
+    },
+    {
+      "name": "sage_seed1",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "sage",
+        "--seed",
+        "1"
+      ],
+      "gpu": 6,
+      "pid": 897309,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_sage_seed1.log",
+      "started_utc": "2026-10-22T19:49:44Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:50:04Z"
+    },
+    {
+      "name": "sage_seed2",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "sage",
+        "--seed",
+        "2"
+      ],
+      "gpu": 7,
+      "pid": 897310,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_sage_seed2.log",
+      "started_utc": "2026-10-22T19:49:44Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:50:04Z"
+    },
+    {
+      "name": "rgcn_seed0",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "rgcn",
+        "--seed",
+        "0"
+      ],
+      "gpu": 0,
+      "pid": 897821,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_rgcn_seed0.log",
+      "started_utc": "2026-10-22T19:49:49Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:50:10Z"
+    },
+    {
+      "name": "rgcn_seed1",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "rgcn",
+        "--seed",
+        "1"
+      ],
+      "gpu": 1,
+      "pid": 897822,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_rgcn_seed1.log",
+      "started_utc": "2026-10-22T19:49:49Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:50:10Z"
+    },
+    {
+      "name": "rgcn_seed2",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "rgcn",
+        "--seed",
+        "2"
+      ],
+      "gpu": 2,
+      "pid": 898067,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_rgcn_seed2.log",
+      "started_utc": "2026-10-22T19:49:59Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:50:20Z"
+    },
+    {
+      "name": "hgt_seed0",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "hgt",
+        "--seed",
+        "0"
+      ],
+      "gpu": 3,
+      "pid": 898068,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_hgt_seed0.log",
+      "started_utc": "2026-10-22T19:49:59Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:52:19Z"
+    },
+    {
+      "name": "hgt_seed1",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "hgt",
+        "--seed",
+        "1"
+      ],
+      "gpu": 4,
+      "pid": 898069,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_hgt_seed1.log",
+      "started_utc": "2026-10-22T19:49:59Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:52:34Z"
+    },
+    {
+      "name": "hgt_seed2",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_meeting_multitask.py",
+        "--config",
+        "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+        "--model",
+        "hgt",
+        "--seed",
+        "2"
+      ],
+      "gpu": 5,
+      "pid": 898391,
+      "log": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/shards/unified_hgt_seed2.log",
+      "started_utc": "2026-10-22T19:50:05Z",
+      "exit_code": 0,
+      "status": "completed",
+      "finished_utc": "2026-10-22T19:52:40Z"
+    }
+  ]
+}

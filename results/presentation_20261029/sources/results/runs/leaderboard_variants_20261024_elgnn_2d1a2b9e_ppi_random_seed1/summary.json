@@ -1,0 +1,107 @@
+{
+  "run_name": "leaderboard_variants_20261024_elgnn_2d1a2b9e_ppi_random_seed1",
+  "variant": "ELGNN",
+  "model": "ELGNN",
+  "target": "ppi",
+  "split": "random",
+  "seed": 1,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "elgnn",
+    "source": "wongzhenhao__ELGNN/code/main.ipynb",
+    "experts": [
+      "AGDN",
+      "PSG",
+      "GIDN@YITU"
+    ],
+    "trials": 100,
+    "note": "Native weighted three-expert objective and uniform/TPE search. Repair the released test-index selection to validation-only AUROC under the fixed project binary protocol; dummy test arrays are bound during fitting so test predictions cannot affect selected weights."
+  },
+  "training": {
+    "kind": "elgnn",
+    "source": "wongzhenhao__ELGNN/code/main.ipynb",
+    "experts": [
+      "AGDN",
+      "PSG",
+      "GIDN@YITU"
+    ],
+    "trials": 100,
+    "note": "Native weighted three-expert objective and uniform/TPE search. Repair the released test-index selection to validation-only AUROC under the fixed project binary protocol; dummy test arrays are bound during fitting so test predictions cannot affect selected weights."
+  },
+  "device": "cpu-native-objective",
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/ppi_random_seed1",
+  "protocol_sha256": "a4946411e0dbe02c849c4907011219b3679f1be1660cc6a5c3798e405e131192",
+  "official_ogb_reproduction": false,
+  "author_commit": "abc51e18edc089850380a7410429c63510910bb5",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/ensembles_v1/run_ensembles.py": "7a819fa0e543964f64370f152a28a7e3734776e8580e85ad8e8fe3b15af4339f",
+    "third_party/leaderboard/wongzhenhao__ELGNN/code/main.ipynb": "b2fabf19e4126e5a22e82f6cc9c71882f85b058229bef23198138dc50c0f4c23"
+  },
+  "expert_artifacts": [
+    {
+      "variant": "AGDN",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_agdn_c4ed3661_ppi_random_seed1/summary.json",
+      "summary_sha256": "20be9d80b224183c66f23cc8c9f5501c180d5736fdd7db67a4226b15af3e79bd",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_agdn_c4ed3661_ppi_random_seed1/predictions.npz",
+      "predictions_sha256": "fb2c3415edef08357f483861dc38a5c21ceeec9bdba7cf4f3368ea8ee2cc95f1"
+    },
+    {
+      "variant": "PSG",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_psg_4b1824b6_ppi_random_seed1/summary.json",
+      "summary_sha256": "33cea7f42b22856c28672cfb75e9bbfe9c89a488512f148c0142168cd7cee39d",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_psg_4b1824b6_ppi_random_seed1/predictions.npz",
+      "predictions_sha256": "05cb05883b894fbb8d3711aa30006156fd4c9fadb21a98f64caef065054e79cc"
+    },
+    {
+      "variant": "GIDN@YITU",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_gidn_yitu_1d3f07e9_ppi_random_seed1/summary.json",
+      "summary_sha256": "7a680ec72a02dd55b5f6564a658fc8e5c89526014481be141222531d3df3e5ca",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_gidn_yitu_1d3f07e9_ppi_random_seed1/predictions.npz",
+      "predictions_sha256": "03ab90ca147f6af981f08ee75043c007c135dcd83089439bbc156ac5f228a1be"
+    }
+  ],
+  "implementation": "Native author ensemble objective with declared validation-only project adaptation",
+  "metrics": {
+    "validation": {
+      "auroc": 0.9826396998897011,
+      "average_precision": 0.9854858900780201,
+      "f1_validation_threshold": 0.9422963920554707,
+      "n_positive": 4323,
+      "n_negative": 4323
+    },
+    "test_matched": {
+      "auroc": 0.9779809014668046,
+      "average_precision": 0.9815398322153426,
+      "f1_validation_threshold": 0.9348145535766766,
+      "n_positive": 8650,
+      "n_negative": 8650
+    },
+    "test_uniform": {
+      "auroc": 0.9786772962678338,
+      "average_precision": 0.9830896208763108,
+      "f1_validation_threshold": 0.9346497414198401,
+      "n_positive": 8650,
+      "n_negative": 8650
+    },
+    "threshold": 0.07111993029205543,
+    "ranking": {
+      "mrr": 0.8047374185094681,
+      "hits_at_1": 0.725,
+      "hits_at_10": 0.938,
+      "queries": 1000,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "elapsed_seconds": 0.8159677982330322,
+  "weights_checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_elgnn_2d1a2b9e_ppi_random_seed1/ensemble_checkpoint.npz",
+  "weights_sha256": "ce00eac71ebbf042a10f37015e6ed2517f32352c10ba0e7bde8fd2c2dabd7650",
+  "trials_sha256": "29bf7a13034724418703ccd1844790276f2c9f7655c09baf1949ab6c31b75868",
+  "model_selection": {
+    "best_trial": 32,
+    "best_validation_auroc": 0.9826396998897011
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_elgnn_2d1a2b9e_ppi_random_seed1/predictions.npz",
+  "predictions_sha256": "f74723a9c9a20f1e72fc9c2a4e2ad144ae717d5e41527c1de6f3e5ddcb2755eb"
+}

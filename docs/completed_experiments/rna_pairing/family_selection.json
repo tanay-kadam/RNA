@@ -1,0 +1,663 @@
+{
+  "status": "locked",
+  "selected_by": "mean validation AP only across equally searched families",
+  "selected": [
+    {
+      "condition": "unary",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7164403289251337,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7174020260943774,
+          "checkpoint_sha256": "bc2119c5d54aa47cfe5fa9f1f0a4e30d37112d5874b6c482dbaa41cdb7cdd1f2"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7173373846666988,
+          "checkpoint_sha256": "665407f9c634de5c6557f9fe17fdc8d0dc1f31dae2a94d4d8544320556f96a10"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7145815760143246,
+          "checkpoint_sha256": "0ce0f9f30ae688c4e864eff59c06b2dab50473ead5223686899d50e9006f48cc"
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7530719454251796,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7562082944591306,
+          "checkpoint_sha256": "7e84b94321e032d869a8d89c8e7fb2a9a1ba4fb474ca5348a745557737060e70"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7492613857305084,
+          "checkpoint_sha256": "5287d3df033bdbf90ddcac596bd9c3d1279a2b48a8496434939d6ed386e7cd35"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7537461560858996,
+          "checkpoint_sha256": "e1d46bb65da489b66f2b978f918f3ccda021d0f9379a147e6543523eeef55282"
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7208358437036112,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7194959110437299,
+          "checkpoint_sha256": "6be6e975db586c6a64f960eb5aa959f8add71c027ce9bd0c60a4d8eb1840d4fd"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7135884300995379,
+          "checkpoint_sha256": "f9103ef90daad753810c50a1d2cdc6e7f45a2ac1ed38e6a773dedd0fa5840f68"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7294231899675658,
+          "checkpoint_sha256": "ccd3185e07c4e906c25532c60c965fc912f5560547d033952abf6597692807ab"
+        }
+      ]
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7493766706821154,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7541934774199803,
+          "checkpoint_sha256": "5d30aaa7f4f9e31418d2bc34e91cd1ebfc62126b470553a920463a44744d241a"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7459125697633278,
+          "checkpoint_sha256": "dea40fe3013528cb54de569c7c796f283f1b13f5b3a55bb9e22afbaa0aeec5c5"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7480239648630382,
+          "checkpoint_sha256": "0d541e5b8a231e82c73d01b189d914de256ceaf4fa912cfae3a456760e59937f"
+        }
+      ]
+    }
+  ],
+  "candidate_condition": "raw_seed",
+  "search": [
+    {
+      "condition": "unary",
+      "family": "hist",
+      "hidden": null,
+      "dropout": null,
+      "mean_validation_ap": 0.6212399359941829,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_hist_seed11",
+          "seed": 11,
+          "validation_ap": 0.6212399359941829,
+          "checkpoint_sha256": "eeb73fff8cac80140367265e4ad2fca8c39ac1ab957f3d050047e9ed5ffc366f"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_hist_seed23",
+          "seed": 23,
+          "validation_ap": 0.6212399359941829,
+          "checkpoint_sha256": "3eb54b87998af4190b9267cea78f710b00983a42d79a6d85a2dbd308b79522c5"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_hist_seed37",
+          "seed": 37,
+          "validation_ap": 0.6212399359941829,
+          "checkpoint_sha256": "89f8d65e691be35e4c52a39ed7ebd8d5cd185ab9560dcda8bad3dae7e3ad41bc"
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.1,
+      "mean_validation_ap": 0.7003447746891035,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h64_d10_seed11",
+          "seed": 11,
+          "validation_ap": 0.7169290373895858,
+          "checkpoint_sha256": "a9ec174d663e7d95fd87679d321af75d385e4e1728788bbb3c0c23b42d885d57"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h64_d10_seed23",
+          "seed": 23,
+          "validation_ap": 0.6972795629055066,
+          "checkpoint_sha256": "2dc817750352a2227c6c95e749a6253eac1e026e06041cf24cde82ab9c43dbdd"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h64_d10_seed37",
+          "seed": 37,
+          "validation_ap": 0.6868257237722181,
+          "checkpoint_sha256": "84d678b95a659cd61a4a0ac1d1521fcb07ff0a63d5e09eb2669a8794a834c41a"
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7109298296303878,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h64_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7150090236254762,
+          "checkpoint_sha256": "7cf31b3e6e01e240ccdd111141aba6133a6d089d234abccf4c934bff571a4a48"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h64_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7081020910410832,
+          "checkpoint_sha256": "3f4f33872e31a204bb9e18b98b735b603bcef563097065edf9ccc8b36a0d9251"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h64_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.709678374224604,
+          "checkpoint_sha256": "8c1741f20456a727eb394a710b60d3583cbeeeb508773d95d59a598e4b4d43cb"
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.1,
+      "mean_validation_ap": 0.6883471921529482,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d10_seed11",
+          "seed": 11,
+          "validation_ap": 0.6894075704047455,
+          "checkpoint_sha256": "c0183e4841a90d3805ffe17b92cbcaefe3d8dd4c21524e6b2dee76cb2da1554b"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d10_seed23",
+          "seed": 23,
+          "validation_ap": 0.6870935112165846,
+          "checkpoint_sha256": "d9319db3a42a1249c3e6d4715e2a36b57c204c57485284fea90fd3c00fadafa5"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d10_seed37",
+          "seed": 37,
+          "validation_ap": 0.6885404948375146,
+          "checkpoint_sha256": "52d8c9e00b6cef7c30e77b762500320c9e4c9dd92b6c7c33a659db34c816ab04"
+        }
+      ]
+    },
+    {
+      "condition": "unary",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7164403289251337,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7174020260943774,
+          "checkpoint_sha256": "bc2119c5d54aa47cfe5fa9f1f0a4e30d37112d5874b6c482dbaa41cdb7cdd1f2"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7173373846666988,
+          "checkpoint_sha256": "665407f9c634de5c6557f9fe17fdc8d0dc1f31dae2a94d4d8544320556f96a10"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_unary_h128_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7145815760143246,
+          "checkpoint_sha256": "0ce0f9f30ae688c4e864eff59c06b2dab50473ead5223686899d50e9006f48cc"
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "family": "hist",
+      "hidden": null,
+      "dropout": null,
+      "mean_validation_ap": 0.6592888664707905,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_hist_seed11",
+          "seed": 11,
+          "validation_ap": 0.6592888664707905,
+          "checkpoint_sha256": "30f06ec5c629b2e896b0d62142f017da77b4498a73373e5fbb3310a9b579cde5"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_hist_seed23",
+          "seed": 23,
+          "validation_ap": 0.6592888664707905,
+          "checkpoint_sha256": "c7ecc59f3a27857ef75dfd8120d9419494d3bd2e899cfae1642ee37a343b3830"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_hist_seed37",
+          "seed": 37,
+          "validation_ap": 0.6592888664707905,
+          "checkpoint_sha256": "bae119ff7f47343f4f02f086c76ae136d8eb37a2d968e23b5ce909a6277428f6"
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.1,
+      "mean_validation_ap": 0.7329180862653962,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d10_seed11",
+          "seed": 11,
+          "validation_ap": 0.743074737981292,
+          "checkpoint_sha256": "05109f9b92920e2f87857e4dfabbb430544435c9f586d59a219c821ec5407c8b"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d10_seed23",
+          "seed": 23,
+          "validation_ap": 0.7203639796667308,
+          "checkpoint_sha256": "2a165eca0533665c13de74c4a66f53cea3217117f9f8003721f704bd4136ec54"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d10_seed37",
+          "seed": 37,
+          "validation_ap": 0.7353155411481658,
+          "checkpoint_sha256": "7be91638eb44e281ff0e7a0a1c3dff63fa76d86a737430932ba5d113c62a82cf"
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7530719454251796,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7562082944591306,
+          "checkpoint_sha256": "7e84b94321e032d869a8d89c8e7fb2a9a1ba4fb474ca5348a745557737060e70"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7492613857305084,
+          "checkpoint_sha256": "5287d3df033bdbf90ddcac596bd9c3d1279a2b48a8496434939d6ed386e7cd35"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h64_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7537461560858996,
+          "checkpoint_sha256": "e1d46bb65da489b66f2b978f918f3ccda021d0f9379a147e6543523eeef55282"
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.1,
+      "mean_validation_ap": 0.7174195284719452,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h128_d10_seed11",
+          "seed": 11,
+          "validation_ap": 0.7086721291593274,
+          "checkpoint_sha256": "fa9dc31955437b28125a7bb7960c96d5715be7f100f67da8f62650c02a4f55d9"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h128_d10_seed23",
+          "seed": 23,
+          "validation_ap": 0.7089095246666963,
+          "checkpoint_sha256": "ca3bb275deeba5b45b01bc3c0cf3cfd4b1bca6493ab994b903c654b4d6a14cad"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h128_d10_seed37",
+          "seed": 37,
+          "validation_ap": 0.7346769315898121,
+          "checkpoint_sha256": "a12ff484a47663902fd9d303d1ca1a6414fa6d16c56f459852d3be56ce5d92d5"
+        }
+      ]
+    },
+    {
+      "condition": "raw_seed",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7511884004658849,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h128_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7539626978211968,
+          "checkpoint_sha256": "18398c273558d92a76bfba69725f28889903fdf9837ca7a0a98feb99ff520d54"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h128_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.756516819988651,
+          "checkpoint_sha256": "4f19c5a1e59726099cf2483825f22640d3fe46ab435d62ca495df534e6294cd6"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_raw_seed_h128_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7430856835878068,
+          "checkpoint_sha256": "e16371eef819636de46fe9e02f6f583bc1e1b61332afad92e53d38f3464ae64f"
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "hist",
+      "hidden": null,
+      "dropout": null,
+      "mean_validation_ap": 0.6305701373095745,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_hist_seed11",
+          "seed": 11,
+          "validation_ap": 0.6305701373095745,
+          "checkpoint_sha256": "a2ba78526ac9180beeb2e8b4cb614a7fb4d6807c53c83219c6d813867eb4e661"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_hist_seed23",
+          "seed": 23,
+          "validation_ap": 0.6305701373095745,
+          "checkpoint_sha256": "b4c2be16df62672e9058bb784841e2571eb1c77eef39baae9e9a023ebacadbe4"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_hist_seed37",
+          "seed": 37,
+          "validation_ap": 0.6305701373095745,
+          "checkpoint_sha256": "1db9fb791952ebc6ef229a4d9063bd7c828af8d49721f76544523bf3b9ac7c93"
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.1,
+      "mean_validation_ap": 0.7126160877628566,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h64_d10_seed11",
+          "seed": 11,
+          "validation_ap": 0.7316453904407642,
+          "checkpoint_sha256": "43b0e6b254a0552935b596103c476242c764e6b12880d1b7bc55752fd0097eeb"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h64_d10_seed23",
+          "seed": 23,
+          "validation_ap": 0.695832649251238,
+          "checkpoint_sha256": "013d02d37445f23e9b7c7e2357f15ca0618c71dc53760eb0ba30db4b1dcdd655"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h64_d10_seed37",
+          "seed": 37,
+          "validation_ap": 0.7103702235965673,
+          "checkpoint_sha256": "a9878a976649d24ea97adb14dedb92af4587eb506858b3dda9306f8b2de02d3d"
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7174424847730662,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h64_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7212752604070234,
+          "checkpoint_sha256": "0a2cf7ecdaeea5a71b4e51776ee6dfeb4cc1b4a124281a35e32afbe06f9738d9"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h64_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7130273613446377,
+          "checkpoint_sha256": "307b04fb8b4afe902fdc2d3d3b5657e588311d08aec005ecf341122d83fe5793"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h64_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7180248325675375,
+          "checkpoint_sha256": "ee8e4f28c7f92ccdbe28594cc78e518eee93f5470fc6a7bd0519fe6d2ad923cc"
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.1,
+      "mean_validation_ap": 0.6983801404695388,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d10_seed11",
+          "seed": 11,
+          "validation_ap": 0.6927641612458026,
+          "checkpoint_sha256": "e8609f7c1559ec94dfa1393d473b3c21d82034d95713613db6ca175660e9f92c"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d10_seed23",
+          "seed": 23,
+          "validation_ap": 0.6917953253411135,
+          "checkpoint_sha256": "38828d6742d2923957e03fcf7e880fc5e52a2fa6d34b57b9a8ca4c27fc60245a"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d10_seed37",
+          "seed": 37,
+          "validation_ap": 0.7105809348217003,
+          "checkpoint_sha256": "bdee27e13fbf3e6594c93016049cc5377bdb8b66a02af7b46f60a1a77ec0ad63"
+        }
+      ]
+    },
+    {
+      "condition": "decoy_seed",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7208358437036112,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7194959110437299,
+          "checkpoint_sha256": "6be6e975db586c6a64f960eb5aa959f8add71c027ce9bd0c60a4d8eb1840d4fd"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7135884300995379,
+          "checkpoint_sha256": "f9103ef90daad753810c50a1d2cdc6e7f45a2ac1ed38e6a773dedd0fa5840f68"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_decoy_seed_h128_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7294231899675658,
+          "checkpoint_sha256": "ccd3185e07c4e906c25532c60c965fc912f5560547d033952abf6597692807ab"
+        }
+      ]
+    },
+    {
+      "condition": "excess_seed",
+      "family": "hist",
+      "hidden": null,
+      "dropout": null,
+      "mean_validation_ap": 0.6663420386305217,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_hist_seed11",
+          "seed": 11,
+          "validation_ap": 0.6663420386305217,
+          "checkpoint_sha256": "36c59603912ddf8f3c8e4b28c86ad8d8c8d9deca8736191b13ec46d09638ec21"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_hist_seed23",
+          "seed": 23,
+          "validation_ap": 0.6663420386305217,
+          "checkpoint_sha256": "cec75c3dfc8b37483f76e2b7d15af040f6c4924978e9d9eda3ce933ae05aafb3"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_hist_seed37",
+          "seed": 37,
+          "validation_ap": 0.6663420386305217,
+          "checkpoint_sha256": "8b710c82e843d1b272fc0e93c4a49626ebb287ce2f96143d0ee3eca4cf191ac6"
+        }
+      ]
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.1,
+      "mean_validation_ap": 0.7390764334418437,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d10_seed11",
+          "seed": 11,
+          "validation_ap": 0.7534586058157906,
+          "checkpoint_sha256": "36b97a22236a2004a8c62f272e6f806787d7448502333abdbc79baee889b0a15"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d10_seed23",
+          "seed": 23,
+          "validation_ap": 0.7261571566501397,
+          "checkpoint_sha256": "465d7494b7d85edbb519b13cf6f1ee299c123706a3f4bc049ceb10b81b2a96f6"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d10_seed37",
+          "seed": 37,
+          "validation_ap": 0.7376135378596012,
+          "checkpoint_sha256": "3e919eb6e40820852a8ab60736805d35af78d030804a8046ed9f36f6675e2e4d"
+        }
+      ]
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "hidden": 64,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.7493766706821154,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7541934774199803,
+          "checkpoint_sha256": "5d30aaa7f4f9e31418d2bc34e91cd1ebfc62126b470553a920463a44744d241a"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7459125697633278,
+          "checkpoint_sha256": "dea40fe3013528cb54de569c7c796f283f1b13f5b3a55bb9e22afbaa0aeec5c5"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h64_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7480239648630382,
+          "checkpoint_sha256": "0d541e5b8a231e82c73d01b189d914de256ceaf4fa912cfae3a456760e59937f"
+        }
+      ]
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.1,
+      "mean_validation_ap": 0.722307467551475,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h128_d10_seed11",
+          "seed": 11,
+          "validation_ap": 0.7293032206348824,
+          "checkpoint_sha256": "af5a9e3bb4bf94c1af5fd49ba3ac07feee8db5185976d4277e0145ccd6d5b6cd"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h128_d10_seed23",
+          "seed": 23,
+          "validation_ap": 0.7054306368643817,
+          "checkpoint_sha256": "cbc0ed67828135b4016cfa12022ed5874b537fea36c541addecc025fa316d0d1"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h128_d10_seed37",
+          "seed": 37,
+          "validation_ap": 0.7321885451551607,
+          "checkpoint_sha256": "49e6d17d7281a04632d9bbc854280a6feb65522c88fd2bb48cf96b8d655827db"
+        }
+      ]
+    },
+    {
+      "condition": "excess_seed",
+      "family": "neural",
+      "hidden": 128,
+      "dropout": 0.3,
+      "mean_validation_ap": 0.748449701084844,
+      "runs": [
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h128_d30_seed11",
+          "seed": 11,
+          "validation_ap": 0.7551742611902343,
+          "checkpoint_sha256": "32cc792c5f86d2bd6099cc0a17fd8bee87875e7d335429eddb7c7f18bc705bcc"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h128_d30_seed23",
+          "seed": 23,
+          "validation_ap": 0.7429305478946973,
+          "checkpoint_sha256": "7f75dfe79e2a3dd0aab1a027f0f1ce3679dfdb5f0cfc4f5664650e50543a055d"
+        },
+        {
+          "run": "results/runs/rna_pairing_20261102_v1_excess_seed_h128_d30_seed37",
+          "seed": 37,
+          "validation_ap": 0.7472442941696005,
+          "checkpoint_sha256": "e3b6120de162257949dd8d9d077499524aabaeae8b3ae3e81493717687cbead1"
+        }
+      ]
+    }
+  ],
+  "proceed_to_test": true,
+  "test_features_constructed": false,
+  "plan_sha256": "882d125bdde933b9a32187ca4ff52856a77cf101c651a5a9a0935815cb8b80e4",
+  "family_plan_sha256": "0543dbc94c0e4e7243a9eedbb03a7e716abeaf72ad14d29eb6136d13cf848b15",
+  "analysis_plan_sha256": "8c7c76e75210f3a00f2ca804a4f11b97dad28d2890d9f7022c8eb2d839966d01",
+  "code_sha256": "e35c9660be658c8f1d5401a068f027e68444abb78d9f69b50b301b4fdf22f462"
+}

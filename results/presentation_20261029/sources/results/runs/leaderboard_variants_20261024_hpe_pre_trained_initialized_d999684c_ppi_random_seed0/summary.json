@@ -1,0 +1,205 @@
+{
+  "run_name": "leaderboard_variants_20261024_hpe_pre_trained_initialized_d999684c_ppi_random_seed0",
+  "variant": "HPE - Pre-trained Initialized",
+  "model": "HPE - Pre-trained Initialized",
+  "target": "ppi",
+  "split": "random",
+  "seed": 0,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "source": "chang861224__HPE_OGB/src/model/HPE.cpp",
+    "binary": "third_party/leaderboard_builds/smore_project_v1/hpe/HPE",
+    "dimension": 128,
+    "sample_millions": [
+      1,
+      5,
+      10
+    ],
+    "walk_steps": 5,
+    "learning_rate": 0.025,
+    "threads": 1,
+    "initialization": "train_fit_pca_sequence_features",
+    "note": "Native pretrained-initialized HPE; train-fitted PCA maps RNA-FM/ESM project features to 128 dimensions. Graph-size constants and input-row ordering are explicitly patched in the isolated build."
+  },
+  "training": {
+    "source": "chang861224__HPE_OGB/src/model/HPE.cpp",
+    "binary": "third_party/leaderboard_builds/smore_project_v1/hpe/HPE",
+    "dimension": 128,
+    "sample_millions": [
+      1,
+      5,
+      10
+    ],
+    "walk_steps": 5,
+    "learning_rate": 0.025,
+    "threads": 1,
+    "initialization": "train_fit_pca_sequence_features",
+    "note": "Native pretrained-initialized HPE; train-fitted PCA maps RNA-FM/ESM project features to 128 dimensions. Graph-size constants and input-row ordering are explicitly patched in the isolated build."
+  },
+  "device": "cpu-native",
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/ppi_random_seed0",
+  "protocol_sha256": "f95c0318eb549e65939027a36d5a6ba3bace4f08443c6112620cc4c443a4da44",
+  "implementation": "Pinned native C++ binary with recorded seed and graph-size adapters",
+  "official_ogb_reproduction": false,
+  "binary": "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/hpe/HPE",
+  "binary_sha256": "d3864ddec5650ed2e2a6ffdc7f36ba993436a12aa1eddd1a66069cdf239e66e4",
+  "build_manifest": "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/build_manifest.json",
+  "build_manifest_sha256": "3317d0c03509100d71c48c7db9d836274e7387f621df62dcfc843704dd919ae2",
+  "code_sha256": {
+    "scripts/run_leaderboard_native.py": "919cecf236d7706ae451bef88a2c54541af021ed63a4a1cb15c4a76f3c8144cc",
+    "third_party/leaderboard/chang861224__HPE_OGB/src/model/HPE.cpp": "e676220cb310bdc1b485c59acf8523320b12f5aea219020e14f7ad326f694fc7"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9835,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "c32f4cec471e51ea13125670bac18b102fd3a0f1704209c0d6200a98ca52e45f",
+    "scaler_fit_protein_nodes": 10459,
+    "protein_feature_dimension": 320
+  },
+  "projection_sha256": "aae40b07fe1595f60b8fc62f06fe735752576b7a7d15c626b9a1671e9e307b12",
+  "metrics": {
+    "validation": {
+      "auroc": 0.9582769916256947,
+      "average_precision": 0.9439168191826594,
+      "f1_validation_threshold": 0.9215136650315346,
+      "n_positive": 4321,
+      "n_negative": 4321
+    },
+    "test_matched": {
+      "auroc": 0.9612419847055018,
+      "average_precision": 0.9480744968102808,
+      "f1_validation_threshold": 0.9224037339556592,
+      "n_positive": 8645,
+      "n_negative": 8645
+    },
+    "test_uniform": {
+      "auroc": 0.9237936992233665,
+      "average_precision": 0.8937245323031598,
+      "f1_validation_threshold": 0.8800935203740815,
+      "n_positive": 8645,
+      "n_negative": 8645
+    },
+    "threshold": 4.908700466156006,
+    "ranking": {
+      "mrr": 0.8218349337035212,
+      "hits_at_1": 0.748,
+      "hits_at_10": 0.952,
+      "queries": 1000,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "native_trials": [
+    {
+      "sample_millions": 1,
+      "validation_auroc": 0.8588339021910989,
+      "command": [
+        "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/hpe/HPE",
+        "-train",
+        "network.txt",
+        "-save",
+        "embedding.txt",
+        "-dimensions",
+        "128",
+        "-sample_times",
+        "1",
+        "-walk_steps",
+        "5",
+        "-threads",
+        "1",
+        "-alpha",
+        "0.025",
+        "-embed",
+        "initial.txt",
+        "-undirected",
+        "1",
+        "-negative_samples",
+        "5",
+        "-reg",
+        "0.01"
+      ],
+      "exit_code": 0,
+      "embedding": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hpe_pre_trained_initialized_d999684c_ppi_random_seed0/embedding_1m.npy",
+      "embedding_sha256": "0d162f155d2dc6e2bfe1b1866811b901cbc6277c292bd150aab11faaf81ea513",
+      "elapsed_seconds": 17.412649631500244
+    },
+    {
+      "sample_millions": 5,
+      "validation_auroc": 0.9426074850352479,
+      "command": [
+        "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/hpe/HPE",
+        "-train",
+        "network.txt",
+        "-save",
+        "embedding.txt",
+        "-dimensions",
+        "128",
+        "-sample_times",
+        "5",
+        "-walk_steps",
+        "5",
+        "-threads",
+        "1",
+        "-alpha",
+        "0.025",
+        "-embed",
+        "initial.txt",
+        "-undirected",
+        "1",
+        "-negative_samples",
+        "5",
+        "-reg",
+        "0.01"
+      ],
+      "exit_code": 0,
+      "embedding": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hpe_pre_trained_initialized_d999684c_ppi_random_seed0/embedding_5m.npy",
+      "embedding_sha256": "648e87af6f8f217ef0332260144284c8bb37800c830bd3ef1b02096e009cb9b1",
+      "elapsed_seconds": 81.41871356964111
+    },
+    {
+      "sample_millions": 10,
+      "validation_auroc": 0.9582769916256947,
+      "command": [
+        "/home/tkadam/rna_remote/third_party/leaderboard_builds/smore_project_v1/hpe/HPE",
+        "-train",
+        "network.txt",
+        "-save",
+        "embedding.txt",
+        "-dimensions",
+        "128",
+        "-sample_times",
+        "10",
+        "-walk_steps",
+        "5",
+        "-threads",
+        "1",
+        "-alpha",
+        "0.025",
+        "-embed",
+        "initial.txt",
+        "-undirected",
+        "1",
+        "-negative_samples",
+        "5",
+        "-reg",
+        "0.01"
+      ],
+      "exit_code": 0,
+      "embedding": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hpe_pre_trained_initialized_d999684c_ppi_random_seed0/embedding_10m.npy",
+      "embedding_sha256": "a44e8d00ac256a97e06872504c2144f19b85e69fc6fa62996fd898b0db8da118",
+      "elapsed_seconds": 162.4050850868225
+    }
+  ],
+  "embedding_checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hpe_pre_trained_initialized_d999684c_ppi_random_seed0/embedding_checkpoint.npy",
+  "embedding_sha256": "a44e8d00ac256a97e06872504c2144f19b85e69fc6fa62996fd898b0db8da118",
+  "model_selection": {
+    "selected_sample_millions": 10,
+    "best_validation_auroc": 0.9582769916256947
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_hpe_pre_trained_initialized_d999684c_ppi_random_seed0/predictions.npz",
+  "predictions_sha256": "fd5fa4ad5f96d53d979f976a069bdfb59012161fe8c3810ab5b0fdd1a872556b",
+  "elapsed_seconds": 262.75363302230835,
+  "parameter_count": 3350144,
+  "cold_policy": "PCA sequence-feature initialization"
+}

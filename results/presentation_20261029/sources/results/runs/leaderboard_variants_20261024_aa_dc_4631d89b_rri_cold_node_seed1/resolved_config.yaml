@@ -1,0 +1,320 @@
+suite:
+  run_name: leaderboard_variants_20261024
+  seed: 0
+  base_config: configs/meeting_linkpred.yaml
+  previous_suite: results/runs/meeting_linkpred_20261022
+  leaderboard_url: https://ogb.stanford.edu/docs/leader_linkprop/
+  scope:
+    datasets:
+    - rri
+    - ppi
+    splits:
+    - random
+    - cold_node
+    seeds:
+    - 0
+    - 1
+    - 2
+    context: target_only
+    objective: Every published leaderboard entry is inventoried; distinct named variants
+      receive faithful project-graph adapters where required inputs and public implementations
+      exist.
+    official_ogb_reproduction: false
+    validation_input: Select using training-only structure; add validation edges only
+      for final test scoring in explicitly named validation-input variants.
+    missing_inputs: Never invent spatial coordinates, publication times, text descriptions,
+      external pretrained checkpoints, or unavailable author algorithms.
+  sources:
+    directory: third_party/leaderboard
+    workers: 4
+    timeout_seconds: 180
+    materialize_suffixes:
+    - .py
+    - .pyx
+    - .sh
+    - .md
+    - .rst
+    - .yaml
+    - .yml
+    - .toml
+    - .cfg
+    - .ini
+    - .cpp
+    - .cc
+    - .h
+    - .hpp
+    - .c
+    materialize_names:
+    - Makefile
+    - CMakeLists.txt
+    - requirements.txt
+    - setup.py
+    - LICENSE
+    - LICENSE.txt
+    - LICENSE.md
+    - environment.yml
+    - env.yaml
+  execution:
+    gpus:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    max_concurrent_jobs: 8
+    threads: 4
+  training:
+    hidden_dim: 64
+    gamma: 8.0
+    epochs: 150
+    min_epochs: 20
+    patience: 15
+    lr: 0.001
+    batch_size: 4096
+    evaluation_batch_size: 8192
+    train_pairs_per_epoch: 100000
+    loss: balanced_binary_cross_entropy_on_fixed_matched_pairs
+  adapters:
+    DistMult:
+      kind: author_kge
+      family: DistMult
+      source: snap-stanford__ogb/examples/linkproppred/biokg/model.py
+    ComplEx:
+      kind: author_kge
+      family: ComplEx
+      source: snap-stanford__ogb/examples/linkproppred/biokg/model.py
+      constructor:
+        double_entity_embedding: true
+        double_relation_embedding: true
+    RotatE:
+      kind: author_kge
+      family: RotatE
+      source: snap-stanford__ogb/examples/linkproppred/biokg/model.py
+      constructor:
+        double_entity_embedding: true
+    TransE:
+      kind: author_kge
+      family: TransE
+      source: snap-stanford__ogb/examples/linkproppred/biokg/model.py
+    DistMult (100dim):
+      extends: DistMult
+      hidden_dim: 100
+    DistMult (500dim):
+      extends: DistMult
+      hidden_dim: 500
+    ComplEx (50dim):
+      extends: ComplEx
+      hidden_dim: 50
+    ComplEx (250dim):
+      extends: ComplEx
+      hidden_dim: 250
+    RotatE (50dim):
+      extends: RotatE
+      hidden_dim: 50
+    RotatE (250dim):
+      extends: RotatE
+      hidden_dim: 250
+    TransE (100dim):
+      extends: TransE
+      hidden_dim: 100
+    TransE (500dim):
+      extends: TransE
+      hidden_dim: 500
+    PairRE:
+      kind: author_kge
+      family: PairRE
+      source: alipay__KnowledgeGraphEmbeddingsViaPairedRelationVectors_PairRE/biokg/model.py
+      constructor:
+        double_relation_embedding: true
+    PairRE (200dim):
+      extends: PairRE
+      hidden_dim: 200
+      source: alipay__KnowledgeGraphEmbeddingsViaPairedRelationVectors_PairRE/wikikg/model.py
+    tripleRE:
+      kind: author_kge
+      family: TripleRE
+      source: LongYu-360__TripleRE/wikikg/model.py
+      constructor:
+        triple_relation_embedding: true
+    TripleRE:
+      kind: author_kge
+      family: TripleRE
+      source: LongYu-360__TripleRE-biokg/biokg/model.py
+      constructor:
+        triple_relation_embedding: true
+    CompoundE3D:
+      kind: author_kge
+      family: CompoundE3D_Complete_Mix_T_H
+      source: hughxiouge__CompoundE3D/model.py
+      hidden_dim: 300
+      constructor:
+        triple_relation_embedding: true
+    TransERR:
+      kind: author_kge
+      family: TransERR
+      source: dellixx__TransERR/wikikg2/model.py
+      hidden_dim: 200
+      constructor:
+        triple_relation_embedding: true
+    Full-batch GCN:
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/citation2/gnn.py
+      encoder: GCN
+    Full-batch GraphSAGE:
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/citation2/gnn.py
+      encoder: SAGE
+    GCN (val as input):
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/collab/gnn.py
+      encoder: GCN
+      validation_input: true
+    GraphSAGE (val as input):
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/collab/gnn.py
+      encoder: SAGE
+      validation_input: true
+    GCN w/Node2Vec:
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/vessel/gnn.py
+      encoder: GCN
+      append_node2vec: true
+    GraphSAGE w/Node2VEc:
+      kind: author_pyg
+      source: snap-stanford__ogb/examples/linkproppred/vessel/gnn.py
+      encoder: SAGE
+      append_node2vec: true
+    SGC:
+      kind: author_pyg
+      source: KingsleyHsu__SMPLP/encoder.py
+      encoder: SGC
+      decoder_source: KingsleyHsu__SMPLP/decoder.py
+    SAGE+JKNet:
+      kind: author_pyg
+      source: ytchx1999__ogbl-vessel/model.py
+      encoder: SAGE
+    LRGA + GCN:
+      kind: author_pyg
+      source: omri1348__LRGA/ogb/examples/linkproppred/collab/gnn.py
+      encoder: GCNWithAttention
+      encoder_kwargs:
+        k: 16
+      global_attention: true
+    LRGA:
+      kind: author_pyg
+      source: YuanchenBei__LRGA-vessel/encoder.py
+      encoder: GCNWithAttention
+      decoder_source: YuanchenBei__LRGA-vessel/decoder.py
+      global_attention: true
+    NGNN + GCN:
+      kind: author_dgl
+      source: dmlc__dgl/examples/pytorch/ogb/ngnn/main.py
+      architecture: ngnn
+      encoder: GCN
+    NGNN + GraphSAGE:
+      kind: author_dgl
+      source: dmlc__dgl/examples/pytorch/ogb/ngnn/main.py
+      architecture: ngnn
+      encoder: SAGE
+    Refined-GAE:
+      kind: author_dgl
+      source: GraphPKU__Refined-GAE/model.py
+      architecture: refined
+      node_embedding_only: true
+    Rot-Pro:
+      kind: author_kge
+      family: RotPro
+      source: Tigter__ogblwikikg2-RotPro/model.py
+      constructor:
+        double_entity_embedding: true
+        args:
+          train_pr: 1.0
+    UniBi:
+      kind: author_kbc
+      source: lrlbbzl__unibi_ogb/models.py
+      class: UniBi_3
+      constructor:
+        rel_norm: true
+      regularizer: DURA_UniBi_3
+      regularizer_source: lrlbbzl__unibi_ogb/regularizers.py
+      regularizer_weight: 0.005
+    ComplEx-RP (50dim):
+      kind: author_kbc
+      source: facebookresearch__ssl-relation-prediction/src/models.py
+      class: ComplEx
+      hidden_dim: 50
+      relation_prediction_weight: 0.25
+      note: The coarse target-only graph contains one observed relation; RP is a degenerate
+        auxiliary task, not a 51-relation OGB reproduction.
+    ComplEx-RP (1000dim):
+      extends: ComplEx-RP (50dim)
+      hidden_dim: 1000
+    ComplEx^2:
+      kind: author_kbc
+      source: april-tools__gekcs/src/kbc/gekc_models.py
+      package_root: april-tools__gekcs/src
+      package_module: kbc.gekc_models
+      class: SquaredComplEx
+      score_transform: log_nonnegative
+      note: Native squared potential with monotone log transform for the project BCE
+        objective; not the original likelihood-training reproduction.
+    MLP+DiffPredictor:
+      kind: author_pyg
+      source: skepsun__ogbl_vessel_baselines/pyg/models.py
+      encoder: GNN
+      encoder_kwargs:
+        model_type: mlp
+      decoder_kwargs:
+        method: DIFF
+      note: Architecture accepts vector features; RNA-FM/ESM channels replace the
+        original vessel coordinates with explicit project features.
+  heuristics:
+    Heterogeneity Index:
+      revision: 2
+      source: rafiepour__ClusteringEffect/OGBL/utils.py
+      function: HI
+    Homogeneity Index:
+      revision: 2
+      source: rafiepour__ClusteringEffect/OGBL/utils.py
+      function: HO
+    Jaccard Index:
+      revision: 2
+      source: rafiepour__ClusteringEffect/OGBL/utils.py
+      function: JC
+      note: Preserve published code CN/(deg_u+deg_v+epsilon); differs from conventional
+        union-denominator Jaccard.
+    AA-DC: &id001
+      source: anmo-fish__aa-dc/aa_dc.py
+      function: aa_dc
+      calibration_top_k: 50
+      calibration_hits_k: 50
+      ext_threshold: 0.8
+      ext_penalty: 0.5
+      pos_protection_q: 0.95
+      calibration_margin: 0.1
+  batches:
+    native_kbc_03:
+    - Rot-Pro
+    - UniBi
+    - ComplEx-RP (50dim)
+    - ComplEx-RP (1000dim)
+    - ComplEx^2
+    - MLP+DiffPredictor
+    graph_encoders_02:
+    - Full-batch GCN
+    - Full-batch GraphSAGE
+    - GCN (val as input)
+    - GraphSAGE (val as input)
+    - GCN w/Node2Vec
+    - GraphSAGE w/Node2VEc
+    - SGC
+    - SAGE+JKNet
+    - LRGA + GCN
+    - LRGA
+    - NGNN + GCN
+    - NGNN + GraphSAGE
+    - Refined-GAE
+variant: *id001

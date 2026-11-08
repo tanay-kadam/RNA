@@ -1,0 +1,1734 @@
+{
+  "active": [],
+  "finished": [
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 2,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1749671
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 0,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1749668
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 1,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1749669
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 3,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1749673
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 4,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1749675
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 5,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1749677
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 6,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1749679
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 7,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1749681
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 2,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1750410
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 0,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1750528
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 1,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1750529
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 3,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1750531
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 7,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1750539
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 4,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1750533
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 5,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1750535
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 6,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1750537
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 2,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1751133
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rna_fm\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 0,
+      "job": {
+        "encoder": "rna_fm",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1751248
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 3,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1751251
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 7,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1751253
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 1,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1751249
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 4,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1751644
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 2,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1751643
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 5,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1751646
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 6,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1751648
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 0,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1752003
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 3,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1752004
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 7,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1752006
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 4,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1752289
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 1,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1752288
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 2,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1752490
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 0,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1752489
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 3,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1752492
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 5,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1752494
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 6,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1752496
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rnaernie\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 7,
+      "job": {
+        "encoder": "rnaernie",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1752498
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 4,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1753013
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 1,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1753125
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261117, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 2,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1753126
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 0,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1753315
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 3,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1753317
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261119, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 5,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1753318
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 6,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1753320
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 7,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1753322
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"prefix\", \"trial\": {\"partition\": 20261120, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 4,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "prefix",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1753759
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 1,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1753893
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 2,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1753894
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261117, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 0,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261117,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1754093
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 3,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1754094
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 5,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1754096
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261119, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 6,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261119,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1754098
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 11, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 7,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 11
+        }
+      },
+      "pid": 1754100
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 23, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 4,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 23
+        }
+      },
+      "pid": 1754526
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "3600s",
+        "/usr/bin/python3",
+        "-u",
+        "scripts/run_rna_encoder_comparison.py",
+        "--config",
+        "configs/rna_encoder_comparison.yaml",
+        "--action",
+        "train",
+        "--job",
+        "{\"encoder\": \"rinalmo\", \"treatment\": \"windows\", \"trial\": {\"partition\": 20261120, \"seed\": 37, \"condition\": \"raw_seed\", \"labels\": \"expanded\", \"recipe\": \"masked\", \"hidden\": 64}}"
+      ],
+      "exit_code": 0,
+      "gpu": 1,
+      "job": {
+        "encoder": "rinalmo",
+        "treatment": "windows",
+        "trial": {
+          "condition": "raw_seed",
+          "hidden": 64,
+          "labels": "expanded",
+          "partition": 20261120,
+          "recipe": "masked",
+          "seed": 37
+        }
+      },
+      "pid": 1754644
+    }
+  ],
+  "pending": 0
+}

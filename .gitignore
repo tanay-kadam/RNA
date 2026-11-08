@@ -37,6 +37,14 @@ wandb/
 *.log
 *.pt
 *.ckpt
+.meeting_deps/
+.leaderboard_deps/
+.integrated_deps/
+docs/ncRNA_integrated_kg_explorer.html
+.leaderboard_envs/
+third_party/leaderboard_builds/
+third_party/
+results/*.tar.gz
 
 # Notebooks
 .ipynb_checkpoints/
@@ -49,3 +57,40 @@ paper/*.bbl
 paper/*.blg
 paper/*.synctex.gz
 paper/*.pdf
+
+results/*.zip
+
+# Generated offline explorer embeds the graph; keep only its template/script in Git.
+docs/ncRNA_kg_explorer.html
+docs/completed_experiments/protein_residual/case_studies.json
+docs/completed_experiments/protein_residual/verified_evidence.zip
+
+# Includes saved candidate arrays; keep the evidence archive out of Git.
+docs/completed_experiments/rna_pairing/verified_evidence.zip
+docs/completed_experiments/rna_pairing_ensemble/verified_evidence.zip
+docs/completed_experiments/rna_cold_training/verified_evidence.zip
+docs/completed_experiments/rna_encoder_comparison/verified_evidence.zip
+
+# Local optional packages for the five-idea repository validation.
+.five_ideas_deps/
+.pivot_deps/
+
+# Local caches, editor lock files and transport packages.
+.chart-data-*/
+pytest-cache-files-*/
+~$*
+docs/~$*
+tmp/*.tar
+tmp/*.tar.gz
+tmp/*.zip
+tmp/*.png
+results/**/verified_sources.zip
+
+# Machine credentials do not belong in a portable research checkout.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

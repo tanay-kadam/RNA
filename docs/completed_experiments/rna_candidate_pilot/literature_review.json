@@ -1,0 +1,77 @@
+{
+  "review_date": "2026-11-03",
+  "status": "partial_initial_review",
+  "score_scale": "mean raw logit across three initialization seeds; not probability",
+  "claims_of_global_novelty": false,
+  "entries": [
+    {
+      "shortlist_rank": 1,
+      "status": "no_direct_evidence_located_in_limited_search",
+      "queries": [
+        "\"CTD-2651B20.6\" \"106a\"",
+        "\"CTD-2651B20.6\" \"miR-106a\""
+      ],
+      "sources": []
+    },
+    {
+      "shortlist_rank": 2,
+      "status": "no_direct_evidence_located_in_limited_search",
+      "queries": [
+        "\"CASC21\" \"106a\"",
+        "\"CASC21\" \"miR-106a\""
+      ],
+      "sources": []
+    },
+    {
+      "shortlist_rank": 9,
+      "status": "previously_reported_gene_mirna_level",
+      "queries": [
+        "\"OIP5-AS1\" \"miR-126\""
+      ],
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/33161106/"
+      ],
+      "scope": "Human SH-SY5Y primary study; exact transcript and mature-arm correspondence unresolved."
+    },
+    {
+      "shortlist_rank": 10,
+      "status": "unresolved_names_cooccur_in_previous_predicted_network",
+      "queries": [
+        "\"MALAT1\" \"6867\"",
+        "\"MALAT1\" \"miR-6867\""
+      ],
+      "sources": [
+        "https://pubs.aip.org/aip/apb/article-pdf/doi/10.1063/5.0252297/20689769/036117_1_5.0252297.pdf"
+      ],
+      "scope": "Both nodes appear in Figure 7. Exact pair edge not established by extracted text."
+    },
+    {
+      "shortlist_rank": 18,
+      "status": "previous_computational_candidate_gene_level",
+      "queries": [
+        "\"CRNDE\" \"485\""
+      ],
+      "sources": [
+        "https://pdfs.semanticscholar.org/516f/033641976da0b9e4a46ffe1c1cdc788ae24a.pdf"
+      ],
+      "scope": "Table 4 lists hsa-miR-485-5p as predicted CRNDE-related miRNA; not wet-lab confirmation."
+    }
+  ],
+  "unchecked_shortlist_ranks": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20
+  ]
+}

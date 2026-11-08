@@ -1,0 +1,90 @@
+﻿run_name: integrated_ncrna_20261102_v2
+seed: 20261123
+paths:
+  results_dir: results
+  raw_dir: data/raw/integrated_ncrna_20261102_v1
+  embeddings_dir: data/embeddings/integrated_ncrna_20261102_v1
+  original_nodes: data/processed/meeting_20261022/nodes.tsv
+  original_graph: data/processed/meeting_20261022/graph.npz
+  original_coverage: data/embeddings/meeting_20261022/feature_coverage.json
+  resolved_sequences: data/embeddings/meeting_20261022/resolved_sequences.json
+  covered_inputs: results/runs/protein_residual_20261102_v1/inputs.npz
+  sequence_bank: results/runs/rna_pairing_20261102_v1/sequence_bank.json
+  npinter_dir: data/raw/meeting_20261022/npinter
+  integrated_edges: data/embeddings/rna_interactions/integrated/edges.tsv
+  string_info: data/raw/meeting_20261022/string/9606.protein.info.v12.0.txt.gz
+  string_aliases: data/raw/meeting_20261022/string/9606.protein.aliases.v12.0.txt.gz
+  rnacentral_mappings: [data/raw/meeting_20261022/rnacentral/noncode.tsv, data/raw/meeting_20261022/rnacentral/mirbase.tsv]
+sources:
+  rnadisease:
+    url: https://rnadisease.org/static/download/RNADiseasev4.0_RNA-disease_experiment_all.zip?download=1
+    filename: RNADiseasev4.0_experimental.zip
+    organism: Homo sapiens
+  ontology:
+    url: https://raw.githubusercontent.com/DiseaseOntology/HumanDiseaseOntology/main/src/ontology/HumanDO.obo
+    filename: HumanDO.obo
+  mirbase:
+    url: https://mirbase.org/download/hsa.gff3
+    filename: hsa.gff3
+features:
+  encoders: [rna_fm, rinalmo, rnaernie]
+  treatments: [prefix, windows]
+  window_length: 1022
+  stride: 768
+  rna_fm_checkpoint: data/models/RNA-FM_pretrained.pth
+  rinalmo_repository: https://github.com/lbcb-sci/RiNALMo
+  rinalmo_model: giga-v1
+  rnaernie_model: WANGNingroci/RNAErnie
+  min_disk_free_gb: 20
+  batch_size: 2
+  checkpoint_interval: 100
+  min_validation_gain: 0.005
+graph:
+  include_disease: true
+  retain_missing_sequences: true
+  organism: Homo sapiens
+  npinter_files: [lncRNA_interaction.txt, miRNA_interaction.txt, circRNA_interaction.txt, snoRNA_interaction.txt, snRNA_interaction.txt]
+  allowed_rna_types: [lncRNA, miRNA, circRNA, snoRNA, snRNA, piRNA, tRNA, rRNA, ncRNA]
+split:
+  fractions: [0.8, 0.1, 0.1]
+  min_train: 500
+  min_validation: 100
+  min_test: 100
+  min_shared_diseases: 10
+  encoder_validation_fraction: 0.1
+  sequence_identity: 0.9
+  sequence_coverage: 0.8
+training:
+  device: cuda
+  hidden_grid: [64, 128]
+  development_seeds: [11, 23, 37]
+  confirmation_seeds: [11, 23, 37, 53, 71]
+  lr: 0.001
+  dropout: 0.3
+  epochs: 250
+  min_epochs: 30
+  patience: 30
+  batch_size: 256
+  negatives_per_positive: 1
+  threads: 4
+smoke:
+  epochs: 2
+  examples: 32
+  timeout_seconds: 600
+disease:
+  conditions: [features, rgcn, ordinary, budget, exclusion, combined, shuffled]
+  diagnostics: [no_protein, random_exclusion]
+  max_paths: 128
+  max_path_edges: 3
+  ontology_dim: 512
+  min_test_ap_gain: 0.01
+  min_positive_seeds: 4
+evaluation:
+  bootstrap_replicates: 2000
+  bootstrap_seed: 20261124
+  export_top_k: 20
+execution:
+  gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+  poll_seconds: 5
+  source_timeout_seconds: 45
+

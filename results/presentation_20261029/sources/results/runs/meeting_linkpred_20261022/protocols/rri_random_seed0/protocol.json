@@ -1,0 +1,52 @@
+{
+  "target": "rri",
+  "split": "random",
+  "seed": 0,
+  "cache_key": "f62fffed5d4268ad852489fb280bc6d6b44d1478787896845ab0883522a690b9",
+  "positive_counts": {
+    "train": 108160,
+    "val": 6362,
+    "test": 12726,
+    "dropped_cross_cold": 0
+  },
+  "cold_node_counts": {
+    "val": 0,
+    "test": 0
+  },
+  "candidates": {
+    "train": {
+      "requested": 108160,
+      "retained": 107001,
+      "shortfall": 1159,
+      "negatives_per_query": 1
+    },
+    "val": {
+      "requested": 6362,
+      "retained": 6251,
+      "shortfall": 111,
+      "negatives_per_query": 1
+    },
+    "test": {
+      "requested": 12726,
+      "retained": 12465,
+      "shortfall": 261,
+      "negatives_per_query": 1
+    },
+    "ranking": {
+      "requested": 1000,
+      "retained": 963,
+      "shortfall": 37,
+      "negatives_per_query": 100
+    }
+  },
+  "negative_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "candidates_sha256": "95979df6bf291912196c7e3956ecc38fe3272995abcf6fcac8075dfb7d5790de",
+  "degree_bins": 200,
+  "ranking_degree_bins": 20,
+  "degree_ties": "equal degrees remain in the same bin",
+  "ranking_ties": "average optimistic/pessimistic rank"
+}

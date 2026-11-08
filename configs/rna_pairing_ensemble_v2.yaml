@@ -1,0 +1,21 @@
+run_name: rna_pairing_ensemble_20261102_v2
+seed: 20261118
+source_config: configs/rna_pairing.yaml
+paths:
+  results_dir: results
+design_file: docs/rna_pairing_ensemble_numerical_v2.md
+selection:
+  ensemble_sizes: [1, 2, 4]
+  min_reference_validation_gain: 0.002
+  min_control_validation_gain: 0.01
+verification:
+  max_ap_envelope_width: 0.001
+evaluation:
+  bootstrap_replicates: 1000
+  bootstrap_seed: 19002
+execution:
+  device: cuda
+  threads: 4
+  score_batch_size: 16384
+  replay_batch_size: 137
+  smoke_pairs: 8

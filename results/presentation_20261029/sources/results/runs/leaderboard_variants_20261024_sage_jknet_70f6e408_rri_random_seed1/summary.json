@@ -1,0 +1,125 @@
+{
+  "run_name": "leaderboard_variants_20261024_sage_jknet_70f6e408_rri_random_seed1",
+  "variant": "SAGE+JKNet",
+  "model": "SAGE+JKNet",
+  "target": "rri",
+  "split": "random",
+  "seed": 1,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "author_pyg",
+    "source": "ytchx1999__ogbl-vessel/model.py",
+    "encoder": "SAGE"
+  },
+  "training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed1",
+  "protocol_sha256": "fd5816fb535abede1fbef81c1d35a5aa2e40af5f47542d83d2d03c8b67bd2fee",
+  "command": [
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/graph_encoders_02/run_variant.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/graph_encoders_02/config.yaml",
+    "--variants",
+    "Full-batch GCN",
+    "Full-batch GraphSAGE",
+    "GCN (val as input)",
+    "GraphSAGE (val as input)",
+    "GCN w/Node2Vec",
+    "GraphSAGE w/Node2VEc",
+    "SGC",
+    "SAGE+JKNet",
+    "LRGA + GCN",
+    "LRGA",
+    "NGNN + GCN",
+    "NGNN + GraphSAGE",
+    "Refined-GAE",
+    "--target",
+    "rri",
+    "--split",
+    "random",
+    "--seed",
+    "1"
+  ],
+  "host": "seeklab-01",
+  "torch": "2.5.1+cu121",
+  "cuda_visible_devices": "1",
+  "device": "NVIDIA L40S",
+  "official_ogb_reproduction": false,
+  "implementation": "pinned author scoring/architecture code with explicitly configured project-graph training and undirected scoring adapter",
+  "author_commit": "0cf1b5db31e6344afabb2b400b4db6ea4912691f",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/batches/graph_encoders_02/run_variant.py": "9ac2713d87ab78f688c149bcf38bc83b31e3bc63076c1abe74f7a0474ef55377",
+    "results/runs/leaderboard_variants_20261024/batches/graph_encoders_02/adapters.py": "13098f11d2dd01bd0886ce036a120b6a2ec93243dd3946d2841fdb1b2cb4425b",
+    "third_party/leaderboard/ytchx1999__ogbl-vessel/model.py": "de8e079193b83c447910944446b548009e9871ae88fca474ac18f8baa21a6a1f"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9366,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "7bc4ecdc76b7ad390840fb2c0a41e1c8abf04ec4d7f15e25090f5d43fbce6f27",
+    "scaler_fit_protein_nodes": 10746,
+    "protein_feature_dimension": 320
+  },
+  "metrics": {
+    "validation": {
+      "auroc": 0.7915562952149058,
+      "average_precision": 0.8249843072052268,
+      "f1_validation_threshold": 0.7274483578540645,
+      "n_positive": 6256,
+      "n_negative": 6256
+    },
+    "test_matched": {
+      "auroc": 0.7876077897185756,
+      "average_precision": 0.8212289549146045,
+      "f1_validation_threshold": 0.725213308990648,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "test_uniform": {
+      "auroc": 0.8844699064322803,
+      "average_precision": 0.8947195521167459,
+      "f1_validation_threshold": 0.8108986376702912,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "threshold": -2.0082855224609375,
+    "ranking": {
+      "mrr": 0.3560633545742558,
+      "hits_at_1": 0.2696747114375656,
+      "hits_at_10": 0.5005246589716684,
+      "queries": 953,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_sage_jknet_70f6e408_rri_random_seed1/checkpoint.pt",
+  "checkpoint_sha256": "ceac21237e81b5523ea0b1d883332c683b1668cfde486fe8adfe61a47798167c",
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_sage_jknet_70f6e408_rri_random_seed1/predictions.npz",
+  "predictions_sha256": "729c67ba063c32d0438368e18f0766527d7eb3dc2305618e5c7de03c11dbeac0",
+  "parameter_count": 140737,
+  "model_selection": {
+    "best_epoch": 128,
+    "best_validation_auroc": 0.7915562952149058,
+    "stopped_epoch": 143,
+    "maximum_epochs": 150
+  },
+  "elapsed_seconds": 29.461856365203857,
+  "peak_gpu_memory_mib": 459.90673828125
+}

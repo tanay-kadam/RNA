@@ -1,0 +1,7 @@
+# Additional uncertainty analysis, fixed before final test access
+
+Use 1,000 grouped paired bootstrap replicates with RNG seed 19001. A resampling unit is the CD-HIT cluster of the held-out RNA query head. Every retained positive query and its saved matched negative stay together. Sample query-head clusters with replacement, concatenate all their query blocks, compute AP separately for each of the three preselected initialization checkpoints, then average the paired AP differences. Report percentile 2.5%/97.5% intervals against the tuned unary and decoy controls.
+
+All checkpoints and the genuine-pairing variant are selected by validation before this calculation. This calculation must not select a new method, seed, checkpoint or hyperparameter. A positive result needs a positive mean difference on all training seeds and a descriptive interval above zero against both controls. Otherwise report that stronger confirmation was not established. Preserve all prior negative studies.
+
+The interval conditions on one internal test split and reference mapping. It captures variation across query-head groups, not every graph dependence: reused tail RNAs, source studies and encoder pretraining can induce correlations across groups. It is a descriptive robustness check, not an external replication or a claim of universal statistical significance. No biological validation is inferred from source evidence tags or unlabeled nonedges.

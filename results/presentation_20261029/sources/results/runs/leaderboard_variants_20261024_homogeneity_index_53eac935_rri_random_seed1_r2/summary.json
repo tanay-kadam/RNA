@@ -1,0 +1,67 @@
+{
+  "run_name": "leaderboard_variants_20261024_homogeneity_index_53eac935_rri_random_seed1_r2",
+  "variant": "Homogeneity Index",
+  "model": "Homogeneity Index",
+  "target": "rri",
+  "split": "random",
+  "seed": 1,
+  "status": "completed",
+  "smoke": false,
+  "adapter": {
+    "revision": 2,
+    "source": "rafiepour__ClusteringEffect/OGBL/utils.py",
+    "function": "HO"
+  },
+  "device": "cpu (declared native sparse heuristic)",
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed1",
+  "protocol_sha256": "fd5816fb535abede1fbef81c1d35a5aa2e40af5f47542d83d2d03c8b67bd2fee",
+  "author_commit": "84900ad0429caa292358a052c958386c04025e3a",
+  "code_sha256": {
+    "scripts/run_leaderboard_heuristics.py": "f28c945583d0fd596011421e25572515993c42137fe5f01a8833721a7fd25c98",
+    "third_party/leaderboard/rafiepour__ClusteringEffect/OGBL/utils.py": "4c6366a70e98669ab3f4520a09a86d0e81a438ca623158ebf43a943aecd3881a"
+  },
+  "official_ogb_reproduction": false,
+  "metrics": {
+    "validation": {
+      "auroc": 0.49352986861513204,
+      "average_precision": 0.497561346825447,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 6256,
+      "n_negative": 6256
+    },
+    "test_matched": {
+      "auroc": 0.492576150646755,
+      "average_precision": 0.4969034901763872,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "test_uniform": {
+      "auroc": 0.2886290613118515,
+      "average_precision": 0.37114127747741854,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "threshold": 0.0005854800692759454,
+    "ranking": {
+      "mrr": 0.05448894935562512,
+      "hits_at_1": 0.01888772298006296,
+      "hits_at_10": 0.08709338929695698,
+      "queries": 953,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_homogeneity_index_53eac935_rri_random_seed1_r2/predictions.npz",
+  "predictions_sha256": "0d5952544c8277098d772830bb82c4519f2eaafc051dc77b7af95fb317926036",
+  "checkpoint": null,
+  "elapsed_seconds": 0.3100261688232422
+}

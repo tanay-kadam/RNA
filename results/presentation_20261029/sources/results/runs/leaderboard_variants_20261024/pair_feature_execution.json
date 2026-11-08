@@ -1,0 +1,137 @@
+{
+  "status": "completed",
+  "protocols": [
+    {
+      "status": "completed",
+      "protocol": "ppi_cold_node_seed0",
+      "cache_sha256": "8ac0cdaa00c4bfba1c2ea3a3335f73bc7b95ff47c4eff15d2da7d674680eeb91",
+      "queries": 267237,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "54eb7ea03dd50134bb4fb82a13cda20ce2098524a6a3cd2248b728cc40bf2e9d",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/ppi_cold_node_seed0/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "ppi_cold_node_seed1",
+      "cache_sha256": "efadd3c5603f4a853a9be4e9e8a5b7918edae0f84a698cfd7c171d7e508b1850",
+      "queries": 266645,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "361b5079af1e35f7b5d680bb0e0412acd52ec41d51dfd8aaa97007410803d5ea",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/ppi_cold_node_seed1/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "ppi_cold_node_seed2",
+      "cache_sha256": "0ee0337a46aa957900ef7907687265797afdfb522e7c10d5cf0299e4f617def0",
+      "queries": 265713,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "91c79d979a2806d3eed75c6feaf5333faaedbb3f71aaee29fb2d7166dd16e6fa",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/ppi_cold_node_seed2/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "ppi_random_seed0",
+      "cache_sha256": "ad22b867de94afc85699f9c9d6eb421d85e7cd2f25c617332ddd7a0c014bc594",
+      "queries": 274942,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "4d4cef7e445534b95486a62bb37eb60c7c9db6db9e9f227bb6a897bab08515b4",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/ppi_random_seed0/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "ppi_random_seed1",
+      "cache_sha256": "f4253f4dae5ce1b5727f8a019e63753c597d717d47e2019da3d16caabb49e3e5",
+      "queries": 274450,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "70607ae6e4ca88a70bd716804ac31c19fe8773e8b764e38bd57fcb7d4ea8b396",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/ppi_random_seed1/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "ppi_random_seed2",
+      "cache_sha256": "d3884bba95c1b0161992991fef557c21201be7cd5f7d6e7fa3df8c0346b9e1ca",
+      "queries": 274267,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "2a8c46e4010434aabb790f8e4ed137b07a70c12bf8493d446d874b239f9904eb",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/ppi_random_seed2/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "rri_cold_node_seed0",
+      "cache_sha256": "5ed16ed2c7bf439cc31e7f5ec3bc4f80938b23bbc9dcf4d63e19e86d1f781249",
+      "queries": 327870,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "ead629617d55d6adf8edb2087c9e9065ad307a53f564b0b2104ab16307555603",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_cold_node_seed0/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "rri_cold_node_seed1",
+      "cache_sha256": "f6d9a79014da269255ab3e9cd84bd3525db3dd2858469d719c47ccb82c5b82bc",
+      "queries": 326673,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "810e6fc531ae23255dcd4ccf58532731f0d639132f306fac698a2f611f980cd6",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_cold_node_seed1/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "rri_cold_node_seed2",
+      "cache_sha256": "14c1b881e9a0a14bd61f67d5bb41a3839588ded889156918f31c59b220a94faa",
+      "queries": 328929,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "87234cde9512bb779e6c217acd631206f8d700f5041c692ed90e8928a08808a9",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_cold_node_seed2/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "rri_random_seed0",
+      "cache_sha256": "f81f0086cffbf30e86d1901c19524db11f02bf677454cab5c255ce7cc3d77368",
+      "queries": 344367,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "3c1022370459b04082ce07f8856f16bd04547c522f3e460d86475d19eadcf31d",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_random_seed0/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "rri_random_seed1",
+      "cache_sha256": "c0586e6688b2c2b5e813012c03ec5d5f7399f32faf94b8b4501df44b3e0ac05d",
+      "queries": 343635,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "303876231f23ec4d43492bf582044072df0121f567130375343a11016ee072d2",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_random_seed1/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    },
+    {
+      "status": "completed",
+      "protocol": "rri_random_seed2",
+      "cache_sha256": "149317af7b7cd3e1b386a961f6c760c43c29df83134f2f8f34bbd55c4d0c3aaa",
+      "queries": 342486,
+      "author_source_sha256": "e20da03fe9c9f37c55a63496b188536cd3547377bd1210e0c3b72760374cbf5f",
+      "builder_sha256": "a6ae6c62d4896adfa55607dee1e2f728a7fe27dd030842afb66b274251a5607d",
+      "pair_features_sha256": "436b998816b30ef463e50735291671d98ff3758251688918e958a8e629980ed0",
+      "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_random_seed2/train_graph/pair_features.npz",
+      "adaptation": "Native preprocessing formulas; count shortest paths exactly with BFS rather than enumerating paths."
+    }
+  ]
+}

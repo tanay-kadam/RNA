@@ -1,0 +1,146 @@
+{
+  "artifact_verification": "passed",
+  "checkpoint_replays": 150,
+  "claims": {
+    "identity_specificity": {
+      "classification": "UNSUPPORTED",
+      "contrast": {
+        "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+        "lower": -0.00042735042735042724,
+        "max_test_risk": 0.5,
+        "mean": -0.00014245014245014241,
+        "positive_fraction": 0.0,
+        "positive_runs": 0,
+        "runs": 15,
+        "sd": 0.0005517070293742758,
+        "upper": 0.0
+      },
+      "pilot_gate_passed": false,
+      "scope": "synthetic identities with calibrated generated priors; natural identity truth absent"
+    },
+    "ijcai_ready": {
+      "classification": "UNSUPPORTED",
+      "reason": "pilots do not establish methodological novelty, external generalization or superiority to published competitors"
+    },
+    "joint_verification_efficiency": {
+      "classification": "UNSUPPORTED",
+      "comparisons": {
+        "cost_aware_myopic": {
+          "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+          "lower": 0.00646637172608746,
+          "mean": 0.008606145592033442,
+          "positive_fraction": 1.0,
+          "positive_runs": 15,
+          "runs": 15,
+          "sd": 0.004795354179284065,
+          "upper": 0.011004224777967118
+        },
+        "group_size_only": {
+          "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+          "lower": -0.00164069900270108,
+          "mean": 0.0008264149751636775,
+          "positive_fraction": 0.5333333333333333,
+          "positive_runs": 8,
+          "runs": 15,
+          "sd": 0.005086020226982405,
+          "upper": 0.003189662329555371
+        }
+      },
+      "initial_pilot_gate_passed": true,
+      "reason": "Original positive simulator result does not establish incremental value beyond grouping without RNA scores.",
+      "stronger_control_gate_passed": false
+    },
+    "natural_biological_discovery": {
+      "classification": "UNVERIFIED",
+      "reason": "no new experiment or naturally adjudicated identity cohort"
+    },
+    "provenance_pu_gain": {
+      "classification": "UNSUPPORTED",
+      "contrasts": {
+        "deduplicated_bce": {
+          "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+          "lower": -0.01618874628146397,
+          "mean": 0.0020330476999457967,
+          "partition_source_bootstraps": {
+            "20261130": {
+              "groups": 228,
+              "lower": -0.028040558671816887,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.004234035488652398
+            },
+            "20261201": {
+              "groups": 195,
+              "lower": -0.027792182825065036,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.031149429589315117
+            },
+            "20261202": {
+              "groups": 204,
+              "lower": -0.015560395321801526,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.03493999315275481
+            }
+          },
+          "positive_fraction": 0.26666666666666666,
+          "positive_runs": 4,
+          "runs": 15,
+          "sd": 0.047634472145891234,
+          "upper": 0.028585876958859998
+        },
+        "nnpu": {
+          "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+          "lower": -0.009801526218338371,
+          "mean": -0.006095403352330897,
+          "partition_source_bootstraps": {
+            "20261130": {
+              "groups": 228,
+              "lower": -0.014687161617433272,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.011302423841305644
+            },
+            "20261201": {
+              "groups": 195,
+              "lower": -0.030359505853756186,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.02746995872513764
+            },
+            "20261202": {
+              "groups": 204,
+              "lower": -0.012807598255198133,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.017597174520651848
+            }
+          },
+          "positive_fraction": 0.2,
+          "positive_runs": 3,
+          "runs": 15,
+          "sd": 0.007498067610832574,
+          "upper": -0.0028445150188471727
+        }
+      },
+      "pilot_gate_passed": false,
+      "scope": "simulated conditionally independent capture channels; supplied class prior"
+    }
+  },
+  "control_run": "results/runs/rna_reliable_verification_controls_20261103_v1",
+  "fits": 150,
+  "identity_simulation_runs": 15,
+  "interpretation": "All three minimal prototypes implemented and tested; none supports the stronger proposed paper contribution under current controls.",
+  "original_run": "results/runs/rna_reliable_discovery_20261103_v3",
+  "repository_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 442
+  },
+  "scope": "real RNA features and publication-separated records; generated identity/capture/verification truth",
+  "smokes": 150,
+  "status": "completed_and_audited",
+  "verification_histories": 945
+}

@@ -1,0 +1,300 @@
+{
+  "status": "completed",
+  "finding": "observed_gain_not_robust",
+  "candidate_condition": "raw_seed",
+  "selection_sha256": "fb974fc89e25b92d16f489460997c83cacff03abacedab913b53ff8606251827",
+  "checkpoint_replays": 48,
+  "validation_checkpoint_replays": 48,
+  "aggregates": [
+    {
+      "condition": "decoy_seed",
+      "members_per_seed": 4,
+      "ap": {
+        "mean": 0.7194794112277775,
+        "sample_sd": 0.006661704026584735
+      },
+      "auroc": {
+        "mean": 0.7095880097234692,
+        "sample_sd": 0.004710288084440324
+      },
+      "f1": {
+        "mean": 0.6970133584276329,
+        "sample_sd": 0.0012096710681149209
+      }
+    },
+    {
+      "condition": "excess_seed",
+      "members_per_seed": 4,
+      "ap": {
+        "mean": 0.7586815716643937,
+        "sample_sd": 0.004816900134938086
+      },
+      "auroc": {
+        "mean": 0.7454681837848823,
+        "sample_sd": 0.001920038740753955
+      },
+      "f1": {
+        "mean": 0.7024378592676171,
+        "sample_sd": 0.001696938132257913
+      }
+    },
+    {
+      "condition": "raw_seed",
+      "members_per_seed": 4,
+      "ap": {
+        "mean": 0.757049452673626,
+        "sample_sd": 0.006954426890851797
+      },
+      "auroc": {
+        "mean": 0.7458903815389579,
+        "sample_sd": 0.0058647164096680224
+      },
+      "f1": {
+        "mean": 0.7074418202273908,
+        "sample_sd": 0.005594469198295108
+      }
+    },
+    {
+      "condition": "unary",
+      "members_per_seed": 4,
+      "ap": {
+        "mean": 0.7371093718428475,
+        "sample_sd": 0.004607364697846843
+      },
+      "auroc": {
+        "mean": 0.7249959578668292,
+        "sample_sd": 0.0029744973407198347
+      },
+      "f1": {
+        "mean": 0.7001921569200523,
+        "sample_sd": 0.002617531622378558
+      }
+    }
+  ],
+  "per_seed": [
+    {
+      "condition": "decoy_seed",
+      "seed": 11,
+      "members": 4,
+      "ap": 0.7165178859238975,
+      "auroc": 0.7077888675985748,
+      "validation_f1_threshold": 0.3557842936829071,
+      "f1": 0.69771176234444
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 23,
+      "members": 4,
+      "ap": 0.7148119768721651,
+      "auroc": 0.7060424565413936,
+      "validation_f1_threshold": 0.368235937334939,
+      "f1": 0.6956165505940188
+    },
+    {
+      "condition": "decoy_seed",
+      "seed": 37,
+      "members": 4,
+      "ap": 0.7271083708872697,
+      "auroc": 0.714932705030439,
+      "validation_f1_threshold": 0.3503118027048266,
+      "f1": 0.69771176234444
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 11,
+      "members": 4,
+      "ap": 0.7600611018653073,
+      "auroc": 0.745564566398716,
+      "validation_f1_threshold": 0.40829247896273196,
+      "f1": 0.7012391005048187
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 23,
+      "members": 4,
+      "ap": 0.7533254161785808,
+      "auroc": 0.743501768935255,
+      "validation_f1_threshold": 0.320858851254136,
+      "f1": 0.7016949152542373
+    },
+    {
+      "condition": "excess_seed",
+      "seed": 37,
+      "members": 4,
+      "ap": 0.7626581969492926,
+      "auroc": 0.7473382160206761,
+      "validation_f1_threshold": 0.39374534332653055,
+      "f1": 0.7043795620437956
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 11,
+      "members": 4,
+      "ap": 0.7649387439846855,
+      "auroc": 0.7520012487834314,
+      "validation_f1_threshold": 0.3928492558607767,
+      "f1": 0.7138434321096859
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 23,
+      "members": 4,
+      "ap": 0.7518073613209154,
+      "auroc": 0.7453623724370868,
+      "validation_f1_threshold": 0.4077503707785927,
+      "f1": 0.7049910873440285
+    },
+    {
+      "condition": "raw_seed",
+      "seed": 37,
+      "members": 4,
+      "ap": 0.754402252715277,
+      "auroc": 0.7403075233963556,
+      "validation_f1_threshold": 0.4168226249944774,
+      "f1": 0.7034909412284578
+    },
+    {
+      "condition": "unary",
+      "seed": 11,
+      "members": 4,
+      "ap": 0.736693807187395,
+      "auroc": 0.7260146103470927,
+      "validation_f1_threshold": 0.3408559478753602,
+      "f1": 0.7020746887966804
+    },
+    {
+      "condition": "unary",
+      "seed": 23,
+      "members": 4,
+      "ap": 0.7327238667887721,
+      "auroc": 0.7216459636113728,
+      "validation_f1_threshold": 0.34022412498325555,
+      "f1": 0.697203080664775
+    },
+    {
+      "condition": "unary",
+      "seed": 37,
+      "members": 4,
+      "ap": 0.7419104415523756,
+      "auroc": 0.7273272996420224,
+      "validation_f1_threshold": 0.3380803453300692,
+      "f1": 0.7012987012987013
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "control": "unary",
+      "mean": 0.019940080830778435,
+      "sample_sd": 0.007911418765206976,
+      "paired_ap_changes": [
+        0.028244936797290565,
+        0.019083494532143308,
+        0.012491811162901434
+      ],
+      "positive_seeds": 3
+    },
+    {
+      "control": "decoy_seed",
+      "mean": 0.03757004144584856,
+      "sample_sd": 0.010575204687539363,
+      "paired_ap_changes": [
+        0.048420858060788,
+        0.03699538444875028,
+        0.027293881828007405
+      ],
+      "positive_seeds": 3
+    },
+    {
+      "control": "previous_raw",
+      "mean": 0.005258968332415385,
+      "sample_sd": 0.010788804985645373,
+      "paired_ap_changes": [
+        0.0012416346555335078,
+        -0.0029448124111256524,
+        0.0174800827528383
+      ],
+      "positive_seeds": 2
+    }
+  ],
+  "bootstrap_intervals": [
+    {
+      "control": "unary",
+      "lower": 0.005440193358984077,
+      "upper": 0.03514701908047143,
+      "replicates": 1000,
+      "query_head_clusters": 403,
+      "seed": 19002,
+      "scope": "descriptive; previously inspected internal split"
+    },
+    {
+      "control": "decoy_seed",
+      "lower": 0.023523971806461322,
+      "upper": 0.051835609528814955,
+      "replicates": 1000,
+      "query_head_clusters": 403,
+      "seed": 19002,
+      "scope": "descriptive; previously inspected internal split"
+    },
+    {
+      "control": "previous_raw",
+      "lower": -0.00045827465616667676,
+      "upper": 0.010734452123838523,
+      "replicates": 1000,
+      "query_head_clusters": 403,
+      "seed": 19002,
+      "scope": "descriptive; previously inspected internal split"
+    }
+  ],
+  "pooled_secondary": [
+    {
+      "condition": "decoy_seed",
+      "neural_members": 12,
+      "ap": 0.722092116541456,
+      "auroc": 0.7110145422506807,
+      "interpretation": "one fixed pooled predictor, not three independent replicates"
+    },
+    {
+      "condition": "excess_seed",
+      "neural_members": 12,
+      "ap": 0.7627405515568477,
+      "auroc": 0.748408901143915,
+      "interpretation": "one fixed pooled predictor, not three independent replicates"
+    },
+    {
+      "condition": "raw_seed",
+      "neural_members": 12,
+      "ap": 0.760398119981904,
+      "auroc": 0.7485419510564897,
+      "interpretation": "one fixed pooled predictor, not three independent replicates"
+    },
+    {
+      "condition": "unary",
+      "neural_members": 12,
+      "ap": 0.7415710653226272,
+      "auroc": 0.728343507635703,
+      "interpretation": "one fixed pooled predictor, not three independent replicates"
+    }
+  ],
+  "limits": [
+    "previously inspected internal test; exploratory follow-up, not independent confirmation",
+    "versioned numerical verification after a preserved historical validation AP scalar drift; CPU/GPU scores checked and validation gate uses conservative bounds",
+    "no new biological method or calibrated probability claim",
+    "shared split, correlated ensemble members, query-head bootstrap omits some graph/source dependence",
+    "additional inference cost; count members rather than treating an ensemble as one model"
+  ],
+  "artifact_audit": {
+    "status": "passed",
+    "timestamp_utc": "2026-11-02T19:34:40.159274+00:00",
+    "all_constituent_checkpoints_verified": 48,
+    "test_ensemble_vectors_independently_recomputed": 12,
+    "cpu_reference_max_absolute_difference": 2.384185791015625e-06,
+    "historical_scalar_discrepancy_count": 0,
+    "maximum_historical_ap_difference": 0.0,
+    "historical_scalar_discrepancies": [],
+    "repository_tests": 378,
+    "original_test_previously_inspected": true,
+    "new_training_runs": 0,
+    "report_source_sha256": "30c86b890299ffa3b63dca72121bcb7e668287875f68b6baea68b5bcf22aec19",
+    "claim_classification": "SUPPORTED WITH CAVEAT"
+  }
+}

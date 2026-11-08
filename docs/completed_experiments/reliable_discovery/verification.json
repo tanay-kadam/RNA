@@ -1,0 +1,45 @@
+{
+  "captured_baselines_share_observations": true,
+  "checkpoint_selection": "earliest best validation AP verified",
+  "counts": {
+    "fits": 150,
+    "oracle_histories": 675,
+    "prediction_sets": 300,
+    "simulation_runs": 15,
+    "smokes": 150
+  },
+  "documented_pretraining_amendments": [
+    "docs/rna_reliable_discovery_plan.md",
+    "src/graph/reliable_discovery.py"
+  ],
+  "frozen_execution_files_checked": 9,
+  "history_replay_ap_roundoff": {
+    "affected_trials": [
+      {
+        "absolute_ap_delta": 5.345936379130833e-07,
+        "trial": "trials/20261130/fully_observed_bce_prior0.5_s11"
+      },
+      {
+        "absolute_ap_delta": 3.942851064531183e-07,
+        "trial": "trials/20261130/provenance_pu_prior0.5_s11"
+      }
+    ],
+    "maximum": 5.345936379130833e-07,
+    "note": "Tiny ranking/tie changes after checkpoint reload; saved metrics recomputed exactly from saved vectors. GPU logit replays separately require max delta <=1e-4.",
+    "tolerance": 1e-05
+  },
+  "input_manifest_files_checked": 16,
+  "known_pairs_checked": 82177,
+  "limitations": [
+    "same author verification, not an independent external review",
+    "natural identity truth unavailable; simulated oracle uses benchmark labels",
+    "negative-source exclusion was checked against mapped ledger and inherited graph; ambiguous exclusions reside in preparation code"
+  ],
+  "repository_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 440
+  },
+  "status": "passed"
+}

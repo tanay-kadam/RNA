@@ -1,0 +1,132 @@
+{
+  "run_name": "leaderboard_variants_20261024_deepergcn_17f5b4d0_ppi_cold_node_seed1",
+  "variant": "DeeperGCN",
+  "model": "DeeperGCN",
+  "target": "ppi",
+  "split": "cold_node",
+  "seed": 1,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "author_deepergcn",
+    "source": "lightaime__deep_gcns_torch/examples/ogb/ogbl_collab/model.py",
+    "layers": 28,
+    "training_override": {
+      "epochs": 60,
+      "min_epochs": 20,
+      "patience": 15,
+      "train_pairs_per_epoch": 20000
+    },
+    "note": "Native 28-layer residual GENConv with learned softmax temperature and message normalization; linear projection of project attributes to 64 channels, declared reduced training budget."
+  },
+  "training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/ppi_cold_node_seed1",
+  "protocol_sha256": "4fb8032ce7477605b849571791924313ec9bc15f6aa4ceb3243395b164213706",
+  "command": [
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/deep_09/run_variant.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/deep_09/config.yaml",
+    "--variants",
+    "DeeperGCN",
+    "--target",
+    "ppi",
+    "--split",
+    "cold_node",
+    "--seed",
+    "1"
+  ],
+  "host": "seeklab-01",
+  "torch": "2.5.1+cu121",
+  "cuda_visible_devices": "4",
+  "device": "NVIDIA L40S",
+  "official_ogb_reproduction": false,
+  "implementation": "pinned author scoring/architecture code with explicitly configured project-graph training and undirected scoring adapter",
+  "author_commit": "4f6681eee2290e217bda941b5536452a7c09decb",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/batches/deep_09/run_variant.py": "1e9db8edfcee2213c94bbce1c36dd4361607b752c639a461b12db2cc81f847c2",
+    "results/runs/leaderboard_variants_20261024/batches/deep_09/adapters.py": "4e47dce9f092c3ac6b56d5bd533df64e162aa25c3d8629a086e02174849be60c",
+    "third_party/leaderboard/lightaime__deep_gcns_torch/examples/ogb/ogbl_collab/model.py": "3f0c101897f89b5e48a15f9d84d2c94d6d88ec81eeb37464a4da0ddd4d831427"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9835,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "c32f4cec471e51ea13125670bac18b102fd3a0f1704209c0d6200a98ca52e45f",
+    "scaler_fit_protein_nodes": 8816,
+    "protein_feature_dimension": 320
+  },
+  "effective_training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 60,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 20000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "metrics": {
+    "validation": {
+      "auroc": 0.7043831160564381,
+      "average_precision": 0.6768063166628728,
+      "f1_validation_threshold": 0.7116209143048053,
+      "n_positive": 7362,
+      "n_negative": 7362
+    },
+    "test_matched": {
+      "auroc": 0.6752995178889337,
+      "average_precision": 0.6588023510141731,
+      "f1_validation_threshold": 0.6895032051282052,
+      "n_positive": 16434,
+      "n_negative": 16434
+    },
+    "test_uniform": {
+      "auroc": 0.679608212353102,
+      "average_precision": 0.6688024779838204,
+      "f1_validation_threshold": 0.6843962817517523,
+      "n_positive": 16434,
+      "n_negative": 16434
+    },
+    "threshold": -3.69047212600708,
+    "ranking": {
+      "mrr": 0.10164271720759033,
+      "hits_at_1": 0.031,
+      "hits_at_10": 0.219,
+      "queries": 1000,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_deepergcn_17f5b4d0_ppi_cold_node_seed1/checkpoint.pt",
+  "checkpoint_sha256": "b82dda4ef3ce7d4ac6251a0018715f8b8c67848657eb5b5a00e5d45772e0bb99",
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_deepergcn_17f5b4d0_ppi_cold_node_seed1/predictions.npz",
+  "predictions_sha256": "01401ee6fd8590830ab8ef30f7d66452262e8f2b15fdf047995829cbfe9e4ab6",
+  "parameter_count": 545401,
+  "model_selection": {
+    "best_epoch": 18,
+    "best_validation_auroc": 0.7043831160564381,
+    "stopped_epoch": 33,
+    "maximum_epochs": 60
+  },
+  "elapsed_seconds": 183.63276982307434,
+  "peak_gpu_memory_mib": 1782.8212890625
+}

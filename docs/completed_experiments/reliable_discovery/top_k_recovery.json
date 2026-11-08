@@ -1,0 +1,1442 @@
+[
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 77
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 75
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 73
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 75
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 78
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 70
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 73
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 11
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 73
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 67
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 12
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 73
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 70
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261130,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 73
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 75
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 18
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 73
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 75
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 18
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 73
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 75
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 75
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 67
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 73
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 67
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 68
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 66
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 75
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 68
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 67
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 70
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 66
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 18
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 77
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 74
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 67
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261201,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 68
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 66
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 18
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 68
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 59
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 11,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 8
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 46
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 70
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 68
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 23,
+    "withheld_positives_recovered": 70
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 66
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 68
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 19
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 66
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 66
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 37,
+    "withheld_positives_recovered": 67
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 70
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 68
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 71
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 67
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 16
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 68
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 53,
+    "withheld_positives_recovered": 67
+  },
+  {
+    "k": 20,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 15
+  },
+  {
+    "k": 100,
+    "method": "deduplicated_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 65
+  },
+  {
+    "k": 20,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 13
+  },
+  {
+    "k": 100,
+    "method": "fully_observed_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 70
+  },
+  {
+    "k": 20,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "naive_bce",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "nnpu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 69
+  },
+  {
+    "k": 20,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 14
+  },
+  {
+    "k": 100,
+    "method": "oracle_propensity_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 72
+  },
+  {
+    "k": 20,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 17
+  },
+  {
+    "k": 100,
+    "method": "provenance_pu",
+    "partition": 20261202,
+    "scope": "sampled observed/unlabeled benchmark, not biological precision",
+    "seed": 71,
+    "withheld_positives_recovered": 71
+  }
+]

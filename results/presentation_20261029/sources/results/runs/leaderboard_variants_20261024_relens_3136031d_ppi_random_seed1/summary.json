@@ -1,0 +1,107 @@
+{
+  "run_name": "leaderboard_variants_20261024_relens_3136031d_ppi_random_seed1",
+  "variant": "RelEns",
+  "model": "RelEns",
+  "target": "ppi",
+  "split": "random",
+  "seed": 1,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "relens",
+    "source": "LARS-research__RelEns/ogb_main.ipynb",
+    "experts": [
+      "AutoBLM-KGBench",
+      "ComplEx-RP (50dim)",
+      "TripleRE"
+    ],
+    "trials": 100,
+    "note": "Native weighted-rank averaging and uniform/TPE search, separately per target relation. Validation score distributions supply fixed label-free empirical-rank references instead of original 500-negative head/tail ranks; select with project validation AUROC because saved validation protocols are binary pairs. No test-set ranks or labels are used to fit weights."
+  },
+  "training": {
+    "kind": "relens",
+    "source": "LARS-research__RelEns/ogb_main.ipynb",
+    "experts": [
+      "AutoBLM-KGBench",
+      "ComplEx-RP (50dim)",
+      "TripleRE"
+    ],
+    "trials": 100,
+    "note": "Native weighted-rank averaging and uniform/TPE search, separately per target relation. Validation score distributions supply fixed label-free empirical-rank references instead of original 500-negative head/tail ranks; select with project validation AUROC because saved validation protocols are binary pairs. No test-set ranks or labels are used to fit weights."
+  },
+  "device": "cpu-native-objective",
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/ppi_random_seed1",
+  "protocol_sha256": "a4946411e0dbe02c849c4907011219b3679f1be1660cc6a5c3798e405e131192",
+  "official_ogb_reproduction": false,
+  "author_commit": "a80ea0c520c5ac65b4f80ecbd99f10a1fbcd4dda",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/auxiliary/relens/run.py": "7a819fa0e543964f64370f152a28a7e3734776e8580e85ad8e8fe3b15af4339f",
+    "third_party/leaderboard/LARS-research__RelEns/ogb_main.ipynb": "8784629b8e76b8afb10fcc5b64f626245855d03679d00b65e3edb9bddef151c2"
+  },
+  "expert_artifacts": [
+    {
+      "variant": "AutoBLM-KGBench",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_autoblm_kgbench_0b7cf464_ppi_random_seed1/summary.json",
+      "summary_sha256": "87866e09a6d109f3c59998599e9daec26da59afe7a487bd90677956c563eee88",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_autoblm_kgbench_0b7cf464_ppi_random_seed1/predictions.npz",
+      "predictions_sha256": "06faa5f48c03301a40c5c66a1efa731c6993118cd3fecf2e53697803f8768b05"
+    },
+    {
+      "variant": "ComplEx-RP (50dim)",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_complex_rp_50dim_3bf91e83_ppi_random_seed1/summary.json",
+      "summary_sha256": "6fa9569077720150d701c826ee34d128bce1bd6daece862d4fbfc0b985d5e2a9",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_complex_rp_50dim_3bf91e83_ppi_random_seed1/predictions.npz",
+      "predictions_sha256": "609d90eab8722a8a466a4db09fbd8fd3d3b14df690a56314101b596533e5ec28"
+    },
+    {
+      "variant": "TripleRE",
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_triplere_72ae101e_ppi_random_seed1/summary.json",
+      "summary_sha256": "1568d470a85f047585817077ae991f554bcf707b462419c4fcf1d7c9fe563364",
+      "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_triplere_72ae101e_ppi_random_seed1/predictions.npz",
+      "predictions_sha256": "e0316799b06439227900c0cd672d2c940fa687d071bf32334db3bc1bceccb029"
+    }
+  ],
+  "implementation": "Native author ensemble objective with declared validation-only project adaptation",
+  "metrics": {
+    "validation": {
+      "auroc": 0.9794287118982119,
+      "average_precision": 0.9822453988522566,
+      "f1_validation_threshold": 0.9370531004571563,
+      "n_positive": 4323,
+      "n_negative": 4323
+    },
+    "test_matched": {
+      "auroc": 0.9781965184269438,
+      "average_precision": 0.9814059532058763,
+      "f1_validation_threshold": 0.9351499912285831,
+      "n_positive": 8650,
+      "n_negative": 8650
+    },
+    "test_uniform": {
+      "auroc": 0.9737921347188345,
+      "average_precision": 0.979763900176639,
+      "f1_validation_threshold": 0.9372326085682471,
+      "n_positive": 8650,
+      "n_negative": 8650
+    },
+    "threshold": -0.48753904565516437,
+    "ranking": {
+      "mrr": 0.8109599954558233,
+      "hits_at_1": 0.743,
+      "hits_at_10": 0.937,
+      "queries": 1000,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "elapsed_seconds": 1.6937339305877686,
+  "weights_checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_relens_3136031d_ppi_random_seed1/ensemble_checkpoint.npz",
+  "weights_sha256": "0303377a562f72cc6292f20560f583d95db522149918347d480b68a41c403e7f",
+  "trials_sha256": "30ca48ee31c43dacc36113133733e5e40ca625b813b4ae410b7bf61d82453767",
+  "model_selection": {
+    "best_trial": 27,
+    "best_validation_auroc": 0.9794287118982119
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_relens_3136031d_ppi_random_seed1/predictions.npz",
+  "predictions_sha256": "eedb5b3d73a8f685c2deff8d7af838d7e42daf613137d929699c8ef9b49dc090"
+}

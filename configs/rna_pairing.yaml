@@ -1,0 +1,50 @@
+run_name: rna_pairing_20261102_v1
+seed: 20261117
+source_suite: results/runs/protein_residual_20261102_v1
+paths:
+  results_dir: results
+features:
+  out_dir: data/embeddings/meeting_20261022
+  original_nodes: data/processed/meeting_20261022/nodes.tsv
+  original_edges: data/embeddings/rna_interactions/integrated/edges.tsv
+  mature_fasta: data/raw/rna_pairing_20261102/mature.fa
+  human_gff: data/raw/rna_pairing_20261102/hsa.gff3
+  organism_prefix: hsa-
+  prefix_length: 1022
+  decoys: 5
+design_file: docs/rna_pairing_development_plan.md
+experiments:
+  partition_seed: 20261117
+  init_seeds: [11, 23, 37]
+  conditions: [unary, raw_seed, decoy_seed, excess_seed]
+  hidden_grid: [64, 128]
+  dropout_grid: [0.1, 0.3]
+  train_frac: 0.85
+  val_frac: 0.05
+  cold_val_frac: 0.05
+  cold_test_frac: 0.10
+  message_passing_fraction: 0.70
+  degree_bins: 200
+  ranking_degree_bins: 20
+  ranking_queries: 1000
+  ranking_negatives: 100
+  bridge_swap_multiplier: 0
+  primary_evidence: [experimental_direct, literature_curated]
+  min_validation_gain: 0.01
+training:
+  device: cuda
+  threads: 4
+  layers: 2
+  lr: 0.001
+  epochs: 250
+  min_epochs: 30
+  patience: 30
+  train_pairs_per_epoch: 100000
+  score_batch_size: 16384
+smoke:
+  epochs: 2
+  train_pairs_per_epoch: 64
+  validation_pairs_per_class: 16
+execution:
+  gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+  poll_seconds: 5

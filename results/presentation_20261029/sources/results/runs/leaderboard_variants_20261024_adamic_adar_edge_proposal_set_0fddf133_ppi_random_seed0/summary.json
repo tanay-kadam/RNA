@@ -1,0 +1,88 @@
+{
+  "run_name": "leaderboard_variants_20261024_adamic_adar_edge_proposal_set_0fddf133_ppi_random_seed0",
+  "variant": "Adamic Adar+Edge Proposal Set",
+  "model": "Adamic Adar+Edge Proposal Set",
+  "target": "ppi",
+  "split": "random",
+  "seed": 0,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "source": "CUAI__Edge-Proposal-Sets/adamic_utils.py",
+    "function": "AA",
+    "proposal_counts": [
+      0,
+      1000,
+      5000,
+      20000
+    ],
+    "note": "Native Adamic-Adar with the same validation-only proposal budget search and predicted-structure policy."
+  },
+  "training": {
+    "source": "CUAI__Edge-Proposal-Sets/adamic_utils.py",
+    "function": "AA",
+    "proposal_counts": [
+      0,
+      1000,
+      5000,
+      20000
+    ],
+    "note": "Native Adamic-Adar with the same validation-only proposal budget search and predicted-structure policy."
+  },
+  "device": "cpu-native-heuristic",
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/ppi_random_seed0",
+  "protocol_sha256": "f95c0318eb549e65939027a36d5a6ba3bace4f08443c6112620cc4c443a4da44",
+  "official_ogb_reproduction": false,
+  "proposal_file": {
+    "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/edge_proposals/ppi_random_seed0/proposals.npz",
+    "sha256": "3279e805710718ed33f7c821c0f43248c4e3bde136acdeb23914bd0193647ed0"
+  },
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/auxiliary/eps_heuristics/run.py": "e6e6ca31bd734920bea226a4862808aae6b598f221c7281958010863030f7ab9",
+    "third_party/leaderboard/CUAI__Edge-Proposal-Sets/adamic_utils.py": "559003bed6c64969fa7027ab8aa1b7c91fbab04d649198a6bbf09445b1b4062f"
+  },
+  "author_commit": "a633a42b1afefc5630853a51781f15fcf41d817a",
+  "implementation": "Native EPS heuristic formula on a validation-selected set of predicted training-graph edges; no proposal is a supervised positive label",
+  "metrics": {
+    "validation": {
+      "auroc": 0.9438873815337882,
+      "average_precision": 0.9450306953224497,
+      "f1_validation_threshold": 0.9143594556546223,
+      "n_positive": 4321,
+      "n_negative": 4321
+    },
+    "test_matched": {
+      "auroc": 0.9462277596380059,
+      "average_precision": 0.9467922737950434,
+      "f1_validation_threshold": 0.9137890807279515,
+      "n_positive": 8645,
+      "n_negative": 8645
+    },
+    "test_uniform": {
+      "auroc": 0.9626800395124038,
+      "average_precision": 0.9631939487074663,
+      "f1_validation_threshold": 0.9409574148597514,
+      "n_positive": 8645,
+      "n_negative": 8645
+    },
+    "threshold": 0.3459762632846832,
+    "ranking": {
+      "mrr": 0.8433797158658798,
+      "hits_at_1": 0.788,
+      "hits_at_10": 0.925,
+      "queries": 1000,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "elapsed_seconds": 0.377117395401001,
+  "proposal_checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_adamic_adar_edge_proposal_set_0fddf133_ppi_random_seed0/proposal_checkpoint.npz",
+  "proposal_checkpoint_sha256": "95696d8a9903025c5bd7d455cd6aaaf1c0ed415f7e996cbe33d668bca0be3f25",
+  "proposal_trials_sha256": "50202458966c8acdc359860d40af43b1b805d4a61b3f1771dbf2661126126150",
+  "model_selection": {
+    "selected_proposal_count": 20000,
+    "best_validation_auroc": 0.9438873815337882
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_adamic_adar_edge_proposal_set_0fddf133_ppi_random_seed0/predictions.npz",
+  "predictions_sha256": "7b5d0067b38614b7deb13596ace33d88a0ecff34feb2c918efe89561e59e1594"
+}

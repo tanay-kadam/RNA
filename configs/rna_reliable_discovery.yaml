@@ -1,0 +1,71 @@
+run_name: rna_reliable_discovery_20261103_v3
+seed: 20261130
+design_file: docs/rna_reliable_discovery_plan.md
+paths:
+  results_dir: results
+  covered_inputs: results/runs/protein_residual_20261102_v1/inputs.npz
+  nodes: data/processed/meeting_20261022/nodes.tsv
+  coverage: data/embeddings/meeting_20261022/feature_coverage.json
+  sequence_bank: results/runs/rna_pairing_20261102_v1/sequence_bank.json
+  source_config: configs/integrated_ncrna_20261102_v2.yaml
+  registry: data/raw/meeting_20261022/rnacentral/mirbase.tsv
+data:
+  organism: Homo sapiens
+  taxonomy_id: 9606
+  allowed_types: [lncRNA, miRNA, ncRNA, snRNA, snoRNA]
+  evidence_tiers: [experimental_direct, literature_curated]
+  version_prefixes: [NONHSAG, NONHSAT, ENSG, ENST]
+  quarantine: [NONHSAG051250]
+  fractions: [0.7, 0.15, 0.15]
+  partition_seeds: [20261130, 20261201, 20261202]
+  max_positive_pairs: [12000, 2000, 2000]
+  supervised_fraction: 0.5
+  min_positive_pairs: [200, 80, 80]
+  min_publications: [5, 3, 3]
+  negative_ratio: 1
+  degree_bins: 5
+training:
+  device: cuda
+  gpus: [0, 1, 4]
+  seeds: [11, 23, 37, 53, 71]
+  hidden: 64
+  layers: 2
+  dropout: 0.3
+  lr: 0.001
+  epochs: 150
+  min_epochs: 25
+  patience: 20
+  batch_size: 8192
+  threads: 4
+  smoke_epochs: 2
+identity:
+  alternatives: 3
+  distractor_pool: 30
+  prior_concentration: 1.0
+  risk_target: 0.1
+  confidence_grid: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
+  score_grid: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
+  methods: [canonical, mean_abstain, max_abstain, hierarchical_mean, hierarchical_robust]
+evidence:
+  methods: [fully_observed_bce, naive_bce, deduplicated_bce, nnpu, provenance_pu, oracle_propensity_pu]
+  class_prior: 0.5
+  prior_sensitivity: [0.3, 0.5, 0.7]
+  propensity_floor: 0.1
+  capture_intercepts: [-0.3, 0.3]
+  capture_slope: 1.0
+  duplicate_counts: [1, 5, 20]
+  capture_bins: 4
+  min_capture_overlap: 5
+verification:
+  methods: [score_first, random, uncertainty, resolve_first, joint_lookahead]
+  identity_costs: [0.5, 2.0, 5.0]
+  edge_cost: 1.0
+  budgets: [20, 50, 100]
+  max_records: 500
+  horizon_edges: 3
+evaluation:
+  bootstrap_replicates: 1000
+  practical_gain: 0.01
+  minimum_positive_seed_fraction: 0.8
+  risk_tolerance: 0.02
+  top_k: [20, 100]

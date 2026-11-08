@@ -1,0 +1,18 @@
+run_name: rna_novelty_audit_20261103_v1
+seed: 20261128
+checked_date: '2026-11-03'
+pilot_config: configs/rna_candidate_pilot.yaml
+source_audit_config: configs/rna_candidate_source_audit.yaml
+scope:
+  - id_a: MI0000113
+    id_b: NONHSAG016771.2
+    name: miR-106a--CTD-2651B20.6
+  - id_a: MI0000113
+    id_b: NONHSAG051250
+    name: miR-106a--CASC21
+evidence:
+  source_run: results/runs/rna_candidate_source_audit_20261103_v1
+  fetch_receipts_run: results/runs/rna_novelty_audit_20261103_v1
+  url_and_response_manifest: manifest.json
+  primary_pmid: '25531890'
+paths: {results_dir: results}

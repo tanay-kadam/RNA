@@ -1,0 +1,46 @@
+run_name: protein_context_transfer_20261101_v1
+seed: 17
+paths:
+  results_dir: results
+  processed_dir: data/processed/meeting_20261022
+features:
+  out_dir: data/embeddings/meeting_20261022
+design_file: docs/protein_context_contribution.md
+data:
+  sequence_covered_only: true
+experiments:
+  seeds: [17, 29, 43]
+  splits: [random, cold_sequence]
+  train_frac: 0.85
+  val_frac: 0.05
+  cold_val_frac: 0.05
+  cold_test_frac: 0.10
+  message_passing_fraction: 0.70
+  degree_bins: 200
+  ranking_degree_bins: 20
+  ranking_queries: 1000
+  ranking_negatives: 100
+  bridge_swap_multiplier: 2
+  models: [sequence_mlp, rna_sage, joint_sage, fusion_mean, fusion_gate, fusion_no_protein, fusion_shuffled, student_rna, student_protein, student_shuffled]
+training:
+  hidden_dim: 64
+  layers: 2
+  dropout: 0.2
+  lr: 0.001
+  epochs: 150
+  min_epochs: 20
+  patience: 15
+  train_pairs_per_epoch: 100000
+  score_batch_size: 16384
+  threads: 4
+  device: cuda
+distillation:
+  weight: 0.5
+  temperature: 2.0
+smoke:
+  epochs: 2
+  train_pairs_per_epoch: 64
+  validation_pairs_per_class: 16
+execution:
+  gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+  poll_seconds: 5

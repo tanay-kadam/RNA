@@ -1,0 +1,21 @@
+{
+  "num_nodes": 26173,
+  "rna_nodes": 15427,
+  "protein_nodes": 10746,
+  "rna_rna_pairs": 127248,
+  "rna_protein_pairs": 163835,
+  "protein_protein_pairs": 86519,
+  "components": 312,
+  "largest_component": 25461,
+  "largest_component_rna": 15186,
+  "largest_component_protein": 10275,
+  "bridge_mapping": {
+    "source_rna_protein_rows": 516032,
+    "unresolved_or_conflicting_rna": 319368,
+    "mapped_rows": 170496,
+    "unresolved_or_conflicting_protein": 26168,
+    "unique_bridges": 163835
+  },
+  "protein_score_threshold": 700,
+  "source_note": "STRING physical associations are not necessarily direct binary binding; NPInter bridges retain mixed source evidence."
+}

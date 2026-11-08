@@ -1,0 +1,323 @@
+{
+  "audit_failures": [],
+  "checkpoint_replays": 150,
+  "claims": {
+    "identity_specificity": {
+      "classification": "UNSUPPORTED",
+      "contrast": {
+        "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+        "lower": -0.00042735042735042724,
+        "max_test_risk": 0.5,
+        "mean": -0.00014245014245014241,
+        "positive_fraction": 0.0,
+        "positive_runs": 0,
+        "runs": 15,
+        "sd": 0.0005517070293742758,
+        "upper": 0.0
+      },
+      "pilot_gate_passed": false,
+      "scope": "synthetic identities with calibrated generated priors; natural identity truth absent"
+    },
+    "ijcai_ready": {
+      "classification": "UNSUPPORTED",
+      "reason": "pilots do not establish methodological novelty, external generalization or superiority to published competitors"
+    },
+    "joint_verification_efficiency": {
+      "classification": "SUPPORTED WITH CAVEAT",
+      "contrast": {
+        "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+        "lower": 0.008326867483647082,
+        "mean": 0.010324846233724741,
+        "positive_fraction": 1.0,
+        "positive_runs": 15,
+        "runs": 15,
+        "sd": 0.004286335721232314,
+        "upper": 0.012393058377562402
+      },
+      "per_identity_cost_gain": {
+        "0.5": 0.006391355184563907,
+        "2.0": 0.01217610485395531,
+        "5.0": 0.012407078662654981
+      },
+      "pilot_gate_passed": true,
+      "scope": "retrospective benchmark oracle with assumed action costs",
+      "strongest_fixed_baseline_by_mean": "score_first"
+    },
+    "natural_biological_discovery": {
+      "classification": "UNVERIFIED",
+      "reason": "no new experiment or naturally adjudicated identity cohort"
+    },
+    "provenance_pu_gain": {
+      "classification": "UNSUPPORTED",
+      "contrasts": {
+        "deduplicated_bce": {
+          "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+          "lower": -0.01618874628146397,
+          "mean": 0.0020330476999457967,
+          "partition_source_bootstraps": {
+            "20261130": {
+              "groups": 228,
+              "lower": -0.028040558671816887,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.004234035488652398
+            },
+            "20261201": {
+              "groups": 195,
+              "lower": -0.027792182825065036,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.031149429589315117
+            },
+            "20261202": {
+              "groups": 204,
+              "lower": -0.015560395321801526,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.03493999315275481
+            }
+          },
+          "positive_fraction": 0.26666666666666666,
+          "positive_runs": 4,
+          "runs": 15,
+          "sd": 0.047634472145891234,
+          "upper": 0.028585876958859998
+        },
+        "nnpu": {
+          "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+          "lower": -0.009801526218338371,
+          "mean": -0.006095403352330897,
+          "partition_source_bootstraps": {
+            "20261130": {
+              "groups": 228,
+              "lower": -0.014687161617433272,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.011302423841305644
+            },
+            "20261201": {
+              "groups": 195,
+              "lower": -0.030359505853756186,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.02746995872513764
+            },
+            "20261202": {
+              "groups": 204,
+              "lower": -0.012807598255198133,
+              "replicates": 1000,
+              "scope": "paired source-component bootstrap of seed-averaged scores within one partition",
+              "upper": 0.017597174520651848
+            }
+          },
+          "positive_fraction": 0.2,
+          "positive_runs": 3,
+          "runs": 15,
+          "sd": 0.007498067610832574,
+          "upper": -0.0028445150188471727
+        }
+      },
+      "pilot_gate_passed": false,
+      "scope": "simulated conditionally independent capture channels; supplied class prior"
+    }
+  },
+  "duplicate_gradient_invariance": true,
+  "environment": {
+    "numpy": "2.2.6",
+    "python": "3.10.12",
+    "torch": "2.5.1+cu121"
+  },
+  "evidence_aggregate": {
+    "deduplicated_bce": {
+      "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+      "lower": 0.6383312529527233,
+      "mean": 0.6639568697439062,
+      "positive_fraction": 1.0,
+      "positive_runs": 15,
+      "runs": 15,
+      "sd": 0.047235345245318174,
+      "upper": 0.6812233705858858
+    },
+    "fully_observed_bce": {
+      "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+      "lower": 0.6732350161907278,
+      "mean": 0.680129981584683,
+      "positive_fraction": 1.0,
+      "positive_runs": 15,
+      "runs": 15,
+      "sd": 0.013881339396195748,
+      "upper": 0.686827856737458
+    },
+    "naive_bce": {
+      "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+      "lower": 0.653644243494649,
+      "mean": 0.6591851237211099,
+      "positive_fraction": 1.0,
+      "positive_runs": 15,
+      "runs": 15,
+      "sd": 0.011777892625311997,
+      "upper": 0.6648345876229974
+    },
+    "nnpu": {
+      "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+      "lower": 0.6652869151337594,
+      "mean": 0.672085320796183,
+      "positive_fraction": 1.0,
+      "positive_runs": 15,
+      "runs": 15,
+      "sd": 0.014332348806454266,
+      "upper": 0.6790668510534307
+    },
+    "oracle_propensity_pu": {
+      "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+      "lower": 0.6511451617299724,
+      "mean": 0.6630236068425833,
+      "positive_fraction": 1.0,
+      "positive_runs": 15,
+      "runs": 15,
+      "sd": 0.023923669338194314,
+      "upper": 0.6740794579716355
+    },
+    "provenance_pu": {
+      "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+      "lower": 0.6584361011677036,
+      "mean": 0.6659899174438522,
+      "positive_fraction": 1.0,
+      "positive_runs": 15,
+      "runs": 15,
+      "sd": 0.016288208319874566,
+      "upper": 0.6737145248187633
+    }
+  },
+  "fits": 150,
+  "identity_aggregate": {
+    "canonical": {
+      "coverage": 0.00046728971962616824,
+      "fine_fraction": 0.00046728971962616824,
+      "risk": 0.02222222222222222,
+      "utility": 0.0009345794392523365
+    },
+    "hierarchical_mean": {
+      "coverage": 0.0011396011396011397,
+      "fine_fraction": 0.0009971509971509972,
+      "risk": 0.04888888888888889,
+      "utility": 0.0021367521367521365
+    },
+    "hierarchical_robust": {
+      "coverage": 0.0009971509971509972,
+      "fine_fraction": 0.0009971509971509972,
+      "risk": 0.060000000000000005,
+      "utility": 0.0019943019943019944
+    },
+    "max_abstain": {
+      "coverage": 0.004990188247197593,
+      "fine_fraction": 0.004990188247197593,
+      "risk": 0.15746031746031744,
+      "utility": 0.009980376494395185
+    },
+    "mean_abstain": {
+      "coverage": 0.00045397662220092124,
+      "fine_fraction": 0.00045397662220092124,
+      "risk": 0.1,
+      "utility": 0.0009079532444018425
+    }
+  },
+  "identity_evaluations": 75,
+  "prepared": {
+    "all_gates_passed": true,
+    "biological_negative_truth_available": false,
+    "config_sha256": "aa3c135311ab6f6166a4ae8bb69f29dd59bfd372f840e8381f954c5e8bedfcba",
+    "counts": {
+      "quarantined_rows": 4,
+      "raw_rows": 2734562,
+      "unresolved_or_self_rows": 99458
+    },
+    "feasibility": [
+      {
+        "available_pairs": {
+          "test": 234,
+          "train": 3499,
+          "validation": 1043
+        },
+        "data_sha256": "e360f31a652bece4219ae23a7c2a892afa29b22e41931f1bc773adbac0ada27f",
+        "entity_disjoint": false,
+        "largest_component_assertions": 1698,
+        "message_pairs": 1750,
+        "partition": 20261130,
+        "passed": true,
+        "publication_components": 1408,
+        "publications": {
+          "test": 248,
+          "train": 1111,
+          "validation": 252
+        },
+        "source_disjoint": true,
+        "supervised_positive_pairs": {
+          "test": 234,
+          "train": 1749,
+          "validation": 1043
+        }
+      },
+      {
+        "available_pairs": {
+          "test": 200,
+          "train": 4377,
+          "validation": 199
+        },
+        "data_sha256": "f4d333d3c03cca19395d05a4c2cde4fd4496e49ba73414e870c2030ea55a400e",
+        "entity_disjoint": false,
+        "largest_component_assertions": 1698,
+        "message_pairs": 2189,
+        "partition": 20261201,
+        "passed": true,
+        "publication_components": 1408,
+        "publications": {
+          "test": 213,
+          "train": 1179,
+          "validation": 219
+        },
+        "source_disjoint": true,
+        "supervised_positive_pairs": {
+          "test": 200,
+          "train": 2188,
+          "validation": 199
+        }
+      },
+      {
+        "available_pairs": {
+          "test": 214,
+          "train": 1863,
+          "validation": 2699
+        },
+        "data_sha256": "25281cef8735df64ccd7951e0ec80c5ec033b0aa1a3511a6198365031e40db09",
+        "entity_disjoint": false,
+        "largest_component_assertions": 1698,
+        "message_pairs": 932,
+        "partition": 20261202,
+        "passed": true,
+        "publication_components": 1408,
+        "publications": {
+          "test": 229,
+          "train": 1143,
+          "validation": 239
+        },
+        "source_disjoint": true,
+        "supervised_positive_pairs": {
+          "test": 214,
+          "train": 931,
+          "validation": 2000
+        }
+      }
+    ],
+    "known_forbidden_pairs": 105122,
+    "mapped_pairs": 76236,
+    "natural_identity_truth_available": false,
+    "primary_pairs": 4776,
+    "publication_provenance_available": true,
+    "status": "prepared"
+  },
+  "simulations": 15,
+  "smokes": 150,
+  "status": "completed",
+  "verification_evaluations": 675
+}

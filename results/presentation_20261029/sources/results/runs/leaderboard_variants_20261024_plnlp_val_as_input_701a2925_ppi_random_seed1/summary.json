@@ -1,0 +1,135 @@
+{
+  "run_name": "leaderboard_variants_20261024_plnlp_val_as_input_701a2925_ppi_random_seed1",
+  "variant": "PLNLP (val as input)",
+  "model": "PLNLP (val as input)",
+  "target": "ppi",
+  "split": "random",
+  "seed": 1,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "author_pyg",
+    "source": "zhitao-wang__PLNLP/plnlp/layer.py",
+    "encoder": "SAGE",
+    "decoder": "MLPPredictor",
+    "outputs_logits": true,
+    "objective_source": "zhitao-wang__PLNLP/plnlp/loss.py",
+    "objective_function": "auc_loss",
+    "note": "Native SAGE and pairwise AUC objective on the fixed matched training pairs.",
+    "validation_input": true
+  },
+  "training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/ppi_random_seed1",
+  "protocol_sha256": "a4946411e0dbe02c849c4907011219b3679f1be1660cc6a5c3798e405e131192",
+  "command": [
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/pairwise_auc_07/run_variant.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/pairwise_auc_07/config.yaml",
+    "--variants",
+    "PLNLP",
+    "PLNLP (val as input)",
+    "--target",
+    "ppi",
+    "--split",
+    "random",
+    "--seed",
+    "1"
+  ],
+  "host": "seeklab-01",
+  "torch": "2.5.1+cu121",
+  "cuda_visible_devices": "7",
+  "device": "NVIDIA L40S",
+  "official_ogb_reproduction": false,
+  "implementation": "pinned author scoring/architecture code with explicitly configured project-graph training and undirected scoring adapter",
+  "author_commit": "19923b5f9ffe94c257ca354ade849071560a92f4",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/batches/pairwise_auc_07/run_variant.py": "1e9db8edfcee2213c94bbce1c36dd4361607b752c639a461b12db2cc81f847c2",
+    "results/runs/leaderboard_variants_20261024/batches/pairwise_auc_07/adapters.py": "1bbfb6df5c5304554fc2428453fbfa8da23fc6fa5d924724f99a745b693faca7",
+    "third_party/leaderboard/zhitao-wang__PLNLP/plnlp/layer.py": "8ba30f06ae2a40edb12930de8ceb0327cc88dc4bfa24d019b7758508ec1a4a9a",
+    "third_party/leaderboard/zhitao-wang__PLNLP/plnlp/loss.py": "d1469f7c9428cc19f78f1cc0ab854125b1bff68e83cf57b00807c1b526c81782"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9835,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "c32f4cec471e51ea13125670bac18b102fd3a0f1704209c0d6200a98ca52e45f",
+    "scaler_fit_protein_nodes": 10459,
+    "protein_feature_dimension": 320
+  },
+  "effective_training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "test_input_policy": "training + validation positive structure after training-only checkpoint selection",
+  "test_graph_sha256": "45d161d34263604d35bc43adb38ae111ecaf2ad5e66413c6b119902cc335a6a7",
+  "metrics": {
+    "validation": {
+      "auroc": 0.9728777249159087,
+      "average_precision": 0.9705907148955133,
+      "f1_validation_threshold": 0.936998584237848,
+      "n_positive": 4323,
+      "n_negative": 4323
+    },
+    "test_matched": {
+      "auroc": 0.9737321661264995,
+      "average_precision": 0.9721677274419103,
+      "f1_validation_threshold": 0.9365939893930465,
+      "n_positive": 8650,
+      "n_negative": 8650
+    },
+    "test_uniform": {
+      "auroc": 0.9775456380099569,
+      "average_precision": 0.9767274022955542,
+      "f1_validation_threshold": 0.9380865254087234,
+      "n_positive": 8650,
+      "n_negative": 8650
+    },
+    "threshold": 0.030754439532756805,
+    "ranking": {
+      "mrr": 0.7434262608302815,
+      "hits_at_1": 0.635,
+      "hits_at_10": 0.933,
+      "queries": 1000,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_plnlp_val_as_input_701a2925_ppi_random_seed1/checkpoint.pt",
+  "checkpoint_sha256": "090d289b9c9b1f5bea8d97e1abfd5703efa32484fd28216981b83e0306598dab",
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_plnlp_val_as_input_701a2925_ppi_random_seed1/predictions.npz",
+  "predictions_sha256": "cd1dbadf2a3229416676f1621ac93532868161c5138397f21a72ee668ef89d77",
+  "parameter_count": 140737,
+  "model_selection": {
+    "best_epoch": 32,
+    "best_validation_auroc": 0.9728777249159087,
+    "stopped_epoch": 47,
+    "maximum_epochs": 150
+  },
+  "elapsed_seconds": 9.49822187423706,
+  "peak_gpu_memory_mib": 325.32861328125
+}

@@ -1,0 +1,44 @@
+import { createRequire } from 'node:module';
+import os from 'node:os';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const runtimeModules = process.env.RNA_NODE_MODULES ?? path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+const { chromium } = require(require.resolve('playwright', { paths: [process.cwd(), runtimeModules] }));
+const output = path.resolve(process.argv[2] ?? 'results/runs/protein_residual_20261102_v1/explorer');
+await fs.mkdir(output, { recursive: true });
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1050 } });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+await page.goto(pathToFileURL(path.resolve('docs/ncRNA_kg_explorer.html')).href);
+await page.waitForFunction(() => window.KGExplorer && document.querySelectorAll('#graph circle').length > 1);
+const counts = await page.evaluate(() => KGExplorer.data.counts);
+if (counts.nodes !== 20581 || counts.edges !== 299277) throw new Error('Wrong graph counts');
+await page.getByRole('button', { name: 'HOTAIR', exact: true }).click();
+if (await page.locator('#selected-id').innerText() !== 'NONHSAG011264') throw new Error('Wrong case identifier');
+await page.locator('[data-relation="1"]').uncheck();
+if (await page.locator('#graph circle[fill="#ad751c"]').count()) throw new Error('Protein filter did not apply');
+await page.locator('[data-relation="1"]').check();
+await page.locator('#search').fill('NONHSAG008670');
+await page.getByRole('option').first().click();
+if (!(await page.locator('#selected-id').innerText()).startsWith('NONHSAG008670')) throw new Error('Search did not navigate');
+await page.getByRole('button', { name: 'MALAT1', exact: true }).click();
+await page.screenshot({ path: path.join(output, 'explorer-desktop.png'), fullPage: true });
+await page.getByRole('button', { name: 'Research results', exact: true }).click();
+if (await page.locator('#result-bars .barrow').count() !== 8) throw new Error('Missing result conditions');
+await page.locator('#regime').selectOption('isolated');
+if (!(await page.locator('#finding').innerText()).includes('did not establish')) throw new Error('Finding mislabeled');
+await page.screenshot({ path: path.join(output, 'results-desktop.png'), fullPage: true });
+await page.setViewportSize({ width: 390, height: 844 });
+await page.getByRole('button', { name: 'Explore the graph', exact: true }).click();
+if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error('Mobile horizontal overflow');
+await page.screenshot({ path: path.join(output, 'explorer-mobile.png'), fullPage: true });
+if (errors.length) throw new Error(errors.join('\n'));
+await fs.writeFile(path.join(output, 'browser_qa.json'), JSON.stringify({ status: 'passed', browser: 'Microsoft Edge headless',
+  graphCounts: counts, checked: ['case navigation', 'stable identifier search', 'relation filter', 'both result regimes', 'desktop and mobile layout'],
+  javascriptErrors: errors }, null, 2));
+await browser.close();
+console.log('KG explorer browser QA passed.');

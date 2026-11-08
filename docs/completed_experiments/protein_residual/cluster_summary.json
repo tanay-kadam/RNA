@@ -1,0 +1,33 @@
+{
+  "sequences": 9835,
+  "clusters": 9276,
+  "largest_cluster": 13,
+  "command": [
+    "/home/tkadam/rna_remote/third_party/cdhit-4.8.1/cd-hit-est",
+    "-i",
+    "/home/tkadam/rna_remote/results/runs/protein_residual_20261102_v1/encoder_inputs.fa",
+    "-o",
+    "/home/tkadam/rna_remote/results/runs/protein_residual_20261102_v1/clusters",
+    "-c",
+    "0.9",
+    "-aS",
+    "0.8",
+    "-aL",
+    "0.8",
+    "-n",
+    "8",
+    "-T",
+    "1",
+    "-M",
+    "16000",
+    "-d",
+    "0",
+    "-r",
+    "0",
+    "-g",
+    "1"
+  ],
+  "not_guaranteed_homology_disjoint": true,
+  "binary_sha256": "929fa19614eea733cd452b6f306607b48486e5fa4f4d07d81afaf6aacd7f5871",
+  "source_commit": "97ece86dc11f43e87b1ecb1f335c13dbc3ec341e"
+}

@@ -1,0 +1,26 @@
+{
+  "config": {
+    "bootstrap_replicates": 1000,
+    "methods": [
+      "cost_aware_myopic",
+      "group_size_only"
+    ],
+    "minimum_positive_fraction": 0.8,
+    "paths": {
+      "results_dir": "results"
+    },
+    "practical_gain": 0.01,
+    "run_name": "rna_reliable_verification_controls_20261103_v1",
+    "seed": 20261130,
+    "source_config": "configs/rna_reliable_discovery.yaml",
+    "source_run": "results/runs/rna_reliable_discovery_20261103_v3"
+  },
+  "files_sha256": {
+    "configs/rna_reliable_verification_controls.yaml": "6fd37c71d99edfea83e83053bad69f716d40076787075d4547288cf8a8afbc4d",
+    "docs/rna_verification_controls_plan.md": "9835e852d0a139ef8980418dea6122caafe0c84df55be63b0b58857d04e39a03",
+    "results/runs/rna_reliable_discovery_20261103_v3/report/claims.json": "4a35ba976841328749c38baabd8523ce216f5f2d7ef8edc8d0d8ebf73b761213",
+    "scripts/run_verification_controls.py": "e2a1b9516fa64b9138c2be68fa533612e36e5bff632915442676f792e1a86bc6",
+    "src/graph/verification_controls.py": "7c53786aa386fb04e5ac54fae4907ecfe44bed223530582ace06ea1cca0caeab"
+  },
+  "post_pilot": true
+}

@@ -1,0 +1,52 @@
+{
+  "target": "rri",
+  "split": "cold_node",
+  "seed": 1,
+  "cache_key": "a0735c944371b9215dd095aa7b545be2613d3e1fb5c5b8d17f895c05e1787e2a",
+  "positive_counts": {
+    "train": 95391,
+    "val": 9528,
+    "test": 21323,
+    "dropped_cross_cold": 1006
+  },
+  "cold_node_counts": {
+    "val": 771,
+    "test": 1542
+  },
+  "candidates": {
+    "train": {
+      "requested": 95391,
+      "retained": 94242,
+      "shortfall": 1149,
+      "negatives_per_query": 1
+    },
+    "val": {
+      "requested": 9528,
+      "retained": 9418,
+      "shortfall": 110,
+      "negatives_per_query": 1
+    },
+    "test": {
+      "requested": 21323,
+      "retained": 21123,
+      "shortfall": 200,
+      "negatives_per_query": 1
+    },
+    "ranking": {
+      "requested": 1000,
+      "retained": 966,
+      "shortfall": 34,
+      "negatives_per_query": 100
+    }
+  },
+  "negative_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "candidates_sha256": "8c790e84d699d9549900e5252c48797ea0fa0ed4b82101dee3c4013db8b2756e",
+  "degree_bins": 200,
+  "ranking_degree_bins": 20,
+  "degree_ties": "equal degrees remain in the same bin",
+  "ranking_ties": "average optimistic/pessimistic rank"
+}

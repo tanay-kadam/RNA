@@ -1,0 +1,480 @@
+{
+  "unified_checkpoint_replays": [
+    {
+      "run_name": "meeting_linkpred_20261022_multitask_random_sage_seed0",
+      "status": "passed",
+      "maximum_absolute_error": {
+        "rri/validation": 0.0,
+        "rri/test_matched": 0.0,
+        "rpi/validation": 0.0,
+        "rpi/test_matched": 0.0,
+        "ppi/validation": 0.0,
+        "ppi/test_matched": 0.0
+      }
+    },
+    {
+      "run_name": "meeting_linkpred_20261022_multitask_random_rgcn_seed0",
+      "status": "passed",
+      "maximum_absolute_error": {
+        "rri/validation": 0.0,
+        "rri/test_matched": 0.0,
+        "rpi/validation": 0.0,
+        "rpi/test_matched": 0.0,
+        "ppi/validation": 0.0,
+        "ppi/test_matched": 0.0
+      }
+    },
+    {
+      "run_name": "meeting_linkpred_20261022_multitask_random_gcn_seed0",
+      "status": "passed",
+      "maximum_absolute_error": {
+        "rri/validation": 9.5367431640625e-07,
+        "rri/test_matched": 1.9073486328125e-06,
+        "rpi/validation": 1.9073486328125e-06,
+        "rpi/test_matched": 1.9073486328125e-06,
+        "ppi/validation": 2.86102294921875e-06,
+        "ppi/test_matched": 2.384185791015625e-06
+      }
+    },
+    {
+      "run_name": "meeting_linkpred_20261022_multitask_random_hgt_seed0",
+      "status": "passed",
+      "maximum_absolute_error": {
+        "rri/validation": 0.0,
+        "rri/test_matched": 0.0,
+        "rpi/validation": 0.0,
+        "rpi/test_matched": 0.0,
+        "ppi/validation": 0.0,
+        "ppi/test_matched": 0.0
+      }
+    }
+  ],
+  "structural_diagnostics": [
+    {
+      "target": "rri",
+      "seed": 0,
+      "positive_fraction_with_common_neighbor": 0.012515042117930204,
+      "negative_fraction_with_common_neighbor": 0.008503810669875652,
+      "common_neighbor_auroc": 0.50200280319592
+    },
+    {
+      "target": "rri",
+      "seed": 1,
+      "positive_fraction_with_common_neighbor": 0.012920311371479015,
+      "negative_fraction_with_common_neighbor": 0.007142283925848648,
+      "common_neighbor_auroc": 0.5028894001302361
+    },
+    {
+      "target": "rri",
+      "seed": 2,
+      "positive_fraction_with_common_neighbor": 0.008615830582172478,
+      "negative_fraction_with_common_neighbor": 0.008052178114179886,
+      "common_neighbor_auroc": 0.5002825945592291
+    },
+    {
+      "target": "ppi",
+      "seed": 0,
+      "positive_fraction_with_common_neighbor": 0.9199537304800463,
+      "negative_fraction_with_common_neighbor": 0.1484094852515905,
+      "common_neighbor_auroc": 0.9289980300664907
+    },
+    {
+      "target": "ppi",
+      "seed": 1,
+      "positive_fraction_with_common_neighbor": 0.9190751445086706,
+      "negative_fraction_with_common_neighbor": 0.14763005780346822,
+      "common_neighbor_auroc": 0.9281620635504026
+    },
+    {
+      "target": "ppi",
+      "seed": 2,
+      "positive_fraction_with_common_neighbor": 0.9137273042673759,
+      "negative_fraction_with_common_neighbor": 0.14906904128599513,
+      "common_neighbor_auroc": 0.9245571411622446
+    }
+  ],
+  "selected_model_sequence_coverage": [
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 0,
+      "encoded_endpoints": 0,
+      "examples": 18,
+      "positives": 6,
+      "auroc": 0.5694444444444444
+    },
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 0,
+      "encoded_endpoints": 1,
+      "examples": 9026,
+      "positives": 4532,
+      "auroc": 0.7904170108541309
+    },
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 0,
+      "encoded_endpoints": 2,
+      "examples": 15886,
+      "positives": 7927,
+      "auroc": 0.7727539809050081
+    },
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 1,
+      "encoded_endpoints": 0,
+      "examples": 30,
+      "positives": 15,
+      "auroc": 0.74
+    },
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 1,
+      "encoded_endpoints": 1,
+      "examples": 9199,
+      "positives": 4566,
+      "auroc": 0.7748960517584197
+    },
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 1,
+      "encoded_endpoints": 2,
+      "examples": 15693,
+      "positives": 7880,
+      "auroc": 0.7580349943898007
+    },
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 2,
+      "encoded_endpoints": 0,
+      "examples": 11,
+      "positives": 3,
+      "auroc": 0.6666666666666666
+    },
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 2,
+      "encoded_endpoints": 1,
+      "examples": 8962,
+      "positives": 4410,
+      "auroc": 0.7834019035264955
+    },
+    {
+      "target": "rri",
+      "split": "random",
+      "model": "ncn",
+      "seed": 2,
+      "encoded_endpoints": 2,
+      "examples": 15865,
+      "positives": 8006,
+      "auroc": 0.7694626822223325
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 0,
+      "encoded_endpoints": 0,
+      "examples": 17,
+      "positives": 3,
+      "auroc": 0.6071428571428571
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 0,
+      "encoded_endpoints": 1,
+      "examples": 14457,
+      "positives": 7164,
+      "auroc": 0.5327425363635828
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 0,
+      "encoded_endpoints": 2,
+      "examples": 27862,
+      "positives": 14001,
+      "auroc": 0.5628244622122156
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 1,
+      "encoded_endpoints": 0,
+      "examples": 36,
+      "positives": 11,
+      "auroc": 0.45454545454545453
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 1,
+      "encoded_endpoints": 1,
+      "examples": 15517,
+      "positives": 7755,
+      "auroc": 0.5161049690577066
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 1,
+      "encoded_endpoints": 2,
+      "examples": 26693,
+      "positives": 13357,
+      "auroc": 0.5549045081677683
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 2,
+      "encoded_endpoints": 0,
+      "examples": 41,
+      "positives": 18,
+      "auroc": 0.48429951690821255
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 2,
+      "encoded_endpoints": 1,
+      "examples": 17789,
+      "positives": 8861,
+      "auroc": 0.5309546997555638
+    },
+    {
+      "target": "rri",
+      "split": "cold_node",
+      "model": "elph",
+      "seed": 2,
+      "encoded_endpoints": 2,
+      "examples": 31976,
+      "positives": 16024,
+      "auroc": 0.5599627002105918
+    },
+    {
+      "target": "ppi",
+      "split": "random",
+      "model": "ncn",
+      "seed": 0,
+      "encoded_endpoints": 2,
+      "examples": 17290,
+      "positives": 8645,
+      "auroc": 0.9914851104269996
+    },
+    {
+      "target": "ppi",
+      "split": "random",
+      "model": "ncn",
+      "seed": 1,
+      "encoded_endpoints": 2,
+      "examples": 17300,
+      "positives": 8650,
+      "auroc": 0.9901180259948544
+    },
+    {
+      "target": "ppi",
+      "split": "random",
+      "model": "ncn",
+      "seed": 2,
+      "encoded_endpoints": 2,
+      "examples": 17294,
+      "positives": 8647,
+      "auroc": 0.9888743115627158
+    },
+    {
+      "target": "ppi",
+      "split": "cold_node",
+      "model": "mlp",
+      "seed": 0,
+      "encoded_endpoints": 2,
+      "examples": 31088,
+      "positives": 15544,
+      "auroc": 0.8664946007534867
+    },
+    {
+      "target": "ppi",
+      "split": "cold_node",
+      "model": "mlp",
+      "seed": 1,
+      "encoded_endpoints": 2,
+      "examples": 32868,
+      "positives": 16434,
+      "auroc": 0.8494493683112342
+    },
+    {
+      "target": "ppi",
+      "split": "cold_node",
+      "model": "mlp",
+      "seed": 2,
+      "encoded_endpoints": 2,
+      "examples": 30726,
+      "positives": 15363,
+      "auroc": 0.8536601130211849
+    }
+  ],
+  "per_model_timing_seconds": [
+    {
+      "model": "adamic_adar",
+      "runs": 36,
+      "median": 0.15009772777557373,
+      "min": 0.12857389450073242,
+      "max": 0.1795485019683838
+    },
+    {
+      "model": "buddy",
+      "runs": 12,
+      "median": 7.586708903312683,
+      "min": 4.134279012680054,
+      "max": 9.23862600326538
+    },
+    {
+      "model": "common_neighbor",
+      "runs": 36,
+      "median": 0.1520240306854248,
+      "min": 0.12859153747558594,
+      "max": 0.1844022274017334
+    },
+    {
+      "model": "complex",
+      "runs": 12,
+      "median": 2.8280038833618164,
+      "min": 0.5507075786590576,
+      "max": 3.5776517391204834
+    },
+    {
+      "model": "deepwalk",
+      "runs": 12,
+      "median": 12.104503393173218,
+      "min": 9.537225484848022,
+      "max": 15.7979257106781
+    },
+    {
+      "model": "distmult",
+      "runs": 12,
+      "median": 1.6327621936798096,
+      "min": 0.3871753215789795,
+      "max": 2.267714500427246
+    },
+    {
+      "model": "elph",
+      "runs": 12,
+      "median": 11.908129572868347,
+      "min": 7.109773635864258,
+      "max": 15.879481077194214
+    },
+    {
+      "model": "gcn",
+      "runs": 39,
+      "median": 2.4862868785858154,
+      "min": 0.6421613693237305,
+      "max": 6.818424224853516
+    },
+    {
+      "model": "hgt",
+      "runs": 39,
+      "median": 37.99073576927185,
+      "min": 10.844032764434814,
+      "max": 148.24203324317932
+    },
+    {
+      "model": "jaccard",
+      "runs": 36,
+      "median": 0.15121304988861084,
+      "min": 0.12842941284179688,
+      "max": 0.17880797386169434
+    },
+    {
+      "model": "matrix_factorization",
+      "runs": 12,
+      "median": 1.6558164358139038,
+      "min": 0.3974471092224121,
+      "max": 2.508086919784546
+    },
+    {
+      "model": "mlp",
+      "runs": 12,
+      "median": 3.62889301776886,
+      "min": 3.247335433959961,
+      "max": 4.143433570861816
+    },
+    {
+      "model": "ncn",
+      "runs": 12,
+      "median": 13.88969600200653,
+      "min": 4.512359142303467,
+      "max": 19.4066264629364
+    },
+    {
+      "model": "node2vec",
+      "runs": 12,
+      "median": 41.66713869571686,
+      "min": 25.23274278640747,
+      "max": 66.20893955230713
+    },
+    {
+      "model": "popularity",
+      "runs": 36,
+      "median": 0.22749793529510498,
+      "min": 0.19020748138427734,
+      "max": 0.3224327564239502
+    },
+    {
+      "model": "resource_allocation",
+      "runs": 36,
+      "median": 0.15184807777404785,
+      "min": 0.1289663314819336,
+      "max": 0.1738584041595459
+    },
+    {
+      "model": "rgcn",
+      "runs": 39,
+      "median": 3.28511381149292,
+      "min": 0.721644401550293,
+      "max": 12.391821384429932
+    },
+    {
+      "model": "rotate",
+      "runs": 12,
+      "median": 3.117956519126892,
+      "min": 0.6145138740539551,
+      "max": 3.6384494304656982
+    },
+    {
+      "model": "sage",
+      "runs": 39,
+      "median": 2.4236412048339844,
+      "min": 0.5744867324829102,
+      "max": 10.931096076965332
+    },
+    {
+      "model": "transe",
+      "runs": 12,
+      "median": 1.6685415506362915,
+      "min": 0.7275688648223877,
+      "max": 2.192424774169922
+    }
+  ]
+}

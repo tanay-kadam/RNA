@@ -1,0 +1,133 @@
+{
+  "config_sha256": "924dc5090cea4e3b450fc1e32e6ade344471d5b4d97cf288ad48cb49bfca3ba9",
+  "command": [
+    "scripts/prepare_rna_pivot_diagnostics.py",
+    "--config",
+    "configs/rna_pivot_screen_20261107.yaml"
+  ],
+  "inputs": {
+    "sprite_dmso.txt.gz": "4673346f8aeb029dea95a8d7c8a326187e00b656fe069e583c55a2846c3de4f8",
+    "sprite_actd.txt.gz": "28de11ebe3421509f09b3fa11893cf42be29c93e1986c96e85013c26d4c49b59",
+    "folding_processed.zip": "94c95bc1178333757affb55d3355cb5078db7099a188896b0566c20002021e0a"
+  },
+  "contacts": {
+    "status": "prepared_narrow_diagnostic",
+    "vocabulary": [
+      "28S",
+      "18S",
+      "5.8S",
+      "5S",
+      "U2",
+      "U1",
+      "U4",
+      "U5",
+      "U6",
+      "7SK"
+    ],
+    "training_frequency": {
+      "28S": 1164312,
+      "18S": 866463,
+      "5.8S": 187710,
+      "5S": 105249,
+      "U2": 69048,
+      "U1": 54234,
+      "U4": 34745,
+      "U5": 18840,
+      "U6": 16497,
+      "7SK": 14302
+    },
+    "counts_by_condition_and_fold": [
+      [
+        32245,
+        10619,
+        10631
+      ],
+      [
+        92593,
+        31188,
+        31285
+      ]
+    ],
+    "scanned_dmso_size_eligible_by_fold": {
+      "1": 2745256,
+      "0": 8238556,
+      "2": 2747489
+    },
+    "n_independent_replicate_libraries_verified": 0,
+    "scope": "whole-barcode prediction within two treatment sources; no independent-replicate pass"
+  },
+  "folding": {
+    "status": "prepared_narrow_diagnostic",
+    "groups": [
+      "Fluoride/F_BzCN_00mM",
+      "Fluoride/F_BzCN_10mM",
+      "ZTP/ZTP_BzCN_0mM",
+      "ZTP/ZTP_BzCN_1mM",
+      "ppGpp/G4P_BzCN_000uM",
+      "ppGpp/G4P_BzCN_250uM"
+    ],
+    "group_metadata": {
+      "Fluoride/F_BzCN_00mM": {
+        "lengths": 108,
+        "train_length_max": 83,
+        "validation_length_max": 105,
+        "replicates": [
+          1,
+          2
+        ]
+      },
+      "Fluoride/F_BzCN_10mM": {
+        "lengths": 108,
+        "train_length_max": 83,
+        "validation_length_max": 105,
+        "replicates": [
+          1,
+          2
+        ]
+      },
+      "ZTP/ZTP_BzCN_0mM": {
+        "lengths": 154,
+        "train_length_max": 111,
+        "validation_length_max": 142,
+        "replicates": [
+          1,
+          2
+        ]
+      },
+      "ZTP/ZTP_BzCN_1mM": {
+        "lengths": 154,
+        "train_length_max": 111,
+        "validation_length_max": 142,
+        "replicates": [
+          1,
+          2
+        ]
+      },
+      "ppGpp/G4P_BzCN_000uM": {
+        "lengths": 164,
+        "train_length_max": 117,
+        "validation_length_max": 150,
+        "replicates": [
+          1,
+          2
+        ]
+      },
+      "ppGpp/G4P_BzCN_250uM": {
+        "lengths": 164,
+        "train_length_max": 117,
+        "validation_length_max": 150,
+        "replicates": [
+          1,
+          2
+        ]
+      }
+    },
+    "rows": {
+      "train": 30963,
+      "validation": 17925,
+      "test": 23983
+    },
+    "sequence_families": 3,
+    "scope": "replicate-2 late-length forecasts from observed previous profiles; no unseen-sequence/schedule test"
+  }
+}

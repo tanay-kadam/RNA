@@ -1,0 +1,185 @@
+{
+  "run_name": "leaderboard_variants_20261024_graphgpt_d1n30_3577519c_rri_random_seed1_r2",
+  "variant": "GraphGPT(d1n30)",
+  "model": "GraphGPT(d1n30)",
+  "target": "rri",
+  "split": "random",
+  "seed": 1,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "repository": "alibaba__graph-gpt_v040",
+    "dependencies": ".leaderboard_envs/graphgpt_deps",
+    "tokenization_config": "examples/edge_lvl/ogbl_citation2_tokenization_config.json",
+    "token_directory": "results/runs/leaderboard_variants_20261024/graphgpt_tokens",
+    "neighbors": 30,
+    "token_seed": 0,
+    "sequence_length": 4096,
+    "kind": "author_graphgpt",
+    "source": "alibaba__graph-gpt_v040/src/models/graphgpt/modeling_graphgpt.py",
+    "project_sources": [
+      "results/runs/leaderboard_variants_20261024/graphgpt_width_repair_v1/graphgpt_author.py"
+    ],
+    "additional_sources": [
+      "alibaba__graph-gpt_v040/src/models/graphgpt/utils_graphgpt.py",
+      "alibaba__graph-gpt_v040/src/models/graphgpt/configuration_graphgpt.py",
+      "alibaba__graph-gpt_v040/src/utils/modules_utils.py",
+      "alibaba__graph-gpt_v040/src/utils/attn_mask_utils.py",
+      "alibaba__graph-gpt_v040/src/utils/loss_utils.py",
+      "alibaba__graph-gpt_v040/src/utils/nx_utils.py",
+      "alibaba__graph-gpt_v040/src/utils/tokenizer_utils.py",
+      "alibaba__graph-gpt_v040/src/data/tokenizer.py",
+      "alibaba__graph-gpt_v040/src/data/vocab_builder.py"
+    ],
+    "token_cache_size": 250000,
+    "micro_batch_size": 1,
+    "bfloat16": true,
+    "smtp_pretrain": true,
+    "pretrain_steps": 1000,
+    "pretrain_lr": 0.0001,
+    "lr": 2e-05,
+    "training_override": {
+      "epochs": 20,
+      "min_epochs": 20,
+      "patience": 15,
+      "batch_size": 1,
+      "evaluation_batch_size": 32,
+      "train_pairs_per_epoch": 2000
+    },
+    "note": "Native stacked Eulerian GST, GraphGPT transformer/head, native SMTP before supervision. Query removed before sampling; only training edges pretrain. Native architecture size with RNA/PPI vocabulary/features and explicit project budget, not original 2e10-token pretraining or original OGB parameter count. Token stack width and SMTP output width are derived from native tokenization (two columns for citation configuration).",
+    "hidden_dim": 768,
+    "intermediate_size": 3072,
+    "layers": 12,
+    "heads": 12,
+    "project_adapter_module": "results/runs/leaderboard_variants_20261024/graphgpt_width_repair_v1/graphgpt_author.py",
+    "revision": 2
+  },
+  "training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed1",
+  "protocol_sha256": "fd5816fb535abede1fbef81c1d35a5aa2e40af5f47542d83d2d03c8b67bd2fee",
+  "command": [
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/graphgpt_native_30_d1n30_remaining_r2_width_r2/run_variant.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/graphgpt_native_30_d1n30_remaining_r2_width_r2/config.yaml",
+    "--variants",
+    "GraphGPT(d1n30)",
+    "--target",
+    "rri",
+    "--split",
+    "random",
+    "--seed",
+    "1"
+  ],
+  "host": "seeklab-01",
+  "torch": "2.5.1+cu121",
+  "cuda_visible_devices": "5",
+  "device": "NVIDIA L40S",
+  "official_ogb_reproduction": false,
+  "implementation": "pinned author scoring/architecture code with explicitly configured project-graph training and undirected scoring adapter",
+  "author_commit": "3178d39c6b7c44b649afce114d5c6f9c15f05cb6",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/batches/graphgpt_native_30_d1n30_remaining_r2_width_r2/run_variant.py": "fb8e72761e8b8abda65455182ef954527333c9edcb7d93118380465f68b91de0",
+    "results/runs/leaderboard_variants_20261024/batches/graphgpt_native_30_d1n30_remaining_r2_width_r2/adapters.py": "30c9c288c5c9a2cd05ef927d4289316c1e5e4a49e1138a5debfae1eab0a4ab09",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/models/graphgpt/modeling_graphgpt.py": "28d353f3cab4f435d09a273b89636385750d4b143e97f150c2fa28cb351f3d4a",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/models/graphgpt/utils_graphgpt.py": "8f50d177e8f1b7e36f8dc877c634c076edaaa8c912ff08affd0112934fbe6977",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/models/graphgpt/configuration_graphgpt.py": "66a002fc615284593e5204f0239a2c363cc3f53bb48d2709383d0bdd57a9d3b8",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/utils/modules_utils.py": "b08e07110212b9306389be99103d467cd31b0fd95acf85a65d2bb305b78159d3",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/utils/attn_mask_utils.py": "7af1da5671197e865c9a018556c45e7d6f7a0b81e6fac95257930d815fcd7795",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/utils/loss_utils.py": "4edfed0d929132a119f5d277db9914f024402ba8dc36c712583a68e2f9905b29",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/utils/nx_utils.py": "6bded2726e59b7db2d1a5104aacf53a59364dc7043bd2e604ec7f4039cb04323",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/utils/tokenizer_utils.py": "121ea6d1cd4415670fd8912fd82744e958af8080b8258c56d0de7c73104833a3",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/data/tokenizer.py": "9534c46e8015a7366fa03a8b908da2d26b7b6ebb51ca9685769bd0ecd5c3996c",
+    "third_party/leaderboard/alibaba__graph-gpt_v040/src/data/vocab_builder.py": "cd2c8886b6e22294cd0e5192568b2f601f725623f1b7752acac787ea0625a4e9",
+    "results/runs/leaderboard_variants_20261024/graphgpt_width_repair_v1/graphgpt_author.py": "2c8d98f14154161aa2feada2cd7e83d9f70fbd90ab0e11a1fcdd60f4e2cc8b28"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9366,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "7bc4ecdc76b7ad390840fb2c0a41e1c8abf04ec4d7f15e25090f5d43fbce6f27",
+    "scaler_fit_protein_nodes": 10746,
+    "protein_feature_dimension": 320
+  },
+  "pretraining": {
+    "steps": 1000,
+    "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_graphgpt_d1n30_3577519c_rri_random_seed1_r2/smtp_checkpoint.pt",
+    "checkpoint_sha256": "48072b2bbbd31585740cf7a69752b7584aa7e19222e423190b4b23db16783fac",
+    "history_sha256": "b5d8cbe69cd25cc2a6a6016109200c7773df3ebcfa4466ba55f88f7f4d218c5d",
+    "training_positive_pairs_sha256": "a32363ad7d911e2772a41ec7be11ef1fc40cf80069b3ee2fd724b80c641841d5",
+    "scope": "Project-budget native SMTP on training-only RNA/PPI subgraphs; original multi-billion-token OGB pretraining is not reproduced."
+  },
+  "effective_training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 20,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 1,
+    "evaluation_batch_size": 32,
+    "train_pairs_per_epoch": 2000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "metrics": {
+    "validation": {
+      "auroc": 0.620809994272506,
+      "average_precision": 0.6555569089208231,
+      "f1_validation_threshold": 0.6673456260720412,
+      "n_positive": 6256,
+      "n_negative": 6256
+    },
+    "test_matched": {
+      "auroc": 0.6192146944095946,
+      "average_precision": 0.6561228648023443,
+      "f1_validation_threshold": 0.6660214533430115,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "test_uniform": {
+      "auroc": 0.6845604139984564,
+      "average_precision": 0.739684849716204,
+      "f1_validation_threshold": 0.6691877582993436,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "threshold": -0.08984375,
+    "ranking": {
+      "mrr": 0.2082905281082956,
+      "hits_at_1": 0.15005246589716684,
+      "hits_at_10": 0.30325288562434416,
+      "queries": 953,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_graphgpt_d1n30_3577519c_rri_random_seed1_r2/checkpoint.pt",
+  "checkpoint_sha256": "2445e16b744245a6c28a1f12d9e9b1def3b7b0e0bf43960eb899ac3d4cc18438",
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_graphgpt_d1n30_3577519c_rri_random_seed1_r2/predictions.npz",
+  "predictions_sha256": "f039ebb14d3dee9538ef54ccf0f1d034ff045c357af506509cbd8fa448326d8f",
+  "parameter_count": 114447561,
+  "model_selection": {
+    "best_epoch": 16,
+    "best_validation_auroc": 0.620809994272506,
+    "stopped_epoch": 20,
+    "maximum_epochs": 20
+  },
+  "elapsed_seconds": 21735.3451693058,
+  "peak_gpu_memory_mib": 1363.4306640625
+}

@@ -1,0 +1,153 @@
+{
+  "run_name": "leaderboard_variants_20261024_sieg_spg_c8fac539_rri_cold_node_seed0_r2",
+  "variant": "SIEG(SPG)",
+  "model": "SIEG(SPG)",
+  "target": "rri",
+  "split": "cold_node",
+  "seed": 0,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "author_seal",
+    "source": "anonymous20221001__SIEG_OGB/models.py",
+    "use_features": true,
+    "layers": 3,
+    "max_z": 1000,
+    "training_override": {
+      "epochs": 20,
+      "min_epochs": 20,
+      "patience": 15,
+      "batch_size": 128,
+      "evaluation_batch_size": 256,
+      "train_pairs_per_epoch": 5000
+    },
+    "revision": 2,
+    "architecture": "sieg",
+    "model_class": "DGCNNGraphormer_noNeigFeat",
+    "dgl_subgraphs": false,
+    "use_feature_gt": true,
+    "note": "Native vessel SPG PyG DGCNNGraphormer_noNeigFeat architecture; RNA/ESM vectors replace the vessel node-feature vectors, topology-derived pair encodings remain available."
+  },
+  "training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_cold_node_seed0",
+  "protocol_sha256": "17a95e9265a12f49ec85fe9f52e8661a8f54ec17b5bb2c75bbd1e1d36cd00907",
+  "command": [
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/run_variant.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/config.yaml",
+    "--variants",
+    "NGNN + SEAL",
+    "SIEG",
+    "SIEG(SPG)",
+    "SIEG w/o NF",
+    "--target",
+    "rri",
+    "--split",
+    "cold_node",
+    "--seed",
+    "0"
+  ],
+  "host": "seeklab-01",
+  "torch": "2.5.1+cu121",
+  "cuda_visible_devices": "3",
+  "device": "NVIDIA L40S",
+  "official_ogb_reproduction": false,
+  "implementation": "pinned author scoring/architecture code with explicitly configured project-graph training and undirected scoring adapter",
+  "author_commit": "6389a3bcaf47eaad6c088a824cc262e1762faa3b",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/run_variant.py": "7b0382642dc8d9904772b314402c6eb8a1acd4717e1413ddcfdf5285129034dc",
+    "results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/adapters.py": "b18ce3d7f3625cb188d2ad60cf9e1a33288031cef4188b3ab6aac0618b5901d6",
+    "third_party/leaderboard/anonymous20221001__SIEG_OGB/models.py": "cd8c47fe0d87f09f85786ab8ba6b5a4a8d61fec03547cc2711fe0c50d20b514f"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 8012,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "c1420d29716bcfe4b12d9f82b9aba166e6a40fe7ba6e90ebed14efd5413cfedb",
+    "scaler_fit_protein_nodes": 10746,
+    "protein_feature_dimension": 320
+  },
+  "cache_file": {
+    "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_cold_node_seed0/train_graph/cache.npz",
+    "sha256": "5ed16ed2c7bf439cc31e7f5ec3bc4f80938b23bbc9dcf4d63e19e86d1f781249"
+  },
+  "pair_cache_file": {
+    "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_cold_node_seed0/train_graph/pair_features.npz",
+    "sha256": "ead629617d55d6adf8edb2087c9e9065ad307a53f564b0b2104ab16307555603"
+  },
+  "effective_training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 20,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 128,
+    "evaluation_batch_size": 256,
+    "train_pairs_per_epoch": 5000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "training_derived_sortpool_k": 415,
+  "metrics": {
+    "validation": {
+      "auroc": 0.5052454057075896,
+      "average_precision": 0.5061280836802781,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 11111,
+      "n_negative": 11111
+    },
+    "test_matched": {
+      "auroc": 0.5033479018444532,
+      "average_precision": 0.5020420672633887,
+      "f1_validation_threshold": 0.6664250598764654,
+      "n_positive": 21168,
+      "n_negative": 21168
+    },
+    "test_uniform": {
+      "auroc": 0.18499832522557186,
+      "average_precision": 0.34764609640483185,
+      "f1_validation_threshold": 0.6664250598764654,
+      "n_positive": 21168,
+      "n_negative": 21168
+    },
+    "threshold": -0.005922403186559677,
+    "ranking": {
+      "mrr": 0.06980651078009133,
+      "hits_at_1": 0.02171664943123061,
+      "hits_at_10": 0.13029989658738367,
+      "queries": 967,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_sieg_spg_c8fac539_rri_cold_node_seed0_r2/checkpoint.pt",
+  "checkpoint_sha256": "73099b16db9bb63ff37978c1d0568857491948923edd7811926015e6a87a760a",
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_sieg_spg_c8fac539_rri_cold_node_seed0_r2/predictions.npz",
+  "predictions_sha256": "2afc1c6b7052bd7ac919cd7448645173858cbe670da756c1b5adeb8903a4017b",
+  "parameter_count": 781900,
+  "model_selection": {
+    "best_epoch": 6,
+    "best_validation_auroc": 0.5052454057075896,
+    "stopped_epoch": 20,
+    "maximum_epochs": 20
+  },
+  "elapsed_seconds": 1019.3916847705841,
+  "peak_gpu_memory_mib": 8793.91162109375
+}

@@ -1,0 +1,291 @@
+{
+  "run_name": "meeting_linkpred_20261022_ppi_cold_node_joint_popularity_seed1",
+  "status": "completed",
+  "model": "popularity",
+  "target": "ppi",
+  "split": "cold_node",
+  "context": "joint",
+  "seed": 1,
+  "smoke": false,
+  "device": "NVIDIA L40S",
+  "cuda_visible_devices": "4",
+  "torch": "2.5.1+cu121",
+  "command": [
+    "scripts/run_meeting_benchmark.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/execution_config.yaml",
+    "--targets",
+    "ppi",
+    "--splits",
+    "cold_node",
+    "--seeds",
+    "1"
+  ],
+  "host": "seeklab-01",
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/ppi_cold_node_seed1",
+  "protocol_sha256": "4fb8032ce7477605b849571791924313ec9bc15f6aa4ceb3243395b164213706",
+  "graph_pairs": 337428,
+  "graph_sha256": "e4b7258eaf369650d55b7a0a23853ca12f931670742beaeffeaafc56e53c9da3",
+  "config": {
+    "run_name": "meeting_linkpred_20261022",
+    "seed": 0,
+    "paths": {
+      "results_dir": "results",
+      "raw_dir": "data/raw/meeting_20261022",
+      "processed_dir": "data/processed/meeting_20261022"
+    },
+    "sources": {
+      "npinter": {
+        "base_url": "http://bigdata.ibp.ac.cn/npinter5/download/file",
+        "files": [
+          "lncRNA_interaction.txt.gz",
+          "miRNA_interaction.txt.gz",
+          "circRNA_interaction.txt.gz",
+          "snoRNA_interaction.txt.gz",
+          "snRNA_interaction.txt.gz"
+        ]
+      },
+      "string": {
+        "physical_url": "https://stringdb-downloads.org/download/protein.physical.links.v12.0/9606.protein.physical.links.v12.0.txt.gz",
+        "info_url": "https://stringdb-downloads.org/download/protein.info.v12.0/9606.protein.info.v12.0.txt.gz",
+        "aliases_url": "https://stringdb-downloads.org/download/protein.aliases.v12.0/9606.protein.aliases.v12.0.txt.gz",
+        "min_score": 700
+      },
+      "mirbase": {
+        "urls": [
+          "https://mirbase.org/download/hairpin.fa",
+          "https://mirbase.org/download/mature.fa"
+        ]
+      },
+      "rna_fm": {
+        "checkpoint_url": "https://huggingface.co/cuhkaih/rnafm/resolve/main/RNA-FM_pretrained.pth",
+        "checkpoint": "data/models/RNA-FM_pretrained.pth",
+        "max_len": 1022,
+        "batch_size": 4
+      },
+      "protein_sequences": {
+        "url": "https://stringdb-downloads.org/download/protein.sequences.v12.0/9606.protein.sequences.v12.0.fa.gz"
+      },
+      "esm2": {
+        "checkpoint_url": "https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t6_8M_UR50D.pt",
+        "regression_url": "https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t6_8M_UR50D-contact-regression.pt",
+        "checkpoint": "data/models/esm2_t6_8M_UR50D.pt",
+        "batch_size": 16,
+        "max_length": 1022
+      }
+    },
+    "graph": {
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "rna_types": [
+        "lncRNA",
+        "miRNA",
+        "circRNA",
+        "snoRNA",
+        "snRNA",
+        "piRNA",
+        "tRNA",
+        "rRNA",
+        "ncRNA"
+      ],
+      "original_bundle": "data/embeddings/rna_interactions/integrated"
+    },
+    "features": {
+      "out_dir": "data/embeddings/meeting_20261022",
+      "sequence_sources": [
+        "https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/sequences/by-database/mirbase.fasta.gz",
+        "https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/sequences/by-database/noncode.fasta.gz"
+      ],
+      "xref_sources": [
+        "https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/id_mapping/database_mappings/mirbase.tsv",
+        "https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/id_mapping/database_mappings/noncode.tsv"
+      ],
+      "use_ensembl": false,
+      "reference_fastas": [
+        {
+          "url": "https://ftp.ensembl.org/pub/release-115/fasta/homo_sapiens/ncrna/Homo_sapiens.GRCh38.ncrna.fa.gz",
+          "path": "data/raw/meeting_20261022/ensembl/Homo_sapiens.GRCh38.ncrna.fa.gz"
+        },
+        {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_49/gencode.v49.lncRNA_transcripts.fa.gz",
+          "path": "data/raw/meeting_20261022/gencode/gencode.v49.lncRNA_transcripts.fa.gz"
+        }
+      ],
+      "noncode_gene_mapping": {
+        "url": "https://v7.noncode.org/datadownload/NONCODEv6_hg38.lncAndGene.bed.gz",
+        "tls_certificate_expired_at_retrieval": true,
+        "path": "data/raw/meeting_20261022/noncode/NONCODEv6_hg38.lncAndGene.bed"
+      },
+      "max_length": 1022,
+      "batch_size": 8,
+      "workers": 4
+    },
+    "experiments": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "splits": [
+        "random",
+        "cold_node"
+      ],
+      "train_frac": 0.85,
+      "val_frac": 0.05,
+      "cold_val_frac": 0.05,
+      "cold_test_frac": 0.1,
+      "ranking_queries": 1000,
+      "ranking_negatives": 100,
+      "degree_bins": 200,
+      "ranking_degree_bins": 20,
+      "models": [
+        "popularity",
+        "common_neighbor",
+        "adamic_adar",
+        "resource_allocation",
+        "jaccard",
+        "mlp",
+        "matrix_factorization",
+        "gcn",
+        "sage",
+        "rgcn",
+        "hgt",
+        "distmult",
+        "complex",
+        "rotate",
+        "transe",
+        "deepwalk",
+        "node2vec",
+        "ncn",
+        "buddy",
+        "elph"
+      ],
+      "contexts": [
+        "target_only",
+        "joint",
+        "joint_no_bridge"
+      ],
+      "joint_models": [
+        "popularity",
+        "common_neighbor",
+        "adamic_adar",
+        "resource_allocation",
+        "jaccard",
+        "gcn",
+        "sage",
+        "rgcn",
+        "hgt"
+      ]
+    },
+    "training": {
+      "device": "cuda",
+      "gpu": 4,
+      "threads": 4,
+      "hidden_dim": 64,
+      "layers": 2,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "epochs": 150,
+      "patience": 15,
+      "min_epochs": 20,
+      "train_pairs_per_epoch": 100000,
+      "batch_size": 16384,
+      "walk_length": 20,
+      "num_walks": 5,
+      "walk_window": 5,
+      "walk_epochs": 3,
+      "walk_lr": 0.025
+    },
+    "sketches": {
+      "minhash_permutations": 128,
+      "hll_p": 8,
+      "precompute_batch_size": 2048
+    },
+    "multitask": {
+      "models": [
+        "gcn",
+        "sage",
+        "rgcn",
+        "hgt"
+      ],
+      "split": "random",
+      "selection": "macro_validation_auroc"
+    },
+    "execution": {
+      "gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "max_concurrent_jobs": 8
+    },
+    "input_provenance": {
+      "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+      "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+      "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+      "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+      "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+    },
+    "runtime": {
+      "cuda_visible_devices": "4",
+      "torch": "2.5.1+cu121",
+      "host": "seeklab-01"
+    }
+  },
+  "checkpoint": null,
+  "predictions": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022_ppi_cold_node_joint_popularity_seed1/predictions.npz",
+  "implementation": "repository adaptation; not an official OGB reproduction",
+  "code_sha256": {
+    "scripts/run_meeting_benchmark.py": "bf693be9e1ec19e90d405a10e82de8fe97fd0119f2dbeace2348cb56c4e1da95",
+    "src/models/meeting_linkpred.py": "0002da15339aa483ab680c5e1276e56394d8e01ca325360521d6a9a530deb1d1",
+    "src/graph/joint.py": "c78781bb977d7dcfc586f63ccb41b1b5ddafbca95e5bf240b02e7403307ef646"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9835,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "c32f4cec471e51ea13125670bac18b102fd3a0f1704209c0d6200a98ca52e45f",
+    "scaler_fit_protein_nodes": 8816,
+    "protein_feature_dimension": 320
+  },
+  "metrics": {
+    "validation": {
+      "auroc": 0.4978138913298914,
+      "average_precision": 0.497123915207058,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 7362,
+      "n_negative": 7362
+    },
+    "test_matched": {
+      "auroc": 0.49853580481513904,
+      "average_precision": 0.4980309830233601,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 16434,
+      "n_negative": 16434
+    },
+    "test_uniform": {
+      "auroc": 0.7779748461209244,
+      "average_precision": 0.7614898561354059,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 16434,
+      "n_negative": 16434
+    },
+    "threshold": 0.0,
+    "ranking": {
+      "mrr": 0.05712888376241162,
+      "hits_at_1": 0.008,
+      "hits_at_10": 0.131,
+      "queries": 1000,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "elapsed_seconds": 0.22746634483337402,
+  "predictions_sha256": "0e557ac9991ab8651132194755958abfae0272451db98410e2b745612d18804c",
+  "peak_gpu_memory_mib": 64.0
+}

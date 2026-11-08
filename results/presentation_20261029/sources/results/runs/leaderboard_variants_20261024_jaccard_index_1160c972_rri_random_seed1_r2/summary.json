@@ -1,0 +1,68 @@
+{
+  "run_name": "leaderboard_variants_20261024_jaccard_index_1160c972_rri_random_seed1_r2",
+  "variant": "Jaccard Index",
+  "model": "Jaccard Index",
+  "target": "rri",
+  "split": "random",
+  "seed": 1,
+  "status": "completed",
+  "smoke": false,
+  "adapter": {
+    "revision": 2,
+    "source": "rafiepour__ClusteringEffect/OGBL/utils.py",
+    "function": "JC",
+    "note": "Preserve published code CN/(deg_u+deg_v+epsilon); differs from conventional union-denominator Jaccard."
+  },
+  "device": "cpu (declared native sparse heuristic)",
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed1",
+  "protocol_sha256": "fd5816fb535abede1fbef81c1d35a5aa2e40af5f47542d83d2d03c8b67bd2fee",
+  "author_commit": "84900ad0429caa292358a052c958386c04025e3a",
+  "code_sha256": {
+    "scripts/run_leaderboard_heuristics.py": "f28c945583d0fd596011421e25572515993c42137fe5f01a8833721a7fd25c98",
+    "third_party/leaderboard/rafiepour__ClusteringEffect/OGBL/utils.py": "4c6366a70e98669ab3f4520a09a86d0e81a438ca623158ebf43a943aecd3881a"
+  },
+  "official_ogb_reproduction": false,
+  "metrics": {
+    "validation": {
+      "auroc": 0.5015185294240292,
+      "average_precision": 0.5008406906924264,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 6256,
+      "n_negative": 6256
+    },
+    "test_matched": {
+      "auroc": 0.5028950352384569,
+      "average_precision": 0.5021508749192609,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "test_uniform": {
+      "auroc": 0.4379975611380422,
+      "average_precision": 0.4942691145138552,
+      "f1_validation_threshold": 0.6666666666666666,
+      "n_positive": 12461,
+      "n_negative": 12461
+    },
+    "threshold": 0.0,
+    "ranking": {
+      "mrr": 0.027886098977215022,
+      "hits_at_1": 0.005246589716684155,
+      "hits_at_10": 0.013641133263378805,
+      "queries": 953,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_jaccard_index_1160c972_rri_random_seed1_r2/predictions.npz",
+  "predictions_sha256": "a39b59eb0f6b2bdc6cc7a0bd24ed101b606f628340665cb659aae8efee4bfca5",
+  "checkpoint": null,
+  "elapsed_seconds": 0.5924158096313477
+}

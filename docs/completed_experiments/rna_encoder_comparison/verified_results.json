@@ -1,0 +1,1374 @@
+{
+  "checkpoint_replays": 54,
+  "historical_baseline_reproduction": [
+    {
+      "change": 0.0006389185249722207,
+      "historical_ap": 0.7796622328664051,
+      "new_ap": 0.7803011513913773,
+      "partition": 20261117,
+      "seed": 11
+    },
+    {
+      "change": 0.0024177448044678806,
+      "historical_ap": 0.7831951080929702,
+      "new_ap": 0.7856128528974381,
+      "partition": 20261117,
+      "seed": 23
+    },
+    {
+      "change": 0.002896948358922513,
+      "historical_ap": 0.7631826668265386,
+      "new_ap": 0.7660796151854611,
+      "partition": 20261117,
+      "seed": 37
+    },
+    {
+      "change": -0.014586548733412585,
+      "historical_ap": 0.8173056736507374,
+      "new_ap": 0.8027191249173248,
+      "partition": 20261119,
+      "seed": 11
+    },
+    {
+      "change": 0.006157082797461744,
+      "historical_ap": 0.7972541505330091,
+      "new_ap": 0.8034112333304708,
+      "partition": 20261119,
+      "seed": 23
+    },
+    {
+      "change": 0.002826982752116569,
+      "historical_ap": 0.8103353726196384,
+      "new_ap": 0.813162355371755,
+      "partition": 20261119,
+      "seed": 37
+    },
+    {
+      "change": -0.00017812740149214523,
+      "historical_ap": 0.6466694126276388,
+      "new_ap": 0.6464912852261466,
+      "partition": 20261120,
+      "seed": 11
+    },
+    {
+      "change": -0.006154086332292419,
+      "historical_ap": 0.6514338757803628,
+      "new_ap": 0.6452797894480704,
+      "partition": 20261120,
+      "seed": 23
+    },
+    {
+      "change": 0.005635891650406122,
+      "historical_ap": 0.623365412681797,
+      "new_ap": 0.6290013043322031,
+      "partition": 20261120,
+      "seed": 37
+    }
+  ],
+  "limits": [
+    "exploratory internal comparison on previously inspected corpus",
+    "sampled unlabeled candidates are not established biological negatives",
+    "prefix sequence clusters do not establish full-sequence homology separation",
+    "different pretrained model sizes, corpora and projection parameter counts"
+  ],
+  "paired_contrasts": [
+    {
+      "bootstrap": {
+        "lower": -0.037849417559872055,
+        "query_head_clusters": 403,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.01651879967284909
+      },
+      "encoder": "rnaernie",
+      "mean": -0.02798734236290697,
+      "paired_ap_changes": [
+        -0.009883964339247986,
+        -0.06877006945041719,
+        -0.0053079932990557355
+      ],
+      "partition": 20261117,
+      "positive_seeds": 0,
+      "treatment": "prefix"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.021140025960511767,
+        "query_head_clusters": 403,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.0015594807191224788
+      },
+      "encoder": "rinalmo",
+      "mean": -0.011942548337540196,
+      "paired_ap_changes": [
+        -0.019490734144818278,
+        -0.01790890003108836,
+        0.0015719891632860472
+      ],
+      "partition": 20261117,
+      "positive_seeds": 1,
+      "treatment": "prefix"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.021087769936003368,
+        "query_head_clusters": 403,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.002048774998817859
+      },
+      "encoder": "rnaernie",
+      "mean": -0.011284834073307307,
+      "paired_ap_changes": [
+        -0.03191572641765761,
+        0.0037024203096643893,
+        -0.0056411961119287035
+      ],
+      "partition": 20261117,
+      "positive_seeds": 1,
+      "treatment": "windows"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.012451265632577712,
+        "query_head_clusters": 403,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.006043290013605019
+      },
+      "encoder": "rinalmo",
+      "mean": -0.0032336913078665117,
+      "paired_ap_changes": [
+        0.0017694339516726165,
+        0.0038668983070111462,
+        -0.015337406182283297
+      ],
+      "partition": 20261117,
+      "positive_seeds": 2,
+      "treatment": "windows"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.030287018871522593,
+        "query_head_clusters": 416,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.011168691848102612
+      },
+      "encoder": "rnaernie",
+      "mean": -0.02101371916956148,
+      "paired_ap_changes": [
+        -0.013965837381548218,
+        -0.026745908722735745,
+        -0.02232941140440048
+      ],
+      "partition": 20261119,
+      "positive_seeds": 0,
+      "treatment": "prefix"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.007181447400362867,
+        "query_head_clusters": 416,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.014436400669574008
+      },
+      "encoder": "rinalmo",
+      "mean": 0.003635242492272021,
+      "paired_ap_changes": [
+        0.009264634102080449,
+        0.00038580370774710104,
+        0.0012552896669885127
+      ],
+      "partition": 20261119,
+      "positive_seeds": 3,
+      "treatment": "prefix"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.03827873695760755,
+        "query_head_clusters": 416,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.01750348365445233
+      },
+      "encoder": "rnaernie",
+      "mean": -0.027278841470729936,
+      "paired_ap_changes": [
+        -0.015462628691566671,
+        -0.04786081290267308,
+        -0.018513082817950055
+      ],
+      "partition": 20261119,
+      "positive_seeds": 0,
+      "treatment": "windows"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.02692704016994901,
+        "query_head_clusters": 416,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.009203188587140232
+      },
+      "encoder": "rinalmo",
+      "mean": -0.017510872815725536,
+      "paired_ap_changes": [
+        -0.018777426445498846,
+        -0.010686258877225296,
+        -0.023068933124452462
+      ],
+      "partition": 20261119,
+      "positive_seeds": 0,
+      "treatment": "windows"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.011937966842411597,
+        "query_head_clusters": 359,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.01755564847674937
+      },
+      "encoder": "rnaernie",
+      "mean": -0.0027262465401092597,
+      "paired_ap_changes": [
+        -0.002849779616531767,
+        -0.005070912042092646,
+        -0.0002580479617033671
+      ],
+      "partition": 20261120,
+      "positive_seeds": 0,
+      "treatment": "prefix"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.009288414592474559,
+        "query_head_clusters": 359,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.02713232036468145
+      },
+      "encoder": "rinalmo",
+      "mean": 0.0006305716540800921,
+      "paired_ap_changes": [
+        -0.01003783634670874,
+        0.006831232499903361,
+        0.005098318809045654
+      ],
+      "partition": 20261120,
+      "positive_seeds": 2,
+      "treatment": "prefix"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.015112699787912352,
+        "query_head_clusters": 359,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.0047149286121263845
+      },
+      "encoder": "rnaernie",
+      "mean": -0.007861745778801795,
+      "paired_ap_changes": [
+        -0.0010496167998755856,
+        -0.014511076891207564,
+        -0.008024543645322235
+      ],
+      "partition": 20261120,
+      "positive_seeds": 0,
+      "treatment": "windows"
+    },
+    {
+      "bootstrap": {
+        "lower": -0.02386672891913341,
+        "query_head_clusters": 359,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.012050146010015524
+      },
+      "encoder": "rinalmo",
+      "mean": -0.0011877334166359166,
+      "paired_ap_changes": [
+        -0.0031383497583128417,
+        -0.005768864722475842,
+        0.0053440142308809335
+      ],
+      "partition": 20261120,
+      "positive_seeds": 1,
+      "treatment": "windows"
+    }
+  ],
+  "partition_metrics": [
+    {
+      "ap_mean": 0.7773312064914255,
+      "ap_sample_sd": 0.010099617488287005,
+      "auroc_mean": 0.77731146286109,
+      "encoder": "rna_fm",
+      "partition": 20261117,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.7493438641285186,
+      "ap_sample_sd": 0.028556950396365348,
+      "auroc_mean": 0.7494886657887467,
+      "encoder": "rnaernie",
+      "partition": 20261117,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.7653886581538852,
+      "ap_sample_sd": 0.003964959324628737,
+      "auroc_mean": 0.7652611916453037,
+      "encoder": "rinalmo",
+      "partition": 20261117,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.7515796782026644,
+      "ap_sample_sd": 0.0060471564444604005,
+      "auroc_mean": 0.7514879066010566,
+      "encoder": "rna_fm",
+      "partition": 20261117,
+      "treatment": "windows"
+    },
+    {
+      "ap_mean": 0.7402948441293571,
+      "ap_sample_sd": 0.012591800399358803,
+      "auroc_mean": 0.7390545494165185,
+      "encoder": "rnaernie",
+      "partition": 20261117,
+      "treatment": "windows"
+    },
+    {
+      "ap_mean": 0.7483459868947978,
+      "ap_sample_sd": 0.013890475896137957,
+      "auroc_mean": 0.748957862987924,
+      "encoder": "rinalmo",
+      "partition": 20261117,
+      "treatment": "windows"
+    },
+    {
+      "ap_mean": 0.8064309045398502,
+      "ap_sample_sd": 0.005839869539694403,
+      "auroc_mean": 0.8057312952890348,
+      "encoder": "rna_fm",
+      "partition": 20261119,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.7854171853702887,
+      "ap_sample_sd": 0.007650329589220012,
+      "auroc_mean": 0.7898664243873089,
+      "encoder": "rnaernie",
+      "partition": 20261119,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.8100661470321221,
+      "ap_sample_sd": 0.005563924458108279,
+      "auroc_mean": 0.8112107528569444,
+      "encoder": "rinalmo",
+      "partition": 20261119,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.8174458978972213,
+      "ap_sample_sd": 0.004938912488069665,
+      "auroc_mean": 0.8225696100388974,
+      "encoder": "rna_fm",
+      "partition": 20261119,
+      "treatment": "windows"
+    },
+    {
+      "ap_mean": 0.7901670564264917,
+      "ap_sample_sd": 0.0226376231816446,
+      "auroc_mean": 0.7912252212006511,
+      "encoder": "rnaernie",
+      "partition": 20261119,
+      "treatment": "windows"
+    },
+    {
+      "ap_mean": 0.7999350250814959,
+      "ap_sample_sd": 0.0015025390950017137,
+      "auroc_mean": 0.8042633319046096,
+      "encoder": "rinalmo",
+      "partition": 20261119,
+      "treatment": "windows"
+    },
+    {
+      "ap_mean": 0.6402574596688068,
+      "ap_sample_sd": 0.009766918921870201,
+      "auroc_mean": 0.6546573257879107,
+      "encoder": "rna_fm",
+      "partition": 20261120,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.6375312131286975,
+      "ap_sample_sd": 0.007801722379325324,
+      "auroc_mean": 0.6476860588872931,
+      "encoder": "rnaernie",
+      "partition": 20261120,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.6408880313228869,
+      "ap_sample_sd": 0.009790391352215322,
+      "auroc_mean": 0.6546770024796836,
+      "encoder": "rinalmo",
+      "partition": 20261120,
+      "treatment": "prefix"
+    },
+    {
+      "ap_mean": 0.6392582670640513,
+      "ap_sample_sd": 0.0018265618596878678,
+      "auroc_mean": 0.6564724585597519,
+      "encoder": "rna_fm",
+      "partition": 20261120,
+      "treatment": "windows"
+    },
+    {
+      "ap_mean": 0.6313965212852496,
+      "ap_sample_sd": 0.005744493611143637,
+      "auroc_mean": 0.6471621039025186,
+      "encoder": "rnaernie",
+      "partition": 20261120,
+      "treatment": "windows"
+    },
+    {
+      "ap_mean": 0.6380705336474154,
+      "ap_sample_sd": 0.007091464385783228,
+      "auroc_mean": 0.6550645660368696,
+      "encoder": "rinalmo",
+      "partition": 20261120,
+      "treatment": "windows"
+    }
+  ],
+  "per_seed": [
+    {
+      "ap": 0.7803011513913773,
+      "auroc": 0.781093083604584,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7275179856115108,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -0.3202664256095886
+    },
+    {
+      "ap": 0.7856128528974381,
+      "auroc": 0.7841804701585808,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7205607476635514,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -0.20041026175022125
+    },
+    {
+      "ap": 0.7660796151854611,
+      "auroc": 0.7666608348201049,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7223230490018149,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -0.29404473304748535
+    },
+    {
+      "ap": 0.8027191249173248,
+      "auroc": 0.8029010135889743,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7509025270758123,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -0.9869451522827148
+    },
+    {
+      "ap": 0.8034112333304708,
+      "auroc": 0.8034609324535614,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7491021036428938,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -0.9657277464866638
+    },
+    {
+      "ap": 0.813162355371755,
+      "auroc": 0.8108319398245687,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7419354838709677,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -0.30419638752937317
+    },
+    {
+      "ap": 0.6464912852261466,
+      "auroc": 0.66278817208831,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.6443046820405312,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -0.4177764654159546
+    },
+    {
+      "ap": 0.6452797894480704,
+      "auroc": 0.6549994815948514,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.6399082568807339,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -0.6070742607116699
+    },
+    {
+      "ap": 0.6290013043322031,
+      "auroc": 0.6461843236805705,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.6818093574063289,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -1.2525804042816162
+    },
+    {
+      "ap": 0.7585499704646925,
+      "auroc": 0.7586275534844934,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7108045977011495,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.35866865515708923
+    },
+    {
+      "ap": 0.747734851101606,
+      "auroc": 0.747013448517541,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7204968944099379,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -0.821786105632782
+    },
+    {
+      "ap": 0.7484542130416947,
+      "auroc": 0.7488227178011355,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7099447513812155,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -0.1804555207490921
+    },
+    {
+      "ap": 0.8190996627837369,
+      "auroc": 0.8221480359072496,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7614533965244866,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.4198814332485199
+    },
+    {
+      "ap": 0.8118923196905464,
+      "auroc": 0.8202011482109761,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.76,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -0.7814809083938599
+    },
+    {
+      "ap": 0.821345711217381,
+      "auroc": 0.8253596459984666,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.7508455467869222,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -0.16507628560066223
+    },
+    {
+      "ap": 0.637297935021335,
+      "auroc": 0.6566434944190092,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.6615120274914089,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.8247348666191101
+    },
+    {
+      "ap": 0.6395645251250832,
+      "auroc": 0.6530093608077131,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.6666666666666666,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -1.0155253410339355
+    },
+    {
+      "ap": 0.6409123410457358,
+      "auroc": 0.6597645204525336,
+      "condition": "raw_seed",
+      "encoder": "rna_fm",
+      "f1": 0.6817200078539172,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -0.9798917770385742
+    },
+    {
+      "ap": 0.7704171870521294,
+      "auroc": 0.7688273483571478,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7232142857142857,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -0.6935819983482361
+    },
+    {
+      "ap": 0.7168427834470209,
+      "auroc": 0.7162914903580718,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.6964206805125939,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -0.31926289200782776
+    },
+    {
+      "ap": 0.7607716218864053,
+      "auroc": 0.7633471586510205,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.718065693430657,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -0.40808045864105225
+    },
+    {
+      "ap": 0.7887532875357766,
+      "auroc": 0.7911034778356646,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7463651050080775,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -0.3447681665420532
+    },
+    {
+      "ap": 0.7766653246077351,
+      "auroc": 0.780984189460848,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7545033453422543,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -0.5528148412704468
+    },
+    {
+      "ap": 0.7908329439673545,
+      "auroc": 0.7975116058654141,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7529411764705882,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -1.0713955163955688
+    },
+    {
+      "ap": 0.6436415056096149,
+      "auroc": 0.6533668207082548,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.6416414082536722,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -0.3762073516845703
+    },
+    {
+      "ap": 0.6402088774059778,
+      "auroc": 0.648138622798071,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.6281257169075476,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -0.6317033171653748
+    },
+    {
+      "ap": 0.6287432563704998,
+      "auroc": 0.6415527331555536,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.6558959295006295,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -0.7232017517089844
+    },
+    {
+      "ap": 0.7266342440470349,
+      "auroc": 0.7281968384407389,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7014418999151824,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.4912461042404175
+    },
+    {
+      "ap": 0.7514372714112704,
+      "auroc": 0.7500861681520415,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.716629711751663,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -0.4917764663696289
+    },
+    {
+      "ap": 0.742813016929766,
+      "auroc": 0.7388806416567752,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7004608294930875,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -0.4733973443508148
+    },
+    {
+      "ap": 0.8036370340921702,
+      "auroc": 0.8069834408900748,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7457253171538886,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.3768974840641022
+    },
+    {
+      "ap": 0.7640315067878733,
+      "auroc": 0.760729011343262,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7220805711371749,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -0.7156155109405518
+    },
+    {
+      "ap": 0.8028326283994309,
+      "auroc": 0.8059632113686168,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.7469496021220159,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -0.665279746055603
+    },
+    {
+      "ap": 0.6362483182214594,
+      "auroc": 0.6501791966410373,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.6536003408606732,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.7849929332733154
+    },
+    {
+      "ap": 0.6250534482338757,
+      "auroc": 0.6397775423862428,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.6618075801749271,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -0.8999908566474915
+    },
+    {
+      "ap": 0.6328877974004136,
+      "auroc": 0.6515295726802757,
+      "condition": "raw_seed",
+      "encoder": "rnaernie",
+      "f1": 0.6586672380544247,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -0.8323661088943481
+    },
+    {
+      "ap": 0.7608104172465591,
+      "auroc": 0.7616489389007564,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7277441659464131,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -0.5765830874443054
+    },
+    {
+      "ap": 0.7677039528663497,
+      "auroc": 0.7660416812899347,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7239583333333334,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -0.8057510852813721
+    },
+    {
+      "ap": 0.7676516043487471,
+      "auroc": 0.76809295474522,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7266282676118742,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -0.5158819556236267
+    },
+    {
+      "ap": 0.8119837590194052,
+      "auroc": 0.8112711214676818,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7494553376906318,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -0.45159682631492615
+    },
+    {
+      "ap": 0.8037970370382179,
+      "auroc": 0.8093061231881871,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7494356659142212,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -0.1837550848722458
+    },
+    {
+      "ap": 0.8144176450387435,
+      "auroc": 0.8130550139149647,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7491712707182321,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -0.26825571060180664
+    },
+    {
+      "ap": 0.6364534488794379,
+      "auroc": 0.6522941887413503,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.6877113866967306,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "prefix",
+      "validation_threshold": -1.385145902633667
+    },
+    {
+      "ap": 0.6521110219479738,
+      "auroc": 0.6624894899978078,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.6800695921128939,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "prefix",
+      "validation_threshold": -1.2029457092285156
+    },
+    {
+      "ap": 0.6340996231412488,
+      "auroc": 0.649247328699893,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.663768115942029,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "prefix",
+      "validation_threshold": -0.7345477342605591
+    },
+    {
+      "ap": 0.7603194044163651,
+      "auroc": 0.7613430288655453,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7271922054915855,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.40484383702278137
+    },
+    {
+      "ap": 0.7516017494086171,
+      "auroc": 0.7505953197859887,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7020295202952029,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -0.2037978172302246
+    },
+    {
+      "ap": 0.7331168068594114,
+      "auroc": 0.7349352403122377,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7120418848167539,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261117,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -0.39185261726379395
+    },
+    {
+      "ap": 0.8003222363382381,
+      "auroc": 0.8027787671522316,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.75,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.27199986577033997
+    },
+    {
+      "ap": 0.8012060608133211,
+      "auroc": 0.8052644446993341,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7553879310344828,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -0.45032230019569397
+    },
+    {
+      "ap": 0.7982767780929285,
+      "auroc": 0.8047467838622631,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.7519915029208709,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261119,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -0.623089075088501
+    },
+    {
+      "ap": 0.6341595852630222,
+      "auroc": 0.6532560762507124,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.6733993132700464,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 11,
+      "treatment": "windows",
+      "validation_threshold": -0.8199822902679443
+    },
+    {
+      "ap": 0.6337956604026074,
+      "auroc": 0.6520010564869891,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.6854947166186359,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 23,
+      "treatment": "windows",
+      "validation_threshold": -0.8171780109405518
+    },
+    {
+      "ap": 0.6462563552766167,
+      "auroc": 0.6599365653729073,
+      "condition": "raw_seed",
+      "encoder": "rinalmo",
+      "f1": 0.6862894037219901,
+      "hidden": 64,
+      "labels": "expanded",
+      "partition": 20261120,
+      "recipe": "masked",
+      "seed": 37,
+      "treatment": "windows",
+      "validation_threshold": -1.2096655368804932
+    }
+  ],
+  "pooling_contrasts": [
+    {
+      "bootstrap": {
+        "lower": -0.03634191177912601,
+        "query_head_clusters": 403,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.013457986528273017
+      },
+      "encoder": "rna_fm",
+      "mean": -0.02575152828876111,
+      "paired_ap_changes": [
+        -0.02175118092668482,
+        -0.03787800179583212,
+        -0.0176254021437664
+      ],
+      "partition": 20261117,
+      "positive_seeds": 0
+    },
+    {
+      "bootstrap": {
+        "lower": -0.0179183724789314,
+        "query_head_clusters": 403,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.0015241613416358479
+      },
+      "encoder": "rnaernie",
+      "mean": -0.009049019999161448,
+      "paired_ap_changes": [
+        -0.043782943005094443,
+        0.034594487964249465,
+        -0.017958604956639368
+      ],
+      "partition": 20261117,
+      "positive_seeds": 1
+    },
+    {
+      "bootstrap": {
+        "lower": -0.02605242784472865,
+        "query_head_clusters": 403,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.00740535717438575
+      },
+      "encoder": "rinalmo",
+      "mean": -0.017042671259087427,
+      "paired_ap_changes": [
+        -0.0004910128301939265,
+        -0.01610220345773261,
+        -0.034534797489335745
+      ],
+      "partition": 20261117,
+      "positive_seeds": 0
+    },
+    {
+      "bootstrap": {
+        "lower": 0.0016914137325681543,
+        "query_head_clusters": 416,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.021301218995469072
+      },
+      "encoder": "rna_fm",
+      "mean": 0.011014993357371253,
+      "paired_ap_changes": [
+        0.016380537866412137,
+        0.008481086360075607,
+        0.008183355845626017
+      ],
+      "partition": 20261119,
+      "positive_seeds": 3
+    },
+    {
+      "bootstrap": {
+        "lower": -0.0038008307561963163,
+        "query_head_clusters": 416,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.013670829943246988
+      },
+      "encoder": "rnaernie",
+      "mean": 0.0047498710562027995,
+      "paired_ap_changes": [
+        0.014883746556393684,
+        -0.012633817819861726,
+        0.01199968443207644
+      ],
+      "partition": 20261119,
+      "positive_seeds": 2
+    },
+    {
+      "bootstrap": {
+        "lower": -0.018349772749739295,
+        "query_head_clusters": 416,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": -0.001595012148593651
+      },
+      "encoder": "rinalmo",
+      "mean": -0.010131121950626302,
+      "paired_ap_changes": [
+        -0.011661522681167158,
+        -0.0025909762248967905,
+        -0.016140866945814958
+      ],
+      "partition": 20261119,
+      "positive_seeds": 0
+    },
+    {
+      "bootstrap": {
+        "lower": -0.008237029903297494,
+        "query_head_clusters": 359,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.016847190131808534
+      },
+      "encoder": "rna_fm",
+      "mean": -0.000999192604755376,
+      "paired_ap_changes": [
+        -0.009193350204811601,
+        -0.00571526432298719,
+        0.011911036713532663
+      ],
+      "partition": 20261120,
+      "positive_seeds": 1
+    },
+    {
+      "bootstrap": {
+        "lower": -0.014047514908056169,
+        "query_head_clusters": 359,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.0030272677692715797
+      },
+      "encoder": "rnaernie",
+      "mean": -0.006134691843447911,
+      "paired_ap_changes": [
+        -0.00739318738815542,
+        -0.015155429172102108,
+        0.004144541029913795
+      ],
+      "partition": 20261120,
+      "positive_seeds": 1
+    },
+    {
+      "bootstrap": {
+        "lower": -0.021465347762517704,
+        "query_head_clusters": 359,
+        "replicates": 1000,
+        "seed": 19007,
+        "upper": 0.004949008116900153
+      },
+      "encoder": "rinalmo",
+      "mean": -0.0028174976754713845,
+      "paired_ap_changes": [
+        -0.0022938636164157034,
+        -0.018315361545366393,
+        0.012156732135367943
+      ],
+      "partition": 20261120,
+      "positive_seeds": 1
+    }
+  ],
+  "selection_sha256": "7135fe36a7e63bea59f30ed3e9c2218830821b33961cd503019347a99abae7a3",
+  "status": "completed"
+}

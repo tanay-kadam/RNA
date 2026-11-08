@@ -1,0 +1,153 @@
+{
+  "run_name": "leaderboard_variants_20261024_sieg_2606a378_rri_random_seed2_r2",
+  "variant": "SIEG",
+  "model": "SIEG",
+  "target": "rri",
+  "split": "random",
+  "seed": 2,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "author_seal",
+    "source": "anonymous20221001__SIEG_OGB/models.py",
+    "use_features": true,
+    "layers": 3,
+    "max_z": 1000,
+    "training_override": {
+      "epochs": 20,
+      "min_epochs": 20,
+      "patience": 15,
+      "batch_size": 128,
+      "evaluation_batch_size": 256,
+      "train_pairs_per_epoch": 5000
+    },
+    "revision": 2,
+    "architecture": "sieg",
+    "model_class": "NGNNDGCNNGraphormer_noNeigFeat",
+    "dgl_subgraphs": true,
+    "use_feature_gt": true,
+    "note": "Native NGNN DGCNN plus structural Graphormer with original feature routing; exact enclosing graphs, native structural pair preprocessing, project hidden width 64."
+  },
+  "training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed2",
+  "protocol_sha256": "a8bd2966e37d191959f698b4bc84246441fde9c490eea57fdee8c2ff77f9131a",
+  "command": [
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/run_variant.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/config.yaml",
+    "--variants",
+    "NGNN + SEAL",
+    "SIEG",
+    "SIEG(SPG)",
+    "SIEG w/o NF",
+    "--target",
+    "rri",
+    "--split",
+    "random",
+    "--seed",
+    "2"
+  ],
+  "host": "seeklab-01",
+  "torch": "2.5.1+cu121",
+  "cuda_visible_devices": "2",
+  "device": "NVIDIA L40S",
+  "official_ogb_reproduction": false,
+  "implementation": "pinned author scoring/architecture code with explicitly configured project-graph training and undirected scoring adapter",
+  "author_commit": "6389a3bcaf47eaad6c088a824cc262e1762faa3b",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/run_variant.py": "7b0382642dc8d9904772b314402c6eb8a1acd4717e1413ddcfdf5285129034dc",
+    "results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/adapters.py": "b18ce3d7f3625cb188d2ad60cf9e1a33288031cef4188b3ab6aac0618b5901d6",
+    "third_party/leaderboard/anonymous20221001__SIEG_OGB/models.py": "cd8c47fe0d87f09f85786ab8ba6b5a4a8d61fec03547cc2711fe0c50d20b514f"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9310,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "8e1ea7d846f602cac2da20d408ad33080a684617c0dd6a88dfd119edc002ed46",
+    "scaler_fit_protein_nodes": 10746,
+    "protein_feature_dimension": 320
+  },
+  "cache_file": {
+    "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_random_seed2/train_graph/cache.npz",
+    "sha256": "149317af7b7cd3e1b386a961f6c760c43c29df83134f2f8f34bbd55c4d0c3aaa"
+  },
+  "pair_cache_file": {
+    "path": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/subgraphs/rri_random_seed2/train_graph/pair_features.npz",
+    "sha256": "436b998816b30ef463e50735291671d98ff3758251688918e958a8e629980ed0"
+  },
+  "effective_training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 20,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 128,
+    "evaluation_batch_size": 256,
+    "train_pairs_per_epoch": 5000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "training_derived_sortpool_k": 406,
+  "metrics": {
+    "validation": {
+      "auroc": 0.8383451599482249,
+      "average_precision": 0.8630118323714586,
+      "f1_validation_threshold": 0.7491648511256355,
+      "n_positive": 6240,
+      "n_negative": 6240
+    },
+    "test_matched": {
+      "auroc": 0.8405605516759309,
+      "average_precision": 0.8639491694248236,
+      "f1_validation_threshold": 0.7482009132420091,
+      "n_positive": 12419,
+      "n_negative": 12419
+    },
+    "test_uniform": {
+      "auroc": 0.857564253661415,
+      "average_precision": 0.8872500029782096,
+      "f1_validation_threshold": 0.7594364108268447,
+      "n_positive": 12419,
+      "n_negative": 12419
+    },
+    "threshold": -0.12486276030540466,
+    "ranking": {
+      "mrr": 0.46852937082117546,
+      "hits_at_1": 0.3673036093418259,
+      "hits_at_10": 0.648619957537155,
+      "queries": 942,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_sieg_2606a378_rri_random_seed2_r2/checkpoint.pt",
+  "checkpoint_sha256": "85cb93a6a7104091cacea13dae94786a048a15af5aec5c2a48833e2064e1902b",
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_sieg_2606a378_rri_random_seed2_r2/predictions.npz",
+  "predictions_sha256": "c908ec8ca2db08f18085e0430a596bd5a922224409d9bf750225a6bce8cf6b34",
+  "parameter_count": 1597389,
+  "model_selection": {
+    "best_epoch": 18,
+    "best_validation_auroc": 0.8383455580210388,
+    "stopped_epoch": 20,
+    "maximum_epochs": 20
+  },
+  "elapsed_seconds": 844.470561504364,
+  "peak_gpu_memory_mib": 3908.3720703125
+}

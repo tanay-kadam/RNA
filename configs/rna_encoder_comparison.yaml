@@ -1,0 +1,38 @@
+run_name: rna_encoder_comparison_20261103_v1
+seed: 20261125
+design_file: docs/rna_encoder_comparison_plan.md
+source_run: results/runs/rna_cold_training_20261102_v1
+extraction_run: results/runs/integrated_ncrna_20261102_v2
+extraction_config: configs/integrated_ncrna_20261102_v2.yaml
+coverage_file: data/embeddings/meeting_20261022/feature_coverage.json
+covered_inputs: results/runs/protein_residual_20261102_v1/inputs.npz
+embeddings_dir: data/embeddings/integrated_ncrna_20261102_v1
+encoders: {rna_fm: 2, rnaernie: 2, rinalmo: 4}
+pretrained_checkpoints:
+  rna_fm: data/models/RNA-FM_pretrained.pth
+  rnaernie: data/models/integrated_ncrna/rnaernie/model.safetensors
+  rinalmo: data/models/integrated_ncrna/rinalmo_giga_pretrained.pt
+treatments: [prefix, windows]
+partitions: [20261117, 20261119, 20261120]
+init_seeds: [11, 23, 37]
+paths: {results_dir: results}
+experiments: {dropout: 0.3}
+training:
+  device: cuda
+  threads: 4
+  layers: 2
+  hidden: 64
+  lr: 0.001
+  epochs: 250
+  min_epochs: 30
+  patience: 30
+  head_fraction: 0.25
+  score_batch_size: 16384
+  replay_batch_size: 137
+smoke: {epochs: 2, validation_pairs_per_class: 16}
+evaluation: {bootstrap_replicates: 1000, bootstrap_seed: 19007}
+execution:
+  gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+  poll_seconds: 5
+  job_timeout_seconds: 3600
+  min_disk_free_gb: 20

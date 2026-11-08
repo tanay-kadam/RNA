@@ -1,0 +1,61 @@
+{
+  "epmc_ctd": {
+    "hit_count": 0,
+    "request": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22CTD-2651B20.6%22+OR+%22ENSG00000260035%22+OR+%22ENST00000563103%22+OR+%22NONHSAG016771%22+OR+%22NONHSAT042226%22+OR+%22lnc-DUOXA1-2%22+OR+%22HSALNG0105619%22+OR+%22URS000006E1E3%22%29+AND+%28%22miR-106a%22+OR+%22miR106a%22+OR+%22MIR106A%22+OR+%22MIMAT0004517%22+OR+%22MIMAT0000103%22+OR+%22MI0000113%22%29&format=json&pageSize=100&resultType=core",
+      "query": "(\"CTD-2651B20.6\" OR \"ENSG00000260035\" OR \"ENST00000563103\" OR \"NONHSAG016771\" OR \"NONHSAT042226\" OR \"lnc-DUOXA1-2\" OR \"HSALNG0105619\" OR \"URS000006E1E3\") AND (\"miR-106a\" OR \"miR106a\" OR \"MIR106A\" OR \"MIMAT0004517\" OR \"MIMAT0000103\" OR \"MI0000113\")"
+    },
+    "hits": []
+  },
+  "epmc_casc21": {
+    "hit_count": 7,
+    "request": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22CASC21%22+OR+%22LINC01244%22+OR+%22CARLo-2%22+OR+%22CARLO2%22+OR+%22ENSG00000253929%22+OR+%22NONHSAG051250%22+OR+%22NR_117099%22%29+AND+%28%22miR-106a%22+OR+%22miR106a%22+OR+%22MIR106A%22+OR+%22MIMAT0004517%22+OR+%22MIMAT0000103%22+OR+%22MI0000113%22%29&format=json&pageSize=100&resultType=core",
+      "query": "(\"CASC21\" OR \"LINC01244\" OR \"CARLo-2\" OR \"CARLO2\" OR \"ENSG00000253929\" OR \"NONHSAG051250\" OR \"NR_117099\") AND (\"miR-106a\" OR \"miR106a\" OR \"MIR106A\" OR \"MIMAT0004517\" OR \"MIMAT0000103\" OR \"MI0000113\")"
+    },
+    "hits": [
+      {
+        "id": "40191723",
+        "pmcid": "PMC11964869",
+        "title": "The regulatory role of lncRNA in tumor drug resistance: refracting light through a narrow aperture.",
+        "doi": "10.32604/or.2024.053882"
+      },
+      {
+        "id": "21331224",
+        "pmcid": "PMC3038048",
+        "title": "Post-transcriptional regulation of amyloid precursor protein by microRNAs and RNA binding proteins.",
+        "doi": "10.4161/cib.3.6.13172"
+      },
+      {
+        "id": "36672487",
+        "pmcid": "PMC9856762",
+        "title": "Dual Function of CCAT2 in Regulating Luminal Subtype of Breast Cancer Depending on the Subcellular Distribution.",
+        "doi": "10.3390/cancers15020538"
+      },
+      {
+        "id": "35562891",
+        "pmcid": "PMC9100636",
+        "title": "Resolution of Inflammation in Retinal Disorders: Briefly the State.",
+        "doi": "10.3390/ijms23094501"
+      },
+      {
+        "id": "32150871",
+        "pmcid": "PMC7084225",
+        "title": "The Complex Network between MYC Oncogene and microRNAs in Gastric Cancer: An Overview.",
+        "doi": "10.3390/ijms21051782"
+      },
+      {
+        "id": "29946118",
+        "pmcid": "PMC6018666",
+        "title": "Structural basis for terminal loop recognition and stimulation of pri-miRNA-18a processing by hnRNP A1.",
+        "doi": "10.1038/s41467-018-04871-9"
+      },
+      {
+        "id": "PMC9585390",
+        "pmcid": "PMC9585390",
+        "title": "Abstract",
+        "doi": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,959 @@
+{
+  "code_sha256": {
+    "docs/rna_cold_training_plan.md": "3b6b5a197e52c3b7dd9246d15588f93a87f0c500f29935e32fd5f3dff8c980fd",
+    "docs/rna_encoder_comparison_plan.md": "1130e46536fc1f7b51541e378002d3a5c3fcc0c980fd168124db507f1f8cc94b",
+    "docs/rna_pairing_development_plan.md": "d68df100f915f5e99456821e4847538672d590624f0323bee4ce8a37652187f1",
+    "scripts/develop_rna_pairing.py": "d0a7aaf6c909def8052f687d6451c4311c815fc0bf007f78693246017a63c5b6",
+    "scripts/extract_rinalmo_compatible.py": "d4a11cc3538b394f965b45c0a180a05dbf15a6c3f3622dd469f0ecea9e6f0d5d",
+    "scripts/queue_protein_context_transfer_v2.py": "4a6640326fc8e3f239351fc48cd7abebd62aac5d1551f59b7dc24db3f81fd7fe",
+    "scripts/queue_rna_pairing.py": "3c788f6180be8915d7cc84bb5903c0bd379ea107524dfd7c0c0933355658eb0c",
+    "scripts/repair_rinalmo_extraction.py": "1f4b0ec6c703f4b645c6a9e82e1bd15d5775b56a2b37006c62238e50194c0d30",
+    "scripts/report_rna_encoder_comparison.py": "67cca5a6a002dddcfefd534648d9cc3a03cf140e94af6db5d041c030a5e9ea4c",
+    "scripts/report_rna_pairing.py": "bb89e6f94ad106c378c955be9870add95f6099e03d3b0e85207d22abb1f54f4f",
+    "scripts/run_rna_cold_training.py": "c9207bd35a1705ae9bf9f3627d76f578df59c221d37db13203296b9fdbceaf56",
+    "scripts/run_rna_encoder_comparison.py": "86cd1ac273873fad76d18e071517495c8cf61824391d54c6ece846fc560dd1eb",
+    "src/graph/cold_training.py": "d211cf6674a96a99f1cbfb5efd7a649451315f170be3ad866329c0caaf963b50",
+    "src/graph/joint.py": "c78781bb977d7dcfc586f63ccb41b1b5ddafbca95e5bf240b02e7403307ef646",
+    "src/graph/protein_context.py": "41c69d8917a0d5c655d2297babbab470d13821e43bfff4018f721cfcfd416e0c",
+    "src/models/protein_context.py": "ae1204cf8a9a7f5783f90bb9905bb3fa01a0b9bc1569df500b7a37f4df6fddb9",
+    "src/models/rna_pairing.py": "bc47a7dead5921ebd9f30178f50ef68efe750b5f80216d0b3af196878952a88a",
+    "src/models/rna_representations.py": "d8f5b2faadac4209fdec7737b4df2ca6214fbcaeb85f2f5af87ea5eb1b76e0e9"
+  },
+  "config": {
+    "coverage_file": "data/embeddings/meeting_20261022/feature_coverage.json",
+    "covered_inputs": "results/runs/protein_residual_20261102_v1/inputs.npz",
+    "design_file": "docs/rna_encoder_comparison_plan.md",
+    "embeddings_dir": "data/embeddings/integrated_ncrna_20261102_v1",
+    "encoders": {
+      "rinalmo": 4,
+      "rna_fm": 2,
+      "rnaernie": 2
+    },
+    "evaluation": {
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 19007
+    },
+    "execution": {
+      "gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "job_timeout_seconds": 3600,
+      "min_disk_free_gb": 20,
+      "poll_seconds": 5
+    },
+    "experiments": {
+      "dropout": 0.3
+    },
+    "extraction_config": "configs/integrated_ncrna_20261102_v2.yaml",
+    "extraction_run": "results/runs/integrated_ncrna_20261102_v2",
+    "init_seeds": [
+      11,
+      23,
+      37
+    ],
+    "partitions": [
+      20261117,
+      20261119,
+      20261120
+    ],
+    "paths": {
+      "results_dir": "results"
+    },
+    "pretrained_checkpoints": {
+      "rinalmo": "data/models/integrated_ncrna/rinalmo_giga_pretrained.pt",
+      "rna_fm": "data/models/RNA-FM_pretrained.pth",
+      "rnaernie": "data/models/integrated_ncrna/rnaernie/model.safetensors"
+    },
+    "run_name": "rna_encoder_comparison_20261103_v1",
+    "seed": 20261125,
+    "smoke": {
+      "epochs": 2,
+      "validation_pairs_per_class": 16
+    },
+    "source_run": "results/runs/rna_cold_training_20261102_v1",
+    "training": {
+      "device": "cuda",
+      "epochs": 250,
+      "head_fraction": 0.25,
+      "hidden": 64,
+      "layers": 2,
+      "lr": 0.001,
+      "min_epochs": 30,
+      "patience": 30,
+      "replay_batch_size": 137,
+      "score_batch_size": 16384,
+      "threads": 4
+    },
+    "treatments": [
+      "prefix",
+      "windows"
+    ]
+  },
+  "config_path": "configs/rna_encoder_comparison.yaml",
+  "config_sha256": "5bb16db45026c9edf55c2cdcbc7309758782094c4f35ee1d8a75b01566637999",
+  "environment": {
+    "cuda": "12.1",
+    "numpy": "2.2.6",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "torch": "2.5.1+cu121"
+  },
+  "files_sha256": {
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard0/complete.json": "9bc7791451f259d122fe7980a96004cf97daf5ec4fd8769151c3a943c5193104",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard0/prefix.npy": "4fbbfcdf868d294d362b0c6027d237b3ce743de75b0cd23fbfed219d69be8256",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard0/row_ids.npy": "c09fef66e51e1d6df9293f32fe6a6449be98799a9afcec10e167d9ba0a5edf3a",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard0/windows.npy": "60e3f62d4d9a3c6b4f3896460751eee9a5e483cfba19ce50eb094149c41e72ba",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard1/complete.json": "b31e3f46477f78e31600ca8fdae72d3e132311955439d27c8a9d419831c154c1",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard1/prefix.npy": "86051bef09f8b959aa004fde54de71021b77ecc1f9d0585693997153c5f00d53",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard1/row_ids.npy": "0e4ec73da1dc821a92d8761a4640a1d2ecb5535910514adf35ec74b69fa1cf66",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard1/windows.npy": "8090a8f356d938d430dda5d6649df573e2eefef86f8ca11ef30fd781639abbc1",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard2/complete.json": "7249fd1ef8807a4b46e1442351182d0aaded0eee5dfa5b144839d6817bb82a6c",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard2/prefix.npy": "1a57e1a2ca4d52f8d7f7212ffad18339c32c2d4a6f91168b0fdb65fc4e7a55e5",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard2/row_ids.npy": "9dae2e18256b0855a4ea2406a0ce24078f95a9c6078625b36116408c99599b54",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard2/windows.npy": "191f85ddd22e6583c92611a8601cef3d9a85bfa21b5e9eb4b8e16c8f7e3e714e",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard3/complete.json": "5462a20e8256ae7c2516c4d5e04df9787bcac79d50a2d83cc6e0da42f76df573",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard3/prefix.npy": "3861bc18d69d6cff313b4cb817491f8e7ae678a3f3c42eec157ebbbd4dc9abc6",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard3/row_ids.npy": "09b58fc79c7dfa9db2e45a8da80384d6121872c782899c0cc5a7a626111b1822",
+    "data/embeddings/integrated_ncrna_20261102_v1/rinalmo/shard3/windows.npy": "493820d47b0f598f864ba3a45baebcd4f443c5aae8911eb6bf0f717ce700ba14",
+    "data/embeddings/integrated_ncrna_20261102_v1/rna_fm/shard0/complete.json": "ae0a2fb32b7d7d0a1c9be5d9ea8c1d3bb605d333a2e5d0b618035360db41196b",
+    "data/embeddings/integrated_ncrna_20261102_v1/rna_fm/shard0/prefix.npy": "ca95c583575468a85f7e9088fabc9b21e5ab7771bbea8d23ce5c37b4101e1448",
+    "data/embeddings/integrated_ncrna_20261102_v1/rna_fm/shard0/row_ids.npy": "db9510af1454ca994f314b9fd0e56586b77fc39df36a450160e40444e692a8fd",
+    "data/embeddings/integrated_ncrna_20261102_v1/rna_fm/shard0/windows.npy": "35a8dc3a189808359ae44e47eaa435ff3122ce2b5e459ba5e1c4e8d384f530fd",
+    "data/embeddings/integrated_ncrna_20261102_v1/rna_fm/shard1/complete.json": "1ed7f260a5ea362b7a34d310468ffdb36f5804306a692d2693b90a52c36fe8c6",
+    "data/embeddings/integrated_ncrna_20261102_v1/rna_fm/shard1/prefix.npy": "01f148ab81c63c479cbe93a1f385d3f948b9a3a1e44ea9e56f8c4f3949792e4c",
+    "data/embeddings/integrated_ncrna_20261102_v1/rna_fm/shard1/row_ids.npy": "a89d7ed6c5ced88edb53e60c571bfadeed91ed6033687040efc87b4abf855a40",
+    "data/embeddings/integrated_ncrna_20261102_v1/rna_fm/shard1/windows.npy": "7c23e932d8157d9ca99a26a004cdee5cde8bda397a2bf4c9d4bc62d3f4ff1c89",
+    "data/embeddings/integrated_ncrna_20261102_v1/rnaernie/shard0/complete.json": "680e0fab8edf362617c0bc67b81aae303ddceabb98b4448cca3d863926442afa",
+    "data/embeddings/integrated_ncrna_20261102_v1/rnaernie/shard0/prefix.npy": "014c129efd032ef0f7861f54fe82a44453e1e8c9f693fa0929fcf7b977ced083",
+    "data/embeddings/integrated_ncrna_20261102_v1/rnaernie/shard0/row_ids.npy": "db9510af1454ca994f314b9fd0e56586b77fc39df36a450160e40444e692a8fd",
+    "data/embeddings/integrated_ncrna_20261102_v1/rnaernie/shard0/windows.npy": "1012ce642f9c68a8c681f3c0bcc171f8c87bdb5cd9acc2453a745dd25a17647e",
+    "data/embeddings/integrated_ncrna_20261102_v1/rnaernie/shard1/complete.json": "a420d2df8f0ad9ad141c3aa6ef091d360a493ff3c3b10b1ce3776221cfb50b8a",
+    "data/embeddings/integrated_ncrna_20261102_v1/rnaernie/shard1/prefix.npy": "f934f3643963098fe9da3acdfd6e963f85f8b4f8ebdbeecbc582b0aa0a666807",
+    "data/embeddings/integrated_ncrna_20261102_v1/rnaernie/shard1/row_ids.npy": "a89d7ed6c5ced88edb53e60c571bfadeed91ed6033687040efc87b4abf855a40",
+    "data/embeddings/integrated_ncrna_20261102_v1/rnaernie/shard1/windows.npy": "fa8761bb0993ab4a106abf22a93245d694638710f957adae00132087ea31583e",
+    "data/embeddings/meeting_20261022/feature_coverage.json": "189b66df55d26697bc136e2ec35769e405426c35aa5ac4b869f07d9d520a0a36",
+    "results/runs/integrated_ncrna_20261102_v2/sequences.json": "0ac3a97eec8daf67512f62887b6dee9760f5b6b11a9d2d88d511f76ce323b0c5",
+    "results/runs/protein_residual_20261102_v1/inputs.npz": "02999147b4e9a4f1fd33799ca86bfb21acc17244d72271ec838ed3131433d814",
+    "results/runs/rna_cold_training_20261102_v1/partitions/20261117/test_features.npz": "e62829c3822ae822632c6302c115ae29de9ca5b9a9c461d922592b53ff3db9eb",
+    "results/runs/rna_cold_training_20261102_v1/partitions/20261119/test_features.npz": "9cf2b9286012709f8790f24b9e560f9fff6b1c50e4b05103db8d764524204504",
+    "results/runs/rna_cold_training_20261102_v1/partitions/20261120/test_features.npz": "3fda6fc1a8f0bad152b54f78b8fbda10e7f748575c561cde74f3d10eb47d73e4",
+    "results/runs/rna_cold_training_20261102_v1/plan.json": "c8f619ff153a4a06b5aa38b8a815c23c53b1e7d0b41b398f4185432466d74073",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261117/development_features.npz": "2742099cf58d4ca51616f7a226e303822e458b548d4594475571f43cd3d2647d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261117/encoder_normalization.npz": "937cd22788ea613d1fc4f237519d1d97388d6b57f166c2272c25b8364f389c2d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261117/inputs.npz": "4e382106012c52c7ca7c880aacf68560e5705945afe5e3e96b6da1692d4b597c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261117/protocol.json": "1728a72c8d0d6320f1b36b17439e9437c114e2072f9e341956aad172a4b20543",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261117/protocol.npz": "08d94035038c72d8964d3129cd432a2ff5538c0d6a98fc0a7f981692cfd16a5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261117/representation.json": "4251397be5336cba010d3a06edc48f460f11312a444918b9aa505b88f3481c5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261119/development_features.npz": "f7047cb5cddba22871f77410678c075951039f52d94d4d323c5240b6c0aa555f",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261119/encoder_normalization.npz": "55793214a1e2bd678577e3a9a5a2f2e2b214639ba34579e4aebba5ca453756e7",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261119/inputs.npz": "7c9d3cef7eadba9448093a0155dd02a1df14e927769950e79963aa94db82a31c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261119/protocol.json": "ca55ae6d0920b372734225f40c91a3ba6545497d0c4c0afb41378215751e4c8c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261119/protocol.npz": "58427cee0c724cbff0ad8e9327f96d4c79216fbee6f878c2404321196232cd9e",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261119/representation.json": "4251397be5336cba010d3a06edc48f460f11312a444918b9aa505b88f3481c5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261120/development_features.npz": "bda03aab2e9f743427d063d93a25d154759b3f38c9a60d6b962fa2ce327fbee3",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261120/encoder_normalization.npz": "549d1272b5e66f365fa0330d294f9f48c6e9ef43828b910dd50f630e4775807f",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261120/inputs.npz": "846608b51c8f18a88beeee49fea122242408c1a95f7fa92120fc1ff4afaff3cf",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261120/protocol.json": "613e904a2d995c1999f299d6c5c5f93457fc5b9c57a58ead37cdb083f3dab8a2",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261120/protocol.npz": "44000ca599d73e5f70241bc25e00037356ddb764f298bb51d5d9085ff1535bfa",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/partitions/20261120/representation.json": "4251397be5336cba010d3a06edc48f460f11312a444918b9aa505b88f3481c5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_prefix/plan.json": "3c162959dea883cf5f0d8c257baac0be44d37a18b4e2db62779f2f3a7658fa46",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261117/development_features.npz": "2742099cf58d4ca51616f7a226e303822e458b548d4594475571f43cd3d2647d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261117/encoder_normalization.npz": "c2d0cf15d9aaad99a378ba70b48a1dca0c1a932442f27565a50e23b22f669c0d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261117/inputs.npz": "4f0b1dec4809480dab7c5fddd697bc93fd0f3a1f04b9268b5e89c6df5c2744c5",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261117/protocol.json": "1728a72c8d0d6320f1b36b17439e9437c114e2072f9e341956aad172a4b20543",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261117/protocol.npz": "08d94035038c72d8964d3129cd432a2ff5538c0d6a98fc0a7f981692cfd16a5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261117/representation.json": "a329829b54d93c35873db08d8f013db42464c7a3350e2563f52106568fce683c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261119/development_features.npz": "f7047cb5cddba22871f77410678c075951039f52d94d4d323c5240b6c0aa555f",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261119/encoder_normalization.npz": "9ec168e784ed0d7c7723f1841ee4209785d42326c5b936e5199d239d2ed0d43d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261119/inputs.npz": "bb68abe85e64ff9507cecfd3fad428bd87874680f8969c9516a1bf9578d4a4e9",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261119/protocol.json": "ca55ae6d0920b372734225f40c91a3ba6545497d0c4c0afb41378215751e4c8c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261119/protocol.npz": "58427cee0c724cbff0ad8e9327f96d4c79216fbee6f878c2404321196232cd9e",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261119/representation.json": "a329829b54d93c35873db08d8f013db42464c7a3350e2563f52106568fce683c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261120/development_features.npz": "bda03aab2e9f743427d063d93a25d154759b3f38c9a60d6b962fa2ce327fbee3",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261120/encoder_normalization.npz": "27b561830281cbbf328a202b6d45607445df211ef1ceac09915d08a09e81338d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261120/inputs.npz": "c75581ef1c4d8b65ee58a2c278a4b6e34fc6e30e26ba10106dafc8c3d27d910b",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261120/protocol.json": "613e904a2d995c1999f299d6c5c5f93457fc5b9c57a58ead37cdb083f3dab8a2",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261120/protocol.npz": "44000ca599d73e5f70241bc25e00037356ddb764f298bb51d5d9085ff1535bfa",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/partitions/20261120/representation.json": "a329829b54d93c35873db08d8f013db42464c7a3350e2563f52106568fce683c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rinalmo_windows/plan.json": "0ea6645a6ca25a1675855a8661c50e32f1737ec3c8aefce2c859e8240b3bee87",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261117/development_features.npz": "2742099cf58d4ca51616f7a226e303822e458b548d4594475571f43cd3d2647d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261117/encoder_normalization.npz": "9856d5d86046933082bbac4fa369767444bf65443b32eea79317abb659944e16",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261117/inputs.npz": "5e16f1035cf5973339d33f4ba398a3e9df4f98c4bf505fb38564c3e598a84cb8",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261117/protocol.json": "1728a72c8d0d6320f1b36b17439e9437c114e2072f9e341956aad172a4b20543",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261117/protocol.npz": "08d94035038c72d8964d3129cd432a2ff5538c0d6a98fc0a7f981692cfd16a5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261117/representation.json": "fe7108b92e9cb03d8c785904b49d0a0f37854f02ff2110f72e552ae495ca864c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261119/development_features.npz": "f7047cb5cddba22871f77410678c075951039f52d94d4d323c5240b6c0aa555f",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261119/encoder_normalization.npz": "0584f8cde56b8651d82727089994e25b53faf95085a58edc706f83e65c7cd880",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261119/inputs.npz": "76ad911e887fdb456380d6d8b996a401a13c96676a08c2c50e1d9f2bfc3fd020",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261119/protocol.json": "ca55ae6d0920b372734225f40c91a3ba6545497d0c4c0afb41378215751e4c8c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261119/protocol.npz": "58427cee0c724cbff0ad8e9327f96d4c79216fbee6f878c2404321196232cd9e",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261119/representation.json": "bc110c30de52ca90415563fca382f5cca1f82e8a9900a72d3c4ab4633b002ad6",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261120/development_features.npz": "bda03aab2e9f743427d063d93a25d154759b3f38c9a60d6b962fa2ce327fbee3",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261120/encoder_normalization.npz": "84d06320763caf94c41c17c21d53c347be864e571b32f46aa09bbf374f511f26",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261120/inputs.npz": "ae4e53369f357fcd5ea5a12f75cd697aa26b8283dfdd29635a3ad70394a6d3cb",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261120/protocol.json": "613e904a2d995c1999f299d6c5c5f93457fc5b9c57a58ead37cdb083f3dab8a2",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261120/protocol.npz": "44000ca599d73e5f70241bc25e00037356ddb764f298bb51d5d9085ff1535bfa",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/partitions/20261120/representation.json": "efcce4a85cd9c84c501da80b7c72ca1354b2dab29c610d2c02cf2c9205f9a7c9",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_prefix/plan.json": "db0b8ca553fcc63ccfebd33844cfa9c586cabbb755de7467558b607552e7ad1c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261117/development_features.npz": "2742099cf58d4ca51616f7a226e303822e458b548d4594475571f43cd3d2647d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261117/encoder_normalization.npz": "a04804ee063b35293ad61504d03069c9912d0277bd0a376dc2040eb1a99d5788",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261117/inputs.npz": "19e934df0234a1b6953a93db03119a090c0c618ad5ffddc90843c7cc1098e412",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261117/protocol.json": "1728a72c8d0d6320f1b36b17439e9437c114e2072f9e341956aad172a4b20543",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261117/protocol.npz": "08d94035038c72d8964d3129cd432a2ff5538c0d6a98fc0a7f981692cfd16a5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261117/representation.json": "a815855ed0e32438935534fb79441226f6b17600b0219db3c7fd1bb16de71c5e",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261119/development_features.npz": "f7047cb5cddba22871f77410678c075951039f52d94d4d323c5240b6c0aa555f",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261119/encoder_normalization.npz": "cd8d155f9973ab7848b17b61b66135eb8275089c73033f7b6857cf207f8143e3",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261119/inputs.npz": "bba2ce7937aac41416799310359000b43f4a3a4d1cedb5904a7c1efd2eea3985",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261119/protocol.json": "ca55ae6d0920b372734225f40c91a3ba6545497d0c4c0afb41378215751e4c8c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261119/protocol.npz": "58427cee0c724cbff0ad8e9327f96d4c79216fbee6f878c2404321196232cd9e",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261119/representation.json": "01485f1dc0a3aa2b1529db4f553348b1ea69677e04a5676ac1b25a1a5b340877",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261120/development_features.npz": "bda03aab2e9f743427d063d93a25d154759b3f38c9a60d6b962fa2ce327fbee3",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261120/encoder_normalization.npz": "6762900dbb4040b4b6e25469c069c0349851fbfd466b4f3a0442407dd74f3020",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261120/inputs.npz": "98c4fea4bd3faf5e7794ee1aec81744cb1035a452ad3ec6a8f7ef5b753be8ccf",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261120/protocol.json": "613e904a2d995c1999f299d6c5c5f93457fc5b9c57a58ead37cdb083f3dab8a2",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261120/protocol.npz": "44000ca599d73e5f70241bc25e00037356ddb764f298bb51d5d9085ff1535bfa",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/partitions/20261120/representation.json": "cc949656a02bc403afdd3a5dbac29da803456c3f922b9d8cbac55ec8246ed0f2",
+    "results/runs/rna_encoder_comparison_20261103_v1/rna_fm_windows/plan.json": "3b8eac00a3766960b3826403e9fd4cf1cf8fa962491d470556365ba30d4b7990",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261117/development_features.npz": "2742099cf58d4ca51616f7a226e303822e458b548d4594475571f43cd3d2647d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261117/encoder_normalization.npz": "983a540d5de40aa500b1c5c0c31081f882816003f699e1cd8d2c883763e1c80e",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261117/inputs.npz": "77206fa8434b477a2a27830c0381f5051253dd270fd4d002f7e387ac06f4addd",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261117/protocol.json": "1728a72c8d0d6320f1b36b17439e9437c114e2072f9e341956aad172a4b20543",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261117/protocol.npz": "08d94035038c72d8964d3129cd432a2ff5538c0d6a98fc0a7f981692cfd16a5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261117/representation.json": "441ee170aaea24664e2012e83cfccc126b125a1edfa939945999d97f4452aa58",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261119/development_features.npz": "f7047cb5cddba22871f77410678c075951039f52d94d4d323c5240b6c0aa555f",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261119/encoder_normalization.npz": "892c2fa1b7082679c6dfff81779ae850b0442a8310ec3e84a555bf65ff374553",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261119/inputs.npz": "4d13b19978c506481b308c25431410ad1ffea30c85015df2b8b50206e26476e0",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261119/protocol.json": "ca55ae6d0920b372734225f40c91a3ba6545497d0c4c0afb41378215751e4c8c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261119/protocol.npz": "58427cee0c724cbff0ad8e9327f96d4c79216fbee6f878c2404321196232cd9e",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261119/representation.json": "441ee170aaea24664e2012e83cfccc126b125a1edfa939945999d97f4452aa58",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261120/development_features.npz": "bda03aab2e9f743427d063d93a25d154759b3f38c9a60d6b962fa2ce327fbee3",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261120/encoder_normalization.npz": "8c30de413ec7d5dd03afba8c6aca64e477da1197beefe82feec70877879565ab",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261120/inputs.npz": "9bdbe76f60590ce01477d0ce01571136e9e55817f6b8a960e4794ec1ef4c07e6",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261120/protocol.json": "613e904a2d995c1999f299d6c5c5f93457fc5b9c57a58ead37cdb083f3dab8a2",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261120/protocol.npz": "44000ca599d73e5f70241bc25e00037356ddb764f298bb51d5d9085ff1535bfa",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/partitions/20261120/representation.json": "441ee170aaea24664e2012e83cfccc126b125a1edfa939945999d97f4452aa58",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_prefix/plan.json": "3993f5a81cb806474945dc04a6878c0b53ce0c55b55034302e603577eceeb5bd",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261117/development_features.npz": "2742099cf58d4ca51616f7a226e303822e458b548d4594475571f43cd3d2647d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261117/encoder_normalization.npz": "0dcff62088cebc71383cf961b6948b8b0b8f412c7fa45950da3d5254100c8612",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261117/inputs.npz": "494b5fec50f1f73a0de94b6a1d854155d40cded0e824a40ed6ce1e3e7adccb56",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261117/protocol.json": "1728a72c8d0d6320f1b36b17439e9437c114e2072f9e341956aad172a4b20543",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261117/protocol.npz": "08d94035038c72d8964d3129cd432a2ff5538c0d6a98fc0a7f981692cfd16a5a",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261117/representation.json": "22419e2672fbb3ab923cb87b547dd3f7418008b7e610fe0449edc435be28d34d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261119/development_features.npz": "f7047cb5cddba22871f77410678c075951039f52d94d4d323c5240b6c0aa555f",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261119/encoder_normalization.npz": "61eda7edc905b1978f21e9da35572e3aea9e1671ec26d8bd154f270add9cb7cf",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261119/inputs.npz": "9a8d8ee5ef9cc66a44f708c16e41fe554f0e828f7ccc9f34732c9fcbf032cb7f",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261119/protocol.json": "ca55ae6d0920b372734225f40c91a3ba6545497d0c4c0afb41378215751e4c8c",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261119/protocol.npz": "58427cee0c724cbff0ad8e9327f96d4c79216fbee6f878c2404321196232cd9e",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261119/representation.json": "22419e2672fbb3ab923cb87b547dd3f7418008b7e610fe0449edc435be28d34d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261120/development_features.npz": "bda03aab2e9f743427d063d93a25d154759b3f38c9a60d6b962fa2ce327fbee3",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261120/encoder_normalization.npz": "19b8d8dd8a1502c0caf089bc1b8bf5cabf696e32b0eb973f39b21a996db7abb3",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261120/inputs.npz": "990dfc5143cb719ae973c605581bb24fae7331ecdcc1c335b4558a9db18b27b1",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261120/protocol.json": "613e904a2d995c1999f299d6c5c5f93457fc5b9c57a58ead37cdb083f3dab8a2",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261120/protocol.npz": "44000ca599d73e5f70241bc25e00037356ddb764f298bb51d5d9085ff1535bfa",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/partitions/20261120/representation.json": "22419e2672fbb3ab923cb87b547dd3f7418008b7e610fe0449edc435be28d34d",
+    "results/runs/rna_encoder_comparison_20261103_v1/rnaernie_windows/plan.json": "4030ef1e9ed0d9c3fc280951d79b220fbe5ef362469601fed2bbac75cb9584a1"
+  },
+  "jobs": [
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rna_fm",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rnaernie",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "prefix",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261117,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261119,
+        "recipe": "masked",
+        "seed": 37
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 11
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 23
+      }
+    },
+    {
+      "encoder": "rinalmo",
+      "treatment": "windows",
+      "trial": {
+        "condition": "raw_seed",
+        "hidden": 64,
+        "labels": "expanded",
+        "partition": 20261120,
+        "recipe": "masked",
+        "seed": 37
+      }
+    }
+  ],
+  "pretrained_checkpoints": {
+    "rinalmo": {
+      "path": "data/models/integrated_ncrna/rinalmo_giga_pretrained.pt",
+      "sha256": "cd93c3f21eb3e767373c9491192686b5846247bd1110693e453c1dd0f321c0db"
+    },
+    "rna_fm": {
+      "path": "data/models/RNA-FM_pretrained.pth",
+      "sha256": "5b5d7d87b37c291ef42c140ef9edf7aea29f255fa2a4fd435f776c52e93d5e99"
+    },
+    "rnaernie": {
+      "path": "data/models/integrated_ncrna/rnaernie/model.safetensors",
+      "sha256": "0321a1402074927e1163027b425ae2d8bd5f26e577c87e51fbc632984eb233d3"
+    }
+  },
+  "representations": [
+    {
+      "dim": 640,
+      "encoder": "rna_fm",
+      "treatment": "prefix"
+    },
+    {
+      "dim": 640,
+      "encoder": "rna_fm",
+      "treatment": "windows"
+    },
+    {
+      "dim": 768,
+      "encoder": "rnaernie",
+      "treatment": "prefix"
+    },
+    {
+      "dim": 768,
+      "encoder": "rnaernie",
+      "treatment": "windows"
+    },
+    {
+      "dim": 1280,
+      "encoder": "rinalmo",
+      "treatment": "prefix"
+    },
+    {
+      "dim": 1280,
+      "encoder": "rinalmo",
+      "treatment": "windows"
+    }
+  ],
+  "source_plan_sha256": "c8f619ff153a4a06b5aa38b8a815c23c53b1e7d0b41b398f4185432466d74073"
+}

@@ -1,0 +1,215 @@
+{
+  "status": "passed_for_completed_snapshot",
+  "reports": [
+    {
+      "run_name": "leaderboard_variants_20261024_lrga_gcn_d9e0ca0c_ppi_cold_node_seed0",
+      "variant": "LRGA + GCN",
+      "status": "passed",
+      "device": "cuda",
+      "checkpoint_sha256": "42eace4755295de5afc367b70be9b6e23f361575925aa8e4269b737c10c541b0",
+      "summary_sha256": "8dfeff1e88010e066187eb6199b62b2f1a93473cc6f4ce24e689e0391e01f5d5",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 1.430511474609375e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 5.960464477539062e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 5.960464477539062e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.9073486328125e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 1.9073486328125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_lrga_gcn_d9e0ca0c_rri_random_seed0",
+      "variant": "LRGA + GCN",
+      "status": "passed",
+      "device": "cuda",
+      "checkpoint_sha256": "d5ee54bbc9e1bc3d0c631dd9a641a07b98e0970f2ba652da0f3182d9a78198fc",
+      "summary_sha256": "d392039f685500eeb8ddfe51de1afb5ada8463b89ffb631b92e3f7c2ffe1f95a",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 7.152557373046875e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 3.5762786865234375e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 3.5762786865234375e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 9.5367431640625e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 9.5367431640625e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_mplp_94962ae6_ppi_cold_node_seed0",
+      "variant": "MPLP",
+      "status": "passed",
+      "device": "cuda",
+      "checkpoint_sha256": "9621fa688f87b88cca7a3817d88045213964b9704814f7d2ed4bbe1fbb7fdec2",
+      "summary_sha256": "ea2399060a76378a84c3fd8db1855c1525ff45853043c12f925a5996c83f86b4",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 4.76837158203125e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 4.76837158203125e-07
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 4.76837158203125e-07
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 9.5367431640625e-07
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 1.9073486328125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_mplp_94962ae6_rri_random_seed0",
+      "variant": "MPLP",
+      "status": "passed",
+      "device": "cuda",
+      "checkpoint_sha256": "ff56cb2ce29f818ff5298c81644a4802175b24ba8c1f03542e1c1c84365dee29",
+      "summary_sha256": "15b3b385283287a3542b95eb3a86279d2ddcd3469e8ccfc570189c2bf6c89ee1",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 1.430511474609375e-06
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 1.1920928955078125e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 1.1920928955078125e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.5497207641601562e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 4.76837158203125e-07
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_sgc_d1cfcdac_ppi_cold_node_seed0",
+      "variant": "SGC",
+      "status": "passed",
+      "device": "cuda",
+      "checkpoint_sha256": "e2a8d73bb2e97c680d35555840ac4d2b2a9739ebe0d302d46e96d317c856c6fa",
+      "summary_sha256": "71b445d12f6e64ac86a6646b6a9f8bf498cbebc56e2874ba26a30c071a7b4e01",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 1.049041748046875e-05
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 1.0967254638671875e-05
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 1.0967254638671875e-05
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 2.9802322387695312e-06
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 1.9073486328125e-06
+        }
+      ]
+    },
+    {
+      "run_name": "leaderboard_variants_20261024_sgc_d1cfcdac_rri_random_seed0",
+      "variant": "SGC",
+      "status": "passed",
+      "device": "cuda",
+      "checkpoint_sha256": "46ee4fab27e73a37310f445ee1ebbd9ceec7a2336d7ebf04197d051041e61845",
+      "summary_sha256": "2f980631830a221e5a973f047a9264de63e63a7d9be28ad5e553063960a598dc",
+      "checks": [
+        {
+          "prediction": "validation",
+          "queries": 64,
+          "maximum_absolute_error": 4.76837158203125e-07
+        },
+        {
+          "prediction": "test_matched",
+          "queries": 64,
+          "maximum_absolute_error": 3.814697265625e-06
+        },
+        {
+          "prediction": "test_uniform",
+          "queries": 64,
+          "maximum_absolute_error": 3.814697265625e-06
+        },
+        {
+          "prediction": "ranking_positive",
+          "queries": 64,
+          "maximum_absolute_error": 1.049041748046875e-05
+        },
+        {
+          "prediction": "ranking_negative",
+          "queries": 64,
+          "maximum_absolute_error": 4.76837158203125e-07
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "created_utc": "2026-10-25T00:54:22.802205+00:00",
+  "host": "seeklab",
+  "project": "/home/tkadam/rna_remote",
+  "status": "queued_with_final_verification",
+  "gpu_batch_order": [
+    {
+      "batch": "structural_graphormer_18r2",
+      "variants": [
+        "NGNN + SEAL",
+        "SIEG",
+        "SIEG(SPG)",
+        "SIEG w/o NF"
+      ],
+      "expected_full_runs": 48,
+      "config": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/structural_graphormer_18r2/config.yaml",
+      "config_sha256": "ccac99d59e46fba04ee4249266a3f7b344405728c1c68d427620430e71d08ab6",
+      "runner_sha256": "7b0382642dc8d9904772b314402c6eb8a1acd4717e1413ddcfdf5285129034dc",
+      "adapter_sha256": "b18ce3d7f3625cb188d2ad60cf9e1a33288031cef4188b3ab6aac0618b5901d6"
+    },
+    {
+      "batch": "structural_node_19",
+      "variants": [
+        "DEA + JKNet",
+        "LRGA+GCN(Node2Vec+Augment)"
+      ],
+      "expected_full_runs": 24,
+      "config": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/structural_node_19/config.yaml",
+      "config_sha256": "97a084ac2919a4cfefea8d4fab983295c2b1094d997d5d437da448cd776c8df0",
+      "runner_sha256": "9f77bcb528e65b03088a66a7e28f5ec03e8ea6d423188b22a939f8c7cbab3d8d",
+      "adapter_sha256": "66f6047ea625f09ffce1b01f3e2a70e7c8afd606582c35756f5871b1435dd5eb"
+    },
+    {
+      "batch": "posplus_20",
+      "variants": [
+        "S3GRL (PoS Plus)"
+      ],
+      "expected_full_runs": 12,
+      "config": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/posplus_20/config.yaml",
+      "config_sha256": "cc818f809eeece89573226ee9942fd72b1d0e995f3fc30251c3226414b898eaf",
+      "runner_sha256": "9f77bcb528e65b03088a66a7e28f5ec03e8ea6d423188b22a939f8c7cbab3d8d",
+      "adapter_sha256": "66f6047ea625f09ffce1b01f3e2a70e7c8afd606582c35756f5871b1435dd5eb"
+    },
+    {
+      "batch": "surel_21",
+      "variants": [
+        "SUREL",
+        "SUREL+"
+      ],
+      "expected_full_runs": 24,
+      "config": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/surel_21/config.yaml",
+      "config_sha256": "34cbf12de745e0a06d933fe2bce76954e1de2cbcd7c37eb771622a08a8494f34",
+      "runner_sha256": "9f77bcb528e65b03088a66a7e28f5ec03e8ea6d423188b22a939f8c7cbab3d8d",
+      "adapter_sha256": "66f6047ea625f09ffce1b01f3e2a70e7c8afd606582c35756f5871b1435dd5eb"
+    },
+    {
+      "batch": "searched_star_22",
+      "variants": [
+        "AutoBLM-KGBench",
+        "StarGraph + TripleRE"
+      ],
+      "expected_full_runs": 24,
+      "config": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/searched_star_22/config.yaml",
+      "config_sha256": "4f50492e58931fd94e18b88408f6da8c8bb29b5075e60f2feec3b80f234ac999",
+      "runner_sha256": "9f77bcb528e65b03088a66a7e28f5ec03e8ea6d423188b22a939f8c7cbab3d8d",
+      "adapter_sha256": "66f6047ea625f09ffce1b01f3e2a70e7c8afd606582c35756f5871b1435dd5eb"
+    },
+    {
+      "batch": "nodepiece_v2_24",
+      "variants": [
+        "TripleRE + NodePiece [v2]"
+      ],
+      "expected_full_runs": 12,
+      "config": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/nodepiece_v2_24/config.yaml",
+      "config_sha256": "64e386b7e1c06a0e6e672a04ee8c45558308d42f17814f84b319e6dfffe44768",
+      "runner_sha256": "9f77bcb528e65b03088a66a7e28f5ec03e8ea6d423188b22a939f8c7cbab3d8d",
+      "adapter_sha256": "66f6047ea625f09ffce1b01f3e2a70e7c8afd606582c35756f5871b1435dd5eb"
+    },
+    {
+      "batch": "astar_23",
+      "variants": [
+        "A*Net"
+      ],
+      "expected_full_runs": 12,
+      "config": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/astar_23/config.yaml",
+      "config_sha256": "ad765982183847582bf408816211112b0900bc1098e7a459c1bff745092d114d",
+      "runner_sha256": "9f77bcb528e65b03088a66a7e28f5ec03e8ea6d423188b22a939f8c7cbab3d8d",
+      "adapter_sha256": "66f6047ea625f09ffce1b01f3e2a70e7c8afd606582c35756f5871b1435dd5eb"
+    },
+    {
+      "batch": "eps_sage_25",
+      "variants": [
+        "GraphSAGE+Edge Proposal Set"
+      ],
+      "expected_full_runs": 12,
+      "config": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/eps_sage_25/config.yaml",
+      "config_sha256": "a7d5682c9a08388904a5cce65180ee1d8e896057cb1919d2b646996d437cadc2",
+      "runner_sha256": "9f77bcb528e65b03088a66a7e28f5ec03e8ea6d423188b22a939f8c7cbab3d8d",
+      "adapter_sha256": "66f6047ea625f09ffce1b01f3e2a70e7c8afd606582c35756f5871b1435dd5eb"
+    }
+  ],
+  "cpu_auxiliary": [
+    {
+      "variant": "RelEns",
+      "dependency": "searched_star_22",
+      "expected_full_runs": 12,
+      "summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/auxiliary/relens/summary.json"
+    }
+  ],
+  "additional_full_runs_planned": 360,
+  "unimplemented_variants_not_queued": [],
+  "policy": "Persistent detached controllers run smoke tests first, then full protocols on idle GPUs. Failures retain evidence and stop dependent stages. No model is claimed complete from queue status.",
+  "extension_plan": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/remaining_extension_v3/plan.json",
+  "original_additional_full_runs_planned": 180,
+  "extension_additional_full_runs_planned": 180,
+  "final_verification_summary": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/final_verification/summary.json",
+  "extension_processes": [
+    {
+      "name": "extension",
+      "pid": 2642473,
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v3/execute_leaderboard_extension.py",
+        "--config",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/config.yaml",
+        "--plan",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v3/plan.json"
+      ]
+    },
+    {
+      "name": "verification",
+      "pid": 2642474,
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v3/execute_leaderboard_verification.py",
+        "--config",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/config.yaml",
+        "--plan",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v3/plan.json"
+      ]
+    }
+  ],
+  "superseded_extension": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/remaining_extension_v1/superseded.json",
+  "queue_repair": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/remaining_extension_v3/replaced_controller_state.json",
+  "width_repair_plan": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/graphgpt_width_repair_v1/plan.json",
+  "width_repair_processes": [
+    {
+      "name": "repair",
+      "pid": 3289479,
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "results/runs/leaderboard_variants_20261024/graphgpt_width_repair_v1/execute_graphgpt_width_repair.py",
+        "--plan",
+        "results/runs/leaderboard_variants_20261024/graphgpt_width_repair_v1/plan.json"
+      ]
+    },
+    {
+      "name": "verification",
+      "pid": 3289480,
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "results/runs/leaderboard_variants_20261024/graphgpt_width_repair_v1/execute_leaderboard_verification.py",
+        "--config",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/config.yaml",
+        "--plan",
+        "results/runs/leaderboard_variants_20261024/graphgpt_width_repair_v1/plan.json"
+      ]
+    }
+  ],
+  "final_verification_plan": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/checkpoint_repair_v1/plan.json",
+  "parallel_queue_plan": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/parallel_graphgpt_v1/plan.json",
+  "parallel_queue_processes": [
+    {
+      "name": "parallel",
+      "pid": 3291794,
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "results/runs/leaderboard_variants_20261024/parallel_graphgpt_v1/execute_parallel_graphgpt.py",
+        "--plan",
+        "results/runs/leaderboard_variants_20261024/parallel_graphgpt_v1/plan.json"
+      ]
+    },
+    {
+      "name": "verification",
+      "pid": 3291795,
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "results/runs/leaderboard_variants_20261024/parallel_graphgpt_v1/execute_leaderboard_verification.py",
+        "--config",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/config.yaml",
+        "--plan",
+        "results/runs/leaderboard_variants_20261024/parallel_graphgpt_v1/plan.json"
+      ]
+    }
+  ],
+  "pipeline_queue_plan": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/gpu_pipelines_v2_bounded/plan.json",
+  "pipeline_queue_processes": [
+    {
+      "name": "pipelines",
+      "pid": 3306711,
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "results/runs/leaderboard_variants_20261024/gpu_pipelines_v2_bounded/execute_gpu_pipelines.py",
+        "--plan",
+        "results/runs/leaderboard_variants_20261024/gpu_pipelines_v2_bounded/plan.json"
+      ]
+    },
+    {
+      "name": "verification",
+      "pid": 3306712,
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "results/runs/leaderboard_variants_20261024/gpu_pipelines_v2_bounded/execute_leaderboard_verification.py",
+        "--config",
+        "results/runs/leaderboard_variants_20261024/remaining_extension_v2/config.yaml",
+        "--plan",
+        "results/runs/leaderboard_variants_20261024/gpu_pipelines_v2_bounded/plan.json"
+      ]
+    }
+  ],
+  "scheduling_policy": "Bounded smoke per experiment, followed immediately by its unchanged full training on the same GPU; final verification after all training.",
+  "checkpoint_repair_plan": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/checkpoint_repair_v1/plan.json",
+  "checkpoint_repair_pid": 447316
+}

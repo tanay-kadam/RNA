@@ -1,0 +1,22 @@
+run_name: rna_embedding_audit_20261103_v1
+seed: 20261129
+paths: {results_dir: results}
+features_dir: data/embeddings/meeting_20261022
+covered_inputs: results/runs/protein_residual_20261102_v1/inputs.npz
+cold_run: results/runs/rna_cold_training_20261102_v1
+comparison_run: results/runs/rna_encoder_comparison_20261103_v1
+extraction_run: results/runs/integrated_ncrna_20261102_v2
+embeddings_dir: data/embeddings/integrated_ncrna_20261102_v1
+node_table: data/processed/meeting_20261022/nodes.tsv
+checkpoint: data/models/RNA-FM_pretrained.pth
+partitions: [20261117, 20261119, 20261120]
+encoders: {rna_fm: 2, rnaernie: 2, rinalmo: 4}
+treatments: [prefix, windows]
+sample_ids: [MI0000113, NONHSAG016771.2, NONHSAG051250]
+additional_samples: 3
+verification:
+  device: cuda
+  threads: 2
+  max_length: 1022
+  absolute_tolerance: 0.001
+  minimum_cosine: 0.99999

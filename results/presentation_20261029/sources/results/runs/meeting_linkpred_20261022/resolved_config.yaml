@@ -1,0 +1,96 @@
+run_name: meeting_linkpred_20261022
+seed: 0
+paths:
+  results_dir: results
+  raw_dir: data/raw/meeting_20261022
+  processed_dir: data/processed/meeting_20261022
+sources:
+  npinter:
+    base_url: http://bigdata.ibp.ac.cn/npinter5/download/file
+    files:
+    - lncRNA_interaction.txt.gz
+    - miRNA_interaction.txt.gz
+    - circRNA_interaction.txt.gz
+    - snoRNA_interaction.txt.gz
+    - snRNA_interaction.txt.gz
+  string:
+    physical_url: https://stringdb-downloads.org/download/protein.physical.links.v12.0/9606.protein.physical.links.v12.0.txt.gz
+    info_url: https://stringdb-downloads.org/download/protein.info.v12.0/9606.protein.info.v12.0.txt.gz
+    aliases_url: https://stringdb-downloads.org/download/protein.aliases.v12.0/9606.protein.aliases.v12.0.txt.gz
+    min_score: 700
+  mirbase:
+    urls:
+    - https://mirbase.org/download/hairpin.fa
+    - https://mirbase.org/download/mature.fa
+  rna_fm:
+    checkpoint_url: https://huggingface.co/cuhkaih/rnafm/resolve/main/RNA-FM_pretrained.pth
+    checkpoint: data/models/RNA-FM_pretrained.pth
+    max_len: 1022
+    batch_size: 4
+graph:
+  organisms:
+  - Homo sapiens
+  rna_types:
+  - lncRNA
+  - miRNA
+  - circRNA
+  - snoRNA
+  - snRNA
+  - piRNA
+  - tRNA
+  - rRNA
+  - ncRNA
+  original_bundle: data/embeddings/rna_interactions/integrated
+features:
+  out_dir: data/embeddings/meeting_20261022
+experiments:
+  seeds:
+  - 0
+  - 1
+  - 2
+  splits:
+  - random
+  - cold_node
+  train_frac: 0.85
+  val_frac: 0.05
+  cold_val_frac: 0.05
+  cold_test_frac: 0.1
+  ranking_queries: 1000
+  ranking_negatives: 100
+  degree_bins: 200
+  models:
+  - popularity
+  - common_neighbor
+  - adamic_adar
+  - resource_allocation
+  - jaccard
+  - katz
+  - mlp
+  - matrix_factorization
+  - gcn
+  - sage
+  - rgcn
+  - hgt
+  - distmult
+  - complex
+  - rotate
+  - transe
+  - deepwalk
+  - node2vec
+  contexts:
+  - target_only
+  - joint
+  - joint_no_bridge
+training:
+  device: cuda
+  gpu: 4
+  threads: 4
+  hidden_dim: 64
+  layers: 2
+  dropout: 0.2
+  lr: 0.001
+  epochs: 150
+  patience: 15
+  min_epochs: 20
+  train_pairs_per_epoch: 100000
+  batch_size: 16384

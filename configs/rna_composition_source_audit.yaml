@@ -1,0 +1,18 @@
+run_name: rna_composition_source_audit_20261104_v1
+seed: 20261104
+raw_directory: data/raw/rna_composition_source_audit_20261104_v1
+timeout_seconds: 30
+maximum_bytes_per_file: 20000000
+metadata_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174715&targ=self&form=text&view=full
+file_base_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE174nnn/GSE174715/suppl/
+files:
+  - GSE174715_agorbns_let-7a-21nt_purification1_kds.txt.gz
+  - GSE174715_agorbns_let-7a-21nt_purification2_kds.txt.gz
+  - GSE174715_agorbns_miR-155_kds.txt.gz
+  - GSE174715_agorbns_miR-1_kds.txt.gz
+  - GSE174715_agorbns_let-7a-miR-155_kds.txt.gz
+  - GSE174715_agorbns_miR-155-let-7a_kds.txt.gz
+  - GSE174715_agorbns_let-7a_+1_kds.txt.gz
+  - GSE174715_agorbns_let-7a_-1_kds.txt.gz
+  - GSE174715_agorbns_let-7a-21nt_pairing_offset_and_mismatch_model_coefficients.txt.gz
+  - GSE174715_agorbns_miR-155_pairing_offset_and_mismatch_model_coefficients.txt.gz

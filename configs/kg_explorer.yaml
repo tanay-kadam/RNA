@@ -1,0 +1,10 @@
+experiment_config: configs/protein_residual.yaml
+explorer:
+  node_table: data/processed/meeting_20261022/nodes.tsv
+  original_edges: data/embeddings/rna_interactions/integrated/edges.tsv
+  protein_info: data/raw/meeting_20261022/string/9606.protein.info.v12.0.txt.gz
+  rna_registry: data/raw/meeting_20261022/rnacentral/mirbase.tsv
+  taxonomy_id: 9606
+  template: docs/templates/ncRNA_kg_explorer.html
+  default_neighbors: 40
+  case_names: [MALAT1, NEAT1, HOTAIR]

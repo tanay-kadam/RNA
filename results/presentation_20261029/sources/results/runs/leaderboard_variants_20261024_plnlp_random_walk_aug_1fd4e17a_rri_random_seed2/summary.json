@@ -1,0 +1,136 @@
+{
+  "run_name": "leaderboard_variants_20261024_plnlp_random_walk_aug_1fd4e17a_rri_random_seed2",
+  "variant": "PLNLP (random walk aug.)",
+  "model": "PLNLP (random walk aug.)",
+  "target": "rri",
+  "split": "random",
+  "seed": 2,
+  "smoke": false,
+  "status": "completed",
+  "adapter": {
+    "kind": "author_pyg",
+    "source": "zhitao-wang__PLNLP/plnlp/layer.py",
+    "encoder": "SAGE",
+    "decoder": "MLPPredictor",
+    "outputs_logits": true,
+    "objective_source": "zhitao-wang__PLNLP/plnlp/loss.py",
+    "objective_function": "auc_loss",
+    "note": "Native length-five random walks from training-edge endpoints refresh positives each epoch; remove self-pairs and conflicts with fixed training-negative labels. AUC loss ignores native distance margins, as in the released default loss.",
+    "walk_augment": true,
+    "walk_length": 5,
+    "preprocessing_source": "zhitao-wang__PLNLP/main.py"
+  },
+  "training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "input_provenance": {
+    "rna_features_sha256": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "protein_features_sha256": "9b53ca6a77c59701a2b55e4dfe3583dcd292f5e94fe4fd8eac6a6b2259b82990",
+    "rna_mask_sha256": "ffb87d8977b69371019d21fd0aab695afff80ab2e32c699987f061b90166b8c4",
+    "protein_mask_sha256": "0edf150c37d294bae0defbd9a09938c3edf1d5b3e8d6679875123740fb0e7f71",
+    "graph_sha256": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9"
+  },
+  "protocol": "/home/tkadam/rna_remote/results/runs/meeting_linkpred_20261022/protocols/rri_random_seed2",
+  "protocol_sha256": "a8bd2966e37d191959f698b4bc84246441fde9c490eea57fdee8c2ff77f9131a",
+  "command": [
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/walk_autosf_13/run_variant.py",
+    "--config",
+    "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024/batches/walk_autosf_13/config.yaml",
+    "--variants",
+    "PLNLP (random walk aug.)",
+    "AutoSF",
+    "AutoSF [BioKG scoring]",
+    "--target",
+    "rri",
+    "--split",
+    "random",
+    "--seed",
+    "2"
+  ],
+  "host": "seeklab-01",
+  "torch": "2.5.1+cu121",
+  "cuda_visible_devices": "2",
+  "device": "NVIDIA L40S",
+  "official_ogb_reproduction": false,
+  "implementation": "pinned author scoring/architecture code with explicitly configured project-graph training and undirected scoring adapter",
+  "author_commit": "19923b5f9ffe94c257ca354ade849071560a92f4",
+  "code_sha256": {
+    "results/runs/leaderboard_variants_20261024/batches/walk_autosf_13/run_variant.py": "ac46885d91419c83a44ad18398c5b0af5ea4517242cb4857d30f1b74ffbc1a4a",
+    "results/runs/leaderboard_variants_20261024/batches/walk_autosf_13/adapters.py": "468b0c844b876bc357525acf4aaec76d4536be24d5dcce4ddb36b810c550ace9",
+    "third_party/leaderboard/zhitao-wang__PLNLP/plnlp/layer.py": "8ba30f06ae2a40edb12930de8ceb0327cc88dc4bfa24d019b7758508ec1a4a9a",
+    "third_party/leaderboard/zhitao-wang__PLNLP/plnlp/loss.py": "d1469f7c9428cc19f78f1cc0ab854125b1bff68e83cf57b00807c1b526c81782"
+  },
+  "features": {
+    "scaler_fit_rna_nodes": 9310,
+    "sequence_features_used": true,
+    "scaler_fit_node_sha256": "8e1ea7d846f602cac2da20d408ad33080a684617c0dd6a88dfd119edc002ed46",
+    "scaler_fit_protein_nodes": 10746,
+    "protein_feature_dimension": 320
+  },
+  "effective_training": {
+    "hidden_dim": 64,
+    "gamma": 8.0,
+    "epochs": 150,
+    "min_epochs": 20,
+    "patience": 15,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "evaluation_batch_size": 8192,
+    "train_pairs_per_epoch": 100000,
+    "loss": "balanced_binary_cross_entropy_on_fixed_matched_pairs"
+  },
+  "metrics": {
+    "validation": {
+      "auroc": 0.7299058236768573,
+      "average_precision": 0.7579701659471063,
+      "f1_validation_threshold": 0.6912166889270496,
+      "n_positive": 6240,
+      "n_negative": 6240
+    },
+    "test_matched": {
+      "auroc": 0.7296134414408215,
+      "average_precision": 0.7594536719329483,
+      "f1_validation_threshold": 0.6878441608046599,
+      "n_positive": 12419,
+      "n_negative": 12419
+    },
+    "test_uniform": {
+      "auroc": 0.44603337380472985,
+      "average_precision": 0.42726328084174325,
+      "f1_validation_threshold": 0.6585403016912997,
+      "n_positive": 12419,
+      "n_negative": 12419
+    },
+    "threshold": -0.11473298072814941,
+    "ranking": {
+      "mrr": 0.2938217754750869,
+      "hits_at_1": 0.2208067940552017,
+      "hits_at_10": 0.43418259023354566,
+      "queries": 942,
+      "negatives_per_query": 100,
+      "ties": "average rank"
+    }
+  },
+  "checkpoint": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_plnlp_random_walk_aug_1fd4e17a_rri_random_seed2/checkpoint.pt",
+  "checkpoint_sha256": "50a6bcdc76e3e31cd7cd526dc2b00fd3c286bbbc676aa5465c54a0080dc84e6c",
+  "predictions": "/home/tkadam/rna_remote/results/runs/leaderboard_variants_20261024_plnlp_random_walk_aug_1fd4e17a_rri_random_seed2/predictions.npz",
+  "predictions_sha256": "d646508b0d18bc4dd133ccefc485030fd86270080aaeee62b396c92e81f6844d",
+  "parameter_count": 140737,
+  "model_selection": {
+    "best_epoch": 93,
+    "best_validation_auroc": 0.7299058236768573,
+    "stopped_epoch": 108,
+    "maximum_epochs": 150
+  },
+  "elapsed_seconds": 37.108415842056274,
+  "peak_gpu_memory_mib": 327.5537109375
+}

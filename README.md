@@ -1,5 +1,7 @@
 # Non-Coding RNA Knowledge Graph
 
+**Moving to another computer:** start with [the complete November 7 project handoff](docs/PROJECT_HANDOFF_2026-11-07.md). It consolidates the research ideas, completed and negative results, current GPU work, restoration instructions, and all saved Markdown research notes. Raw data, embeddings, checkpoints, dependencies and large evidence archives are deliberately excluded from Git; their locations and recovery steps are documented in the handoff.
+
 Construct a knowledge graph of **non-coding RNA–RNA interactions** from
 structured public databases, featurize it with RNA/biomedical foundation
 models, and run link prediction with heterogeneous graph neural networks.
@@ -162,6 +164,108 @@ Everything about a run is defined in
 
 `src.utils.seed.set_seed` is called at every script entry. Each run writes under
 `results/runs/<run_name>/`. Run `pytest tests/ -q` before large jobs.
+
+## Protein-context transfer contribution
+
+The [frozen contribution design](docs/protein_context_contribution.md) defines a
+new experiment on the sequence-covered RNA/protein graph. Its primary question
+is whether correctly assigned protein context improves a sequence-only
+ncRNA interaction predictor after knowledge distillation. Improvement is a
+hypothesis, not an established result. The [completed contribution results](docs/protein_context_results.md)
+contain 60 verified runs and all 345 passing repository tests. Protein-context
+distillation improved over the plain student but did not outperform RNA-only
+distillation; protein-specific benefit was not established.
+
+New code prepared with AI assistance:
+
+- `src/graph/protein_context.py`: induced covered graph, exact encoder-input
+  sequence groups, separate message-passing/supervision pairs, matched
+  candidates, and degree-preserving bridge controls.
+- `src/models/protein_context.py`: plain-PyTorch sequence MLP, standard mean
+  GraphSAGE, availability-gated three-view teacher, symmetric pair decoder,
+  and Bernoulli distillation loss. Prior techniques are credited in the design.
+- `scripts/run_protein_context_transfer.py`: input provenance, immutable
+  protocols, validation-AP checkpoint selection, training, final metric
+  recomputation and checkpoint replay.
+- `scripts/queue_protein_context_transfer_v2.py`: independent per-GPU smoke then
+  training, teacher/student dependencies, and final verification after all runs.
+- `scripts/verify_protein_context_transfer_v3.py`: versioned evaluation repair
+  retaining frozen training sources and checkpoints. It checks GPU replay at
+  the original score tolerance, bounds scalar AP drift by 1e-6 and a numerical
+  ranking envelope, and computes reported metrics from saved predictions.
+- `tests/test_protein_context_transfer.py`: graph parsing/construction,
+  cold-split leakage, shuffling, gradients, graph-free student inputs, and
+  end-to-end tiny checkpoint tests.
+
+Run on the SSH host containing the verified feature bundle:
+
+```bash
+python -m pytest tests/ -q
+python scripts/run_protein_context_transfer.py --config configs/protein_context_transfer.yaml --action prepare
+python scripts/queue_protein_context_transfer_v2.py --config configs/protein_context_transfer.yaml
+```
+
+Use a detached process or job scheduler for the last command. The YAML defines
+60 full runs: ten conditions, two splits, three seeds. Teacher stages are
+additional compute for distilled students. Encoders remain frozen, and no
+node without a verified sequence embedding is included. Exact encoder-input
+groups do not establish homology-family independence. Results and intermediate
+artifacts are written below `results/runs/protein_context_transfer_20261101_v1/`
+and its per-model sibling directories. Older benchmark metrics do not apply to
+this filtered graph and protocol.
+
+## Completed ncRNA KG project
+
+The latest [training refinement](docs/rna_cold_training_results.md) improves
+original-cohort AP to **0.775**, versus **0.757** for the previous ensemble.
+It uses more eligible warm-node evidence labels and masks training-query
+neighborhoods to mimic cold RNAs. The paired gain is **+1.83 AP percentage
+points**, positive on all three seeds, with a descriptive interval of
+**+0.49 to +3.38 points**. The selected predictor uses one width64 network per
+seed. Matched controls score **0.748** on this cohort. On two fixed additional
+internal partitions, raw pairing scores **0.808** and **0.640**, with positive
+mean gains against both controls but weaker seed/interval support on the harder
+partition. These reused-corpus results are not external confirmation.
+**108 full fits**, **54 checkpoint replays**, and **381 passing tests** support
+the [audited report](docs/completed_experiments/rna_cold_training/audited_results.json)
+and [result figure](docs/completed_experiments/rna_cold_training/study_result.png).
+
+The original [sequence-pairing study](docs/rna_pairing_results.md) gives a positive
+internal result: mature-miRNA pairing evidence improves cold-node AP from
+**0.728 to 0.752**, versus **0.710** for shuffled pairing. All three training
+seeds improve; the descriptive baseline-gain interval is **+0.58 to +4.19 AP
+percentage points**. All 60 development fits completed, 12 selected checkpoints
+replayed, and 370 tests passed. The gain is concentrated in mapped-arm and
+literature-curated pairs; there is no external or wet-lab validation claim.
+See the [result figure](docs/completed_experiments/rna_pairing/positive_result.png)
+and [audited evidence](docs/completed_experiments/rna_pairing/audited_results.json).
+
+The [ensemble follow-up](docs/rna_pairing_ensemble_results.md) increased mean AP
+to **0.757** and reduced initialization SD from **0.0136 to 0.0070**, using four
+existing configurations per seed. Matched ensemble controls score **0.737**
+(RNA baseline) and **0.719** (shuffled pairing). The additional +0.53-point gain
+over the previous pairing model is exploratory and not conclusive: its
+descriptive interval is **-0.05 to +1.07 AP percentage points**, with two of
+three seeds improved. All 48 constituents passed CPU/device score checks;
+378 repository tests passed. No new training weights were produced.
+
+Open the generated [offline KG explorer](docs/ncRNA_kg_explorer.html), then use
+the [project/demo guide](docs/ncRNA_KG_project_guide.md) for MALAT1, NEAT1 and
+HOTAIR examples. It contains 20,581 sequence-covered nodes and 299,277 pairs.
+The template and builder are versioned source; the generated HTML embeds graph
+data and is Git-ignored. Rebuild on seeklab with:
+
+```bash
+python scripts/build_kg_explorer.py --config configs/kg_explorer.yaml
+```
+
+The [earlier protein method report](docs/protein_residual_results.md) documents an
+availability-masked protein-context correction with a shuffled-context training
+penalty: 48 completed runs, 48 checkpoint replays, and 357 passing tests. Its
+performance hypothesis was not supported. The [novelty brief](docs/protein_context_novelty_brief.md)
+separates the task-specific extension from existing distillation, null-model and
+counterfactual graph methods. No state-of-the-art, biological validation or
+global priority claim is made. The user's existing proposal was not modified.
 
 ## License
 

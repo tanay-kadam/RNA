@@ -1,0 +1,242 @@
+{
+  "command": [
+    "scripts/fetch_rna_pivot_sources.py",
+    "--config",
+    "configs/rna_pivot_screen_20261107.yaml"
+  ],
+  "config_sha256": "5da53bde98a6571ccf5ee67185c496d6ec5bb071f81c1b87d85cceba995021cd",
+  "sources": [
+    {
+      "name": "casrx_article.html",
+      "url": "https://www.nature.com/articles/s41592-024-02190-0",
+      "retrieved_utc": "2026-11-07T18:18:57.538571+00:00",
+      "effective_url": "https://www.nature.com/articles/s41592-024-02190-0",
+      "bytes": 3038,
+      "content_type": "text/html; charset=utf-8",
+      "status": "downloaded",
+      "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea"
+    },
+    {
+      "name": "casrx_tree.json",
+      "url": "https://api.github.com/repos/roland-rad-lab/Genome-scale-pan-cancer-interrogation-of-lncRNA-dependencies-using-CasRx/git/trees/main?recursive=1",
+      "retrieved_utc": "2026-11-07T18:18:57.539530+00:00",
+      "effective_url": "https://api.github.com/repos/roland-rad-lab/Genome-scale-pan-cancer-interrogation-of-lncRNA-dependencies-using-CasRx/git/trees/main?recursive=1",
+      "bytes": 43634,
+      "content_type": "application/json; charset=utf-8",
+      "status": "downloaded",
+      "sha256": "0f46745411b17323882056127d7d9e120efef8f0907260379af9bb60c33a95c8"
+    },
+    {
+      "name": "sprite_geo.txt",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151515&targ=self&form=text&view=full",
+      "retrieved_utc": "2026-11-07T18:18:57.539830+00:00",
+      "effective_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151515&targ=self&form=text&view=full",
+      "bytes": 9709,
+      "content_type": "geo/text",
+      "status": "downloaded",
+      "sha256": "8ef5ad6b9d80ea3eeeba972f72014dc266616a91d90b44a8275250f3676404ca"
+    },
+    {
+      "name": "sprite_files.html",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/",
+      "retrieved_utc": "2026-11-07T18:18:57.540086+00:00",
+      "effective_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/",
+      "bytes": 1308,
+      "content_type": "text/html;charset=UTF-8",
+      "status": "downloaded",
+      "sha256": "d2bf91ff135c14ede29ef23c9cfca95208b12f7b15528034a7bc56745bce4263"
+    },
+    {
+      "name": "aso_geo.txt",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293987&targ=all&form=text&view=full",
+      "retrieved_utc": "2026-11-07T18:18:57.707688+00:00",
+      "effective_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293987&targ=all&form=text&view=full",
+      "bytes": 41119463,
+      "content_type": "geo/text",
+      "status": "downloaded",
+      "sha256": "b0ab5ad52111a9533b291c2541563a337045ccaafb5379c9bf83c323deb7a2f5"
+    },
+    {
+      "name": "aso_files.html",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293987/suppl/",
+      "retrieved_utc": "2026-11-07T19:18:22.591053+00:00",
+      "effective_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293987/suppl/",
+      "bytes": 673,
+      "content_type": "text/html;charset=UTF-8",
+      "status": "downloaded",
+      "sha256": "a446b9e21894f688b45c1609c5c3cebf6199906cb14f80fcd5cdc82676ede834"
+    },
+    {
+      "name": "tdmd.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8887481/fullTextXML",
+      "retrieved_utc": "2026-11-07T18:18:57.869692+00:00",
+      "effective_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8887481/fullTextXML",
+      "bytes": 122497,
+      "content_type": "application/xml",
+      "status": "downloaded",
+      "sha256": "78c2a72abee4282673765fb91fcd75349168d432c937859b11f7d22536120785"
+    },
+    {
+      "name": "translation.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12144122/fullTextXML",
+      "retrieved_utc": "2026-11-07T18:18:57.932755+00:00",
+      "effective_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12144122/fullTextXML",
+      "bytes": 193436,
+      "content_type": "application/xml",
+      "status": "downloaded",
+      "sha256": "53a3a9dc312431082325078ffd20214ec6c50fbbb5002b132cbf30d608b2610b"
+    },
+    {
+      "name": "folding.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10687018/fullTextXML",
+      "retrieved_utc": "2026-11-07T18:18:59.410897+00:00",
+      "effective_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10687018/fullTextXML",
+      "bytes": 243462,
+      "content_type": "application/xml",
+      "status": "downloaded",
+      "sha256": "539fc47f6ec907bec917234217f890fb641b949b2cf95778d9f8c1f1b3baf0ee"
+    },
+    {
+      "name": "folding_zenodo.json",
+      "url": "https://zenodo.org/api/records/7640593",
+      "retrieved_utc": "2026-11-07T18:18:59.679936+00:00",
+      "effective_url": "https://zenodo.org/api/records/7640593",
+      "bytes": 4546,
+      "content_type": "application/json",
+      "status": "downloaded",
+      "sha256": "f5921cb9cde5b1b1aea1bb4aab8f11c27d5ef11f38923b544dde91b23f09c92a"
+    },
+    {
+      "name": "retraction.html",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41344327/",
+      "retrieved_utc": "2026-11-07T18:19:00.283190+00:00",
+      "effective_url": "https://pubmed.ncbi.nlm.nih.gov/41344327/",
+      "bytes": 5590,
+      "content_type": "text/html; charset=utf-8",
+      "status": "downloaded",
+      "sha256": "6cb27210d3b69e8c61819b09c774a20e1a1388da7bb4806ac4879220a961df67"
+    },
+    {
+      "name": "casrx.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11009108/fullTextXML",
+      "retrieved_utc": "2026-11-07T19:18:22.593212+00:00",
+      "effective_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11009108/fullTextXML",
+      "bytes": 221528,
+      "content_type": "application/xml",
+      "status": "downloaded",
+      "sha256": "c0aa4500ee5d416323a30292f209bcd2f5db2f4e962a84ce126f02bf302d7217"
+    },
+    {
+      "name": "folding_processed.zip",
+      "url": "https://zenodo.org/api/records/7640593/files/TECprobe_ZTP_F_G4P.zip/content",
+      "retrieved_utc": "2026-11-07T19:18:22.593488+00:00",
+      "effective_url": "https://zenodo.org/api/records/7640593/files/TECprobe_ZTP_F_G4P.zip/content",
+      "bytes": 86972060,
+      "content_type": "application/octet-stream",
+      "status": "downloaded",
+      "sha256": "94c95bc1178333757affb55d3355cb5078db7099a188896b0566c20002021e0a"
+    },
+    {
+      "name": "folding_source.zip",
+      "url": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-023-43395-9/MediaObjects/41467_2023_43395_MOESM6_ESM.zip",
+      "retrieved_utc": "2026-11-07T19:19:18.123589+00:00",
+      "status": "failed",
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "name": "translation_data2.xlsx",
+      "url": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-025-60374-4/MediaObjects/41467_2025_60374_MOESM4_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:19:18.124665+00:00",
+      "status": "failed",
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "name": "translation_data3.xlsx",
+      "url": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-025-60374-4/MediaObjects/41467_2025_60374_MOESM5_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:19:18.154072+00:00",
+      "status": "failed",
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "name": "translation_data4.xlsx",
+      "url": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-025-60374-4/MediaObjects/41467_2025_60374_MOESM6_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:19:18.153877+00:00",
+      "status": "failed",
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "name": "translation_source.xlsx",
+      "url": "https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-025-60374-4/MediaObjects/41467_2025_60374_MOESM10_ESM.xlsx",
+      "retrieved_utc": "2026-11-07T19:19:18.172698+00:00",
+      "status": "failed",
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "name": "tdmd_supplement.zip",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/8887481/bin/gkac057_supplemental_files.zip",
+      "retrieved_utc": "2026-11-07T19:19:18.173068+00:00",
+      "effective_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/8887481/bin/gkac057_supplemental_files.zip",
+      "bytes": 1817,
+      "content_type": "text/html; charset=utf-8",
+      "status": "failed",
+      "error": "ValueError: expected ZIP-based file; received a different response format"
+    },
+    {
+      "name": "casrx_supplements.zip",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11009108/supplementaryFiles",
+      "retrieved_utc": "2026-11-07T19:19:18.190766+00:00",
+      "status": "failed",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "name": "translation_supplements.zip",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12144122/supplementaryFiles",
+      "retrieved_utc": "2026-11-07T19:19:18.192323+00:00",
+      "effective_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12144122/supplementaryFiles",
+      "bytes": 90754714,
+      "content_type": "application/zip",
+      "status": "downloaded",
+      "sha256": "5d891cc60d334d4cf7922b7e052f91dc42567a06b3b1e1e184e688e999f30c2b"
+    },
+    {
+      "name": "folding_supplements.zip",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10687018/supplementaryFiles",
+      "retrieved_utc": "2026-11-07T19:19:18.272501+00:00",
+      "effective_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10687018/supplementaryFiles",
+      "bytes": 31535776,
+      "content_type": "application/zip",
+      "status": "downloaded",
+      "sha256": "72652264541c83a148d530d33d80fb59228c662e8a53561a162c9e6ea3903d6e"
+    },
+    {
+      "name": "tdmd_supplements.zip",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8887481/supplementaryFiles",
+      "retrieved_utc": "2026-11-07T19:19:18.323308+00:00",
+      "effective_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8887481/supplementaryFiles",
+      "bytes": 10375671,
+      "content_type": "application/zip",
+      "status": "downloaded",
+      "sha256": "aba19704126b226a71f759d64f3df1284979120963d3a470a1df3ab4ffd39cac"
+    },
+    {
+      "name": "sprite_actd.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/GSE151515_ACTD.RDSPRITE.clusters.txt.gz",
+      "retrieved_utc": "2026-11-07T19:20:30.412750+00:00",
+      "effective_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/GSE151515_ACTD.RDSPRITE.clusters.txt.gz",
+      "bytes": 257180049,
+      "content_type": "application/x-gzip",
+      "status": "downloaded",
+      "sha256": "28de11ebe3421509f09b3fa11893cf42be29c93e1986c96e85013c26d4c49b59"
+    },
+    {
+      "name": "sprite_dmso.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/GSE151515_DMSO.RDSPRITE.clusters.txt.gz",
+      "retrieved_utc": "2026-11-07T19:20:34.873344+00:00",
+      "effective_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE151nnn/GSE151515/suppl/GSE151515_DMSO.RDSPRITE.clusters.txt.gz",
+      "bytes": 330904856,
+      "content_type": "application/x-gzip",
+      "status": "downloaded",
+      "sha256": "4673346f8aeb029dea95a8d7c8a326187e00b656fe069e583c55a2846c3de4f8"
+    }
+  ]
+}

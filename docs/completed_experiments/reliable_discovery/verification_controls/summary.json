@@ -1,0 +1,30 @@
+{
+  "classification": "UNSUPPORTED",
+  "comparisons": {
+    "cost_aware_myopic": {
+      "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+      "lower": 0.00646637172608746,
+      "mean": 0.008606145592033442,
+      "positive_fraction": 1.0,
+      "positive_runs": 15,
+      "runs": 15,
+      "sd": 0.004795354179284065,
+      "upper": 0.011004224777967118
+    },
+    "group_size_only": {
+      "interval_scope": "descriptive resampling of overlapping partition/initialization runs",
+      "lower": -0.00164069900270108,
+      "mean": 0.0008264149751636775,
+      "positive_fraction": 0.5333333333333333,
+      "positive_runs": 8,
+      "runs": 15,
+      "sd": 0.005086020226982405,
+      "upper": 0.003189662329555371
+    }
+  },
+  "evaluations": 270,
+  "interpretation": "simulation only; strengthens baseline audit without changing original results",
+  "post_pilot_stress_test": true,
+  "status": "completed",
+  "stronger_control_gate_passed": false
+}
