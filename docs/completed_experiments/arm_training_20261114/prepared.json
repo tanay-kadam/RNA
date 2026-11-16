@@ -1,0 +1,127 @@
+{
+  "status": "complete",
+  "coverage": {
+    "train": {
+      "eligible_queries": 300,
+      "recorded": 968,
+      "unreported": 910,
+      "queries_missing_one_class": 85,
+      "capped_targets": 0,
+      "excluded_orientations": {
+        "query_arm_count": 8503,
+        "target_arm_count": 13
+      }
+    },
+    "val": {
+      "eligible_queries": 171,
+      "recorded": 491,
+      "unreported": 487,
+      "queries_missing_one_class": 0,
+      "capped_targets": 1198,
+      "excluded_orientations": {
+        "target_not_warm": 297,
+        "query_arm_count": 1311,
+        "query_wrong_partition": 3198,
+        "target_arm_count": 5
+      }
+    },
+    "test": {
+      "eligible_queries": 100,
+      "recorded": 331,
+      "unreported": 331,
+      "queries_missing_one_class": 0,
+      "capped_targets": 0,
+      "excluded_orientations": {
+        "query_wrong_partition": 2166,
+        "target_not_warm": 155,
+        "query_arm_count": 1843,
+        "target_arm_count": 14
+      }
+    }
+  },
+  "rna_fm_used": true,
+  "node_and_group_disjoint": true,
+  "supervised_pairs_absent_from_message_edges": true,
+  "input_sha256": {
+    "results/runs/rna_one_week_tests_20261110_leakage_envfix/leakage/combined_protocol.npz": "4815a0c2b8a5d29505686bc1888acd0908b36adf7140c9f10c1d6b6ad9a6bd2c",
+    "results/runs/rna_one_week_tests_20261110_leakage_envfix/leakage/relations.npz": "a713b901938efed0d647728b8d1e93cfe6b4a7dd8c0808515fcbd5cb4bc9b0ae",
+    "results/runs/rna_pairing_20261102_v1/sequence_bank.json": "51bfe1d6420e6c05ec1c9147c75a7626a3d4d932a17baa0225615a541bd16f15",
+    "results/runs/protein_residual_20261102_v1/inputs.npz": "02999147b4e9a4f1fd33799ca86bfb21acc17244d72271ec838ed3131433d814",
+    "data/embeddings/meeting_20261022/feature_coverage.json": "189b66df55d26697bc136e2ec35769e405426c35aa5ac4b869f07d9d520a0a36",
+    "configs/rna_arm_training.yaml": "ffa1504cbcadab23318c8ab957f4db60cea8c231257af620605eee23ad57177b",
+    "docs/arm_training_plan.md": "9c37c76655abc1ef37b734053b96aeb3a79f2bd02743aea1a3d697d6ce46f8aa",
+    "src/models/arm_training.py": "07f7a982093fad0170f7746932e5b004068a5127ee25f2ae42dd3be0714c5675",
+    "scripts/run_arm_training.py": "78308a32156023ae12658e6b7eea41c11d048c1cfc9933de0759e7f4df70ed5e",
+    "tests/test_arm_training.py": "efb748b90d9cdef81798abcf5d5cb8044bebb1b392d9ff6dd70fcdde37b2c5f6"
+  },
+  "prepared_sha256": "92ea54e0fdb720735897b875ef7e361691aac204f67133da69e74dac3e477661",
+  "config": {
+    "run_name": "rna_arm_training_20261114_v1",
+    "seed": 20261114,
+    "results_dir": "results/runs",
+    "design_file": "docs/arm_training_plan.md",
+    "inputs": {
+      "protocol": "results/runs/rna_one_week_tests_20261110_leakage_envfix/leakage/combined_protocol.npz",
+      "groups": "results/runs/rna_one_week_tests_20261110_leakage_envfix/leakage/relations.npz",
+      "sequence_bank": "results/runs/rna_pairing_20261102_v1/sequence_bank.json",
+      "graph": "results/runs/protein_residual_20261102_v1/inputs.npz",
+      "feature_coverage": "data/embeddings/meeting_20261022/feature_coverage.json"
+    },
+    "features": {
+      "prefix_length": 1022,
+      "decoys": 3,
+      "minimum_target_length": 1
+    },
+    "cohort": {
+      "minimum_queries": {
+        "train": 20,
+        "val": 10,
+        "test": 10
+      },
+      "maximum_per_class": 32,
+      "query_arms": 2,
+      "target_arms": 0
+    },
+    "training": {
+      "seeds": [
+        11,
+        23,
+        37
+      ],
+      "hidden": 32,
+      "layers": 2,
+      "dropout": 0.0,
+      "epochs": 140,
+      "minimum_epochs": 30,
+      "patience": 20,
+      "learning_rate": 0.003,
+      "weight_decay": 0.001,
+      "gradient_clip": 5.0,
+      "weights": [
+        0.03,
+        0.1
+      ],
+      "modes": [
+        "ordinary",
+        "random",
+        "independent",
+        "grid",
+        "exact",
+        "no_pairing"
+      ],
+      "grid_points": 17,
+      "margin": 1.0,
+      "threads": 4,
+      "device": "cpu"
+    },
+    "evaluation": {
+      "maximum_ap_loss": 0.005,
+      "minimum_relative_loss_gain": 0.1,
+      "bootstrap_replicates": 1000,
+      "verification_grid_points": 1001,
+      "verification_queries": 12,
+      "replay_tolerance": 2e-05
+    }
+  },
+  "started_utc": "2026-11-14T21:03:02.056941+00:00"
+}

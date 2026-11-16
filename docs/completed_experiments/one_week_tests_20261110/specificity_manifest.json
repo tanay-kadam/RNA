@@ -1,0 +1,18 @@
+{
+  "code_sha256": {
+    "scripts/run_one_week_tests.py": "3ee4aa36b912734ea36b5df8768a277d6aa1c075d06994a8992dcc2cf22037a9",
+    "src/models/one_week.py": "b2053c079cc5143365ed0a777595061f5291837a8c758b1550f1e7d179c54701",
+    "scripts/run_one_week_casrx.py": "90d5fce64396ceee97e42f6493726d045ee84e22da3baba3bf07e225ff451ee7",
+    "docs/one_week_tests_plan.md": "688c8f61e02aa934a9e0141f9af233eccb0b4fcd2f16dcf4fdd1b3d0f665bd59",
+    "configs/rna_one_week_tests_20261110.yaml": "d90fd501f9dd1f33221aa04722305dbfe8246518d8d5a8027c1928e73c5ebdf3"
+  },
+  "inputs_sha256": {
+    "graph": "02999147b4e9a4f1fd33799ca86bfb21acc17244d72271ec838ed3131433d814",
+    "feature_coverage": "189b66df55d26697bc136e2ec35769e405426c35aa5ac4b869f07d9d520a0a36",
+    "original_nodes": "66caf0ecd96f06b87e6f61c011f1fcc0f2d9a2b090729f705b3151445b894c0d",
+    "casrx_zip": "a7aaac1c0bbdc4280bfc473f2022132994809d33082ddf538850c236daa53774"
+  },
+  "started_utc": "2026-11-10T17:29:53Z",
+  "torch": "2.5.1+cu121",
+  "device": "NVIDIA L40S"
+}

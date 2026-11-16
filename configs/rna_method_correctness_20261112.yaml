@@ -1,0 +1,15 @@
+run_name: rna_method_correctness_20261112
+seed: 20261112
+results_dir: results/runs
+purpose: software correctness only; not a real-data evaluation of the five ideas
+python: .method_env/Scripts/python.exe
+method_config: configs/rna_method_tests_20261112.yaml
+focused_tests: tests/test_method_tests.py
+full_tests: tests/
+fixture_scope:
+  synthetic_sequences_and_features: true
+  synthetic_epochs: 2
+  synthetic_seeds: [11]
+  expected_focused_test_cases: 39
+  expected_synthetic_selected_checkpoints: 31
+  real_data_fits: 0

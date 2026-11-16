@@ -1,0 +1,14 @@
+run_name: rna_course_submission_20261114
+seed: 20261114
+author: Tanay Kadam
+course: NCSU ECE 592 / CSC 591
+repository: https://github.com/tanay-kadam/RNA
+output_dir: output/final_project
+evidence_dir: docs/completed_experiments/final_project_20261114
+arm_training_evidence: docs/completed_experiments/arm_training_20261114
+source_inventory: docs/completed_experiments/arm_training_20261114/test_source_inventory.json
+cold_results: docs/completed_experiments/rna_cold_training/audited_results.json
+cold_factorial: docs/completed_experiments/rna_cold_training/factorial_effects.csv
+grouped_results: docs/completed_experiments/one_week_tests_20261110/leakage_summary.json
+original_results: docs/completed_experiments/rna_pairing/audited_results.json
+figure_dpi: 180

@@ -1,0 +1,355 @@
+{
+  "status": "validation_gate_failed",
+  "candidate": "transport",
+  "validation_selected_control": "ridge_1000.0",
+  "relative_validation_gain": -0.06079192708264092,
+  "required_gain": 0.1,
+  "mean_seed_metrics": {
+    "direct": {
+      "validation": {
+        "wasserstein": 0.1852843314409256,
+        "tail_mae": 0.2081431100765864
+      },
+      "test": {
+        "wasserstein": 0.14912893374760947,
+        "tail_mae": 0.19172869126001993
+      },
+      "train": {
+        "wasserstein": 0.09139701475699742,
+        "tail_mae": 0.10908174266417821
+      },
+      "test_composition": {
+        "wasserstein": 0.14287652571996054,
+        "tail_mae": 0.17810603976249695
+      }
+    },
+    "location_scale": {
+      "validation": {
+        "wasserstein": 0.19017724692821503,
+        "tail_mae": 0.224140336116155
+      },
+      "test": {
+        "wasserstein": 0.1447914938131968,
+        "tail_mae": 0.18666182458400726
+      },
+      "train": {
+        "wasserstein": 0.1108937735358874,
+        "tail_mae": 0.1497685263554255
+      },
+      "test_composition": {
+        "wasserstein": 0.1426499088605245,
+        "tail_mae": 0.21830278635025024
+      }
+    },
+    "transport": {
+      "validation": {
+        "wasserstein": 0.1902716408173243,
+        "tail_mae": 0.22348393499851227
+      },
+      "test": {
+        "wasserstein": 0.14653957386811575,
+        "tail_mae": 0.18557442227999368
+      },
+      "train": {
+        "wasserstein": 0.1001846119761467,
+        "tail_mae": 0.11498823761940002
+      },
+      "test_composition": {
+        "wasserstein": 0.137657364209493,
+        "tail_mae": 0.18022962907950082
+      }
+    },
+    "ridge_0.1": {
+      "validation": {
+        "wasserstein": 0.22850356996059418,
+        "tail_mae": 0.29443779587745667
+      },
+      "test": {
+        "wasserstein": 0.19040635228157043,
+        "tail_mae": 0.231105238199234
+      },
+      "train": {
+        "wasserstein": 0.09537399560213089,
+        "tail_mae": 0.11994962394237518
+      },
+      "test_composition": {
+        "wasserstein": 0.1434217393398285,
+        "tail_mae": 0.19937992095947266
+      }
+    },
+    "ridge_10.0": {
+      "validation": {
+        "wasserstein": 0.2062191218137741,
+        "tail_mae": 0.27182215452194214
+      },
+      "test": {
+        "wasserstein": 0.19067905843257904,
+        "tail_mae": 0.226033017039299
+      },
+      "train": {
+        "wasserstein": 0.09593327343463898,
+        "tail_mae": 0.12047883868217468
+      },
+      "test_composition": {
+        "wasserstein": 0.14202304184436798,
+        "tail_mae": 0.19721820950508118
+      }
+    },
+    "ridge_1000.0": {
+      "validation": {
+        "wasserstein": 0.1793675422668457,
+        "tail_mae": 0.22365666925907135
+      },
+      "test": {
+        "wasserstein": 0.151676207780838,
+        "tail_mae": 0.19186845421791077
+      },
+      "train": {
+        "wasserstein": 0.10165033489465714,
+        "tail_mae": 0.1287888139486313
+      },
+      "test_composition": {
+        "wasserstein": 0.13241909444332123,
+        "tail_mae": 0.18295623362064362
+      }
+    }
+  },
+  "prediction_files_verified": 12,
+  "neural_fits": 18,
+  "checkpoint_replays": [
+    {
+      "seed": 11,
+      "mode": "direct",
+      "rows": 64,
+      "maximum_error": 8.940696716308594e-08
+    },
+    {
+      "seed": 11,
+      "mode": "location_scale",
+      "rows": 64,
+      "maximum_error": 6.705522537231445e-08
+    },
+    {
+      "seed": 11,
+      "mode": "transport",
+      "rows": 64,
+      "maximum_error": 9.685754776000977e-08
+    },
+    {
+      "seed": 23,
+      "mode": "direct",
+      "rows": 64,
+      "maximum_error": 1.4901161193847656e-07
+    },
+    {
+      "seed": 23,
+      "mode": "location_scale",
+      "rows": 64,
+      "maximum_error": 5.960464477539063e-08
+    },
+    {
+      "seed": 23,
+      "mode": "transport",
+      "rows": 64,
+      "maximum_error": 8.940696716308594e-08
+    },
+    {
+      "seed": 37,
+      "mode": "direct",
+      "rows": 64,
+      "maximum_error": 1.1920928955078125e-07
+    },
+    {
+      "seed": 37,
+      "mode": "location_scale",
+      "rows": 64,
+      "maximum_error": 1.1324882507324219e-06
+    },
+    {
+      "seed": 37,
+      "mode": "transport",
+      "rows": 64,
+      "maximum_error": 1.1920928955078125e-07
+    }
+  ],
+  "source_hash_checks": 9,
+  "eligible_cohort": {
+    "source_rows": 7473,
+    "annotated_rows": 6598,
+    "unique_observed_sequences": 4931,
+    "usable_parent_contexts": 72,
+    "minimum_required": 30,
+    "parent_sizes": {
+      "GORASP1": 385,
+      "POLE": 351,
+      "VRK2": 336,
+      "HMGN3": 323,
+      "EIF2D": 304,
+      "UBL7": 253,
+      "TMC6": 250,
+      "PTGES3L-AARSD1": 244,
+      "MTRR": 202,
+      "FBXL12": 197,
+      "SNX11": 111,
+      "SH2B1": 97,
+      "SIKE1": 91,
+      "RECQL": 88,
+      "HERC2P4": 86,
+      "BSCL2": 73,
+      "NCBP2": 67,
+      "TSPAN17": 63,
+      "PSMA1": 61,
+      "RFWD3": 58,
+      "LINC00888": 55,
+      "G6PC3": 54,
+      "DGCR8": 51,
+      "SLC26A6": 50,
+      "NPRL2": 50,
+      "YDJC": 49,
+      "EGFL7": 48,
+      "CLEC2L": 47,
+      "POLR2F": 46,
+      "MSH5": 41,
+      "PITPNA": 39,
+      "ESYT1": 38,
+      "FAM160A2": 38,
+      "ZNF276": 38,
+      "TMEM106C": 38,
+      "COX7C": 37,
+      "DHCR7": 36,
+      "CT45A10": 35,
+      "PIDD1": 35,
+      "NOP2": 35,
+      "YIPF2": 34,
+      "B4GALT4": 33,
+      "CDC7": 33,
+      "CHUK": 32,
+      "RBSN": 29,
+      "RASA3": 26,
+      "ZKSCAN8": 23,
+      "ACRBP": 22,
+      "RPS6": 22,
+      "LYRM2": 21,
+      "CHCHD7": 21,
+      "RPL22": 16,
+      "SNORA16A": 16,
+      "CARD19": 6,
+      "CAMK2G": 6,
+      "BISPR": 6,
+      "PIP4K2B": 6,
+      "TMEM116": 6,
+      "SNHG17": 6,
+      "TESC": 6,
+      "THAP7": 6,
+      "LOC401320": 6,
+      "HAUS4": 6,
+      "PPIE": 6,
+      "SLC11A2": 6,
+      "ZBTB7B": 6,
+      "SUPT4H1": 5,
+      "GTPBP2": 5,
+      "NBPF14": 5,
+      "STAG3L5P": 4,
+      "FAM149B1": 3,
+      "POMT1": 3,
+      "PARK7": 1
+    },
+    "normalization": "cell fractions / whole-assay bin sequencing fractions; unsmoothed counts",
+    "technical_primers": [
+      1,
+      2,
+      3
+    ],
+    "eligible": true,
+    "status": "prepared",
+    "splits": {
+      "validation": 669,
+      "test": 1054,
+      "train": 2580,
+      "test_composition": 628
+    },
+    "cohorts": {
+      "validation": [
+        "CDC7",
+        "LINC00888",
+        "LOC401320",
+        "PITPNA",
+        "POLR2F",
+        "G6PC3",
+        "RECQL",
+        "CLEC2L",
+        "CHUK",
+        "PPIE",
+        "SNHG17",
+        "ZKSCAN8",
+        "COX7C",
+        "FBXL12"
+      ],
+      "test": [
+        "UBL7",
+        "SLC26A6",
+        "THAP7",
+        "NBPF14",
+        "SH2B1",
+        "GTPBP2",
+        "RASA3",
+        "LYRM2",
+        "TMC6",
+        "CT45A10",
+        "MTRR",
+        "PSMA1",
+        "ZNF276",
+        "SUPT4H1"
+      ],
+      "train": [
+        "DGCR8",
+        "TMEM106C",
+        "FAM160A2",
+        "RPL22",
+        "CHCHD7",
+        "ZBTB7B",
+        "RBSN",
+        "DHCR7",
+        "PIP4K2B",
+        "SLC11A2",
+        "ESYT1",
+        "RPS6",
+        "FAM149B1",
+        "RFWD3",
+        "STAG3L5P",
+        "PTGES3L-AARSD1",
+        "GORASP1",
+        "YDJC",
+        "ACRBP",
+        "VRK2",
+        "BISPR",
+        "HAUS4",
+        "HMGN3",
+        "EGFL7",
+        "TESC",
+        "BSCL2",
+        "EIF2D",
+        "SNORA16A",
+        "YIPF2",
+        "B4GALT4",
+        "HERC2P4",
+        "TSPAN17",
+        "PIDD1",
+        "TMEM116",
+        "NOP2",
+        "POMT1",
+        "SNX11",
+        "CAMK2G",
+        "CARD19",
+        "POLE",
+        "MSH5",
+        "NCBP2",
+        "SIKE1",
+        "NPRL2"
+      ]
+    },
+    "tail_bins": 3,
+    "feature_dimensions": 2199,
+    "reference_dimensions": 733
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "trajectories_checked": 2772,
+  "successful_certificates_checked": 2718,
+  "historical_trajectories_reproduced": 540,
+  "frozen_source_hashes_match": true,
+  "source_download_hashes_match": true,
+  "software_tests_passed": 508,
+  "pytest_sha256": "29ce64f4bfd59e57c38f8a070aa8d7a7ffd37b354a7972e598338bd17a94f3e3",
+  "cost_diagnostic": {
+    "Janzen_2022_fam1a1_ribozyme": {
+      "phase": "control_selection",
+      "cases": 36,
+      "minimum_endpoint_distance": 4,
+      "maximum_endpoint_distance": 4,
+      "minimum_queries": 5,
+      "maximum_queries": 5,
+      "cases_at_hamming_lower_bound": 36
+    },
+    "Janzen_2022_fam1b1_ribozyme": {
+      "phase": "control_selection",
+      "cases": 36,
+      "minimum_endpoint_distance": 4,
+      "maximum_endpoint_distance": 4,
+      "minimum_queries": 5,
+      "maximum_queries": 5,
+      "cases_at_hamming_lower_bound": 36
+    },
+    "Janzen_2022_fam21_ribozyme": {
+      "phase": "reused_comparison",
+      "cases": 36,
+      "minimum_endpoint_distance": 4,
+      "maximum_endpoint_distance": 4,
+      "minimum_queries": 5,
+      "maximum_queries": 7,
+      "cases_at_hamming_lower_bound": 30
+    },
+    "Janzen_2022_fam22_ribozyme": {
+      "phase": "reused_comparison",
+      "cases": 36,
+      "minimum_endpoint_distance": 4,
+      "maximum_endpoint_distance": 4,
+      "minimum_queries": 5,
+      "maximum_queries": 6,
+      "cases_at_hamming_lower_bound": 33
+    },
+    "Janzen_2022_fam31_ribozyme": {
+      "phase": "reused_comparison",
+      "cases": 36,
+      "minimum_endpoint_distance": 4,
+      "maximum_endpoint_distance": 4,
+      "minimum_queries": 5,
+      "maximum_queries": 8,
+      "cases_at_hamming_lower_bound": 33
+    },
+    "Beck_2022_ribozyme": {
+      "phase": "fresh",
+      "cases": 36,
+      "minimum_endpoint_distance": 4,
+      "maximum_endpoint_distance": 4,
+      "minimum_queries": 5,
+      "maximum_queries": 5,
+      "cases_at_hamming_lower_bound": 36
+    },
+    "Roberts_2023_hh_ribozyme": {
+      "phase": "fresh",
+      "cases": 36,
+      "minimum_endpoint_distance": 4,
+      "maximum_endpoint_distance": 4,
+      "minimum_queries": 5,
+      "maximum_queries": 5,
+      "cases_at_hamming_lower_bound": 36
+    }
+  },
+  "diagnostic_note": "Post-run descriptive check: Hamming distance d requires at least d+1 distinct measured vertices. This changes no policy, selection rule or preregistered gate.",
+  "verification_code_sha256": "d172b4eff1b94849dcdb86d0206891c913dafecf73cef9746a095b83f1712501",
+  "limitation": "Same-author artifact verification; shared endpoints mean pair bootstrap intervals are descriptive, not independent biological evidence."
+}

@@ -1,0 +1,8 @@
+parent_config: configs/rna_ijcai_pilots_20261109.yaml
+run_name: rna_ijcai_search_filter_20261109_v1
+paths:
+  results_dir: results/runs/rna_ijcai_search_filter_20261109_v1
+search:
+  algorithm: filter
+gates:
+  post_pilot: Strong ordinary cheap-score filtering baseline added after inspecting both branch-and-bound versions. All sequence cases/seeds are unchanged; this is a computational control, not a fresh biological test.

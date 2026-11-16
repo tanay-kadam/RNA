@@ -1,0 +1,2367 @@
+{
+  "passages": {
+    "mirror_paper.html": {
+      "Sanger sequencing": [
+        "ogram: 94\u2009\u00b0C for 3\u2009min and 30 cycles of 94\u2009\u00b0C for 30\u2009s, 52\u2009\u00b0C for 30\u2009s and 72\u2009\u00b0C for 20\u2009s, followed by 72\u2009\u00b0C for 1\u2009min. For individual gRNA analysis, Sanger sequencing of PCR amplicons was applied to measure the editing level of the mRNA substrates. For targeted mRNA-seq of gRNA pools, the first round of PCR was performed with 25 cycles using the same program described above. Next, the PCR product was purified with DNA clean beads (Vazyme) and dissolved in 10\u2009\u00b5l of water. One microliter purified product was amplified using sequencing adaptors with the same program described above for five cycles. Finally, the PCR product was recovered with Zymoclean gel DNA recovery kit (Zymo Research, D4001) and sequenced. All primers used for targeted sequencing are listed in Supplementary Table 7 . Editing efficiency quantification in high-throughput data For short MIRROR gRNA screening data analysis, we generated reference sequences using the gRNA sequences along with their corresponding target sequences. The targeted RNA-seq data were then aligned to this reference using STAR 50 . Subsequently, we calculated the",
+        "esthesia, mouse livers were collected, immediately weighed and flash-frozen in liquid nitrogen within RNase-free tubes. RNA-editing quantification by Sanger sequencing All primers used for target amplification are listed in Supplementary Table 7 . To analyze Sanger sequencing data, pySanger ( https://github.com/ponnhide/PySanger ) was used to calculate the signal intensities of A and G bases at the editing site. The editing level was calculated using the formula: G/(A\u2009+\u2009G), where G is the signal intensity of guanine and A is the signal intensity of adenine. XGBoost model training and SHAP value illustration MIRROR gRNAs targeting ATP7B (UAG), APC (UAG), TP53 (CAC) and FGFR3 (CAG) sites (Fig. 2f ), verified with chemically modified gRNAs, were used. The intermolecular structure between the gRNA and its target was predicted by RNAhybrid. The structural features were grouped into the following categories: mismatch, loop, bulge on the editing sequence, bulge on the ECS and G\u2013U wobble pair. Each feature annotation was coupled with its relative position to the editing site, where 0 marked the editing site,",
+        "ree tubes. RNA-editing quantification by Sanger sequencing All primers used for target amplification are listed in Supplementary Table 7 . To analyze Sanger sequencing data, pySanger ( https://github.com/ponnhide/PySanger ) was used to calculate the signal intensities of A and G bases at the editing site. The editing level was calculated using the formula: G/(A\u2009+\u2009G), where G is the signal intensity of guanine and A is the signal intensity of adenine. XGBoost model training and SHAP value illustration MIRROR gRNAs targeting ATP7B (UAG), APC (UAG), TP53 (CAC) and FGFR3 (CAG) sites (Fig. 2f ), verified with chemically modified gRNAs, were used. The intermolecular structure between the gRNA and its target was predicted by RNAhybrid. The structural features were grouped into the following categories: mismatch, loop, bulge on the editing sequence, bulge on the ECS and G\u2013U wobble pair. Each feature annotation was coupled with its relative position to the editing site, where 0 marked the editing site, \u2018+\u2019 indicated that the base was downstream of the editing site and \u2018\u2212\u2019 indicated that the base was upstream ",
+        " and transfected into HEK293 OE cells in 24-well plates individually. Then, 2\u2009days after transfection, cells were collected and RNA was extracted for Sanger sequencing to detect RNA editing. To standardize the editing measurements between pooled screening data and individual gRNA quantification data, the editing efficiencies of all gRNAs were normalized to the MIRROR gRNA with the highest editing efficiency observed in the Sanger sequencing data. Reporting summary Further information on research design is available in the Nature Portfolio Reporting Summary linked to this article. Data availability The sequence data were uploaded to the National Center for Biotechnology Information under BioProject PRJNA1163502 . TxDb.Hsapiens.UCSC.hg19.knownGene is available online ( https://bioconductor.org/packages/TxDb.Hsapiens.UCSC.hg19.knownGene/ ). Source data are provided with this paper. Code availability Executable programs and source code of MIRROR (version 1.0) are publicly available on GitHub ( https://github.com/Y2C99/MIRROR ) for free, noncommercial use. Change history 03 July 2026 A Correction to this "
+      ],
+      "Read 1": [
+        ". The library size was approximately 300 bp, and sequencing was performed using a PE150 strategy. We ensured that the editing sites were sequenced in Read 1, while the barcode was sequenced in Read 2. Sequencing depth was set to ensure that the number of reads was at least 5,000 times larger than the number of gRNAs in the library. b , The pipeline used to analyze targeted RNA-seq data to determine the editing efficiency of each gRNA. c , Schematic illustrating the design of 41 and 71 nt gRNAs to target a UAG site in the GAPDH gene. d , Scatter plot showing the correlation of editing efficiencies between replicates. Pearson correlation coefficients are indicated. e , The relationship between original editing levels in GTEx data and MIRROR gRNA-mediated editing efficiencies in the screening system. gRNAs were grouped based on the original editing levels of their mirrored substrates. Sample sizes are provided in the source data. f , The relationship between the numbers of unpaired bases (wobble pairs, loops, and bulges) and MIRROR gRNA-mediated editing efficiencies in the screening system. e"
+      ],
+      "barcode": [
+        "ies targeting various sequences. For the long MIRROR gRNA screening experiments, because of the length limitation of the synthetic library pools, the barcode sequences (NNNYRNNNYRNNNYR) and the target sequences for gene-specific primers were added to the 5\u2032 end of gRNA sequences by PCR amplification (Extended Data Fig. 8a ). The PCR product was purified using DNA clean beads (Vazyme, N411). Subsequently, it was assembled into a linearized editing reporter plasmid following digestion with BamHI and EcoRI using NEBuilder HiFi DNA assembly master mix (New England Biolabs, E2621L). For the assembly process, 300\u2009ng of the linearized vector and 30\u2009ng of purified PCR product were used in a single Gibson assembly reaction. After the assembly reaction, the product was pooled, concentrated with a DNA clean and concentrator 5 kit (Zymo Research, D4013) and used in an electroporation reaction ( Escherichia coli DH5\u03b1 Electro-Cells, Takara). Plasmid transfection and targeted sequencing Cells were seeded in six-well plates in 2\u2009ml of DMEM supplemented with 10% FBS. Then, 24\u2009h after seeding, 1.25\u2009\u00b5g of the",
+        "ng data analysis, we established two distinct reference sequences. The first reference was constructed on the basis of the gRNA sequences paired with barcode sequences. The second reference included both barcode and target sequences. The targeted RNA-seq data were aligned to the first reference sequences, allowing us to calculate the editing levels for the target genes associated with each barcode. Simultaneously, the plasmid DNA-seq data were aligned to the second reference to establish the relationship between barcodes and gRNAs. Finally, we integrated both sets of data to determine the editing levels corresponding to each gRNA. All libraries are summarized in Supplementary Table 4 . Plasmid-borne vectors for RNA editing Long MIRROR gRNAs and gRNAs designed for optimizing triplet complementary motifs were expressed using a circRNA-based system 20 . In brief, to create genetically encoded circular gRNA expression constructs, we first constructed a cloning vector based on the pC0043-PspCas13b crRNA backbone (Addgene, 103854) that included a Twister P3 U2A, a 5\u2032 ligation sequence, a 3\u2032 ligat",
+        "e sequences. The first reference was constructed on the basis of the gRNA sequences paired with barcode sequences. The second reference included both barcode and target sequences. The targeted RNA-seq data were aligned to the first reference sequences, allowing us to calculate the editing levels for the target genes associated with each barcode. Simultaneously, the plasmid DNA-seq data were aligned to the second reference to establish the relationship between barcodes and gRNAs. Finally, we integrated both sets of data to determine the editing levels corresponding to each gRNA. All libraries are summarized in Supplementary Table 4 . Plasmid-borne vectors for RNA editing Long MIRROR gRNAs and gRNAs designed for optimizing triplet complementary motifs were expressed using a circRNA-based system 20 . In brief, to create genetically encoded circular gRNA expression constructs, we first constructed a cloning vector based on the pC0043-PspCas13b crRNA backbone (Addgene, 103854) that included a Twister P3 U2A, a 5\u2032 ligation sequence, a 3\u2032 ligation sequence and Twister P1 (ref. 51 ). Next, we synth",
+        "ted RNA-seq data were aligned to the first reference sequences, allowing us to calculate the editing levels for the target genes associated with each barcode. Simultaneously, the plasmid DNA-seq data were aligned to the second reference to establish the relationship between barcodes and gRNAs. Finally, we integrated both sets of data to determine the editing levels corresponding to each gRNA. All libraries are summarized in Supplementary Table 4 . Plasmid-borne vectors for RNA editing Long MIRROR gRNAs and gRNAs designed for optimizing triplet complementary motifs were expressed using a circRNA-based system 20 . In brief, to create genetically encoded circular gRNA expression constructs, we first constructed a cloning vector based on the pC0043-PspCas13b crRNA backbone (Addgene, 103854) that included a Twister P3 U2A, a 5\u2032 ligation sequence, a 3\u2032 ligation sequence and Twister P1 (ref. 51 ). Next, we synthesized and inserted the gRNA sequences into the autocatalytic circular RNA expression vector. Detailed information on all gRNAs is available in Supplementary Tables 2 and 6 . To examine the"
+      ],
+      "reference sequences": [
+        "sted in Supplementary Table 7 . Editing efficiency quantification in high-throughput data For short MIRROR gRNA screening data analysis, we generated reference sequences using the gRNA sequences along with their corresponding target sequences. The targeted RNA-seq data were then aligned to this reference using STAR 50 . Subsequently, we calculated the RNA-editing levels for the target genes associated with each gRNA. For long MIRROR gRNA screening data analysis, we established two distinct reference sequences. The first reference was constructed on the basis of the gRNA sequences paired with barcode sequences. The second reference included both barcode and target sequences. The targeted RNA-seq data were aligned to the first reference sequences, allowing us to calculate the editing levels for the target genes associated with each barcode. Simultaneously, the plasmid DNA-seq data were aligned to the second reference to establish the relationship between barcodes and gRNAs. Finally, we integrated both sets of data to determine the editing levels corresponding to each gRNA. All libraries are summarized in",
+        "ated the RNA-editing levels for the target genes associated with each gRNA. For long MIRROR gRNA screening data analysis, we established two distinct reference sequences. The first reference was constructed on the basis of the gRNA sequences paired with barcode sequences. The second reference included both barcode and target sequences. The targeted RNA-seq data were aligned to the first reference sequences, allowing us to calculate the editing levels for the target genes associated with each barcode. Simultaneously, the plasmid DNA-seq data were aligned to the second reference to establish the relationship between barcodes and gRNAs. Finally, we integrated both sets of data to determine the editing levels corresponding to each gRNA. All libraries are summarized in Supplementary Table 4 . Plasmid-borne vectors for RNA editing Long MIRROR gRNAs and gRNAs designed for optimizing triplet complementary motifs were expressed using a circRNA-based system 20 . In brief, to create genetically encoded circular gRNA expression constructs, we first constructed a cloning vector based on the pC0043-PspCas13b crRNA b",
+        "s paired with barcode sequences. The second reference included both barcode and target sequences. The targeted RNA-seq data were aligned to the first reference sequences, allowing us to calculate the editing levels for the target genes associated with each barcode. Simultaneously, the plasmid DNA-seq data were aligned to the second reference to establish the relationship between barcodes and gRNAs. Finally, we integrated both sets of data to determine the editing levels corresponding to each gRNA. All libraries are summarized in Supplementary Table 4 . Plasmid-borne vectors for RNA editing Long MIRROR gRNAs and gRNAs designed for optimizing triplet complementary motifs were expressed using a circRNA-based system 20 . In brief, to create genetically encoded circular gRNA expression constructs, we first constructed a cloning vector based on the pC0043-PspCas13b crRNA backbone (Addgene, 103854) that included a Twister P3 U2A, a 5\u2032 ligation sequence, a 3\u2032 ligation sequence and Twister P1 (ref. 51 ). Next, we synthesized and inserted the gRNA sequences into the autocatalytic circular RNA expression vector. "
+      ]
+    },
+    "cluster_paper.html": {
+      "Deep amplicon": [
+        "ted by cleanly edited transcripts devoid of unintended recoding events. To evaluate bystander off-target events in the Rett mouse model, we performed deep amplicon sequencing (average read depth of 47,009 and average coverage of 45,991) of the Mecp2 target transcript in all seven brain tissues. To ensure extensive detection of bystander events, we selected the two mice from the targeting virus group that had given the highest on-target editing yield in the thalamus. The on-target editing results matched very well with the Sanger sequencing (Fig. 6a,m and Extended Data Fig. 7 ). As controls, two nontargeting virus-treated mice were used. They showed considerably lower background (~0.2%) compared to Sanger sequencing (~5%) (Fig. 6a,m and Extended Data Fig. 7 ). Consequently, this now enabled us to measure on-target editing yields of 1.7\u20133.0% with high confidence in the olfactory bulb, cerebellum, hippocampus and cortex (Fig. 6m ). Notably, bystander editing was hardly detected in any brain region. At three positions (\u221249, \u221227 and +48), G\u2022U wobble base pairs were applied to suppress bystander editin",
+        "ts a high in vivo editing yield for restoring a disease-causing mutation in a murine model of human disease using only endogenous Adars. Furthermore, deep amplicon sequencing showed that on-target editing was achieved with very high precision regarding bystander editing. More than 98% of the detected on-target-edited reads were free from bystander edits. Only one (silent) bystander edit was detected with high confidence, albeit with a yield of only 0.1\u20130.37%. Transcriptome-wide RNA-seq confirmed a stable A-to-G RNA-editing index and no off-target sites in the transcriptome could be identified. This shows that editing can be achieved with very high precision and under the control of bystander editing in vivo. Notably, it is highly promising to see that endogenous Adar can be harnessed to obtain similar editing levels to those achieved with the exogenous boxB/\u03bbN-ADAR tool in the same mouse model before 44 . Interestingly, the trends regarding the varying editing efficiencies in different brain regions were also comparable between endogenous and exogenous ADAR approaches. A side-by-side analysis of ",
+        "P2 protein and nuclei (DAPI) were pseudo-colored in ImageJ to highlight colocation puncta. Results are reported in Fig. 6p and Extended Data Fig. 9 . Deep amplicon NGS experiment Retro-orbital injections and RNA isolation were performed as explained above. Two settings were carried out, each with an independent duplicate: (1) nontargeting circular CLUSTER guide RNA and (2) Mecp2 W104>amber transcript-targeting circular CLUSTER guide RNA. For the latter we selected the two thalamus samples that showed the highest Mecp2 on-target editing yield during Sanger sequencing. Purified RNA was delivered to the Massively Parallel Sequencing Shared Resource Core (MPSSR) at the Oregon Health and Science University for Illumina library preparation and then transferred to the Molecular Technologies Core (MTC) at the Oregon National Primate Research Center for Illumina amplicon sequencing. The library was prepared with the TruSeq DNA nano library prep kit and sequenced with a MiSeq instrument (1 million reads, 500 cycles, 2\u2009\u00d7\u2009500\u2009bp of paired-end reads; Illumina). Furthermore, 2\u2009nM pooled libraries were spiked w",
+        "30 as N. The base-call accuracy of the remaining bases was, thus, 99.9%. FASTQ file quality was assessed with FastQC (version 0.11.9) 61 . Mapping of deep amplicon-seq reads Reads were aligned to the GRCm38/mm10 reference genome using BWA-MEM (version 0.7.17-r1188). The alignments were analyzed using the Integrative Genomics Viewer (version 2.16.2). The editing yields were exported from IGV (version 2.16.2) and then further processed in Excel 2016. Next-generation RNA-seq experiment Retro-orbital injections and RNA isolation were performed as explained above. Two settings were carried out, each with an independent duplicate: (1) nontargeting circular CLUSTER guide RNA and (2) Mecp2 W104>amber transcript-targeting circular CLUSTER guide RNA. For the latter, we selected the two thalamus samples that showed the highest Mecp2 transcript on-target editing yield during Sanger sequencing. Purified RNA was delivered to CeGaT for total RNA-seq. The library was prepared from 100\u2009ng of RNA with the KAPA RNA HyperPrep library prep kit with RiboErase (HMR) and KAPA globin depletion hybridization oligos (Roche"
+      ],
+      "Mecp2": [
+        "ng with a circularized format of the CLUSTER approach achieves highly precise and efficient editing (up to 87%) of a disease-relevant mutation in the Mecp2 transcript in cell culture. Virus-mediated delivery of the guide RNA alone realizes functional MeCP2 protein restoration in the central nervous system of a murine Rett syndrome model with editing yields of up to 19% and excellent bystander control in vivo. Similar content being viewed by others Efficient in vitro and in vivo RNA editing via recruitment of endogenous ADARs using circular guide RNAs Article 10 February 2022 CLUSTER guide RNAs enable precise and efficient RNA editing with endogenous ADAR enzymes in vivo Article 03 January 2022 Programmable RNA base editing via targeted modifications Article 28 February 2024 Explore related subjects Discover the latest articles and news in related subjects. Biomedical engineering Neurodevelopmental disorders Preclinical research RNA RNA Editing Mechanisms in Gene Regulation Main Site-directed adenosine-to-inosine (A-to-I) RNA base editing is a very promising technology with a clear path fo",
+        "up to 87%) of a disease-relevant mutation in the Mecp2 transcript in cell culture. Virus-mediated delivery of the guide RNA alone realizes functional MeCP2 protein restoration in the central nervous system of a murine Rett syndrome model with editing yields of up to 19% and excellent bystander control in vivo. Similar content being viewed by others Efficient in vitro and in vivo RNA editing via recruitment of endogenous ADARs using circular guide RNAs Article 10 February 2022 CLUSTER guide RNAs enable precise and efficient RNA editing with endogenous ADAR enzymes in vivo Article 03 January 2022 Programmable RNA base editing via targeted modifications Article 28 February 2024 Explore related subjects Discover the latest articles and news in related subjects. Biomedical engineering Neurodevelopmental disorders Preclinical research RNA RNA Editing Mechanisms in Gene Regulation Main Site-directed adenosine-to-inosine (A-to-I) RNA base editing is a very promising technology with a clear path for clinical application 1 , 2 . Hydrolytic deamination of A by enzymes of the ADAR family (adenosine d",
+        "ivo. The disease in the model animals is caused by a loss-of-function mutation (W104>amber) in the transcription factor methyl CpG-binding protein 2 (MeCP2) that impairs its expression and binding to methylated DNA, thus deregulating >2,500 downstream genes, including many that are relevant for neuronal function 35 . This model system allowed us to assess key factors of successful in vivo transcript repair with endogenous Adars in the central nervous system (CNS). Results and discussion Wobble bases modulate editing depending on their orientation To characterize the effect of wobble base pairs in the nearest neighbor context, we first studied all 12 possible triplets that contained either a U or a G either 5\u2032 and/or 3\u2032 next to the target A. While the target A was always placed opposite of a U base, similar to a regular bystander site, the nearest neighboring nucleotides were either conventionally Watson\u2013Crick base-paired or wobble base-paired (Fig. 1a ). Under these circumstances, four types of wobble base pairs can occur. When the U base in a 5\u2032-U A N or 5\u2032-N A U triplet (N\u2009=\u2009any base) i",
+        ", we aimed to design an optimal guide RNA for a proof-of-concept in vivo study. Specifically, we aimed to target a premature STOP codon in the murine Mecp2 transcript (W104>amber), which causes severe Rett syndrome-like symptoms in mice carrying this patient mutation 44 . CLUSTER guide RNAs avoid bystander editing by choosing RSs that minimize the presence of editable A bases in the guide RNA\u2013target RNA duplex. However, in highly A-rich target RNAs, such as Mecp2 , individual binding regions for RSs can be separated by long distances within the target transcript (for example, spread over several exons) and the available sequence space for secondary structure optimization can be limited. Both effects can negatively impact the editing efficiency of CLUSTER guide RNAs 15 . However, by applying the wobble base-pairing strategy to suppress bystander editing, the highly limiting filter set that defined eligible A bases within the RS-binding regions could now be considerably expanded; 5\u2032-UAB, 5\u2032-BAU triplets (B\u2009=\u2009C, G or U) and 5\u2032-KAAU (K\u2009=\u2009G or U) sequence motifs are now included, while only 5\u2032"
+      ],
+      "PRJNA1100948": [
+        "s database with accession code GSE265898 . Deep amplicon NGS data are accessible from the NCBI Sequence Read Archive SRA database with accession code PRJNA1100948 . Transcriptome-wide RNA-seq data from Sinnamon et al. are accessible from the NCBI SRA database with accession code PRJNA849938 . Structural data from Thuy-Boun et al. and Stefl et al. are available from PDB 5HP2 and 2L2J , respectively. Code availability The full code of the GuideRNA-Forge tool is available upon request. The compiled tool can be obtained from GitHub ( https://github.com/recruitment-cluster-finder/GuideRNA-FORGE ) 66 . References Diaz Quiroz, J. F., Siskel, L. D. & Rosenthal, J. J. C. Site-directed A \u2192 I RNA editing as a therapeutic tool: moving beyond genetic mutations. RNA 29 , 498\u2013505 (2023). Article PubMed PubMed Central Google Scholar Rees, H. A. & Liu, D. R. Base editing: precision chemistry on the genome and transcriptome of living cells. Nat. Rev. Genet. 19 , 770\u2013788 (2018). Article PubMed PubMed Central Google Scholar Nishikura, K. A-to-I editing of coding and non-coding RNAs by ADARs. Nat. Rev. Mol. Cell Bio"
+      ]
+    },
+    "modidec_paper_pmc.html": {
+      "sufficient distance": [
+        ", and in the case of doubly modified constructs, the final construct sequence alternated between the oligonucleotides and the IVT sequences to ensure sufficient distance between the modified oligos. For details of the ligation process, see\u00a0the \u201cMaterials and methods\u201d section and Supplementary Fig. S1C . Training and validation of ModiDeC neural network ModiDeC is a personalized two-input neural network that combines\u00a0LSTM\u00a0layers with a newly designed Inception-ResNet block to classify multiple RNA modifications simultaneously on the data. In detail, the neural network remaps the sequence by analyzing the signal, and each sequenced nucleotide is classified as either \u201cunmodified,\u201d\u00a0\u03a8, Gm, I, or m 6 A. ModiDeC was trained using the 40 splint-ligated sequences, each containing one modified oligonucleotide ( Supplementary Table S1 and Supplementary Fig. S1A and\u00a0B). Thirty thousand reads per modification and motif were used for training. This number was chosen following a pre-analysis investigating the change in prediction accuracy as a function of altering the amount of training data. As expected, the percent"
+      ],
+      "doubly modified": [
+        "tinct modifications in motifs\u00a0the model had been exposed to in training. These sequences were also generated by splinted ligation, and in the case of doubly modified constructs, the final construct sequence alternated between the oligonucleotides and the IVT sequences to ensure sufficient distance between the modified oligos. For details of the ligation process, see\u00a0the \u201cMaterials and methods\u201d section and Supplementary Fig. S1C . Training and validation of ModiDeC neural network ModiDeC is a personalized two-input neural network that combines\u00a0LSTM\u00a0layers with a newly designed Inception-ResNet block to classify multiple RNA modifications simultaneously on the data. In detail, the neural network remaps the sequence by analyzing the signal, and each sequenced nucleotide is classified as either \u201cunmodified,\u201d\u00a0\u03a8, Gm, I, or m 6 A. ModiDeC was trained using the 40 splint-ligated sequences, each containing one modified oligonucleotide ( Supplementary Table S1 and Supplementary Fig. S1A and\u00a0B). Thirty thousand reads per modification and motif were used for training. This number was chosen following a pre-ana",
+        "iDeC accurately detects the state of modification rather than assigns them based on sequence patterns. Next, the systems of greatest complexity\u2014those doubly modified\u2014were analyzed using ModiDeC (Fig. 2D and\u00a0E). For both oligos, the neural network was again able to identify correctly the positions of modification and classify the modification type linked to those positions with high accuracy (>85% of all modifications could be correctly detected on a single-nucleotide level). Figure 2. Open in a new tab ModiDeC analysis on new RNA oligos for reads with varying complexity. ( A ) unmodified, ( B , C ) singly modified, and ( D , E ) doubly modified reads. ( F ) Table showing the expected and ModiDeC-predicted modification frequency for each motif. From the test analysis, we observed that ModiDeC always detected the modification position with a high frequency of modification. However, it seems to underestimate the expected value by \u223c10% on average. We decided to investigate the limit of detection (LOD) and limit of\u00a0quantification (LOQ) of ModiDeC by virtual titration analysis (see Supplementary Fig. S2G",
+        "2. Open in a new tab ModiDeC analysis on new RNA oligos for reads with varying complexity. ( A ) unmodified, ( B , C ) singly modified, and ( D , E ) doubly modified reads. ( F ) Table showing the expected and ModiDeC-predicted modification frequency for each motif. From the test analysis, we observed that ModiDeC always detected the modification position with a high frequency of modification. However, it seems to underestimate the expected value by \u223c10% on average. We decided to investigate the limit of detection (LOD) and limit of\u00a0quantification (LOQ) of ModiDeC by virtual titration analysis (see Supplementary Fig. S2G\u2013J ). The underlying idea here is to generate test batches with selected modification frequencies by mixing modified and unmodified reads. We generated 11\u00a0titration batches for each of the four modification types (from 0% to 100%, with a variation of 10%,\u00a0expected modification frequency) and analyzed the data using ModiDeC to see whether the predicted and expected modification frequencies matched. For titration batches of a respective modification type, modified and unmodified reads"
+      ],
+      "five constructs": [
+        "stry, giving the user the flexibility to analyze any DRS datasets with ModiDeC, regardless of the chemistry used (Fig. 1A ). In addition, we designed five constructs for the initial testing of ModiDeC. These constructs contained either no modification, one in a previously unknown motif, or two distinct modifications in motifs\u00a0the model had been exposed to in training. These sequences were also generated by splinted ligation, and in the case of doubly modified constructs, the final construct sequence alternated between the oligonucleotides and the IVT sequences to ensure sufficient distance between the modified oligos. For details of the ligation process, see\u00a0the \u201cMaterials and methods\u201d section and Supplementary Fig. S1C . Training and validation of ModiDeC neural network ModiDeC is a personalized two-input neural network that combines\u00a0LSTM\u00a0layers with a newly designed Inception-ResNet block to classify multiple RNA modifications simultaneously on the data. In detail, the neural network remaps the sequence by analyzing the signal, and each sequenced nucleotide is classified as either \u201cunmodified,\u201d\u00a0\u03a8",
+        "2A ), carried one modification (Fig. 2B and\u00a0C), or contained two adjacent modifications at a specific position in the sequence (Fig. 2D and\u00a0E). These five constructs were designed as a random sequence, in which a total of six of the motifs examined here (unmodified or modified) were inserted into the sequences at specific positions (Fig. 2 ). For the unmodified reads, the neural network correctly returned zero modified positions (Fig. 2A ). For the singly modified reads, ModiDeC identified constructs composed of two oligos, one of which contained a position (73) modified as \u03a8 (Fig. 2B and\u00a0C). Oligos used for the construction were identical in sequence between constructs and therefore only differed by which oligonucleotide contained the modified position. ModiDeC was able to correctly identify the positions modified and classify perfectly the type of modification linked to those positions with an accuracy higher than 86%. The fact that both constructs shared identical oligonucleotide sequences highlights that ModiDeC accurately detects the state of modification rather than assigns them based on sequ"
+      ]
+    },
+    "clustered_modification_paper_pmc.html": {
+      "same base sequence": [],
+      "33\u201337": [],
+      "three site-specifically": []
+    }
+  },
+  "mirror_table_schemas": {
+    "mirror_source10.xlsx": {
+      "Extended Data Fig. 1a": {
+        "rows": 14,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 1a",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Type",
+            "Number",
+            "Percentage"
+          ],
+          [
+            "",
+            "upstream",
+            "4866",
+            "1.286556202"
+          ],
+          [
+            "",
+            "UTR5",
+            "2421",
+            "0.640105336"
+          ],
+          [
+            "",
+            "exonic",
+            "2186",
+            "0.577972022"
+          ]
+        ]
+      },
+      "Extended Data Fig. 1b": {
+        "rows": 19,
+        "columns": 3,
+        "first_rows": [
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 1b",
+            ""
+          ],
+          [
+            "",
+            "motif",
+            "count"
+          ],
+          [
+            "",
+            "GAC",
+            "4771"
+          ],
+          [
+            "",
+            "GAU",
+            "6010"
+          ],
+          [
+            "",
+            "GAA",
+            "7080"
+          ]
+        ]
+      }
+    },
+    "mirror_source11.xlsx": {
+      "Extended Data Fig. 2d": {
+        "rows": 38378,
+        "columns": 7,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 2d",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "distance_bin",
+            "mean_level",
+            "",
+            "",
+            "sample size",
+            ""
+          ],
+          [
+            "",
+            ">= 10000",
+            "0",
+            "",
+            "",
+            "distance bin",
+            "count"
+          ],
+          [
+            "",
+            "6000-8000",
+            "0",
+            "",
+            "",
+            "2000-4000",
+            "51311"
+          ],
+          [
+            "",
+            "2000-4000",
+            "0.00895",
+            "",
+            "",
+            "0-2000",
+            "302737"
+          ]
+        ]
+      }
+    },
+    "mirror_source12.xlsx": {
+      "Extended Data Fig. 3": {
+        "rows": 7225,
+        "columns": 7,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 3",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "site",
+            "triplet_complementary_motif",
+            "median_level",
+            "",
+            "sample size",
+            ""
+          ],
+          [
+            "",
+            "chr1_205490358_+",
+            "UaA_AcU",
+            "0.9635",
+            "",
+            "Aaa_Ucc",
+            "26.0"
+          ],
+          [
+            "",
+            "chr17_46921834_+",
+            "UaA_AcU",
+            "0.917",
+            "",
+            "AaA_UcU",
+            "139.0"
+          ],
+          [
+            "",
+            "chr3_50149793_+",
+            "UaA_AcU",
+            "0.892",
+            "",
+            "AAa_UUc",
+            "50.0"
+          ]
+        ]
+      }
+    },
+    "mirror_source13.xlsx": {
+      "Extended Data Fig. 4e": {
+        "rows": 2836,
+        "columns": 8,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 4e",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Gtex level_bin",
+            "Editing level",
+            "Mimic region",
+            "",
+            "sample size",
+            "",
+            ""
+          ],
+          [
+            "",
+            "(0.0491, 0.208]",
+            "0.0235",
+            "41nt",
+            "",
+            "Gtex level_bin",
+            "size",
+            "Mimic region"
+          ],
+          [
+            "",
+            "(0.0491, 0.208]",
+            "0.0579999999999999",
+            "41nt",
+            "",
+            "(0.0491, 0.208]",
+            "296",
+            "41nt"
+          ],
+          [
+            "",
+            "(0.0491, 0.208]",
+            "0.0265",
+            "41nt",
+            "",
+            "(0.208, 0.367]",
+            "258",
+            "41nt"
+          ]
+        ]
+      },
+      "Extended Data Fig. 4f": {
+        "rows": 2834,
+        "columns": 8,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 4f",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "unpair_format",
+            "Editing level (>= 0.01)",
+            "Mimic region",
+            "",
+            "Sample size",
+            "",
+            ""
+          ],
+          [
+            "",
+            "1",
+            "0.0915",
+            "41nt",
+            "",
+            "unpair_format",
+            "size",
+            "Mimic region"
+          ],
+          [
+            "",
+            "1",
+            "0.138",
+            "41nt",
+            "",
+            "1",
+            "12",
+            "41nt"
+          ],
+          [
+            "",
+            "1",
+            "0.0505",
+            "41nt",
+            "",
+            "2",
+            "26",
+            "41nt"
+          ]
+        ]
+      }
+    },
+    "mirror_source14.xlsx": {
+      "Extended Data Fig. 6": {
+        "rows": 12,
+        "columns": 3,
+        "first_rows": [
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 6",
+            ""
+          ],
+          [
+            "",
+            "ASO_name",
+            "pvalues"
+          ],
+          [
+            "",
+            "ACTB_UAC_Control",
+            ""
+          ],
+          [
+            "",
+            "ACTB_UAC_MIRROR",
+            "0.02"
+          ],
+          [
+            "",
+            "RAB7A_UAC_Control",
+            ""
+          ]
+        ]
+      }
+    },
+    "mirror_source15.xlsx": {
+      "Extended Data Fig. 7a": {
+        "rows": 35,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 7a",
+            "",
+            ""
+          ],
+          [
+            "",
+            "drug",
+            "mpk",
+            "group"
+          ],
+          [
+            "",
+            "0.006",
+            "0.3",
+            "31"
+          ],
+          [
+            "",
+            "0.006",
+            "0.3",
+            "31"
+          ],
+          [
+            "",
+            "0.0052",
+            "0.3",
+            "31"
+          ]
+        ]
+      },
+      "Extended Data Fig. 7b": {
+        "rows": 43,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 7b",
+            "",
+            ""
+          ],
+          [
+            "",
+            "time",
+            "drug",
+            "group"
+          ],
+          [
+            "",
+            "6h",
+            "0.1083",
+            "31"
+          ],
+          [
+            "",
+            "6h",
+            "0.1293",
+            "31"
+          ],
+          [
+            "",
+            "6h",
+            "0.13",
+            "31"
+          ]
+        ]
+      }
+    },
+    "mirror_source16.xlsx": {
+      "Extended Data Fig. 10a": {
+        "rows": 17,
+        "columns": 5,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Extended Data Fig. 10a ",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "label_name",
+            "type",
+            "gene",
+            "pvalues"
+          ],
+          [
+            "",
+            "Control",
+            "Control",
+            "ACTB",
+            ""
+          ],
+          [
+            "",
+            "MIRROR-1",
+            "MIRROR",
+            "ACTB",
+            ">0.05"
+          ],
+          [
+            "",
+            "MIRROR-2",
+            "MIRROR",
+            "ACTB",
+            ">0.05"
+          ]
+        ]
+      }
+    },
+    "mirror_source3.xlsx": {
+      "Table1": {
+        "rows": 304342,
+        "columns": 4,
+        "first_rows": [
+          [
+            "Supplementary Table 1. Editing sites and inverted Alu pairs annotations.",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Inverted Alu pairs",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Site",
+            "ES_Alu",
+            "ECS_Alu",
+            "Median_level"
+          ],
+          [
+            "chr10_101473507_+",
+            "chr10_101473446_101473745_AluSq2_Alu_+",
+            "chr10_101474890_101475195_AluSx_Alu_-",
+            "0"
+          ],
+          [
+            "chr10_101473507_+",
+            "chr10_101473446_101473745_AluSq2_Alu_+",
+            "chr10_101475746_101476049_AluJb_Alu_-",
+            "0"
+          ]
+        ]
+      },
+      "Table2": {
+        "rows": 15,
+        "columns": 4,
+        "first_rows": [
+          [
+            "Supplementary Table 2. Long biologically generated gRNA sequences for triplet motif analysis. ",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Gene",
+            "gRNA sequence",
+            "Label name",
+            "Motif"
+          ],
+          [
+            "EIF2A",
+            "AGUGAUUAAAUUUAAAAUGUCUUUGUUCAUUUACAUGGUAUAUAUCACCCUCUACAAAAAAAAAUGACACUCGUCUUUCAAUCUGUCAAGCUUAGCUAAAA",
+            "EIF2A-CAA-GCU",
+            "CAA"
+          ],
+          [
+            "EIF2A",
+            "AGUGAUUAAAUUUAAAAUGUCUUUGUUCAUUUACAUGGUAUAUAUCACCCUCUACAAAAAAAAAUGACACUCAUCUUUCAAUCUGUCAAGCUUAGCUAAAA",
+            "EIF2A-CAA-ACU",
+            "CAA"
+          ],
+          [
+            "ACTB",
+            "GGCGAAGAUUAAAAAAAUUUUGCAUUACAUAAUUUACACGAAAGCAACACUAUCACCUCCCCUGUGUGGACUUGGGAGAGGACUGGGCCAUUCUCCUUAGA",
+            "ACTB-CAU-ACA",
+            "CAU"
+          ]
+        ]
+      },
+      "Table3": {
+        "rows": 17,
+        "columns": 4,
+        "first_rows": [
+          [
+            "Supplementary Table 3. Reporter sequences used for RNA base editing.",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Gene",
+            "Reporter name",
+            "Motif",
+            "Reporter sequence"
+          ],
+          [
+            "APC",
+            "APC GAG1",
+            "GAG",
+            "GTTCTCGTTCTGAAAAAGATAGAAGTTTGGAGAGAGAACGCGGAATTGGTCTAGGCAACTACCATCCAGCAACAGAAAATCCAGGAACTTCTTCAAAGCGAGGTTTGCAGATCTCCACCACTGCAGCCCAGATTGCCAAAGTCATGGAAGAAGTGTCAGCCATTCATACCTCTCAGGAAGACAGAAGTTCTGGGTCTACCA"
+          ],
+          [
+            "APC",
+            "APC UAG",
+            "UAG",
+            "TCCAGCAGACTGCAGGGTTCTAGTTTATCTTCAGAATCAGCCAGGCACAAAGCTGTTGAATTTTCTTCAGGAGCGAAATCTCCCTCCAAAAGTGGTGCTTAGACACCCAAAAGTCCACCTGAACACTATGTTCAGGAGACCCCACTCATGTTTAGCAGATGTACTTCTGTCAGTTCACTTGATAGTTTTGAGAGTCGTTCG"
+          ],
+          [
+            "APC",
+            "APC GAG2",
+            "GAG",
+            "TTATAAGCCCCAGTGATCTTCCAGATAGCCCTGGACAAACCATGCCACCAAGCAGAAGTAAAACACCTCCACCACCTCCTCAAACAGCTCAAACCAAGCGAGAAGTACCTAAAAATAAAGCACCTACTGCTGAAAAGAGAGAGAGTGGACCTAAGCAAGCTGCAGTAAATGCTGCAGTTCAGAGGGTCCAGGTTCTTCCAG"
+          ]
+        ]
+      },
+      "Table4": {
+        "rows": 93,
+        "columns": 9,
+        "first_rows": [
+          [
+            "Supplementary Table 4. Statistics for the oligo pools and targeted RNA- and DNA- sequencing libraries.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Gene name",
+            "ID",
+            "Cell line",
+            "Motif",
+            "gRNA oligo length (nt)",
+            "Oligo pool size (gRNA number)",
+            "Targeted RNA and DNA-seq library",
+            "Total read",
+            "mapping rate (%)"
+          ],
+          [
+            "GAPDH",
+            "GAP-S1-HEK293-OE",
+            "HEK293 OE ADAR1 ",
+            "UAA",
+            "41",
+            "663",
+            "targeted RNA-Seq in biological replicate 1",
+            "7300124",
+            "89.6"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "targeted RNA-Seq in biological replicate 2",
+            "18464181",
+            "89.34"
+          ],
+          [
+            "GAPDH",
+            "GAP-S2-HEK293-OE",
+            "HEK293 OE ADAR1 ",
+            "UAU",
+            "41",
+            "663",
+            "targeted RNA-Seq in biological replicate 1",
+            "7727890",
+            "92.76"
+          ]
+        ]
+      },
+      "Table5": {
+        "rows": 128,
+        "columns": 2,
+        "first_rows": [
+          [
+            "Supplementary Table 5. Chemically modified gRNA sequences.",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "L: LNA; *: PS backbone; f:2\u2019-Fluoro; m:2\u2019-Ome; I:inosine",
+            ""
+          ],
+          [
+            "Label_name",
+            "ASO"
+          ],
+          [
+            "UAC-control",
+            "LG*LG*LT*C*C*A*C*C*A*C*C*C*U*G*U*U*G*C*U*G*C*A*G*C*C*A*A*A*U*U*C*G*U*U*G*U*C*A*LT*LA*LC"
+          ],
+          [
+            "UAC-1",
+            "LG*LG*LT*C*C*A*C*C*A*C*C*C*U*G*C*C*G*C*U*G*C*A*G*C*C*C*A*A*U*U*C*G*U*U*G*U*C*A*LT*LA*LC"
+          ]
+        ]
+      },
+      "Table6": {
+        "rows": 51,
+        "columns": 4,
+        "first_rows": [
+          [
+            "Supplementary Table 6. Long biologically generated gRNA sequences. ",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Gene",
+            "gRNA sequence",
+            "Label name",
+            "Motif"
+          ],
+          [
+            "TPT1",
+            "UUAUAUUCCAGUCCCAGAAGUAGUCUCCACUGUAGAAGUUAAUUGAUGAGUAGUAGCCUACAAUCAGGCUCUAGCCUCUCCAGGAACACUACAGGAUCAAUUUAGUUUAAAUAUGCAUUAAACUAAAAGGCAUUCUCUCAAAUGAGUUUAA",
+            "TPT1-control",
+            "AAG"
+          ],
+          [
+            "TPT1",
+            "UUAUAUUCCAGUCCCAGAAGUAGUCUCCACUGUAGAAGUUAAUUGCCGAGUAGUAGCCUACAAUUAGGCUCUAGCCUCACCAGGACGACGACAGCAUCAAUUUUGAGAUUAAAUAUGCAUUAAACUAAAAGGCAUUCUCUCAAAUGAGUUUAA",
+            "TPT1-1",
+            "AAG"
+          ],
+          [
+            "TPT1",
+            "UUAUAUUCCAGUCCCAGAAGUAGUCUCCACUGUCGAGGUUAUGAGUUAGUGAGUAGUAUCCUGCACUAAGGAUUCCGGCCUCUUCAGGACCAUGUUACAGGCUCGAUUUAGUUUAGAUAUGCAUUAAACUAAAAGGCAUUCUCUCAAAUGAGUUUAA",
+            "TPT1-2",
+            "AAG"
+          ]
+        ]
+      },
+      "Table7": {
+        "rows": 36,
+        "columns": 3,
+        "first_rows": [
+          [
+            "Supplementary Table 7. Primers used for targeted RNA-seq and Sanger sequencing.",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "Name",
+            "Note",
+            "Sequence"
+          ],
+          [
+            "cDNA151nt-NGS-round1-F",
+            "PCR primer to prepare long gRNA amplicon library",
+            "ACGACGCTCTTCCGATCTAGCTAGCGTTTAAACTTAAGCTT"
+          ],
+          [
+            "cDNA151nt-NGS-round1-R",
+            "PCR primer to prepare long gRNA amplicon library",
+            "AGACGTGTGCTCTTCCGATCTCCCTCACTCTGCGGCTTGACGTCGAATATCAC"
+          ],
+          [
+            "plasmid151nt-NGS-round1-F",
+            "PCR primer to prepare long gRNA plasmid amplicon library",
+            "ACACGACGCTCTTCCGATCTTGATACAGGACAGCAACGGCGAGA"
+          ]
+        ]
+      }
+    },
+    "mirror_source5.xlsx": {
+      "Fig. 1c": {
+        "rows": 12,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 1c",
+            "",
+            ""
+          ],
+          [
+            "",
+            "ECIA number",
+            "Site number",
+            "Percentage"
+          ],
+          [
+            "",
+            "1",
+            "79457",
+            "0.4773"
+          ],
+          [
+            "",
+            "2",
+            "53933",
+            "0.324"
+          ],
+          [
+            "",
+            "3",
+            "21073",
+            "0.1266"
+          ]
+        ]
+      },
+      "Fig. 1d": {
+        "rows": 19,
+        "columns": 5,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 1d",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Percentage",
+            "site_type",
+            "triplet_motif",
+            "motif"
+          ],
+          [
+            "",
+            "34.9236641221374",
+            "Top",
+            "UaA_AcU",
+            "UAA"
+          ],
+          [
+            "",
+            "40.8396946564885",
+            "Top",
+            "UAA_AUU",
+            "UAA"
+          ],
+          [
+            "",
+            "6.71140939597315",
+            "Bottom",
+            "UaA_AcU",
+            "UAA"
+          ]
+        ]
+      },
+      "Fig . 1e": {
+        "rows": 163,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 1e",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Percentage",
+            "site_type",
+            "triplet_motif"
+          ],
+          [
+            "",
+            "34.9236641221374",
+            "Top",
+            "UaA_AcU"
+          ],
+          [
+            "",
+            "4.19847328244274",
+            "Top",
+            "Uaa_Acc"
+          ],
+          [
+            "",
+            "7.82442748091603",
+            "Top",
+            "UAa_AUc"
+          ]
+        ]
+      },
+      "Fig. 1f": {
+        "rows": 15,
+        "columns": 6,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 1f",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "site",
+            "Triplet complement moitf",
+            "level1",
+            "level2",
+            "level3"
+          ],
+          [
+            "",
+            "EIF2A-CAA",
+            "GCU",
+            "0.118",
+            "0.074",
+            "0.0624"
+          ],
+          [
+            "",
+            "EIF2A-CAA",
+            "ACU",
+            "0.25",
+            "0.1951",
+            "0.1676"
+          ],
+          [
+            "",
+            "ACTB-CAU",
+            "GCA",
+            "0.2923",
+            "0.2822",
+            "0.2487"
+          ]
+        ]
+      }
+    },
+    "mirror_source6.xlsx": {
+      "Fig. 2d": {
+        "rows": 2655,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 2d",
+            "",
+            ""
+          ],
+          [
+            "",
+            "3_dis",
+            "mean_level",
+            "motif"
+          ],
+          [
+            "",
+            "34",
+            "0.0315",
+            "TAA"
+          ],
+          [
+            "",
+            "34",
+            "0.036",
+            "TAA"
+          ],
+          [
+            "",
+            "34",
+            "0.0575",
+            "TAA"
+          ]
+        ]
+      },
+      "Fig. 2f": {
+        "rows": 4512,
+        "columns": 8,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            " Fig .2f",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "3_dis",
+            "mean_level",
+            "gene_site",
+            "",
+            "Sample size",
+            "",
+            ""
+          ],
+          [
+            "",
+            "31",
+            "0.004",
+            "ATP7B (AAU)",
+            "",
+            "gene site",
+            "3_dis",
+            "size"
+          ],
+          [
+            "",
+            "31",
+            "0.0035",
+            "ATP7B (AAU)",
+            "",
+            "ATP7B (AAU)",
+            "31",
+            "101"
+          ],
+          [
+            "",
+            "31",
+            "0.0035",
+            "ATP7B (AAU)",
+            "",
+            "ATP7B (AAU)",
+            "21",
+            "101"
+          ]
+        ]
+      },
+      "Fig. 2h": {
+        "rows": 33,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 2h",
+            "",
+            ""
+          ],
+          [
+            "",
+            "gene",
+            "level",
+            "Distance to the 3' end of gRNA (nt)"
+          ],
+          [
+            "",
+            "ATP7B",
+            "0.63",
+            "31"
+          ],
+          [
+            "",
+            "ATP7B",
+            "0.65",
+            "31"
+          ],
+          [
+            "",
+            "ATP7B",
+            "0.6158",
+            "31"
+          ]
+        ]
+      },
+      "Fig. 2i": {
+        "rows": 749,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 2i",
+            "",
+            ""
+          ],
+          [
+            "",
+            "AC",
+            "nonAC",
+            "motif"
+          ],
+          [
+            "",
+            "0.103",
+            "0.174",
+            "TAA"
+          ],
+          [
+            "",
+            "0.0564999999999999",
+            "0.063",
+            "TAA"
+          ],
+          [
+            "",
+            "0.219",
+            "0.1875",
+            "TAA"
+          ]
+        ]
+      },
+      "Fig. 2j": {
+        "rows": 47,
+        "columns": 5,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig .2j",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "Editing level (20nt)",
+            "Editing level (6nt)",
+            "Editing level (34nt)"
+          ],
+          [
+            "",
+            "loop-site:0-*:C",
+            "0.243",
+            "0.5015",
+            "0.1345"
+          ],
+          [
+            "",
+            "wobble_paired-three:1-G:U",
+            "0.162",
+            "0.2525",
+            "0.0895"
+          ],
+          [
+            "",
+            "wobble_paired-five:5-U:G",
+            "0.257",
+            "0.465",
+            "0.159"
+          ]
+        ]
+      }
+    },
+    "mirror_source7.xlsx": {
+      "Fig. 3a": {
+        "rows": 17,
+        "columns": 3,
+        "first_rows": [
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 3a ",
+            ""
+          ],
+          [
+            "",
+            "label_name",
+            "pvalues"
+          ],
+          [
+            "",
+            "UAC-control",
+            ""
+          ],
+          [
+            "",
+            "UAC-1",
+            ">0.05"
+          ],
+          [
+            "",
+            "UAC-2",
+            ">0.05"
+          ]
+        ]
+      },
+      "Fig. 3b": {
+        "rows": 31,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig .3b",
+            "",
+            ""
+          ],
+          [
+            "",
+            "site",
+            "label_name",
+            "pvalues"
+          ],
+          [
+            "",
+            "APC-S2",
+            "APC-S2-control",
+            ""
+          ],
+          [
+            "",
+            "APC-S2",
+            "APC-S2-1",
+            ">0.05"
+          ],
+          [
+            "",
+            "APC-S2",
+            "APC-S2-2",
+            "0.00707761261337559"
+          ]
+        ]
+      },
+      "Fig. 3c": {
+        "rows": 4206,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 3c",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Editing (%)",
+            "Distance to the 3' end of gRNA",
+            "site"
+          ],
+          [
+            "",
+            "0.405",
+            "control",
+            "CAA (31nt)"
+          ],
+          [
+            "",
+            "0.15",
+            "1",
+            "CAA (31nt)"
+          ],
+          [
+            "",
+            "0.1",
+            "1",
+            "CAA (31nt)"
+          ]
+        ]
+      },
+      "Fig . 3e": {
+        "rows": 30,
+        "columns": 8,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 3e\n",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "4nm",
+            "",
+            "",
+            "",
+            "40nm",
+            "",
+            ""
+          ],
+          [
+            "",
+            "site",
+            "label_name",
+            "pvalues",
+            "",
+            "site",
+            "label_name",
+            "pvalues"
+          ],
+          [
+            "",
+            "31nt",
+            "31nt-control",
+            "",
+            "",
+            "31nt",
+            "31nt-control",
+            ""
+          ],
+          [
+            "",
+            "31nt",
+            "31nt-1",
+            ">0.05",
+            "",
+            "31nt",
+            "31nt-1",
+            "0.0417370188945922"
+          ]
+        ]
+      },
+      "Fig. 3g": {
+        "rows": 27,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 3g",
+            "",
+            ""
+          ],
+          [
+            "",
+            "level",
+            "label_name",
+            "replicate"
+          ],
+          [
+            "",
+            "70",
+            "31nt-1",
+            "rep1"
+          ],
+          [
+            "",
+            "73",
+            "31nt-1",
+            "rep2"
+          ],
+          [
+            "",
+            "83",
+            "31nt-2",
+            "rep1"
+          ]
+        ]
+      },
+      "Fig. 3i": {
+        "rows": 35,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 3i",
+            "",
+            ""
+          ],
+          [
+            "",
+            "editing",
+            "mpk",
+            "group"
+          ],
+          [
+            "",
+            "0.33",
+            "0.3",
+            "31nt"
+          ],
+          [
+            "",
+            "0.26",
+            "0.3",
+            "31nt"
+          ],
+          [
+            "",
+            "0.27",
+            "0.3",
+            "31nt"
+          ]
+        ]
+      },
+      "Fig .3j": {
+        "rows": 43,
+        "columns": 4,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 3j",
+            "",
+            ""
+          ],
+          [
+            "",
+            "editing",
+            "time",
+            "group"
+          ],
+          [
+            "",
+            "0.45",
+            "6h",
+            "31nt"
+          ],
+          [
+            "",
+            "0.69",
+            "6h",
+            "31nt"
+          ],
+          [
+            "",
+            "0.52",
+            "6h",
+            "31nt"
+          ]
+        ]
+      }
+    },
+    "mirror_source8.xlsx": {
+      "Fig. 4b": {
+        "rows": 2971,
+        "columns": 5,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 4b ",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "level_x",
+            "level_y",
+            "mimic_region",
+            "gene"
+          ],
+          [
+            "",
+            "0.932729773",
+            "0.940491453",
+            "90nt",
+            "TPTP1 (AAG)"
+          ],
+          [
+            "",
+            "0.904973716",
+            "0.926773178",
+            "60nt",
+            "TPTP1 (AAG)"
+          ],
+          [
+            "",
+            "0.892979325",
+            "0.910965002",
+            "60nt",
+            "TPTP1 (AAG)"
+          ]
+        ]
+      },
+      "Fig. 4c": {
+        "rows": 36,
+        "columns": 3,
+        "first_rows": [
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 4c",
+            ""
+          ],
+          [
+            "",
+            "label_name",
+            "pvalues"
+          ],
+          [
+            "",
+            "TPT1-control",
+            ""
+          ],
+          [
+            "",
+            "TPT1-1",
+            ">0.05"
+          ],
+          [
+            "",
+            "TPT1-2",
+            ">0.05"
+          ]
+        ]
+      }
+    },
+    "mirror_source9.xlsx": {
+      "Fig. 5a": {
+        "rows": 36,
+        "columns": 5,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 5a",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "pvalues",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Target",
+            "CellLine",
+            "RESTOREv25_vs_MIRROR",
+            "RESTOREv9.5_vs_MIRROR"
+          ],
+          [
+            "",
+            "APC(UAG)",
+            "293T",
+            "1.411e-06",
+            "7.316e-06"
+          ],
+          [
+            "",
+            "APC(UAG)",
+            "A549",
+            "1.496e-06",
+            "8.314e-05"
+          ]
+        ]
+      },
+      "Fig. 5b": {
+        "rows": 19,
+        "columns": 6,
+        "first_rows": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Fig. 5b",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "pvalues",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Target",
+            "CellLine",
+            "CLUSTER_vs_MIRROR",
+            "LEAPER_vs_MIRROR",
+            "CircularCLUSTER_vs_MIRROR"
+          ],
+          [
+            "",
+            "TPT1(AAG)",
+            "293T",
+            "1.45e-06",
+            "0.845",
+            "7.59e-07"
+          ],
+          [
+            "",
+            "TPT1(AAG)",
+            "A549",
+            "0.0018",
+            "0.451",
+            "0.00169"
+          ]
+        ]
+      }
+    }
+  },
+  "mirror_reference_headers_first5": [
+    "2640@TOP@human_GAPDH_TAA_len41_fa0_ta20_fm6_tm14",
+    "2641@TOP@human_GAPDH_TAA_len41_fa0_ta20_fm6_tm14",
+    "2642@TOP@human_GAPDH_TAA_len41_fa0_ta20_fm6_tm14",
+    "2643@TOP@human_GAPDH_TAA_len41_fa0_ta20_fm6_tm14",
+    "2644@TOP@human_GAPDH_TAA_len41_fa0_ta20_fm6_tm14"
+  ],
+  "cluster_runs": [
+    {
+      "run_accession": "SRR28705113",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male midbrain targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/013/SRR28705113/SRR28705113_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/013/SRR28705113/SRR28705113_2.fastq.gz",
+      "fastq_bytes": "1485359;2247789"
+    },
+    {
+      "run_accession": "SRR28705114",
+      "experiment_title": "Illumina NovaSeq 6000 sequencing: Whole transcriptome sequencing of mus musculus: male thalamus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "RNA-Seq",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/014/SRR28705114/SRR28705114_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/014/SRR28705114/SRR28705114_2.fastq.gz",
+      "fastq_bytes": "4463737623;4630359986"
+    },
+    {
+      "run_accession": "SRR28705117",
+      "experiment_title": "Illumina NovaSeq 6000 sequencing: Whole transcriptome sequencing of mus musculus: male thalamus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "RNA-Seq",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/017/SRR28705117/SRR28705117_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/017/SRR28705117/SRR28705117_2.fastq.gz",
+      "fastq_bytes": "4716747280;4917431429"
+    },
+    {
+      "run_accession": "SRR28705119",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male thalamus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/019/SRR28705119/SRR28705119_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/019/SRR28705119/SRR28705119_2.fastq.gz",
+      "fastq_bytes": "1445098;1937329"
+    },
+    {
+      "run_accession": "SRR28705124",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cerebellum non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/024/SRR28705124/SRR28705124_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/024/SRR28705124/SRR28705124_2.fastq.gz",
+      "fastq_bytes": "995197;1280447"
+    },
+    {
+      "run_accession": "SRR28705129",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male midbrain non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/029/SRR28705129/SRR28705129_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/029/SRR28705129/SRR28705129_2.fastq.gz",
+      "fastq_bytes": "1326921;1779123"
+    },
+    {
+      "run_accession": "SRR28705130",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male hippocampus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/030/SRR28705130/SRR28705130_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/030/SRR28705130/SRR28705130_2.fastq.gz",
+      "fastq_bytes": "1976094;2543466"
+    },
+    {
+      "run_accession": "SRR28705134",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male thalamus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/034/SRR28705134/SRR28705134_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/034/SRR28705134/SRR28705134_2.fastq.gz",
+      "fastq_bytes": "1740297;2330013"
+    },
+    {
+      "run_accession": "SRR28705136",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male midbrain targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/036/SRR28705136/SRR28705136_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/036/SRR28705136/SRR28705136_2.fastq.gz",
+      "fastq_bytes": "1725266;2524264"
+    },
+    {
+      "run_accession": "SRR28705137",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male hippocampus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/037/SRR28705137/SRR28705137_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/037/SRR28705137/SRR28705137_2.fastq.gz",
+      "fastq_bytes": "1193829;1593602"
+    },
+    {
+      "run_accession": "SRR28705139",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male brainstem targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/039/SRR28705139/SRR28705139_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/039/SRR28705139/SRR28705139_2.fastq.gz",
+      "fastq_bytes": "1503666;2197874"
+    },
+    {
+      "run_accession": "SRR28705669",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male brainstem targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/069/SRR28705669/SRR28705669_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/069/SRR28705669/SRR28705669_2.fastq.gz",
+      "fastq_bytes": "1300357;1680864"
+    },
+    {
+      "run_accession": "SRR28705670",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male thalamus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/070/SRR28705670/SRR28705670_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/070/SRR28705670/SRR28705670_2.fastq.gz",
+      "fastq_bytes": "1827688;2199333"
+    },
+    {
+      "run_accession": "SRR28705674",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male thalamus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/074/SRR28705674/SRR28705674_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/074/SRR28705674/SRR28705674_2.fastq.gz",
+      "fastq_bytes": "1528648;1927124"
+    },
+    {
+      "run_accession": "SRR28705679",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cerebellum non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/079/SRR28705679/SRR28705679_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/079/SRR28705679/SRR28705679_2.fastq.gz",
+      "fastq_bytes": "1053915;1274090"
+    },
+    {
+      "run_accession": "SRR28705683",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male olfactory bulb non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/083/SRR28705683/SRR28705683_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/083/SRR28705683/SRR28705683_2.fastq.gz",
+      "fastq_bytes": "1251440;1640362"
+    },
+    {
+      "run_accession": "SRR28705687",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cerebellum non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/087/SRR28705687/SRR28705687_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/087/SRR28705687/SRR28705687_2.fastq.gz",
+      "fastq_bytes": "1709792;1784538"
+    },
+    {
+      "run_accession": "SRR28705694",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male brainstem targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/094/SRR28705694/SRR28705694_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/094/SRR28705694/SRR28705694_2.fastq.gz",
+      "fastq_bytes": "1602573;2234499"
+    },
+    {
+      "run_accession": "SRR28705120",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male olfactory bulb non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/020/SRR28705120/SRR28705120_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/020/SRR28705120/SRR28705120_2.fastq.gz",
+      "fastq_bytes": "1411055;1775028"
+    },
+    {
+      "run_accession": "SRR28705128",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male olfactory bulb non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/028/SRR28705128/SRR28705128_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/028/SRR28705128/SRR28705128_2.fastq.gz",
+      "fastq_bytes": "1169800;1613166"
+    },
+    {
+      "run_accession": "SRR28705675",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male olfactory bulb non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/075/SRR28705675/SRR28705675_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/075/SRR28705675/SRR28705675_2.fastq.gz",
+      "fastq_bytes": "1503923;1738476"
+    },
+    {
+      "run_accession": "SRR28705681",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male thalamus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/081/SRR28705681/SRR28705681_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/081/SRR28705681/SRR28705681_2.fastq.gz",
+      "fastq_bytes": "1863286;2306435"
+    },
+    {
+      "run_accession": "SRR28705684",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male midbrain non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/084/SRR28705684/SRR28705684_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/084/SRR28705684/SRR28705684_2.fastq.gz",
+      "fastq_bytes": "1419279;1791266"
+    },
+    {
+      "run_accession": "SRR28705688",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male brainstem non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/088/SRR28705688/SRR28705688_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/088/SRR28705688/SRR28705688_2.fastq.gz",
+      "fastq_bytes": "1189277;1559126"
+    },
+    {
+      "run_accession": "SRR28705690",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male olfactory bulb targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/090/SRR28705690/SRR28705690_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/090/SRR28705690/SRR28705690_2.fastq.gz",
+      "fastq_bytes": "1736606;2221815"
+    },
+    {
+      "run_accession": "SRR28705110",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male brainstem targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/010/SRR28705110/SRR28705110_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/010/SRR28705110/SRR28705110_2.fastq.gz",
+      "fastq_bytes": "1223641;1666383"
+    },
+    {
+      "run_accession": "SRR28705112",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male olfactory bulb targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/012/SRR28705112/SRR28705112_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/012/SRR28705112/SRR28705112_2.fastq.gz",
+      "fastq_bytes": "1099451;1433024"
+    },
+    {
+      "run_accession": "SRR28705668",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cerebellum targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/068/SRR28705668/SRR28705668_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/068/SRR28705668/SRR28705668_2.fastq.gz",
+      "fastq_bytes": "1778751;2419195"
+    },
+    {
+      "run_accession": "SRR28705672",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male midbrain targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/072/SRR28705672/SRR28705672_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/072/SRR28705672/SRR28705672_2.fastq.gz",
+      "fastq_bytes": "1573617;2288804"
+    },
+    {
+      "run_accession": "SRR28705680",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male brainstem non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/080/SRR28705680/SRR28705680_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/080/SRR28705680/SRR28705680_2.fastq.gz",
+      "fastq_bytes": "1383848;1581795"
+    },
+    {
+      "run_accession": "SRR28705685",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male hippocampus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/085/SRR28705685/SRR28705685_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/085/SRR28705685/SRR28705685_2.fastq.gz",
+      "fastq_bytes": "2115064;2498266"
+    },
+    {
+      "run_accession": "SRR28705689",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male thalamus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/089/SRR28705689/SRR28705689_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/089/SRR28705689/SRR28705689_2.fastq.gz",
+      "fastq_bytes": "1843113;2300820"
+    },
+    {
+      "run_accession": "SRR28705108",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cortex targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/008/SRR28705108/SRR28705108_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/008/SRR28705108/SRR28705108_2.fastq.gz",
+      "fastq_bytes": "1303423;1716287"
+    },
+    {
+      "run_accession": "SRR28705111",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male thalamus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/011/SRR28705111/SRR28705111_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/011/SRR28705111/SRR28705111_2.fastq.gz",
+      "fastq_bytes": "1718113;2224883"
+    },
+    {
+      "run_accession": "SRR28705115",
+      "experiment_title": "Illumina NovaSeq 6000 sequencing: Whole transcriptome sequencing of mus musculus: male thalamus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "RNA-Seq",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/015/SRR28705115/SRR28705115_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/015/SRR28705115/SRR28705115_2.fastq.gz",
+      "fastq_bytes": "2113741997;2222999432"
+    },
+    {
+      "run_accession": "SRR28705116",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male hippocampus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/016/SRR28705116/SRR28705116_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/016/SRR28705116/SRR28705116_2.fastq.gz",
+      "fastq_bytes": "1504946;2044130"
+    },
+    {
+      "run_accession": "SRR28705118",
+      "experiment_title": "Illumina NovaSeq 6000 sequencing: Whole transcriptome sequencing of mus musculus: male thalamus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "RNA-Seq",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/018/SRR28705118/SRR28705118_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/018/SRR28705118/SRR28705118_2.fastq.gz",
+      "fastq_bytes": "4848322402;5113659310"
+    },
+    {
+      "run_accession": "SRR28705123",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cortex non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/023/SRR28705123/SRR28705123_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/023/SRR28705123/SRR28705123_2.fastq.gz",
+      "fastq_bytes": "1135527;1467154"
+    },
+    {
+      "run_accession": "SRR28705125",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male brainstem non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/025/SRR28705125/SRR28705125_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/025/SRR28705125/SRR28705125_2.fastq.gz",
+      "fastq_bytes": "1298748;1614139"
+    },
+    {
+      "run_accession": "SRR28705131",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cortex non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/031/SRR28705131/SRR28705131_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/031/SRR28705131/SRR28705131_2.fastq.gz",
+      "fastq_bytes": "1656878;2281620"
+    },
+    {
+      "run_accession": "SRR28705133",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male brainstem non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/033/SRR28705133/SRR28705133_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/033/SRR28705133/SRR28705133_2.fastq.gz",
+      "fastq_bytes": "1123024;1545831"
+    },
+    {
+      "run_accession": "SRR28705135",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male olfactory bulb targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/035/SRR28705135/SRR28705135_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/035/SRR28705135/SRR28705135_2.fastq.gz",
+      "fastq_bytes": "1623781;2196956"
+    },
+    {
+      "run_accession": "SRR28705671",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male olfactory bulb targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/071/SRR28705671/SRR28705671_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/071/SRR28705671/SRR28705671_2.fastq.gz",
+      "fastq_bytes": "1167349;1414953"
+    },
+    {
+      "run_accession": "SRR28705676",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male midbrain non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/076/SRR28705676/SRR28705676_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/076/SRR28705676/SRR28705676_2.fastq.gz",
+      "fastq_bytes": "1124623;1381048"
+    },
+    {
+      "run_accession": "SRR28705677",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male hippocampus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/077/SRR28705677/SRR28705677_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/077/SRR28705677/SRR28705677_2.fastq.gz",
+      "fastq_bytes": "1466660;1973802"
+    },
+    {
+      "run_accession": "SRR28705691",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male midbrain targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/091/SRR28705691/SRR28705691_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/091/SRR28705691/SRR28705691_2.fastq.gz",
+      "fastq_bytes": "1832968;2567768"
+    },
+    {
+      "run_accession": "SRR28705692",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male hippocampus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/092/SRR28705692/SRR28705692_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/092/SRR28705692/SRR28705692_2.fastq.gz",
+      "fastq_bytes": "1263563;1589655"
+    },
+    {
+      "run_accession": "SRR28705693",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cerebellum targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/093/SRR28705693/SRR28705693_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/093/SRR28705693/SRR28705693_2.fastq.gz",
+      "fastq_bytes": "1468603;1987911"
+    },
+    {
+      "run_accession": "SRR28705109",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cerebellum targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/009/SRR28705109/SRR28705109_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/009/SRR28705109/SRR28705109_2.fastq.gz",
+      "fastq_bytes": "1676298;2391393"
+    },
+    {
+      "run_accession": "SRR28705121",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male midbrain non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/021/SRR28705121/SRR28705121_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/021/SRR28705121/SRR28705121_2.fastq.gz",
+      "fastq_bytes": "1058959;1384233"
+    },
+    {
+      "run_accession": "SRR28705122",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male hippocampus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/022/SRR28705122/SRR28705122_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/022/SRR28705122/SRR28705122_2.fastq.gz",
+      "fastq_bytes": "1389881;1952928"
+    },
+    {
+      "run_accession": "SRR28705126",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male thalamus non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/026/SRR28705126/SRR28705126_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/026/SRR28705126/SRR28705126_2.fastq.gz",
+      "fastq_bytes": "1748415;2310305"
+    },
+    {
+      "run_accession": "SRR28705127",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cortex targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/027/SRR28705127/SRR28705127_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/027/SRR28705127/SRR28705127_2.fastq.gz",
+      "fastq_bytes": "2043717;3100792"
+    },
+    {
+      "run_accession": "SRR28705132",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cerebellum non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/032/SRR28705132/SRR28705132_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/032/SRR28705132/SRR28705132_2.fastq.gz",
+      "fastq_bytes": "1599821;1839556"
+    },
+    {
+      "run_accession": "SRR28705138",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cerebellum targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/038/SRR28705138/SRR28705138_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/038/SRR28705138/SRR28705138_2.fastq.gz",
+      "fastq_bytes": "1383193;1966481"
+    },
+    {
+      "run_accession": "SRR28705667",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cortex targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/067/SRR28705667/SRR28705667_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/067/SRR28705667/SRR28705667_2.fastq.gz",
+      "fastq_bytes": "1383427;1701970"
+    },
+    {
+      "run_accession": "SRR28705673",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male hippocampus targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/073/SRR28705673/SRR28705673_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/073/SRR28705673/SRR28705673_2.fastq.gz",
+      "fastq_bytes": "1595883;2042004"
+    },
+    {
+      "run_accession": "SRR28705678",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cortex non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/078/SRR28705678/SRR28705678_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/078/SRR28705678/SRR28705678_2.fastq.gz",
+      "fastq_bytes": "1202786;1440236"
+    },
+    {
+      "run_accession": "SRR28705682",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cortex targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/082/SRR28705682/SRR28705682_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/082/SRR28705682/SRR28705682_2.fastq.gz",
+      "fastq_bytes": "2163308;3164408"
+    },
+    {
+      "run_accession": "SRR28705686",
+      "experiment_title": "Illumina MiSeq sequencing: Deep amplicon sequencing of mus musculus: male cortex non-targeting virus",
+      "sample_title": "Model organism or animal sample from Mus musculus",
+      "library_strategy": "AMPLICON",
+      "library_layout": "PAIRED",
+      "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/086/SRR28705686/SRR28705686_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR287/086/SRR28705686/SRR28705686_2.fastq.gz",
+      "fastq_bytes": "1763936;2295891"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "cluster_corrected_runs.tsv",
+    "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1100948&result=read_run&fields=run_accession,experiment_title,sample_title,library_strategy,library_layout,fastq_ftp,fastq_bytes&format=tsv",
+    "path": "data/raw/followup_pilots_20261111/cluster_corrected_runs.tsv",
+    "status": 200,
+    "final_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1100948&result=read_run&fields=run_accession,experiment_title,sample_title,library_strategy,library_layout,fastq_ftp,fastq_bytes&format=tsv",
+    "downloaded": true,
+    "bytes": 20945,
+    "sha256": "7ceaa16366739c33d18615af7a74fa5184d23ef8ef4382fb4ffbf5f31279ff8b"
+  },
+  {
+    "name": "clustered_modification_runs.tsv",
+    "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1404165&result=read_run&fields=run_accession,experiment_title,sample_title,library_strategy,submitted_ftp,submitted_bytes&format=tsv",
+    "path": "data/raw/followup_pilots_20261111/clustered_modification_runs.tsv",
+    "status": 200,
+    "final_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1404165&result=read_run&fields=run_accession,experiment_title,sample_title,library_strategy,submitted_ftp,submitted_bytes&format=tsv",
+    "downloaded": true,
+    "bytes": 991,
+    "sha256": "f928c679dcaede6aa419e83d635133be59be3cd896aa4fb5b1bd4f7d76357fa8"
+  },
+  {
+    "name": "modidec_paper_pmc.html",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12276011/",
+    "path": "data/raw/followup_pilots_20261111/modidec_paper_pmc.html",
+    "status": 200,
+    "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12276011/",
+    "downloaded": true,
+    "bytes": 267238,
+    "sha256": "07e4fd3e6bbd9c7861e11d0bd55955f1f174d69955adb56f3a589edc62cd245b"
+  },
+  {
+    "name": "clustered_modification_paper_pmc.html",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13136890/",
+    "path": "data/raw/followup_pilots_20261111/clustered_modification_paper_pmc.html",
+    "status": 200,
+    "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13136890/",
+    "downloaded": true,
+    "bytes": 21304,
+    "sha256": "0c28a6a323d26d89cd241f53c114614d9ca91f143d7643b589571d293d5aa2e8"
+  },
+  {
+    "name": "rmap_paper.pdf",
+    "url": "https://www.nature.com/articles/s42004-025-01507-0.pdf",
+    "path": "data/raw/followup_pilots_20261111/rmap_paper.pdf",
+    "status": 200,
+    "final_url": "https://www.nature.com/articles/s42004-025-01507-0.pdf",
+    "downloaded": true,
+    "bytes": 1414298,
+    "sha256": "9d89e969b36904cd09453c22eac431618ad625767cbeaad71cc71bb67b0d2b01"
+  }
+]

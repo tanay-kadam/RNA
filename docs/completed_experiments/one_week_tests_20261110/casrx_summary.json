@@ -1,0 +1,246 @@
+{
+  "status": "complete",
+  "eligible_genes": 24171,
+  "graph_identifier_mapped_genes": 146,
+  "results": [
+    {
+      "test_context": "LN18",
+      "mode": "zero",
+      "seed": 0,
+      "val_mae": 0.2763723134994507,
+      "test_mae": 0.31937599182128906
+    },
+    {
+      "test_context": "LN18",
+      "mode": "context_linear",
+      "seed": 0,
+      "alpha": 1000.0,
+      "val_mae": 0.27776074409484863,
+      "test_mae": 0.31890246272087097
+    },
+    {
+      "test_context": "LN18",
+      "mode": "bilinear",
+      "seed": 0,
+      "alpha": 1000.0,
+      "val_mae": 0.2777649462223053,
+      "test_mae": 0.3189048171043396
+    },
+    {
+      "test_context": "LN18",
+      "mode": "neural_absolute",
+      "seed": 11,
+      "decay": 0.001,
+      "val_mae": 0.270630806684494,
+      "test_mae": 0.32161539793014526
+    },
+    {
+      "test_context": "LN18",
+      "mode": "neural_absolute",
+      "seed": 23,
+      "decay": 0.001,
+      "val_mae": 0.27229610085487366,
+      "test_mae": 0.31963592767715454
+    },
+    {
+      "test_context": "LN18",
+      "mode": "neural_absolute",
+      "seed": 37,
+      "decay": 0.001,
+      "val_mae": 0.2759230434894562,
+      "test_mae": 0.31867650151252747
+    },
+    {
+      "test_context": "LN18",
+      "mode": "neural_contrast",
+      "seed": 11,
+      "decay": 0.01,
+      "val_mae": 0.27316153049468994,
+      "test_mae": 0.3203325867652893
+    },
+    {
+      "test_context": "LN18",
+      "mode": "neural_contrast",
+      "seed": 23,
+      "decay": 0.01,
+      "val_mae": 0.2767189145088196,
+      "test_mae": 0.3188646137714386
+    },
+    {
+      "test_context": "LN18",
+      "mode": "neural_contrast",
+      "seed": 37,
+      "decay": 0.01,
+      "val_mae": 0.27549228072166443,
+      "test_mae": 0.31931233406066895
+    },
+    {
+      "test_context": "KP4",
+      "mode": "zero",
+      "seed": 0,
+      "val_mae": 0.27614083886146545,
+      "test_mae": 0.3207234740257263
+    },
+    {
+      "test_context": "KP4",
+      "mode": "context_linear",
+      "seed": 0,
+      "alpha": 1000.0,
+      "val_mae": 0.2771163880825043,
+      "test_mae": 0.320328027009964
+    },
+    {
+      "test_context": "KP4",
+      "mode": "bilinear",
+      "seed": 0,
+      "alpha": 1000.0,
+      "val_mae": 0.2771218717098236,
+      "test_mae": 0.3203269839286804
+    },
+    {
+      "test_context": "KP4",
+      "mode": "neural_absolute",
+      "seed": 11,
+      "decay": 0.001,
+      "val_mae": 0.271077424287796,
+      "test_mae": 0.3233804702758789
+    },
+    {
+      "test_context": "KP4",
+      "mode": "neural_absolute",
+      "seed": 23,
+      "decay": 0.001,
+      "val_mae": 0.27244946360588074,
+      "test_mae": 0.32263195514678955
+    },
+    {
+      "test_context": "KP4",
+      "mode": "neural_absolute",
+      "seed": 37,
+      "decay": 0.001,
+      "val_mae": 0.2746656537055969,
+      "test_mae": 0.3218171298503876
+    },
+    {
+      "test_context": "KP4",
+      "mode": "neural_contrast",
+      "seed": 11,
+      "decay": 0.001,
+      "val_mae": 0.2722233235836029,
+      "test_mae": 0.3229958117008209
+    },
+    {
+      "test_context": "KP4",
+      "mode": "neural_contrast",
+      "seed": 23,
+      "decay": 0.001,
+      "val_mae": 0.2763005197048187,
+      "test_mae": 0.32012757658958435
+    },
+    {
+      "test_context": "KP4",
+      "mode": "neural_contrast",
+      "seed": 37,
+      "decay": 0.001,
+      "val_mae": 0.2738948166370392,
+      "test_mae": 0.32230666279792786
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "zero",
+      "seed": 0,
+      "val_mae": 0.27842676639556885,
+      "test_mae": 0.315395712852478
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "context_linear",
+      "seed": 0,
+      "alpha": 1000.0,
+      "val_mae": 0.27928197383880615,
+      "test_mae": 0.3151806592941284
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "bilinear",
+      "seed": 0,
+      "alpha": 1000.0,
+      "val_mae": 0.2792888879776001,
+      "test_mae": 0.31518086791038513
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "neural_absolute",
+      "seed": 11,
+      "decay": 0.001,
+      "val_mae": 0.2723280191421509,
+      "test_mae": 0.3163622319698334
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "neural_absolute",
+      "seed": 23,
+      "decay": 0.001,
+      "val_mae": 0.2738659381866455,
+      "test_mae": 0.31511566042900085
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "neural_absolute",
+      "seed": 37,
+      "decay": 0.001,
+      "val_mae": 0.2780543267726898,
+      "test_mae": 0.3153279721736908
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "neural_contrast",
+      "seed": 11,
+      "decay": 0.01,
+      "val_mae": 0.2752106785774231,
+      "test_mae": 0.31489288806915283
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "neural_contrast",
+      "seed": 23,
+      "decay": 0.01,
+      "val_mae": 0.27876272797584534,
+      "test_mae": 0.3151756823062897
+    },
+    {
+      "test_context": "MIAPACA2",
+      "mode": "neural_contrast",
+      "seed": 37,
+      "decay": 0.01,
+      "val_mae": 0.2771036624908447,
+      "test_mae": 0.3152869939804077
+    }
+  ],
+  "mean_mae": {
+    "zero": {
+      "val": 0.2769799729188283,
+      "test": 0.3184983928998311
+    },
+    "context_linear": {
+      "val": 0.27805303533871967,
+      "test": 0.3181370496749878
+    },
+    "bilinear": {
+      "val": 0.27805856863657635,
+      "test": 0.3181375563144684
+    },
+    "neural_absolute": {
+      "val": 0.2734767529699538,
+      "test": 0.3193959163294898
+    },
+    "neural_contrast": {
+      "val": 0.2754298282994164,
+      "test": 0.3188105722268422
+    }
+  },
+  "validation_gate_passed": false,
+  "graph_residual_fitted": false,
+  "limitation": "six same-study contexts; gene splits are not similarity clusters; tissue/assay transfer and causal selective vulnerability unverified; contextual expression is observed at inference",
+  "elapsed_seconds": 20.29224681854248
+}

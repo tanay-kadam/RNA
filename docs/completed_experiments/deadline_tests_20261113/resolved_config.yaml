@@ -1,0 +1,98 @@
+run_name: rna_deadline_tests_20261113_v1
+seed: 20261113
+results_dir: results/runs
+plan: docs/deadline_tests_plan_20261113.md
+inputs:
+  sequence_bank: results/runs/rna_pairing_20261102_v1/sequence_bank.json
+  assays: results/runs/rna_followup_pilots_20261111_v1
+  feature_coverage: data/embeddings/meeting_20261022/feature_coverage.json
+execution:
+  threads: 4
+  tasks:
+  - edit
+  - ambiguity
+  - bins
+  - incremental
+  - decay
+  task_timeout_seconds: 2400
+  check_timeout_seconds: 600
+edit:
+  cases: 120
+  fragment_length: 96
+  maximum_editable: 14
+  protected_every: 5
+  exhaustive_cases: 24
+  exhaustive_editable: 7
+  seed_length: 6
+  minimum_relative_edit_gain: 0.1
+ambiguity:
+  precursors: 128
+  targets: 128
+  prefix_length: 1022
+  minimum_target_length: 80
+  top_k: 5
+  mixture_range:
+  - 0.1
+  - 0.9
+  grid_points: 401
+  minimum_queries_with_certificate: 0.1
+  weights:
+  - 1.0
+  - 2.0
+  - 2.0
+  - 4.0
+bins:
+  tasks:
+  - splicing_ir
+  - splicing_five
+  budgets:
+  - 4
+  - 6
+  - 8
+  primary_budget: 4
+  smoothing: 1.0e-05
+  solver_seconds: 90.0
+  minimum_worst_group_relative_gain: 0.1
+  maximum_mean_relative_loss: 0.05
+incremental:
+  targets: 40
+  prefix_length: 4096
+  minimum_target_length: 512
+  variants_per_target: 100
+  edits_per_variant:
+  - 1
+  - 3
+  - 8
+  repeats: 3
+  minimum_speedup_over_local: 1.2
+decay:
+  seeds:
+  - 11
+  - 23
+  - 37
+  folds: 3
+  action_times:
+  - 2
+  - 4
+  - 8
+  outcome_time: 16
+  initial_time: 0
+  ridge_alphas:
+  - 1.0
+  - 100.0
+  downstream_leaves:
+  - 7
+  - 15
+  downstream_iterations: 100
+  downstream_l2: 1.0
+  policy_leaves:
+  - 7
+  - 15
+  policy_iterations: 100
+  tree_depths:
+  - 2
+  - 4
+  tree_minimum_leaf: 200
+  policy_ridge_alpha: 100.0
+  minimum_relative_mae_gain: 0.05
+  bootstrap_replicates: 1000

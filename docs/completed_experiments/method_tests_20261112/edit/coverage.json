@@ -1,0 +1,20 @@
+{
+  "train": {
+    "pairs": 5260,
+    "with_local_match": 2189,
+    "quartets": 1820,
+    "quartet_pairs": 837
+  },
+  "val": {
+    "pairs": 3540,
+    "with_local_match": 2178,
+    "quartets": 2000,
+    "quartet_pairs": 881
+  },
+  "test": {
+    "pairs": 2420,
+    "with_local_match": 1287,
+    "quartets": 1100,
+    "quartet_pairs": 508
+  }
+}

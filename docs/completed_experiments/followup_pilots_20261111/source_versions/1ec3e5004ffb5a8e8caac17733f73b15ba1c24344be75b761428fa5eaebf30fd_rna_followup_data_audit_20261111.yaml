@@ -1,0 +1,12 @@
+run_name: rna_followup_pilots_20261111_v1
+results_dir: results/runs
+raw_dir: data/raw/followup_pilots_20261111
+seed: 20261111
+timeout: 60
+maximum_file_bytes: 30000000
+sources:
+  cluster_corrected_runs.tsv: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1100948&result=read_run&fields=run_accession,experiment_title,sample_title,library_strategy,library_layout,fastq_ftp,fastq_bytes&format=tsv
+  clustered_modification_runs.tsv: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1404165&result=read_run&fields=run_accession,experiment_title,sample_title,library_strategy,submitted_ftp,submitted_bytes&format=tsv
+  modidec_paper_pmc.html: https://pmc.ncbi.nlm.nih.gov/articles/PMC12276011/
+  clustered_modification_paper_pmc.html: https://pmc.ncbi.nlm.nih.gov/articles/PMC13136890/
+  rmap_paper.pdf: https://www.nature.com/articles/s42004-025-01507-0.pdf

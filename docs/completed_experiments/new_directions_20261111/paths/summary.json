@@ -1,0 +1,125 @@
+{
+  "status": "complete",
+  "metrics": {
+    "validation": {
+      "random": {
+        "cases": 72,
+        "success_rate": 0.0,
+        "restricted_mean_queries": 81.0,
+        "success_by_budget": {
+          "10": 0.0,
+          "20": 0.0,
+          "40": 0.0,
+          "80": 0.0
+        }
+      },
+      "uncertainty": {
+        "cases": 72,
+        "success_rate": 0.0,
+        "restricted_mean_queries": 81.0,
+        "success_by_budget": {
+          "10": 0.0,
+          "20": 0.0,
+          "40": 0.0,
+          "80": 0.0
+        }
+      },
+      "optimistic": {
+        "cases": 72,
+        "success_rate": 1.0,
+        "restricted_mean_queries": 14.333333333333334,
+        "success_by_budget": {
+          "10": 0.5833333333333334,
+          "20": 0.8333333333333334,
+          "40": 0.9166666666666666,
+          "80": 1.0
+        }
+      },
+      "thompson": {
+        "cases": 72,
+        "success_rate": 0.9861111111111112,
+        "restricted_mean_queries": 16.791666666666668,
+        "success_by_budget": {
+          "10": 0.2638888888888889,
+          "20": 0.8055555555555556,
+          "40": 0.9722222222222222,
+          "80": 0.9861111111111112
+        }
+      },
+      "frontier": {
+        "cases": 72,
+        "success_rate": 1.0,
+        "restricted_mean_queries": 13.708333333333334,
+        "success_by_budget": {
+          "10": 0.5833333333333334,
+          "20": 0.8333333333333334,
+          "40": 0.9583333333333334,
+          "80": 1.0
+        }
+      }
+    },
+    "test": {
+      "random": {
+        "cases": 108,
+        "success_rate": 0.0,
+        "restricted_mean_queries": 81.0,
+        "success_by_budget": {
+          "10": 0.0,
+          "20": 0.0,
+          "40": 0.0,
+          "80": 0.0
+        }
+      },
+      "uncertainty": {
+        "cases": 108,
+        "success_rate": 0.0,
+        "restricted_mean_queries": 81.0,
+        "success_by_budget": {
+          "10": 0.0,
+          "20": 0.0,
+          "40": 0.0,
+          "80": 0.0
+        }
+      },
+      "optimistic": {
+        "cases": 108,
+        "success_rate": 0.9722222222222222,
+        "restricted_mean_queries": 13.38888888888889,
+        "success_by_budget": {
+          "10": 0.6388888888888888,
+          "20": 0.8611111111111112,
+          "40": 0.9722222222222222,
+          "80": 0.9722222222222222
+        }
+      },
+      "thompson": {
+        "cases": 108,
+        "success_rate": 1.0,
+        "restricted_mean_queries": 19.537037037037038,
+        "success_by_budget": {
+          "10": 0.12962962962962962,
+          "20": 0.7129629629629629,
+          "40": 0.9351851851851852,
+          "80": 1.0
+        }
+      },
+      "frontier": {
+        "cases": 108,
+        "success_rate": 1.0,
+        "restricted_mean_queries": 12.13888888888889,
+        "success_by_budget": {
+          "10": 0.5833333333333334,
+          "20": 0.9166666666666666,
+          "40": 1.0,
+          "80": 1.0
+        }
+      }
+    }
+  },
+  "validation_gate": {
+    "best_control": "optimistic",
+    "relative_query_gain": 0.043604651162790664,
+    "passed": false
+  },
+  "limitation": "Existing-style bidirectional frontier prototype; no general regret bound or novel acquisition theorem. Related ribozyme families and overlapping endpoint pairs limit independent evidence."
+}

@@ -1,0 +1,66 @@
+run_name: rna_new_directions_20261110_v1
+seed: 20261110
+results_dir: results/runs
+raw_dir: data/raw/new_directions_20261110
+design_file: docs/new_directions_tests_plan_20261110.md
+feature_coverage: data/embeddings/meeting_20261022/feature_coverage.json
+fetch:
+  timeout: 90
+  maximum_bytes: 650000000
+  sources:
+    geo_filelist.txt: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE114nnn/GSE114002/suppl/filelist.txt
+    translation.tar: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE114nnn/GSE114002/suppl/GSE114002_RAW.tar
+    switch.zip: https://raw.githubusercontent.com/eternagame/EternaBench/master/data/EternaBench_Riboswitch_Filtered_23May2022.json.zip
+    switch_vienna.zip: https://raw.githubusercontent.com/eternagame/EternaBench/master/data/RiboswitchCalculations/RS_vienna_2_Z.json.zip
+    switch_eternafold.zip: https://raw.githubusercontent.com/eternagame/EternaBench/master/data/RiboswitchCalculations/RS_eternafold_B_Z.json.zip
+    activity.xlsx: https://datadryad.org/api/v2/files/105463/download
+    peak_pather.py: https://datadryad.org/api/v2/files/105467/download
+    terminator_sequences.zip: https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-022-28074-5/MediaObjects/41467_2022_28074_MOESM3_ESM.zip
+    terminator.xlsx: https://static-content.springer-cdn.com/esm/art%3A10.1038%2Fs41467-022-28074-5/MediaObjects/41467_2022_28074_MOESM4_ESM.xlsx
+    terminator_sequences_publisher.zip: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-28074-5/MediaObjects/41467_2022_28074_MOESM3_ESM.zip
+    terminator_publisher.xlsx: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-28074-5/MediaObjects/41467_2022_28074_MOESM4_ESM.xlsx
+  rmdb_releases: [data-rna-structures, data-riboswitches, data-general]
+  rmdb_maximum_asset_bytes: 4000000
+training:
+  seeds: [11, 23, 37]
+  epochs: 100
+  patience: 15
+  minimum_epochs: 20
+  batch_size: 512
+  learning_rate: 0.002
+  weight_decays: [0.0001, 0.01]
+  hidden: 32
+  threads: 4
+  device: cuda
+translation:
+  minimum_reads: 20
+  maximum_rows: 100000
+  training_maximum_length: 60
+  validation_length_range: [61, 75]
+  test_length_range: [76, 100]
+  maximum_aug_events: 16
+  baseline_layouts: [none]
+  relative_error_gain: 0.05
+active_probing:
+  minimum_systems: 6
+  minimum_profiles: 20
+  minimum_positions: 20
+  maximum_mutations: 1
+  f1_target: 0.9
+  relative_budget_gain: 0.25
+paths:
+  minimum_component: 50
+  minimum_components: 3
+  minimum_endpoint_distance: 4
+  pairs_per_component: 12
+  budgets: [10, 20, 40, 80]
+  relative_budget_gain: 0.2
+terminator:
+  minimum_repeated_cores: 5
+  minimum_repeated_modifiers: 5
+  minimum_crossed_measurements: 100
+  relative_error_gain: 0.05
+switch:
+  minimum_group_size: 30
+  minimum_train_groups: 3
+  relative_error_gain: 0.05

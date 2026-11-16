@@ -1,0 +1,85 @@
+run_name: rna_followup_pilots_20261111_v1
+seed: 20261111
+results_dir: results/runs
+raw_dir: data/raw/followup_pilots_20261111
+feature_coverage: data/embeddings/meeting_20261022/feature_coverage.json
+training:
+  seeds: [11, 23, 37]
+  epochs: 100
+  minimum_epochs: 20
+  patience: 15
+  learning_rate: 0.002
+  weight_decays: [0.0001, 0.01]
+  batch_size: 512
+  hidden: 32
+  threads: 4
+  device: cuda:0
+fetch:
+  timeout: 60
+  maximum_file_bytes: 180000000
+  maximum_total_bytes: 650000000
+  data:
+    splicing_ir.xlsx: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/code/tables/TableS5.xlsx
+    splicing_five.xlsx: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/code/tables/TableS7.xlsx
+    ir_counts.tab: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/rawdata/ir_protein/CoverageIR.tab
+    five_counts.tab: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/rawdata/five_protein/CoverageFIVE.tab
+    ir_sorted.xlsx: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/rawdata/ir_protein/percentofcellssorted_intronretention.xlsx
+    five_sorted.xlsx: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/rawdata/five_protein/percentofcellssorted_five.xlsx
+    ir_bin_values.xlsx: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/rawdata/ir_protein/calculatedGFPmCherryratiosforbins.xlsx
+    splicing_analysis.py: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/code/ANALYSIS_COMBINED.py
+    ir_processing.py: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/code/SEQUENCE_IRbins300.py
+    five_processing.py: https://raw.githubusercontent.com/martinmikl/splicing_mpra/master/code/SEQUENCE_Fivebins.py
+    frameshift.csv: https://raw.githubusercontent.com/martinmikl/PRF_mpra/master/code/tables/SupplementaryData2.csv
+    frameshift_events.csv: https://raw.githubusercontent.com/martinmikl/PRF_mpra/master/code/tables/frameshifts_table.csv
+    frameshift_readme.txt: https://raw.githubusercontent.com/martinmikl/PRF_mpra/master/Readme.txt
+    mirror_readme.md: https://raw.githubusercontent.com/Y2C99/MIRROR/main/README.md
+    mirror_guide_example.csv: https://raw.githubusercontent.com/Y2C99/MIRROR/main/examples/low-throughput%20output/GAPDH_1208_TAG_test_final_low_throughput.csv
+    mirror_editing_example.csv: https://raw.githubusercontent.com/Y2C99/MIRROR/main/examples/editing%20output/output/df_level_flanking10_cover_count1000.csv
+    mirror_pileup.py: https://raw.githubusercontent.com/Y2C99/MIRROR/main/src/pileup_editing_analysis_v2.py
+  metadata:
+    splicing_tree.json: https://api.github.com/repos/martinmikl/splicing_mpra/git/trees/master?recursive=1
+    frameshift_tree.json: https://api.github.com/repos/martinmikl/PRF_mpra/git/trees/master?recursive=1
+    decay_tree.json: https://api.github.com/repos/hsalis/SalisLabCode/git/trees/master?recursive=1
+    mirror_tree.json: https://api.github.com/repos/Y2C99/MIRROR/git/trees/main?recursive=1
+    adar_runs.tsv: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1163502&result=read_run&fields=run_accession,sample_accession,experiment_title,sample_title,library_strategy,library_layout,fastq_ftp,fastq_bytes&format=tsv
+    nanopore_runs.tsv: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB84053&result=read_run&fields=run_accession,sample_accession,experiment_title,sample_title,library_strategy,library_layout,fastq_ftp,fastq_bytes&format=tsv
+    modidec_runs.tsv: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB88778&result=read_run&fields=run_accession,sample_accession,experiment_title,sample_title,library_strategy,library_layout,fastq_ftp,fastq_bytes&format=tsv
+    decay_measurements.xlsx: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-54059-7/MediaObjects/41467_2024_54059_MOESM3_ESM.xlsx
+    splicing_paper.html: https://www.nature.com/articles/s41467-019-12642-3
+    frameshift_paper.html: https://www.nature.com/articles/s41467-020-16961-8
+    mirror_paper.html: https://www.nature.com/articles/s41587-025-02628-6
+    cluster_paper.html: https://www.nature.com/articles/s41587-024-02313-0
+    nanopore_cluster_paper.html: https://academic.oup.com/nar/article/54/8/gkag411/8666731
+splicing:
+  minimum_parent_contexts: 30
+  minimum_total_bin_reads: 100
+  relative_distribution_gain: 0.10
+  relative_tail_gain: 0.0
+  bins: 16
+  validation_fraction: 0.20
+  test_fraction: 0.20
+decay:
+  train_times: [0, 2, 4]
+  validation_time: 8
+  test_time: 16
+  minimum_group_size: 50
+  minimum_groups: 6
+  relative_error_gain: 0.10
+  validation_fraction: 0.20
+  test_fraction: 0.20
+adar:
+  minimum_targets: 6
+  minimum_series: 2
+  require_linked_reads: true
+  relative_error_gain: 0.10
+frameshift:
+  minimum_parent_events: 6
+  minimum_rows_per_event: 20
+  relative_error_gain: 0.10
+  validation_fraction: 0.20
+  test_fraction: 0.20
+nanopore:
+  minimum_matched_contexts: 10
+  maximum_modification_distance: 4
+  required_states: [unmodified, single_left, single_right, double]
+  relative_joint_error_gain: 0.20

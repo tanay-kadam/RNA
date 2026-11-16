@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "checks": [
+    "region saved prediction metrics reproduced",
+    "specificity saved prediction metrics reproduced",
+    "fewshot saved prediction metrics reproduced",
+    "leakage saved prediction metrics reproduced",
+    "casrx saved prediction metrics reproduced",
+    "fewshot head splits and support/query disjointness checked",
+    "combined leakage components do not cross new node partitions",
+    "CasRx gene partitions disjoint"
+  ],
+  "artifacts_sha256": {
+    "region": {
+      "selection.json": "df33b92ff302d7a5f6b569436395e30f77fa1f5097dc68010197847ece1ffe84",
+      "predictions.npz": "04b2c55bbc446cc51f1f7ecad75234f060eeb30b7ff7627fc68a7f3c1dc2c5f2",
+      "manifest.json": "c24468d97a5360c540ed70b8ad5edba74e06b2207326154df173c211366325b9",
+      "summary.json": "eb5cdfd401b43f3a9b6a028fb5f40a6aef7a1fad5395f093f7d20af4aab4c9f3"
+    },
+    "specificity": {
+      "selection.json": "d7c4c14589f434d93a3b6b4685352dfaaa09fb9fde53c79e18aff150e2b28b68",
+      "predictions.npz": "7408acee67a7ccce1ad8329fd81f8efacbd32b49476e46df7baf50030105e329",
+      "manifest.json": "c24468d97a5360c540ed70b8ad5edba74e06b2207326154df173c211366325b9",
+      "summary.json": "255b114b6d0ae2b4b4f6250ad1117e3214ae05e92ded03ba4e7a2af790a390a6"
+    },
+    "fewshot": {
+      "predictions.npz": "e6ddc429be48deb7f667195e50f89c30fd8c4a8682c53738a342b4abace2e03b",
+      "manifest.json": "c24468d97a5360c540ed70b8ad5edba74e06b2207326154df173c211366325b9",
+      "summary.json": "db82b93a5d1415d16b826832e83da70ab22deb461e8688c4ade317e826088c36"
+    },
+    "leakage": {
+      "audit.json": "7951cc981533677b0a16472ee61dfe399af7f07c2e5df6607337d2216ac139a6",
+      "predictions.npz": "7cd8d8dc13c70271b4074a4c549a9b0a0ed76d2a62564f89ad0de6173a34ecd7",
+      "manifest.json": "7a01ca75e5c507ca2face63d57748dcfb0ba369d145c88c3c5d8569d02808d06",
+      "summary.json": "3a2a8aaf68d789de5892b832b745bfd497538241700e0a1af01dc8a0d5e0f358"
+    },
+    "casrx": {
+      "predictions.npz": "80582abd22c0ffef8814bc8ee45b2007a15d7e443da574271fb78c226393e924",
+      "manifest.json": "c24468d97a5360c540ed70b8ad5edba74e06b2207326154df173c211366325b9",
+      "eligibility.json": "26822518f4f5fecd428fb179d4e5e23ae9116ba88fec42d96b92803a267c7b45",
+      "summary.json": "ccf381777cddd8f03492ae88fce17d7d153a3ca0fce1e070028dab8a287f46e1"
+    }
+  },
+  "limitation": "same-author scripted replay and arithmetic checks, not independent review"
+}

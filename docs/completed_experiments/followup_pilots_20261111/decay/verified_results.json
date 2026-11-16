@@ -1,0 +1,248 @@
+{
+  "status": "validation_gate_failed",
+  "candidate": "phase",
+  "validation_selected_control": "mixture",
+  "relative_validation_gain": 0.05069936823298704,
+  "required_gain": 0.1,
+  "mean_seed_metrics": {
+    "single": {
+      "validation": {
+        "t0_mae": 0.5259270270665487,
+        "t2_mae": 0.8137257695198059,
+        "t4_mae": 0.7818990548451742,
+        "t8_mae": 1.658923069636027,
+        "t16_mae": 4.067787567774455
+      },
+      "test": {
+        "t0_mae": 0.6299643913904825,
+        "t2_mae": 0.8898923397064209,
+        "t4_mae": 0.8339547316233317,
+        "t8_mae": 1.4332644939422607,
+        "t16_mae": 3.2783565521240234
+      },
+      "train": {
+        "t0_mae": 0.4587026039759318,
+        "t2_mae": 0.7070427536964417,
+        "t4_mae": 0.6267989675203959,
+        "t8_mae": 1.5784066518147786,
+        "t16_mae": 4.065399646759033
+      }
+    },
+    "mixture": {
+      "validation": {
+        "t0_mae": 0.4339473247528076,
+        "t2_mae": 0.5516824920972189,
+        "t4_mae": 0.6728231310844421,
+        "t8_mae": 0.7514370083808899,
+        "t16_mae": 0.9333833853403727
+      },
+      "test": {
+        "t0_mae": 0.5866724650065104,
+        "t2_mae": 0.7234466473261515,
+        "t4_mae": 0.7694728573163351,
+        "t8_mae": 0.8974207043647766,
+        "t16_mae": 1.2512803077697754
+      },
+      "train": {
+        "t0_mae": 0.2849024037520091,
+        "t2_mae": 0.36329535643259686,
+        "t4_mae": 0.41204766432444256,
+        "t8_mae": 0.6057167053222656,
+        "t16_mae": 1.0580073992411296
+      }
+    },
+    "quadratic": {
+      "validation": {
+        "t0_mae": 0.514707088470459,
+        "t2_mae": 0.7404392759005228,
+        "t4_mae": 0.8085950414339701,
+        "t8_mae": 1.0543392896652222,
+        "t16_mae": 6.699461778004964
+      },
+      "test": {
+        "t0_mae": 0.6645295222600301,
+        "t2_mae": 0.8030704657236735,
+        "t4_mae": 0.876596987247467,
+        "t8_mae": 1.7084081967671711,
+        "t16_mae": 7.672828674316406
+      },
+      "train": {
+        "t0_mae": 0.3670218288898468,
+        "t2_mae": 0.5788118044535319,
+        "t4_mae": 0.5281485517819723,
+        "t8_mae": 1.4875318606694539,
+        "t16_mae": 10.670281728108725
+      }
+    },
+    "phase": {
+      "validation": {
+        "t0_mae": 0.4354790548483531,
+        "t2_mae": 0.5471365253130595,
+        "t4_mae": 0.6335196097691854,
+        "t8_mae": 0.713339626789093,
+        "t16_mae": 0.8723580241203308
+      },
+      "test": {
+        "t0_mae": 0.6026987234751383,
+        "t2_mae": 0.7427356640497843,
+        "t4_mae": 0.7947284380594889,
+        "t8_mae": 0.9246052106221517,
+        "t16_mae": 1.2310207684834797
+      },
+      "train": {
+        "t0_mae": 0.2603341042995453,
+        "t2_mae": 0.3218781650066376,
+        "t4_mae": 0.3627218008041382,
+        "t8_mae": 0.564761737982432,
+        "t16_mae": 0.9357778429985046
+      }
+    }
+  },
+  "prediction_files_verified": 12,
+  "neural_fits": 24,
+  "checkpoint_replays": [
+    {
+      "seed": 11,
+      "mode": "single",
+      "rows": 64,
+      "maximum_error": 2.86102294921875e-06
+    },
+    {
+      "seed": 11,
+      "mode": "mixture",
+      "rows": 64,
+      "maximum_error": 8.344650268554688e-07
+    },
+    {
+      "seed": 11,
+      "mode": "quadratic",
+      "rows": 64,
+      "maximum_error": 4.76837158203125e-06
+    },
+    {
+      "seed": 11,
+      "mode": "phase",
+      "rows": 64,
+      "maximum_error": 1.430511474609375e-06
+    },
+    {
+      "seed": 23,
+      "mode": "single",
+      "rows": 64,
+      "maximum_error": 1.9073486328125e-06
+    },
+    {
+      "seed": 23,
+      "mode": "mixture",
+      "rows": 64,
+      "maximum_error": 1.430511474609375e-06
+    },
+    {
+      "seed": 23,
+      "mode": "quadratic",
+      "rows": 64,
+      "maximum_error": 6.67572021484375e-06
+    },
+    {
+      "seed": 23,
+      "mode": "phase",
+      "rows": 64,
+      "maximum_error": 1.430511474609375e-06
+    },
+    {
+      "seed": 37,
+      "mode": "single",
+      "rows": 64,
+      "maximum_error": 2.384185791015625e-06
+    },
+    {
+      "seed": 37,
+      "mode": "mixture",
+      "rows": 64,
+      "maximum_error": 1.430511474609375e-06
+    },
+    {
+      "seed": 37,
+      "mode": "quadratic",
+      "rows": 64,
+      "maximum_error": 6.67572021484375e-06
+    },
+    {
+      "seed": 37,
+      "mode": "phase",
+      "rows": 64,
+      "maximum_error": 1.9073486328125e-06
+    }
+  ],
+  "source_hash_checks": 9,
+  "eligible_cohort": {
+    "source_rows": 45283,
+    "ambiguous_cross_group_sequences_excluded": 0,
+    "unique_sequences": 45172,
+    "design_groups": 21,
+    "group_sizes": {
+      "ssRNA_polySingle_polyNN": 8338,
+      "Const_Structure_Var_Seq": 8073,
+      "ssRNA_between_hairpins": 4628,
+      "i_motif": 3310,
+      "G_quadruplex": 3111,
+      "RppH_2HP": 1860,
+      "RppH_16TG": 1772,
+      "RppH_16TC": 1717,
+      "RppH_16T": 1644,
+      "RppH_8HP": 1500,
+      "RppH_6A": 1299,
+      "RppH_14HP": 1202,
+      "RppH_No_Spacer": 1170,
+      "RppH_16AC": 1149,
+      "RppH_16AG": 1122,
+      "RppH_16A": 1116,
+      "RNAseE_Motifs": 1055,
+      "RBS_Library": 590,
+      "strong_to_weak_SD_hairpin": 209,
+      "short_UTRs": 175,
+      "CsrA_Sites": 132,
+      "specific_seq": 28
+    },
+    "eligible": true,
+    "source_original_split_reused": false,
+    "status": "prepared",
+    "cohorts": {
+      "validation": [
+        "RppH_2HP",
+        "RppH_16T",
+        "RppH_16TC",
+        "strong_to_weak_SD_hairpin"
+      ],
+      "test": [
+        "ssRNA_between_hairpins",
+        "ssRNA_polySingle_polyNN",
+        "RppH_14HP",
+        "RppH_6A"
+      ],
+      "train": [
+        "RppH_No_Spacer",
+        "RppH_16TG",
+        "short_UTRs",
+        "RppH_8HP",
+        "RppH_16AC",
+        "RBS_Library",
+        "G_quadruplex",
+        "RppH_16A",
+        "i_motif",
+        "RNAseE_Motifs",
+        "RppH_16AG",
+        "CsrA_Sites",
+        "Const_Structure_Var_Seq"
+      ]
+    },
+    "splits": {
+      "validation": 5430,
+      "test": 15467,
+      "train": 24275
+    },
+    "features": 405,
+    "normalization": "log(RNA/DNA) minus log(relative spike-in depth); pseudocount configured",
+    "identifiability_limit": "No biological replicate time series; count noise is only a lower bound on uncertainty"
+  }
+}

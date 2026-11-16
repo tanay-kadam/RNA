@@ -1,0 +1,49 @@
+{
+  "task": "family",
+  "settings": {
+    "mean": 1,
+    "attention": 1,
+    "inverse": 1,
+    "family_mean": 1,
+    "cap": 1,
+    "shuffled_cap": 0
+  },
+  "mean_validation_ap": {
+    "mean": 0.6155389414532122,
+    "attention": 0.62049402366787,
+    "inverse": 0.6227969335727025,
+    "family_mean": 0.6123668928760995,
+    "cap": 0.6239766603955291,
+    "shuffled_cap": 0.6209171431523339
+  },
+  "candidate": "cap",
+  "control": "inverse",
+  "paired_validation_differences": [
+    0.0012326160922379037,
+    0.0015710052251350914,
+    0.0007355591511071236
+  ],
+  "validation_ap_gain": 0.0011797268228266322,
+  "accuracy_screen_passed": false,
+  "selection_basis": "validation only; final test scores not computed",
+  "selected_checkpoint_sha256": {
+    "mean_11": "9d7050996e82b45ce12edccf67c3fc1a87cdd2fee244afa3cb755e4e4f65484c",
+    "mean_23": "d4f7edde839e8746420d240ea0001662e47f621b610eec6fc73b6d38a9dd813f",
+    "mean_37": "07c3fcf5631bdce5ae27a8a7c0f523d36bfa3ec90c9a5fd541a9621245d43a48",
+    "attention_11": "c806e1b6ac13a1f4fb546d435b6f42270f1bdb0de6fe882a8b61202225b5a55b",
+    "attention_23": "2cf44240f344eb5462596e805a31bcb7aa29b85f013a25c5aab065d401164f77",
+    "attention_37": "880e4f2547d42b3e1c2a07545c5dc24b4d960984cb44f928a2010cfc7be1c1bf",
+    "inverse_11": "4ecf8103bb7062c82b484647e7059a1babf75f46ea6eb919462ee584534d2bd4",
+    "inverse_23": "af7fe46a419e289a1383fdc60265304b200a0f117de507d6113fd1cadb06eaaf",
+    "inverse_37": "1deab1091400dac8c2e005fa732cd296652751f51d6200a2aedb71642f6b24c3",
+    "family_mean_11": "f5a04b6144f51db230fabc852c2f952fc3ee9ff96144a70a26be3a37bf09c179",
+    "family_mean_23": "5ca6820afb972b52df63e986556dea564cf0a6f25cc9c9f33c436697a7cb792d",
+    "family_mean_37": "69403a0463fccd79be71c6d54048a3f0e6a9e83d00c653fff48ba0c74c17648c",
+    "cap_11": "c5e2f765a421748262f694ff4def383f68806577eb52b706ae5fabad24759915",
+    "cap_23": "6902d19e1b590e2fa85beda6a8562e3baf3be39ca41ea96b9330ccd8beebb016",
+    "cap_37": "52a3f1fc75bfb12c57c786515ac895f01b8f488275f2d71177b2d73b1aa11965",
+    "shuffled_cap_11": "89afeca3beb17d965de1e9d4de1495002e0bc6e441cc8eb1c5b8080d8436bfa5",
+    "shuffled_cap_23": "2598ec5d12fb6b6f2e216b569dd4f344397f72f47c418cda493720410b293fcf",
+    "shuffled_cap_37": "0fcc495a65c0dd38297c6c2688b0e2bdea949306b9e5b027eeca2929021ff675"
+  }
+}

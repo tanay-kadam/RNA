@@ -1,0 +1,72 @@
+{
+  "download_hashes_checked": 58,
+  "source_snapshots_checked": [
+    "results/runs/rna_ijcai_pilots_20261109_v1/folds_manifest.json",
+    "results/runs/rna_ijcai_pilots_20261109_v1/chemistry_manifest.json",
+    "results/runs/rna_ijcai_pilots_20261109_v1/repair_manifest.json",
+    "results/runs/rna_ijcai_pilots_20261109_v1/library_manifest.json",
+    "results/runs/rna_ijcai_pilots_20261109_v1/search_manifest.json",
+    "results/runs/rna_ijcai_pilot_controls_20261109_v1/folds_manifest.json",
+    "results/runs/rna_ijcai_pilot_controls_20261109_v1/chemistry_manifest.json",
+    "results/runs/rna_ijcai_pilot_controls_20261109_v1/search_manifest.json",
+    "results/runs/rna_ijcai_search_filter_20261109_v1/search_manifest.json"
+  ],
+  "graph_input_sha256": {
+    "graph": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9",
+    "nodes": "66caf0ecd96f06b87e6f61c011f1fcc0f2d9a2b090729f705b3151445b894c0d",
+    "rna_features": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+    "coverage": "189b66df55d26697bc136e2ec35769e405426c35aa5ac4b869f07d9d520a0a36"
+  },
+  "chemical_prediction_replays": [
+    {
+      "seed": 11,
+      "model": "additive",
+      "mae": 3.0390848126235026,
+      "r2": -0.10668712467701091,
+      "max_replay_error": 0.0
+    },
+    {
+      "seed": 11,
+      "model": "contextual",
+      "mae": 3.0342695784265605,
+      "r2": -0.10500714369666375,
+      "max_replay_error": 0.0
+    },
+    {
+      "seed": 23,
+      "model": "additive",
+      "mae": 13.87687247289741,
+      "r2": -0.46311560520879147,
+      "max_replay_error": 0.0
+    },
+    {
+      "seed": 23,
+      "model": "contextual",
+      "mae": 13.859184558483273,
+      "r2": -0.4315169081202439,
+      "max_replay_error": 0.0
+    },
+    {
+      "seed": 37,
+      "model": "additive",
+      "mae": 13.016381615777131,
+      "r2": -0.03590853470044286,
+      "max_replay_error": 0.0
+    },
+    {
+      "seed": 37,
+      "model": "contextual",
+      "mae": 12.995402875937948,
+      "r2": -0.032295799186021545,
+      "max_replay_error": 0.0
+    }
+  ],
+  "fold_reference_coverage_recomputed": 0.8333333333333334,
+  "repository_tests": {
+    "tests": 458,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "scope": "Same-author scripted recomputation of stored evidence; not independent peer review."
+}

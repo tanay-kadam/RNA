@@ -1,0 +1,1194 @@
+{
+  "status": "completed_pilots_with_bounded_data_audits",
+  "tasks": {
+    "splicing_ir": {
+      "status": "validation_gate_failed",
+      "candidate": "transport",
+      "validation_selected_control": "ridge_1000.0",
+      "relative_validation_gain": -0.06155243422952261,
+      "required_gain": 0.1,
+      "mean_seed_metrics": {
+        "direct": {
+          "validation": {
+            "wasserstein": 0.2397491087516149,
+            "tail_mae": 0.2352807621161143
+          },
+          "test": {
+            "wasserstein": 0.23252016802628836,
+            "tail_mae": 0.2864652971426646
+          },
+          "train": {
+            "wasserstein": 0.1256833349665006,
+            "tail_mae": 0.13105587164560953
+          },
+          "test_composition": {
+            "wasserstein": 0.22845682005087534,
+            "tail_mae": 0.2170225183169047
+          }
+        },
+        "location_scale": {
+          "validation": {
+            "wasserstein": 0.24793725709120432,
+            "tail_mae": 0.25366948544979095
+          },
+          "test": {
+            "wasserstein": 0.23512030144532522,
+            "tail_mae": 0.3496539294719696
+          },
+          "train": {
+            "wasserstein": 0.15320282181104025,
+            "tail_mae": 0.1663541297117869
+          },
+          "test_composition": {
+            "wasserstein": 0.2485487461090088,
+            "tail_mae": 0.21830697854359946
+          }
+        },
+        "transport": {
+          "validation": {
+            "wasserstein": 0.24424147109190622,
+            "tail_mae": 0.24673128624757132
+          },
+          "test": {
+            "wasserstein": 0.26170196135838825,
+            "tail_mae": 0.31755366921424866
+          },
+          "train": {
+            "wasserstein": 0.17455439269542694,
+            "tail_mae": 0.19175980985164642
+          },
+          "test_composition": {
+            "wasserstein": 0.2571335832277934,
+            "tail_mae": 0.2534886797269185
+          }
+        },
+        "ridge_0.1": {
+          "validation": {
+            "wasserstein": 0.23979486525058746,
+            "tail_mae": 0.24242007732391357
+          },
+          "test": {
+            "wasserstein": 0.2724619209766388,
+            "tail_mae": 0.3376523554325104
+          },
+          "train": {
+            "wasserstein": 0.12973275780677795,
+            "tail_mae": 0.13373681902885437
+          },
+          "test_composition": {
+            "wasserstein": 0.22632551193237305,
+            "tail_mae": 0.20880480110645294
+          }
+        },
+        "ridge_10.0": {
+          "validation": {
+            "wasserstein": 0.2391001135110855,
+            "tail_mae": 0.24345004558563232
+          },
+          "test": {
+            "wasserstein": 0.26728084683418274,
+            "tail_mae": 0.330046147108078
+          },
+          "train": {
+            "wasserstein": 0.1299922615289688,
+            "tail_mae": 0.13398967683315277
+          },
+          "test_composition": {
+            "wasserstein": 0.22539423406124115,
+            "tail_mae": 0.20848043262958527
+          }
+        },
+        "ridge_1000.0": {
+          "validation": {
+            "wasserstein": 0.2300795167684555,
+            "tail_mae": 0.224035382270813
+          },
+          "test": {
+            "wasserstein": 0.2499847263097763,
+            "tail_mae": 0.30941107869148254
+          },
+          "train": {
+            "wasserstein": 0.13613006472587585,
+            "tail_mae": 0.14080573618412018
+          },
+          "test_composition": {
+            "wasserstein": 0.21654385328292847,
+            "tail_mae": 0.20328395068645477
+          }
+        }
+      },
+      "prediction_files_verified": 12,
+      "neural_fits": 18,
+      "checkpoint_replays": [
+        {
+          "seed": 11,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 1.341104507446289e-07
+        },
+        {
+          "seed": 11,
+          "mode": "location_scale",
+          "rows": 64,
+          "maximum_error": 2.086162567138672e-07
+        },
+        {
+          "seed": 11,
+          "mode": "transport",
+          "rows": 64,
+          "maximum_error": 2.980232238769531e-07
+        },
+        {
+          "seed": 23,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 1.1920928955078125e-07
+        },
+        {
+          "seed": 23,
+          "mode": "location_scale",
+          "rows": 64,
+          "maximum_error": 7.748603820800781e-07
+        },
+        {
+          "seed": 23,
+          "mode": "transport",
+          "rows": 64,
+          "maximum_error": 5.960464477539063e-08
+        },
+        {
+          "seed": 37,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 1.4901161193847656e-07
+        },
+        {
+          "seed": 37,
+          "mode": "location_scale",
+          "rows": 64,
+          "maximum_error": 5.662441253662109e-07
+        },
+        {
+          "seed": 37,
+          "mode": "transport",
+          "rows": 64,
+          "maximum_error": 1.7881393432617188e-07
+        }
+      ],
+      "source_hash_checks": 9,
+      "eligible_cohort": {
+        "source_rows": 8551,
+        "annotated_rows": 8551,
+        "unique_observed_sequences": 4784,
+        "usable_parent_contexts": 32,
+        "minimum_required": 30,
+        "parent_sizes": {
+          "BCKDK": 356,
+          "ARRDC1": 352,
+          "EPHB2": 248,
+          "PRKCG": 238,
+          "CDC16": 229,
+          "EIF6": 227,
+          "AKR1A1": 212,
+          "DNAJC4": 206,
+          "ARHGAP33": 171,
+          "MCM7": 166,
+          "CAV3": 152,
+          "CPEB1": 151,
+          "DRD3": 139,
+          "ZNF12": 137,
+          "NOP16": 136,
+          "C15orf48": 136,
+          "REC8": 131,
+          "SUN3": 129,
+          "WRAP53": 114,
+          "GLIDR": 110,
+          "SPAG6": 110,
+          "TCF19": 107,
+          "TTC9C": 105,
+          "NEK1": 104,
+          "CDCA8": 100,
+          "CYP3A5": 96,
+          "PLCD1": 93,
+          "SLC10A3": 79,
+          "CNR1": 78,
+          "SNRNP27": 65,
+          "NUDT16": 60,
+          "TESPA1": 47
+        },
+        "normalization": "cell fractions / whole-assay bin sequencing fractions; unsmoothed counts",
+        "technical_primers": [
+          1,
+          2
+        ],
+        "eligible": true,
+        "status": "prepared",
+        "splits": {
+          "validation": 810,
+          "test": 1070,
+          "train": 2708,
+          "test_composition": 171
+        },
+        "cohorts": {
+          "validation": [
+            "NUDT16",
+            "CNR1",
+            "EIF6",
+            "SUN3",
+            "AKR1A1",
+            "NEK1"
+          ],
+          "test": [
+            "SPAG6",
+            "CPEB1",
+            "PRKCG",
+            "GLIDR",
+            "TTC9C",
+            "BCKDK"
+          ],
+          "train": [
+            "SNRNP27",
+            "WRAP53",
+            "EPHB2",
+            "DNAJC4",
+            "C15orf48",
+            "NOP16",
+            "ARRDC1",
+            "ARHGAP33",
+            "ZNF12",
+            "TCF19",
+            "DRD3",
+            "CDCA8",
+            "CDC16",
+            "CAV3",
+            "MCM7",
+            "PLCD1",
+            "REC8",
+            "CYP3A5",
+            "SLC10A3",
+            "TESPA1"
+          ]
+        },
+        "tail_bins": 4,
+        "feature_dimensions": 2199,
+        "reference_dimensions": 733
+      }
+    },
+    "splicing_five": {
+      "status": "validation_gate_failed",
+      "candidate": "transport",
+      "validation_selected_control": "ridge_1000.0",
+      "relative_validation_gain": -0.06079192708264092,
+      "required_gain": 0.1,
+      "mean_seed_metrics": {
+        "direct": {
+          "validation": {
+            "wasserstein": 0.1852843314409256,
+            "tail_mae": 0.2081431100765864
+          },
+          "test": {
+            "wasserstein": 0.14912893374760947,
+            "tail_mae": 0.19172869126001993
+          },
+          "train": {
+            "wasserstein": 0.09139701475699742,
+            "tail_mae": 0.10908174266417821
+          },
+          "test_composition": {
+            "wasserstein": 0.14287652571996054,
+            "tail_mae": 0.17810603976249695
+          }
+        },
+        "location_scale": {
+          "validation": {
+            "wasserstein": 0.19017724692821503,
+            "tail_mae": 0.224140336116155
+          },
+          "test": {
+            "wasserstein": 0.1447914938131968,
+            "tail_mae": 0.18666182458400726
+          },
+          "train": {
+            "wasserstein": 0.1108937735358874,
+            "tail_mae": 0.1497685263554255
+          },
+          "test_composition": {
+            "wasserstein": 0.1426499088605245,
+            "tail_mae": 0.21830278635025024
+          }
+        },
+        "transport": {
+          "validation": {
+            "wasserstein": 0.1902716408173243,
+            "tail_mae": 0.22348393499851227
+          },
+          "test": {
+            "wasserstein": 0.14653957386811575,
+            "tail_mae": 0.18557442227999368
+          },
+          "train": {
+            "wasserstein": 0.1001846119761467,
+            "tail_mae": 0.11498823761940002
+          },
+          "test_composition": {
+            "wasserstein": 0.137657364209493,
+            "tail_mae": 0.18022962907950082
+          }
+        },
+        "ridge_0.1": {
+          "validation": {
+            "wasserstein": 0.22850356996059418,
+            "tail_mae": 0.29443779587745667
+          },
+          "test": {
+            "wasserstein": 0.19040635228157043,
+            "tail_mae": 0.231105238199234
+          },
+          "train": {
+            "wasserstein": 0.09537399560213089,
+            "tail_mae": 0.11994962394237518
+          },
+          "test_composition": {
+            "wasserstein": 0.1434217393398285,
+            "tail_mae": 0.19937992095947266
+          }
+        },
+        "ridge_10.0": {
+          "validation": {
+            "wasserstein": 0.2062191218137741,
+            "tail_mae": 0.27182215452194214
+          },
+          "test": {
+            "wasserstein": 0.19067905843257904,
+            "tail_mae": 0.226033017039299
+          },
+          "train": {
+            "wasserstein": 0.09593327343463898,
+            "tail_mae": 0.12047883868217468
+          },
+          "test_composition": {
+            "wasserstein": 0.14202304184436798,
+            "tail_mae": 0.19721820950508118
+          }
+        },
+        "ridge_1000.0": {
+          "validation": {
+            "wasserstein": 0.1793675422668457,
+            "tail_mae": 0.22365666925907135
+          },
+          "test": {
+            "wasserstein": 0.151676207780838,
+            "tail_mae": 0.19186845421791077
+          },
+          "train": {
+            "wasserstein": 0.10165033489465714,
+            "tail_mae": 0.1287888139486313
+          },
+          "test_composition": {
+            "wasserstein": 0.13241909444332123,
+            "tail_mae": 0.18295623362064362
+          }
+        }
+      },
+      "prediction_files_verified": 12,
+      "neural_fits": 18,
+      "checkpoint_replays": [
+        {
+          "seed": 11,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 8.940696716308594e-08
+        },
+        {
+          "seed": 11,
+          "mode": "location_scale",
+          "rows": 64,
+          "maximum_error": 6.705522537231445e-08
+        },
+        {
+          "seed": 11,
+          "mode": "transport",
+          "rows": 64,
+          "maximum_error": 9.685754776000977e-08
+        },
+        {
+          "seed": 23,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 1.4901161193847656e-07
+        },
+        {
+          "seed": 23,
+          "mode": "location_scale",
+          "rows": 64,
+          "maximum_error": 5.960464477539063e-08
+        },
+        {
+          "seed": 23,
+          "mode": "transport",
+          "rows": 64,
+          "maximum_error": 8.940696716308594e-08
+        },
+        {
+          "seed": 37,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 1.1920928955078125e-07
+        },
+        {
+          "seed": 37,
+          "mode": "location_scale",
+          "rows": 64,
+          "maximum_error": 1.1324882507324219e-06
+        },
+        {
+          "seed": 37,
+          "mode": "transport",
+          "rows": 64,
+          "maximum_error": 1.1920928955078125e-07
+        }
+      ],
+      "source_hash_checks": 9,
+      "eligible_cohort": {
+        "source_rows": 7473,
+        "annotated_rows": 6598,
+        "unique_observed_sequences": 4931,
+        "usable_parent_contexts": 72,
+        "minimum_required": 30,
+        "parent_sizes": {
+          "GORASP1": 385,
+          "POLE": 351,
+          "VRK2": 336,
+          "HMGN3": 323,
+          "EIF2D": 304,
+          "UBL7": 253,
+          "TMC6": 250,
+          "PTGES3L-AARSD1": 244,
+          "MTRR": 202,
+          "FBXL12": 197,
+          "SNX11": 111,
+          "SH2B1": 97,
+          "SIKE1": 91,
+          "RECQL": 88,
+          "HERC2P4": 86,
+          "BSCL2": 73,
+          "NCBP2": 67,
+          "TSPAN17": 63,
+          "PSMA1": 61,
+          "RFWD3": 58,
+          "LINC00888": 55,
+          "G6PC3": 54,
+          "DGCR8": 51,
+          "SLC26A6": 50,
+          "NPRL2": 50,
+          "YDJC": 49,
+          "EGFL7": 48,
+          "CLEC2L": 47,
+          "POLR2F": 46,
+          "MSH5": 41,
+          "PITPNA": 39,
+          "ESYT1": 38,
+          "FAM160A2": 38,
+          "ZNF276": 38,
+          "TMEM106C": 38,
+          "COX7C": 37,
+          "DHCR7": 36,
+          "CT45A10": 35,
+          "PIDD1": 35,
+          "NOP2": 35,
+          "YIPF2": 34,
+          "B4GALT4": 33,
+          "CDC7": 33,
+          "CHUK": 32,
+          "RBSN": 29,
+          "RASA3": 26,
+          "ZKSCAN8": 23,
+          "ACRBP": 22,
+          "RPS6": 22,
+          "LYRM2": 21,
+          "CHCHD7": 21,
+          "RPL22": 16,
+          "SNORA16A": 16,
+          "CARD19": 6,
+          "CAMK2G": 6,
+          "BISPR": 6,
+          "PIP4K2B": 6,
+          "TMEM116": 6,
+          "SNHG17": 6,
+          "TESC": 6,
+          "THAP7": 6,
+          "LOC401320": 6,
+          "HAUS4": 6,
+          "PPIE": 6,
+          "SLC11A2": 6,
+          "ZBTB7B": 6,
+          "SUPT4H1": 5,
+          "GTPBP2": 5,
+          "NBPF14": 5,
+          "STAG3L5P": 4,
+          "FAM149B1": 3,
+          "POMT1": 3,
+          "PARK7": 1
+        },
+        "normalization": "cell fractions / whole-assay bin sequencing fractions; unsmoothed counts",
+        "technical_primers": [
+          1,
+          2,
+          3
+        ],
+        "eligible": true,
+        "status": "prepared",
+        "splits": {
+          "validation": 669,
+          "test": 1054,
+          "train": 2580,
+          "test_composition": 628
+        },
+        "cohorts": {
+          "validation": [
+            "CDC7",
+            "LINC00888",
+            "LOC401320",
+            "PITPNA",
+            "POLR2F",
+            "G6PC3",
+            "RECQL",
+            "CLEC2L",
+            "CHUK",
+            "PPIE",
+            "SNHG17",
+            "ZKSCAN8",
+            "COX7C",
+            "FBXL12"
+          ],
+          "test": [
+            "UBL7",
+            "SLC26A6",
+            "THAP7",
+            "NBPF14",
+            "SH2B1",
+            "GTPBP2",
+            "RASA3",
+            "LYRM2",
+            "TMC6",
+            "CT45A10",
+            "MTRR",
+            "PSMA1",
+            "ZNF276",
+            "SUPT4H1"
+          ],
+          "train": [
+            "DGCR8",
+            "TMEM106C",
+            "FAM160A2",
+            "RPL22",
+            "CHCHD7",
+            "ZBTB7B",
+            "RBSN",
+            "DHCR7",
+            "PIP4K2B",
+            "SLC11A2",
+            "ESYT1",
+            "RPS6",
+            "FAM149B1",
+            "RFWD3",
+            "STAG3L5P",
+            "PTGES3L-AARSD1",
+            "GORASP1",
+            "YDJC",
+            "ACRBP",
+            "VRK2",
+            "BISPR",
+            "HAUS4",
+            "HMGN3",
+            "EGFL7",
+            "TESC",
+            "BSCL2",
+            "EIF2D",
+            "SNORA16A",
+            "YIPF2",
+            "B4GALT4",
+            "HERC2P4",
+            "TSPAN17",
+            "PIDD1",
+            "TMEM116",
+            "NOP2",
+            "POMT1",
+            "SNX11",
+            "CAMK2G",
+            "CARD19",
+            "POLE",
+            "MSH5",
+            "NCBP2",
+            "SIKE1",
+            "NPRL2"
+          ]
+        },
+        "tail_bins": 3,
+        "feature_dimensions": 2199,
+        "reference_dimensions": 733
+      }
+    },
+    "decay": {
+      "status": "validation_gate_failed",
+      "candidate": "phase",
+      "validation_selected_control": "mixture",
+      "relative_validation_gain": 0.05069936823298704,
+      "required_gain": 0.1,
+      "mean_seed_metrics": {
+        "single": {
+          "validation": {
+            "t0_mae": 0.5259270270665487,
+            "t2_mae": 0.8137257695198059,
+            "t4_mae": 0.7818990548451742,
+            "t8_mae": 1.658923069636027,
+            "t16_mae": 4.067787567774455
+          },
+          "test": {
+            "t0_mae": 0.6299643913904825,
+            "t2_mae": 0.8898923397064209,
+            "t4_mae": 0.8339547316233317,
+            "t8_mae": 1.4332644939422607,
+            "t16_mae": 3.2783565521240234
+          },
+          "train": {
+            "t0_mae": 0.4587026039759318,
+            "t2_mae": 0.7070427536964417,
+            "t4_mae": 0.6267989675203959,
+            "t8_mae": 1.5784066518147786,
+            "t16_mae": 4.065399646759033
+          }
+        },
+        "mixture": {
+          "validation": {
+            "t0_mae": 0.4339473247528076,
+            "t2_mae": 0.5516824920972189,
+            "t4_mae": 0.6728231310844421,
+            "t8_mae": 0.7514370083808899,
+            "t16_mae": 0.9333833853403727
+          },
+          "test": {
+            "t0_mae": 0.5866724650065104,
+            "t2_mae": 0.7234466473261515,
+            "t4_mae": 0.7694728573163351,
+            "t8_mae": 0.8974207043647766,
+            "t16_mae": 1.2512803077697754
+          },
+          "train": {
+            "t0_mae": 0.2849024037520091,
+            "t2_mae": 0.36329535643259686,
+            "t4_mae": 0.41204766432444256,
+            "t8_mae": 0.6057167053222656,
+            "t16_mae": 1.0580073992411296
+          }
+        },
+        "quadratic": {
+          "validation": {
+            "t0_mae": 0.514707088470459,
+            "t2_mae": 0.7404392759005228,
+            "t4_mae": 0.8085950414339701,
+            "t8_mae": 1.0543392896652222,
+            "t16_mae": 6.699461778004964
+          },
+          "test": {
+            "t0_mae": 0.6645295222600301,
+            "t2_mae": 0.8030704657236735,
+            "t4_mae": 0.876596987247467,
+            "t8_mae": 1.7084081967671711,
+            "t16_mae": 7.672828674316406
+          },
+          "train": {
+            "t0_mae": 0.3670218288898468,
+            "t2_mae": 0.5788118044535319,
+            "t4_mae": 0.5281485517819723,
+            "t8_mae": 1.4875318606694539,
+            "t16_mae": 10.670281728108725
+          }
+        },
+        "phase": {
+          "validation": {
+            "t0_mae": 0.4354790548483531,
+            "t2_mae": 0.5471365253130595,
+            "t4_mae": 0.6335196097691854,
+            "t8_mae": 0.713339626789093,
+            "t16_mae": 0.8723580241203308
+          },
+          "test": {
+            "t0_mae": 0.6026987234751383,
+            "t2_mae": 0.7427356640497843,
+            "t4_mae": 0.7947284380594889,
+            "t8_mae": 0.9246052106221517,
+            "t16_mae": 1.2310207684834797
+          },
+          "train": {
+            "t0_mae": 0.2603341042995453,
+            "t2_mae": 0.3218781650066376,
+            "t4_mae": 0.3627218008041382,
+            "t8_mae": 0.564761737982432,
+            "t16_mae": 0.9357778429985046
+          }
+        }
+      },
+      "prediction_files_verified": 12,
+      "neural_fits": 24,
+      "checkpoint_replays": [
+        {
+          "seed": 11,
+          "mode": "single",
+          "rows": 64,
+          "maximum_error": 2.86102294921875e-06
+        },
+        {
+          "seed": 11,
+          "mode": "mixture",
+          "rows": 64,
+          "maximum_error": 8.344650268554688e-07
+        },
+        {
+          "seed": 11,
+          "mode": "quadratic",
+          "rows": 64,
+          "maximum_error": 4.76837158203125e-06
+        },
+        {
+          "seed": 11,
+          "mode": "phase",
+          "rows": 64,
+          "maximum_error": 1.430511474609375e-06
+        },
+        {
+          "seed": 23,
+          "mode": "single",
+          "rows": 64,
+          "maximum_error": 1.9073486328125e-06
+        },
+        {
+          "seed": 23,
+          "mode": "mixture",
+          "rows": 64,
+          "maximum_error": 1.430511474609375e-06
+        },
+        {
+          "seed": 23,
+          "mode": "quadratic",
+          "rows": 64,
+          "maximum_error": 6.67572021484375e-06
+        },
+        {
+          "seed": 23,
+          "mode": "phase",
+          "rows": 64,
+          "maximum_error": 1.430511474609375e-06
+        },
+        {
+          "seed": 37,
+          "mode": "single",
+          "rows": 64,
+          "maximum_error": 2.384185791015625e-06
+        },
+        {
+          "seed": 37,
+          "mode": "mixture",
+          "rows": 64,
+          "maximum_error": 1.430511474609375e-06
+        },
+        {
+          "seed": 37,
+          "mode": "quadratic",
+          "rows": 64,
+          "maximum_error": 6.67572021484375e-06
+        },
+        {
+          "seed": 37,
+          "mode": "phase",
+          "rows": 64,
+          "maximum_error": 1.9073486328125e-06
+        }
+      ],
+      "source_hash_checks": 9,
+      "eligible_cohort": {
+        "source_rows": 45283,
+        "ambiguous_cross_group_sequences_excluded": 0,
+        "unique_sequences": 45172,
+        "design_groups": 21,
+        "group_sizes": {
+          "ssRNA_polySingle_polyNN": 8338,
+          "Const_Structure_Var_Seq": 8073,
+          "ssRNA_between_hairpins": 4628,
+          "i_motif": 3310,
+          "G_quadruplex": 3111,
+          "RppH_2HP": 1860,
+          "RppH_16TG": 1772,
+          "RppH_16TC": 1717,
+          "RppH_16T": 1644,
+          "RppH_8HP": 1500,
+          "RppH_6A": 1299,
+          "RppH_14HP": 1202,
+          "RppH_No_Spacer": 1170,
+          "RppH_16AC": 1149,
+          "RppH_16AG": 1122,
+          "RppH_16A": 1116,
+          "RNAseE_Motifs": 1055,
+          "RBS_Library": 590,
+          "strong_to_weak_SD_hairpin": 209,
+          "short_UTRs": 175,
+          "CsrA_Sites": 132,
+          "specific_seq": 28
+        },
+        "eligible": true,
+        "source_original_split_reused": false,
+        "status": "prepared",
+        "cohorts": {
+          "validation": [
+            "RppH_2HP",
+            "RppH_16T",
+            "RppH_16TC",
+            "strong_to_weak_SD_hairpin"
+          ],
+          "test": [
+            "ssRNA_between_hairpins",
+            "ssRNA_polySingle_polyNN",
+            "RppH_14HP",
+            "RppH_6A"
+          ],
+          "train": [
+            "RppH_No_Spacer",
+            "RppH_16TG",
+            "short_UTRs",
+            "RppH_8HP",
+            "RppH_16AC",
+            "RBS_Library",
+            "G_quadruplex",
+            "RppH_16A",
+            "i_motif",
+            "RNAseE_Motifs",
+            "RppH_16AG",
+            "CsrA_Sites",
+            "Const_Structure_Var_Seq"
+          ]
+        },
+        "splits": {
+          "validation": 5430,
+          "test": 15467,
+          "train": 24275
+        },
+        "features": 405,
+        "normalization": "log(RNA/DNA) minus log(relative spike-in depth); pseudocount configured",
+        "identifiability_limit": "No biological replicate time series; count noise is only a lower bound on uncertainty"
+      }
+    },
+    "frameshift": {
+      "status": "validation_gate_failed",
+      "candidate": "register",
+      "validation_selected_control": "direct",
+      "relative_validation_gain": -0.09062900454784506,
+      "required_gain": 0.1,
+      "mean_seed_metrics": {
+        "direct": {
+          "validation": {
+            "absolute_mae": 1.013049344221751,
+            "contrast_mae": 0.5999898513158163,
+            "direction_accuracy": 0.5654157006072061
+          },
+          "test": {
+            "absolute_mae": 1.2374327182769775,
+            "contrast_mae": 0.6886834502220154,
+            "direction_accuracy": 0.5446328169822146
+          },
+          "train": {
+            "absolute_mae": 0.7728341619173685,
+            "contrast_mae": 0.48095908761024475,
+            "direction_accuracy": 0.5902391602519009
+          }
+        },
+        "additive": {
+          "validation": {
+            "absolute_mae": 0.44792962074279785,
+            "contrast_mae": 0.6332450906435648,
+            "direction_accuracy": 0.4921256463728971
+          },
+          "test": {
+            "absolute_mae": 0.6725302537282308,
+            "contrast_mae": 0.7055949767430624,
+            "direction_accuracy": 0.5438332695862816
+          },
+          "train": {
+            "absolute_mae": 0.41525331139564514,
+            "contrast_mae": 0.4264182150363922,
+            "direction_accuracy": 0.6497502927131568
+          }
+        },
+        "register": {
+          "validation": {
+            "absolute_mae": 0.5132513443628947,
+            "contrast_mae": 0.6543663342793783,
+            "direction_accuracy": 0.4861867405477569
+          },
+          "test": {
+            "absolute_mae": 0.6489768226941427,
+            "contrast_mae": 0.6801295081774393,
+            "direction_accuracy": 0.554215911264104
+          },
+          "train": {
+            "absolute_mae": 0.3962761064370473,
+            "contrast_mae": 0.393450270096461,
+            "direction_accuracy": 0.6782355219715276
+          }
+        },
+        "boosting_0.1": {
+          "validation": {
+            "absolute_mae": 0.39451541495925624,
+            "contrast_mae": 0.6281936070950164,
+            "direction_accuracy": 0.5000417250132837
+          },
+          "test": {
+            "absolute_mae": 0.5900825200458438,
+            "contrast_mae": 0.6317840248590053,
+            "direction_accuracy": 0.5991743163128705
+          },
+          "train": {
+            "absolute_mae": 0.30184946576956534,
+            "contrast_mae": 0.418191650317431,
+            "direction_accuracy": 0.6638285909008101
+          }
+        },
+        "boosting_1.0": {
+          "validation": {
+            "absolute_mae": 0.3805644812794747,
+            "contrast_mae": 0.6211982901293339,
+            "direction_accuracy": 0.49872841311976696
+          },
+          "test": {
+            "absolute_mae": 0.5524444124479034,
+            "contrast_mae": 0.6033280365187311,
+            "direction_accuracy": 0.5874507554025626
+          },
+          "train": {
+            "absolute_mae": 0.301158028299786,
+            "contrast_mae": 0.42354082296024664,
+            "direction_accuracy": 0.658995113339734
+          }
+        },
+        "boosting_10.0": {
+          "validation": {
+            "absolute_mae": 0.40178706625927557,
+            "contrast_mae": 0.6223288543098782,
+            "direction_accuracy": 0.4512874834262775
+          },
+          "test": {
+            "absolute_mae": 0.5487003824687351,
+            "contrast_mae": 0.6351622687687245,
+            "direction_accuracy": 0.5472920252438325
+          },
+          "train": {
+            "absolute_mae": 0.3074061266554717,
+            "contrast_mae": 0.4123626312948153,
+            "direction_accuracy": 0.6674207171865724
+          }
+        }
+      },
+      "prediction_files_verified": 12,
+      "neural_fits": 18,
+      "checkpoint_replays": [
+        {
+          "seed": 11,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 1.7881393432617188e-07
+        },
+        {
+          "seed": 11,
+          "mode": "additive",
+          "rows": 64,
+          "maximum_error": 2.980232238769531e-07
+        },
+        {
+          "seed": 11,
+          "mode": "register",
+          "rows": 64,
+          "maximum_error": 4.76837158203125e-07
+        },
+        {
+          "seed": 23,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 1.4901161193847656e-07
+        },
+        {
+          "seed": 23,
+          "mode": "additive",
+          "rows": 64,
+          "maximum_error": 3.2782554626464844e-07
+        },
+        {
+          "seed": 23,
+          "mode": "register",
+          "rows": 64,
+          "maximum_error": 4.76837158203125e-07
+        },
+        {
+          "seed": 37,
+          "mode": "direct",
+          "rows": 64,
+          "maximum_error": 1.4901161193847656e-07
+        },
+        {
+          "seed": 37,
+          "mode": "additive",
+          "rows": 64,
+          "maximum_error": 3.129243850708008e-07
+        },
+        {
+          "seed": 37,
+          "mode": "register",
+          "rows": 64,
+          "maximum_error": 3.5762786865234375e-07
+        }
+      ],
+      "source_hash_checks": 9,
+      "eligible_cohort": {
+        "source_rows": 13390,
+        "usable_parent_events": 14,
+        "unique_variant_pairs": 3354,
+        "parent_sizes": {
+          "HIV HXB2": 364,
+          "PLRV luteovirus": 332,
+          "herpes simplex - thymidine kinase": 297,
+          "Rous sarcoma virus": 293,
+          "human - HERV-K10": 293,
+          "SARS coronavirus": 282,
+          "human - OAZ1": 257,
+          "human - PEG10": 252,
+          "SIVmac239": 234,
+          "influenza a virus": 170,
+          "HCV - F protein": 164,
+          "human T-lymphotropic virus": 154,
+          "west nile virus": 150,
+          "PRRSV - nsp2TF": 112
+        },
+        "reference_events": [
+          "HCV - F protein",
+          "HIV HXB2",
+          "PLRV luteovirus",
+          "PRRSV - nsp2TF",
+          "Rous sarcoma virus",
+          "SARS coronavirus",
+          "SIVmac239",
+          "herpes simplex - thymidine kinase",
+          "human - HERV-K10",
+          "human - OAZ1",
+          "human - PEG10",
+          "human T-lymphotropic virus",
+          "influenza a virus",
+          "west nile virus"
+        ],
+        "eligible": true,
+        "outcome": "log1p measured minus-one-frame GFP reporter",
+        "status": "prepared",
+        "cohorts": {
+          "validation": [
+            "human - HERV-K10",
+            "herpes simplex - thymidine kinase",
+            "human - PEG10"
+          ],
+          "test": [
+            "PRRSV - nsp2TF",
+            "west nile virus",
+            "PLRV luteovirus"
+          ],
+          "train": [
+            "human - OAZ1",
+            "HCV - F protein",
+            "Rous sarcoma virus",
+            "human T-lymphotropic virus",
+            "SIVmac239",
+            "SARS coronavirus",
+            "HIV HXB2",
+            "influenza a virus"
+          ]
+        },
+        "dimensions": [
+          225,
+          113,
+          565
+        ],
+        "splits": {
+          "validation": 842,
+          "test": 594,
+          "train": 1918
+        }
+      }
+    },
+    "adar": {
+      "status": "data_blocked_in_bounded_audit",
+      "method_fitted": false,
+      "mirror_run_count": 90,
+      "mirror_fastq_bytes": 124113430638,
+      "example_columns": [
+        "Unnamed: 0",
+        "A",
+        "C",
+        "G",
+        "T",
+        "coverage",
+        "level",
+        "pos",
+        "ref",
+        "ref_base"
+      ],
+      "example_reference_count": 663,
+      "provided_example_reference_sequences": 663,
+      "guide_resolved_reference_targets_in_example": [
+        "GAPDH"
+      ],
+      "cluster_run_count": 60,
+      "cluster_amplicon_target": "Mecp2",
+      "requirements": {
+        "targets": 6,
+        "series": 2,
+        "joint_outcomes": true
+      },
+      "reason": "Downloaded source tables provide site-level editing or assay summaries; the usable guide-resolved reference example covers one gene. Raw MIRROR reads and guide/barcode reconstruction could permit more, but six-target linked outcomes across the declared series were not reconstructed. No desired-only labels inferred from marginals.",
+      "limitation": "This is a bounded reconstruction/data-readiness result, not proof the public raw reads cannot support the task. No joint-outcome method was tested."
+    },
+    "nanopore": {
+      "status": "data_blocked_in_bounded_audit",
+      "method_fitted": false,
+      "requirements": {
+        "contexts": 10,
+        "distance_max_nt": 4,
+        "states": [
+          "unmodified",
+          "single_left",
+          "single_right",
+          "double"
+        ]
+      },
+      "eligible_matched_contexts_confirmed": 0,
+      "sources_examined": [
+        "RMaP PRJEB84053",
+        "ModiDeC PRJEB88778",
+        "clustered chemistry PRJNA1404165"
+      ],
+      "reason": "ModiDeC separates its modified oligos. The clustered-chemistry study uses three chemical variants of the same base sequence, not ten contexts with crossed unmodified/single/single/double states. RMaP inventories do not establish that required crossed design.",
+      "limitation": "No global claim that suitable data are unavailable. No raw-signal decoder was fitted; no mixtures of separately modified reads substituted for double-modified molecules."
+    }
+  },
+  "neural_fits": 78,
+  "prediction_files_verified": 48,
+  "download_hashes_verified": 58,
+  "software_checks": {
+    "full_suite_passed": true,
+    "log": "pytest_full.log",
+    "log_tail": [
+      "tests/test_leaderboard_topology.py::test_astar_native_frontier_cold_nodes_and_gradients",
+      "  /usr/lib/python3.10/distutils/command/build_ext.py:13: DeprecationWarning: The distutils.sysconfig module is deprecated, use sysconfig instead",
+      "    from distutils.sysconfig import customize_compiler, get_python_version",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+    ]
+  },
+  "checkpoint_replays": 39,
+  "maximum_checkpoint_replay_error": 6.67572021484375e-06,
+  "classical_fits": 9
+}

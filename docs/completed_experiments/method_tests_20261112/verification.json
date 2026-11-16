@@ -1,0 +1,148 @@
+{
+  "status": "verified",
+  "selected_checkpoints_replayed": 93,
+  "prediction_arrays_recomputed": 216,
+  "maximum_cpu_replay_error": 1.9073486328125e-05,
+  "quartet_motif_and_sham_checks": 4920,
+  "tasks": {
+    "edit": {
+      "control": "local",
+      "candidate": "paired",
+      "effects": {
+        "val": {
+          "mean_candidate_ap": 0.6146802854947078,
+          "mean_control_ap": 0.6145374175746708,
+          "paired_seed_differences": [
+            0.00012719474951483623,
+            0.00017252966913861023,
+            0.000128879341457111
+          ],
+          "mean_difference": 0.00014286792003685248
+        },
+        "test": {
+          "mean_candidate_ap": 0.6292653330327516,
+          "mean_control_ap": 0.6290104391017023,
+          "paired_seed_differences": [
+            0.0010420672624089633,
+            0.0007241228414960332,
+            -0.001001508310757293
+          ],
+          "mean_difference": 0.00025489393104923447
+        }
+      },
+      "score_arrays_replayed": 36
+    },
+    "arm": {
+      "control": "feature_max",
+      "candidate": "matched_null",
+      "effects": {
+        "val": {
+          "mean_candidate_ap": 0.6054140128421025,
+          "mean_control_ap": 0.6133793490913005,
+          "paired_seed_differences": [
+            -0.004853178012891979,
+            -0.01191257229210163,
+            -0.007130258442600734
+          ],
+          "mean_difference": -0.007965336249198115
+        },
+        "test": {
+          "mean_candidate_ap": 0.637980803062432,
+          "mean_control_ap": 0.6416561805912401,
+          "paired_seed_differences": [
+            -0.005953365750786532,
+            -0.00334724404523723,
+            -0.0017255227904006132
+          ],
+          "mean_difference": -0.003675377528808125
+        }
+      },
+      "score_arrays_replayed": 42
+    },
+    "family": {
+      "control": "inverse",
+      "candidate": "cap",
+      "effects": {
+        "val": {
+          "mean_candidate_ap": 0.6239766603955291,
+          "mean_control_ap": 0.6227969335727025,
+          "paired_seed_differences": [
+            0.0012326160922379037,
+            0.0015710052251350914,
+            0.0007355591511071236
+          ],
+          "mean_difference": 0.0011797268228267062
+        },
+        "test": {
+          "mean_candidate_ap": 0.6555667146177945,
+          "mean_control_ap": 0.652867422505838,
+          "paired_seed_differences": [
+            -0.006232448205142793,
+            0.004564093041622641,
+            0.009766231499389932
+          ],
+          "mean_difference": 0.0026992921119565936
+        }
+      },
+      "score_arrays_replayed": 36
+    },
+    "sampling": {
+      "control": "independent",
+      "candidate": "joint",
+      "effects": {
+        "val": {
+          "mean_candidate_ap": 0.5653844130209152,
+          "mean_control_ap": 0.5844411930235839,
+          "paired_seed_differences": [
+            -0.018601283828642234,
+            -0.015457445888004906,
+            -0.023111610291359108
+          ],
+          "mean_difference": -0.01905678000266875
+        },
+        "test": {
+          "mean_candidate_ap": 0.5981531120845209,
+          "mean_control_ap": 0.6271686530415664,
+          "paired_seed_differences": [
+            -0.02416328644413357,
+            -0.024800439827744047,
+            -0.038082896599258786
+          ],
+          "mean_difference": -0.029015540957045467
+        }
+      },
+      "score_arrays_replayed": 30
+    },
+    "sites": {
+      "control": "counts",
+      "candidate": "interval",
+      "effects": {
+        "val": {
+          "mean_candidate_ap": 0.5998763299918561,
+          "mean_control_ap": 0.6039692808331454,
+          "paired_seed_differences": [
+            -0.0059783670149192725,
+            -0.0017217312638000415,
+            -0.004578754245148753
+          ],
+          "mean_difference": -0.004092950841289356
+        },
+        "test": {
+          "mean_candidate_ap": 0.6387916609889254,
+          "mean_control_ap": 0.6376657235166288,
+          "paired_seed_differences": [
+            0.0016073672371754721,
+            -0.0007359209374303566,
+            0.0025063661171444984
+          ],
+          "mean_difference": 0.001125937472296538
+        }
+      },
+      "score_arrays_replayed": 42
+    }
+  },
+  "limitations": [
+    "Internal reused cohort; same-author verification.",
+    "Synthetic edit and graph perturbation checks are not biological intervention measurements."
+  ]
+}

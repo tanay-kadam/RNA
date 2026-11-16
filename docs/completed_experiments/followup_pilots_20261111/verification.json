@@ -1,0 +1,20 @@
+{
+  "status": "completed_pilots_with_bounded_data_audits",
+  "neural_fits": 78,
+  "prediction_files_verified": 48,
+  "download_hashes_verified": 58,
+  "software_checks": {
+    "full_suite_passed": true,
+    "log": "pytest_full.log",
+    "log_tail": [
+      "tests/test_leaderboard_topology.py::test_astar_native_frontier_cold_nodes_and_gradients",
+      "  /usr/lib/python3.10/distutils/command/build_ext.py:13: DeprecationWarning: The distutils.sysconfig module is deprecated, use sysconfig instead",
+      "    from distutils.sysconfig import customize_compiler, get_python_version",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+    ]
+  },
+  "checkpoint_replays": 39,
+  "maximum_checkpoint_replay_error": 6.67572021484375e-06,
+  "classical_fits": 9
+}

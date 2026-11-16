@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "fits": 84,
+  "prediction_files_checked": 30,
+  "path_trajectories_checked": 900,
+  "source_checks": {
+    "translation/seed_11": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "reconstructed-and-hash-matched source_versions/851a7c6dd63a7d7244dd33015eb823e354babbaeb45ba66723d4d11220163c09_new_directions_tests_plan_20261110.md",
+        "configs/rna_new_directions_20261110.yaml": "reconstructed-and-hash-matched source_versions/ac5c39adc240730871afabded1ced1235644ab164f7f99f3d4c2733ad0ff42b0_rna_new_directions_20261110.yaml"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "translation/seed_23": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "reconstructed-and-hash-matched source_versions/851a7c6dd63a7d7244dd33015eb823e354babbaeb45ba66723d4d11220163c09_new_directions_tests_plan_20261110.md",
+        "configs/rna_new_directions_20261110.yaml": "reconstructed-and-hash-matched source_versions/ac5c39adc240730871afabded1ced1235644ab164f7f99f3d4c2733ad0ff42b0_rna_new_directions_20261110.yaml"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "translation/seed_37": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "reconstructed-and-hash-matched source_versions/851a7c6dd63a7d7244dd33015eb823e354babbaeb45ba66723d4d11220163c09_new_directions_tests_plan_20261110.md",
+        "configs/rna_new_directions_20261110.yaml": "reconstructed-and-hash-matched source_versions/ac5c39adc240730871afabded1ced1235644ab164f7f99f3d4c2733ad0ff42b0_rna_new_directions_20261110.yaml"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "terminator": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "current",
+        "src/models/new_function_pilots.py": "current"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "switch": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "current",
+        "src/models/new_function_pilots.py": "current"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "paths": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "current",
+        "src/models/new_function_pilots.py": "function_before_gff_fix.tar.gz:src/models/new_function_pilots.py"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "probing_audit": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "reconstructed-and-hash-matched source_versions/851a7c6dd63a7d7244dd33015eb823e354babbaeb45ba66723d4d11220163c09_new_directions_tests_plan_20261110.md",
+        "configs/rna_new_directions_20261110.yaml": "reconstructed-and-hash-matched source_versions/ac5c39adc240730871afabded1ced1235644ab164f7f99f3d4c2733ad0ff42b0_rna_new_directions_20261110.yaml"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "paths_audit": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "function_first_format_attempt.tar.gz:scripts/run_new_function_pilots.py",
+        "src/models/new_function_pilots.py": "function_first_format_attempt.tar.gz:src/models/new_function_pilots.py"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "switch_states": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "current",
+        "src/models/new_function_pilots.py": "function_before_gff_fix.tar.gz:src/models/new_function_pilots.py"
+      },
+      "unrecovered_metadata_hashes": {}
+    }
+  },
+  "checkpoint_replays": [
+    {
+      "task": "translation",
+      "mode": "scan",
+      "seed": 11,
+      "rows": 64,
+      "maximum_error": 1.0893060675698507e-06
+    },
+    {
+      "task": "translation",
+      "mode": "framepool",
+      "seed": 11,
+      "rows": 64,
+      "maximum_error": 8.554301942353959e-07
+    },
+    {
+      "task": "terminator",
+      "mode": "boundary",
+      "seed": 11,
+      "rows": 64,
+      "maximum_error": 1.1920928955078125e-07
+    },
+    {
+      "task": "switch",
+      "mode": "switch_coupled",
+      "seed": 11,
+      "rows": 64,
+      "maximum_error": 7.62939453125e-06
+    }
+  ],
+  "limitation": "Same-author artifact verification, not independent scientific replication."
+}

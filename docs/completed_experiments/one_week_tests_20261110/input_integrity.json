@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "path": "results/runs/rna_pairing_20261102_v1/sequence_bank.json",
+      "sha256": "51bfe1d6420e6c05ec1c9147c75a7626a3d4d932a17baa0225615a541bd16f15",
+      "matches_historical_plan": true
+    },
+    {
+      "path": "results/runs/protein_residual_20261102_v1/inputs.npz",
+      "sha256": "02999147b4e9a4f1fd33799ca86bfb21acc17244d72271ec838ed3131433d814",
+      "matches_historical_plan": true
+    },
+    {
+      "path": "results/runs/rna_cold_training_20261102_v1/partitions/20261117/protocol.npz",
+      "sha256": "08d94035038c72d8964d3129cd432a2ff5538c0d6a98fc0a7f981692cfd16a5a",
+      "matches_historical_plan": true
+    },
+    {
+      "path": "results/runs/rna_cold_training_20261102_v1/partitions/20261117/inputs.npz",
+      "sha256": "a9c07c3e921ab5a41e69f12bb861b1bff11ec6f0525cf05affc7ff84b4590737",
+      "matches_historical_plan": true
+    },
+    {
+      "check": "all task input file hashes match their start-of-run receipts"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "status": "real_assay_evaluation_data_gated",
+  "supplement_inventory": [
+    {
+      "name": "NIHMS640898-supplement-3.xlsx",
+      "bytes": 1814,
+      "xlsx_archive": false
+    },
+    {
+      "name": "NIHMS640898-supplement-4.xlsx",
+      "bytes": 1817,
+      "xlsx_archive": false
+    },
+    {
+      "name": "NIHMS640898-supplement-5.xlsx",
+      "bytes": 1817,
+      "xlsx_archive": false
+    },
+    {
+      "name": "NIHMS640898-supplement-6.xlsx",
+      "bytes": 1817,
+      "xlsx_archive": false
+    },
+    {
+      "name": "NIHMS640898-supplement-7.xlsx",
+      "bytes": 1817,
+      "xlsx_archive": false
+    },
+    {
+      "name": "NIHMS640898-supplement-8.xlsx",
+      "bytes": 1817,
+      "xlsx_archive": false
+    },
+    {
+      "name": "NIHMS640898-supplement-9.xlsx",
+      "bytes": 1814,
+      "xlsx_archive": false
+    }
+  ],
+  "usable_spreadsheet_count": 0,
+  "independent_zero_failure_panels_required": 29,
+  "synthetic_stress_only": {
+    "test_panels": 1000,
+    "panel_size": 26,
+    "pointwise_threshold_whole_panel_coverage": 0.0,
+    "ordinary_max_residual_whole_panel_coverage": 0.902
+  },
+  "limits": "No real matrix ingested: supposed XLSX downloads returned non-XLSX content; Europe PMC reported article not open-access for supplementary service. Synthetic panels only demonstrate known simultaneous-calibration behavior. No RNA-library optimization or biological risk control validated."
+}

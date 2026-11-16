@@ -1,0 +1,50 @@
+run_name: protein_adaptive_correction_20261114_v1
+seed: 11
+sources:
+  reference: https://raw.githubusercontent.com/OATML-Markslab/ProteinGym/main/reference_files/DMS_substitutions.csv
+  substitutions: https://marks.hms.harvard.edu/proteingym/ProteinGym_v1.3/DMS_ProteinGym_substitutions.zip
+  checkpoint: data/models/esm2_t6_8M_UR50D.pt
+paths:
+  raw: data/raw/protein_adaptive
+  cache: data/processed/protein_adaptive
+  results: results/runs
+cohort:
+  train:
+    - SPA_STAAU_Tsuboyama_2023_1LP1
+    - SPG2_STRSG_Tsuboyama_2023_5UBS
+  validation:
+    - CBX4_HUMAN_Tsuboyama_2023_2K28
+  test:
+    - PIN1_HUMAN_Tsuboyama_2023_1I6C
+    - RD23A_HUMAN_Tsuboyama_2023_1IFY
+    - PHOT_CHLRE_Chen_2023
+  cap_per_assay: 96
+  min_mutations: 1
+  max_mutations: 4
+inference:
+  device: cuda
+  gpu: 0
+  batch_size: 32
+  threads: 4
+proxy:
+  hidden: 128
+  epochs: 120
+  batch_size: 1024
+  learning_rate: 0.002
+  weight_decay: 0.0001
+  checkpoint_every: 10
+sampling:
+  fractions: [0.25, 0.5, 0.75, 1.0]
+  primary_fraction: 0.25
+  near_distance: 4
+  middle_distance: 12
+  pilot_per_stratum: 2
+  variance_floor: 0.0001
+  top_fraction: 0.2
+  rank_strengths: [0.0, 1.0, 4.0]
+  seeds: [101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197]
+decision:
+  minimum_topk_recall_gain: 0.05
+  maximum_rmse_ratio: 1.05
+  strongest_control: validation_selected_topk_then_rmse
+  claim: exploratory_course_method_only

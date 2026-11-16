@@ -1,0 +1,25 @@
+{
+  "train": {
+    "pairs": 5260,
+    "observed_sites": 14222,
+    "retained_observed_sites": 14140,
+    "observed_records_truncated": 14,
+    "pairs_with_overlap": 70
+  },
+  "val": {
+    "pairs": 3540,
+    "observed_sites": 12332,
+    "retained_observed_sites": 11888,
+    "observed_records_truncated": 7,
+    "pairs_with_overlap": 51
+  },
+  "test": {
+    "pairs": 2420,
+    "observed_sites": 9602,
+    "retained_observed_sites": 9108,
+    "observed_records_truncated": 20,
+    "pairs_with_overlap": 42
+  },
+  "length_scale": 11.061562538146973,
+  "declared_footprint": "strongest canonical seed interval, not measured Ago footprint"
+}

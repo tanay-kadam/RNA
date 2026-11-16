@@ -1,0 +1,70 @@
+{
+  "source_rows": 45283,
+  "ambiguous_cross_group_sequences_excluded": 0,
+  "unique_sequences": 45172,
+  "design_groups": 21,
+  "group_sizes": {
+    "ssRNA_polySingle_polyNN": 8338,
+    "Const_Structure_Var_Seq": 8073,
+    "ssRNA_between_hairpins": 4628,
+    "i_motif": 3310,
+    "G_quadruplex": 3111,
+    "RppH_2HP": 1860,
+    "RppH_16TG": 1772,
+    "RppH_16TC": 1717,
+    "RppH_16T": 1644,
+    "RppH_8HP": 1500,
+    "RppH_6A": 1299,
+    "RppH_14HP": 1202,
+    "RppH_No_Spacer": 1170,
+    "RppH_16AC": 1149,
+    "RppH_16AG": 1122,
+    "RppH_16A": 1116,
+    "RNAseE_Motifs": 1055,
+    "RBS_Library": 590,
+    "strong_to_weak_SD_hairpin": 209,
+    "short_UTRs": 175,
+    "CsrA_Sites": 132,
+    "specific_seq": 28
+  },
+  "eligible": true,
+  "source_original_split_reused": false,
+  "status": "prepared",
+  "cohorts": {
+    "validation": [
+      "RppH_2HP",
+      "RppH_16T",
+      "RppH_16TC",
+      "strong_to_weak_SD_hairpin"
+    ],
+    "test": [
+      "ssRNA_between_hairpins",
+      "ssRNA_polySingle_polyNN",
+      "RppH_14HP",
+      "RppH_6A"
+    ],
+    "train": [
+      "RppH_No_Spacer",
+      "RppH_16TG",
+      "short_UTRs",
+      "RppH_8HP",
+      "RppH_16AC",
+      "RBS_Library",
+      "G_quadruplex",
+      "RppH_16A",
+      "i_motif",
+      "RNAseE_Motifs",
+      "RppH_16AG",
+      "CsrA_Sites",
+      "Const_Structure_Var_Seq"
+    ]
+  },
+  "splits": {
+    "validation": 5430,
+    "test": 15467,
+    "train": 24275
+  },
+  "features": 405,
+  "normalization": "log(RNA/DNA) minus log(relative spike-in depth); pseudocount configured",
+  "identifiability_limit": "No biological replicate time series; count noise is only a lower bound on uncertainty"
+}

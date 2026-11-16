@@ -1,0 +1,119 @@
+[
+  {
+    "mode": "ridge",
+    "penalty": 0.01,
+    "epoch": -1,
+    "validation": {
+      "validation_layout": 0.7434121966362,
+      "validation_length": 0.6885151863098145
+    }
+  },
+  {
+    "mode": "ridge",
+    "penalty": 1.0,
+    "epoch": -1,
+    "validation": {
+      "validation_layout": 0.741917610168457,
+      "validation_length": 0.6890273690223694
+    }
+  },
+  {
+    "mode": "ridge",
+    "penalty": 100.0,
+    "epoch": -1,
+    "validation": {
+      "validation_layout": 0.7388021349906921,
+      "validation_length": 0.6906709671020508
+    }
+  },
+  {
+    "mode": "features",
+    "penalty": 0.0001,
+    "epoch": 36,
+    "validation": {
+      "validation_layout": 0.5991511344909668,
+      "validation_length": 0.620983898639679
+    }
+  },
+  {
+    "mode": "features",
+    "penalty": 0.01,
+    "epoch": 27,
+    "validation": {
+      "validation_layout": 0.6061179041862488,
+      "validation_length": 0.6197686791419983
+    }
+  },
+  {
+    "mode": "cnn",
+    "penalty": 0.0001,
+    "epoch": 19,
+    "validation": {
+      "validation_layout": 0.4853250980377197,
+      "validation_length": 0.7098597884178162
+    }
+  },
+  {
+    "mode": "cnn",
+    "penalty": 0.01,
+    "epoch": 8,
+    "validation": {
+      "validation_layout": 0.47532764077186584,
+      "validation_length": 0.7282512784004211
+    }
+  },
+  {
+    "mode": "framepool",
+    "penalty": 0.0001,
+    "epoch": 70,
+    "validation": {
+      "validation_layout": 0.46597620844841003,
+      "validation_length": 0.5426392555236816
+    }
+  },
+  {
+    "mode": "framepool",
+    "penalty": 0.01,
+    "epoch": 52,
+    "validation": {
+      "validation_layout": 0.46549391746520996,
+      "validation_length": 0.5489283800125122
+    }
+  },
+  {
+    "mode": "no_reinit",
+    "penalty": 0.0001,
+    "epoch": 11,
+    "validation": {
+      "validation_layout": 0.5396692752838135,
+      "validation_length": 0.541620671749115
+    }
+  },
+  {
+    "mode": "no_reinit",
+    "penalty": 0.01,
+    "epoch": 11,
+    "validation": {
+      "validation_layout": 0.539138913154602,
+      "validation_length": 0.5424038171768188
+    }
+  },
+  {
+    "mode": "scan",
+    "penalty": 0.0001,
+    "epoch": 17,
+    "validation": {
+      "validation_layout": 0.47544610500335693,
+      "validation_length": 0.5430797934532166
+    }
+  },
+  {
+    "mode": "scan",
+    "penalty": 0.01,
+    "epoch": 28,
+    "validation": {
+      "validation_layout": 0.4785498082637787,
+      "validation_length": 0.5387124419212341
+    }
+  }
+]

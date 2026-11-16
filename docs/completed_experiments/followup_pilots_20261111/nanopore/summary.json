@@ -1,0 +1,22 @@
+{
+  "status": "data_blocked_in_bounded_audit",
+  "method_fitted": false,
+  "requirements": {
+    "contexts": 10,
+    "distance_max_nt": 4,
+    "states": [
+      "unmodified",
+      "single_left",
+      "single_right",
+      "double"
+    ]
+  },
+  "eligible_matched_contexts_confirmed": 0,
+  "sources_examined": [
+    "RMaP PRJEB84053",
+    "ModiDeC PRJEB88778",
+    "clustered chemistry PRJNA1404165"
+  ],
+  "reason": "ModiDeC separates its modified oligos. The clustered-chemistry study uses three chemical variants of the same base sequence, not ten contexts with crossed unmodified/single/single/double states. RMaP inventories do not establish that required crossed design.",
+  "limitation": "No global claim that suitable data are unavailable. No raw-signal decoder was fitted; no mixtures of separately modified reads substituted for double-modified molecules."
+}

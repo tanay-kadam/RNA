@@ -1,0 +1,62 @@
+{
+  "ridge_0.1": {
+    "metrics": {
+      "validation": {
+        "wasserstein": 0.22850356996059418,
+        "tail_mae": 0.29443779587745667
+      },
+      "test": {
+        "wasserstein": 0.19040635228157043,
+        "tail_mae": 0.231105238199234
+      },
+      "train": {
+        "wasserstein": 0.09537399560213089,
+        "tail_mae": 0.11994962394237518
+      },
+      "test_composition": {
+        "wasserstein": 0.1434217393398285,
+        "tail_mae": 0.19937992095947266
+      }
+    }
+  },
+  "ridge_10.0": {
+    "metrics": {
+      "validation": {
+        "wasserstein": 0.2062191218137741,
+        "tail_mae": 0.27182215452194214
+      },
+      "test": {
+        "wasserstein": 0.19067905843257904,
+        "tail_mae": 0.226033017039299
+      },
+      "train": {
+        "wasserstein": 0.09593327343463898,
+        "tail_mae": 0.12047883868217468
+      },
+      "test_composition": {
+        "wasserstein": 0.14202304184436798,
+        "tail_mae": 0.19721820950508118
+      }
+    }
+  },
+  "ridge_1000.0": {
+    "metrics": {
+      "validation": {
+        "wasserstein": 0.1793675422668457,
+        "tail_mae": 0.22365666925907135
+      },
+      "test": {
+        "wasserstein": 0.151676207780838,
+        "tail_mae": 0.19186845421791077
+      },
+      "train": {
+        "wasserstein": 0.10165033489465714,
+        "tail_mae": 0.1287888139486313
+      },
+      "test_composition": {
+        "wasserstein": 0.13241909444332123,
+        "tail_mae": 0.18295623362064362
+      }
+    }
+  }
+}

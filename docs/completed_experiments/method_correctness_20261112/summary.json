@@ -1,0 +1,38 @@
+{
+  "status": "scientific_runs_blocked_by_remote_DNS",
+  "focused_tests": {
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 38
+  },
+  "full_repository_suite": {
+    "tests": 581,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 115,
+    "passed": 464
+  },
+  "full_suite_failures": [
+    "test_cold_node_features_cannot_change_native_training_loss[CFLP (w/ JKNet)]",
+    "test_cold_node_features_cannot_change_native_training_loss[AGDN w/GraphSAINT]"
+  ],
+  "failure_reason": "DGL is absent; the attempted DGL 1.1.3 install has no CPython 3.12 wheel.",
+  "synthetic_integration": {
+    "fixture_only": true,
+    "selected_checkpoints_verified": 31,
+    "optimization_epochs_per_fit": 2,
+    "scientific_evidence": false
+  },
+  "real_data_fits": 0,
+  "all_five_scientific_outcomes": "untested",
+  "blocker": "seeklab-01.ece.ncsu.edu returns NXDOMAIN from default, Google, Cloudflare, and checked NC State DNS.",
+  "implementation_config": "configs/rna_method_tests_20261112.yaml",
+  "plan": "docs/method_tests_plan_20261112.md",
+  "launch_helper": "scripts/start_method_tests.ps1",
+  "planned_real_data_fits": 186,
+  "planned_selected_real_checkpoints": 93,
+  "waiting_for": "working Seeklab address or NC State VPN/DNS access",
+  "background_scientific_jobs_started": false
+}

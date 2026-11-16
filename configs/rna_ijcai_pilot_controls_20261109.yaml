@@ -1,0 +1,12 @@
+parent_config: configs/rna_ijcai_pilots_20261109.yaml
+run_name: rna_ijcai_pilot_controls_20261109_v1
+paths:
+  results_dir: results/runs/rna_ijcai_pilot_controls_20261109_v1
+search:
+  algorithm: cached
+  leaf_pairs: 64
+chemistry:
+  ridge_grid: [0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0]
+  include_zero_change: true
+gates:
+  post_pilot: These are post-pilot computational/regularization controls after the initial search and chemistry outcomes were inspected. The folding parser repair rejects and logs invalid source records without changing their labels.

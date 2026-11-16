@@ -1,0 +1,78 @@
+run_name: rna_method_tests_20261112_v4
+seed: 20261112
+results_dir: results/runs
+design_file: docs/method_tests_plan_20261112.md
+inputs:
+  protocol: results/runs/rna_one_week_tests_20261110_leakage_envfix/leakage/combined_protocol.npz
+  groups: results/runs/rna_one_week_tests_20261110_leakage_envfix/leakage/relations.npz
+  sequence_bank: results/runs/rna_pairing_20261102_v1/sequence_bank.json
+  graph: results/runs/protein_residual_20261102_v1/inputs.npz
+  feature_coverage: data/embeddings/meeting_20261022/feature_coverage.json
+training:
+  seeds: [11, 23, 37]
+  hidden: 32
+  epochs: 140
+  minimum_epochs: 30
+  patience: 20
+  learning_rate: 0.003
+  settings:
+    - {weight_decay: 0.001, regularizer: 0.03}
+    - {weight_decay: 0.01, regularizer: 0.1}
+  dropout: 0.1
+  gradient_clip: 5.0
+  pca_components: 32
+  threads: 4
+  device: cuda
+features:
+  prefix_length: 1022
+  decoys: 8
+  seed_start: 1
+  seed_end: 7
+  local_guide_length: 24
+  local_window: 32
+  local_left: 12
+  maximum_witnesses: 4
+edit:
+  modes: [seed_only, local, augmentation, smooth, sham, paired]
+  candidate: paired
+  controls: [seed_only, local, augmentation, smooth, sham]
+  maximum_quartets_per_pair: 2
+  maximum_quartets: 2000
+  margin: 0.5
+  minimum_quartets: 50
+arm:
+  modes: [feature_max, legacy_null, score_max, mean, attention, null_attention, matched_null]
+  candidate: matched_null
+  controls: [feature_max, legacy_null, score_max, mean, attention, null_attention]
+family:
+  modes: [mean, attention, inverse, family_mean, cap, shuffled_cap]
+  candidate: cap
+  controls: [mean, attention, inverse, family_mean, shuffled_cap]
+  neighbors: 16
+  cap: 0.35
+  stress_repetitions: 4
+sampling:
+  modes: [independent, nuisance, degree, degree_nuisance, joint]
+  candidate: joint
+  controls: [independent, nuisance, degree, degree_nuisance]
+  length_bins: 3
+  gc_bins: 2
+  candidates_per_guide: 256
+  assignment_time_limit: 90.0
+  slack_penalty: 20.0
+  minimum_pairs: 100
+sites:
+  modes: [counts, max, lse, attention, fixed_interval, interval, shuffled_interval]
+  candidate: interval
+  controls: [counts, max, lse, attention, fixed_interval, shuffled_interval]
+  maximum_sites: 32
+  references: 2
+  flank: 12
+  score_bound: 3.0
+decision:
+  minimum_validation_ap_gain: 0.005
+  maximum_noninferiority_loss: 0.005
+  minimum_diagnostic_relative_gain: 0.2
+  bootstrap_replicates: 1000
+execution:
+  gpu_by_task: {edit: 0, arm: 2, family: 4, sampling: 5, sites: 6}

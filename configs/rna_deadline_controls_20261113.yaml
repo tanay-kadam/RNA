@@ -1,0 +1,14 @@
+run_name: rna_deadline_tests_20261113_v1
+results_dir: results/runs
+seed: 20261113
+primary_config: configs/rna_deadline_tests_20261113.yaml
+plan: docs/deadline_controls_plan_20261113.md
+edit:
+  lookahead: 2
+  maximum_search_cost: 4
+  search_seconds_per_case: 2.0
+timing:
+  warmups: 1
+  repeats: 7
+  modes: [full, local, indexed]
+  bootstrap_replicates: 1000

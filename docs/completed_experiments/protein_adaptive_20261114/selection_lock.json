@@ -1,0 +1,62 @@
+{
+  "proposed": [
+    "proposed",
+    4.0
+  ],
+  "control": [
+    "rank_uniform",
+    1.0
+  ],
+  "validation": {
+    "uniform_exact:1.0": {
+      "rmse": 0.035683757827138486,
+      "topk_recall": 0.5425,
+      "score_spearman": 0.6496228974498102,
+      "fitness_spearman": -0.08819248507867607
+    },
+    "uniform_residual:1.0": {
+      "rmse": 0.020914962691224816,
+      "topk_recall": 0.6899999999999998,
+      "score_spearman": 0.8013944655453067,
+      "fitness_spearman": -0.0834569994574064
+    },
+    "stratified_equal:1.0": {
+      "rmse": 0.027326723252827218,
+      "topk_recall": 0.63,
+      "score_spearman": 0.7346222192078135,
+      "fitness_spearman": -0.09067349430276724
+    },
+    "neyman:1.0": {
+      "rmse": 0.028845983892647274,
+      "topk_recall": 0.6050000000000001,
+      "score_spearman": 0.7162642430819316,
+      "fitness_spearman": -0.09563415626695607
+    },
+    "rank_uniform:1.0": {
+      "rmse": 0.020922011881870536,
+      "topk_recall": 0.6924999999999998,
+      "score_spearman": 0.8051553174172545,
+      "fitness_spearman": -0.0854734129137276
+    },
+    "proposed:0.0": {
+      "rmse": 0.028845983892647274,
+      "topk_recall": 0.6050000000000001,
+      "score_spearman": 0.7162642430819316,
+      "fitness_spearman": -0.09563415626695607
+    },
+    "proposed:1.0": {
+      "rmse": 0.028973714725587775,
+      "topk_recall": 0.6074999999999999,
+      "score_spearman": 0.7173473955507326,
+      "fitness_spearman": -0.08771907216494845
+    },
+    "proposed:4.0": {
+      "rmse": 0.02940452875368176,
+      "topk_recall": 0.62,
+      "score_spearman": 0.7116671188279977,
+      "fitness_spearman": -0.07745930548019533
+    }
+  },
+  "locked_before_test_metrics": true,
+  "protocol_sha256": "e02effdf438247064927fe4e015646f6b3f6e59489d8f043a32dba4f1feec0ce"
+}

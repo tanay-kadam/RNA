@@ -1,0 +1,65 @@
+{
+  "direct": {
+    "selected_weight_decay": 0.01,
+    "selected_epoch": 0,
+    "metrics": {
+      "validation": {
+        "absolute_mae": 1.0080548524856567,
+        "contrast_mae": 0.5960326790809631,
+        "direction_accuracy": 0.5883878056801833
+      },
+      "test": {
+        "absolute_mae": 1.1709246635437012,
+        "contrast_mae": 0.6865161061286926,
+        "direction_accuracy": 0.544010805125263
+      },
+      "train": {
+        "absolute_mae": 0.7655697464942932,
+        "contrast_mae": 0.47861430048942566,
+        "direction_accuracy": 0.5797452168851687
+      }
+    }
+  },
+  "additive": {
+    "selected_weight_decay": 0.01,
+    "selected_epoch": 3,
+    "metrics": {
+      "validation": {
+        "absolute_mae": 0.4271717965602875,
+        "contrast_mae": 0.615144670009613,
+        "direction_accuracy": 0.5186203001902662
+      },
+      "test": {
+        "absolute_mae": 0.7391564249992371,
+        "contrast_mae": 0.7248926758766174,
+        "direction_accuracy": 0.5574803977816026
+      },
+      "train": {
+        "absolute_mae": 0.4131484627723694,
+        "contrast_mae": 0.43592849373817444,
+        "direction_accuracy": 0.6344218442493039
+      }
+    }
+  },
+  "register": {
+    "selected_weight_decay": 0.01,
+    "selected_epoch": 6,
+    "metrics": {
+      "validation": {
+        "absolute_mae": 0.43436455726623535,
+        "contrast_mae": 0.6558635234832764,
+        "direction_accuracy": 0.48617766592738154
+      },
+      "test": {
+        "absolute_mae": 0.712643563747406,
+        "contrast_mae": 0.6539722084999084,
+        "direction_accuracy": 0.6193612545419774
+      },
+      "train": {
+        "absolute_mae": 0.33495450019836426,
+        "contrast_mae": 0.34960341453552246,
+        "direction_accuracy": 0.7259618512703094
+      }
+    }
+  }
+}

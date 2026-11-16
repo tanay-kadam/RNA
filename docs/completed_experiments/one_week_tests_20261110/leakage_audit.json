@@ -1,0 +1,41 @@
+{
+  "relations": {
+    "prefix": {
+      "relations": 559,
+      "crossing_relations": 0,
+      "crossing_nodes": 0,
+      "components": 9276
+    },
+    "full_exact": {
+      "relations": 430,
+      "crossing_relations": 0,
+      "crossing_nodes": 0,
+      "components": 9405
+    },
+    "processing": {
+      "relations": 55,
+      "crossing_relations": 9,
+      "crossing_nodes": 17,
+      "components": 9781
+    },
+    "seed": {
+      "relations": 760,
+      "crossing_relations": 186,
+      "crossing_nodes": 284,
+      "components": 9115
+    },
+    "full_alignment": {
+      "relations": 683,
+      "crossing_relations": 14,
+      "crossing_nodes": 17,
+      "components": 9322
+    }
+  },
+  "sketch_candidate_pairs": 2087,
+  "candidate_cap_reached": false,
+  "alignments_scored": 1645,
+  "length_excluded": 14,
+  "frequent_sketch_kmers_excluded": 4,
+  "definition": "global alignment score (matches minus mismatch/gap penalties) / max length >= threshold; sufficient for identity, conservative with gaps",
+  "limitation": "sketch candidate discovery is approximate; not exhaustive all-pairs homology exclusion"
+}

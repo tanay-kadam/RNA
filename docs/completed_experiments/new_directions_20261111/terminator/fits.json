@@ -1,0 +1,254 @@
+[
+  {
+    "mode": "ridge",
+    "seed": 11,
+    "penalty": 0.01,
+    "epoch": null,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.09856672585010529
+      },
+      "validation_context": {
+        "mae": 0.16236650943756104
+      }
+    }
+  },
+  {
+    "mode": "ridge",
+    "seed": 11,
+    "penalty": 1.0,
+    "epoch": null,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.10044755041599274
+      },
+      "validation_context": {
+        "mae": 0.17919841408729553
+      }
+    }
+  },
+  {
+    "mode": "ridge",
+    "seed": 11,
+    "penalty": 100.0,
+    "epoch": null,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.085709348320961
+      },
+      "validation_context": {
+        "mae": 0.06505880504846573
+      }
+    }
+  },
+  {
+    "mode": "boosting",
+    "seed": 11,
+    "penalty": 0.1,
+    "epoch": null,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.08290120611727307
+      },
+      "validation_context": {
+        "mae": 0.0556599925074494
+      }
+    }
+  },
+  {
+    "mode": "boosting",
+    "seed": 11,
+    "penalty": 1.0,
+    "epoch": null,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.0828236659507069
+      },
+      "validation_context": {
+        "mae": 0.0569140683757822
+      }
+    }
+  },
+  {
+    "mode": "boosting",
+    "seed": 11,
+    "penalty": 10.0,
+    "epoch": null,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.08051756115664888
+      },
+      "validation_context": {
+        "mae": 0.05808803069915083
+      }
+    }
+  },
+  {
+    "mode": "direct",
+    "seed": 11,
+    "penalty": 0.0001,
+    "epoch": 67,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.09227299690246582
+      },
+      "validation_context": {
+        "mae": 0.09124502539634705
+      }
+    }
+  },
+  {
+    "mode": "direct",
+    "seed": 11,
+    "penalty": 0.01,
+    "epoch": 67,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.0922839418053627
+      },
+      "validation_context": {
+        "mae": 0.09125154465436935
+      }
+    }
+  },
+  {
+    "mode": "direct",
+    "seed": 23,
+    "penalty": 0.0001,
+    "epoch": 50,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.08366421610116959
+      },
+      "validation_context": {
+        "mae": 0.05991964042186737
+      }
+    }
+  },
+  {
+    "mode": "direct",
+    "seed": 23,
+    "penalty": 0.01,
+    "epoch": 50,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.08365917950868607
+      },
+      "validation_context": {
+        "mae": 0.05986754968762398
+      }
+    }
+  },
+  {
+    "mode": "direct",
+    "seed": 37,
+    "penalty": 0.0001,
+    "epoch": 44,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.08617936074733734
+      },
+      "validation_context": {
+        "mae": 0.05967601016163826
+      }
+    }
+  },
+  {
+    "mode": "direct",
+    "seed": 37,
+    "penalty": 0.01,
+    "epoch": 44,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.08614091575145721
+      },
+      "validation_context": {
+        "mae": 0.05965680629014969
+      }
+    }
+  },
+  {
+    "mode": "boundary",
+    "seed": 11,
+    "penalty": 0.0001,
+    "epoch": 28,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.14129070937633514
+      },
+      "validation_context": {
+        "mae": 0.11885423958301544
+      }
+    }
+  },
+  {
+    "mode": "boundary",
+    "seed": 11,
+    "penalty": 0.01,
+    "epoch": 28,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.1412484049797058
+      },
+      "validation_context": {
+        "mae": 0.11874929070472717
+      }
+    }
+  },
+  {
+    "mode": "boundary",
+    "seed": 23,
+    "penalty": 0.0001,
+    "epoch": 44,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.18068742752075195
+      },
+      "validation_context": {
+        "mae": 0.09624364227056503
+      }
+    }
+  },
+  {
+    "mode": "boundary",
+    "seed": 23,
+    "penalty": 0.01,
+    "epoch": 44,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.18053486943244934
+      },
+      "validation_context": {
+        "mae": 0.0961415022611618
+      }
+    }
+  },
+  {
+    "mode": "boundary",
+    "seed": 37,
+    "penalty": 0.0001,
+    "epoch": 30,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.1141255646944046
+      },
+      "validation_context": {
+        "mae": 0.0746249109506607
+      }
+    }
+  },
+  {
+    "mode": "boundary",
+    "seed": 37,
+    "penalty": 0.01,
+    "epoch": 30,
+    "validation": {
+      "validation_combination": {
+        "mae": 0.114148810505867
+      },
+      "validation_context": {
+        "mae": 0.07454951107501984
+      }
+    }
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "config_sha256": "6b6c5ecf5fe136226d31e8ca3f29971c661da462186578a6a3cbcf433fe01716",
+  "python": "3.10.12",
+  "config_inputs_sha256": {
+    "configs/rna_ijcai_pilot_controls_20261109.yaml": "6b6c5ecf5fe136226d31e8ca3f29971c661da462186578a6a3cbcf433fe01716",
+    "configs/rna_ijcai_pilots_20261109.yaml": "1bf96d375034bf4853629f845ddbeae7a626c90490fdacb4f45fcf451c95129f"
+  },
+  "resolved_config": {
+    "run_name": "rna_ijcai_pilot_controls_20261109_v1",
+    "seed": 20261109,
+    "paths": {
+      "raw_dir": "data/raw/rna_ijcai_pilots_20261109",
+      "results_dir": "results/runs/rna_ijcai_pilot_controls_20261109_v1",
+      "graph": "data/processed/meeting_20261022/graph.npz",
+      "nodes": "data/processed/meeting_20261022/nodes.tsv",
+      "rna_features": "data/embeddings/meeting_20261022/rna_features.npy",
+      "coverage": "data/embeddings/meeting_20261022/feature_coverage.json"
+    },
+    "sources": {
+      "bprna_new": "https://github.com/mxfold/mxfold2/releases/download/v0.1.1/bpRNAnew.tar.gz",
+      "archive_ii": "https://github.com/mxfold/mxfold2/releases/download/v0.1.1/archiveII.tar.gz",
+      "intarna_tree": "https://api.github.com/repos/BackofenLab/IntaRNA-benchmark/git/trees/master?recursive=1",
+      "intarna_base": "https://raw.githubusercontent.com/BackofenLab/IntaRNA-benchmark/master/",
+      "chemistry_page": "https://cellknowledge.com.cn/CMsiRNAdb/download.html",
+      "toehold_supplements": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4265554/supplementaryFiles",
+      "toehold_base": "https://pmc.ncbi.nlm.nih.gov/articles/instance/4265554/bin/",
+      "toehold_files": [
+        "NIHMS640898-supplement-3.xlsx",
+        "NIHMS640898-supplement-4.xlsx",
+        "NIHMS640898-supplement-5.xlsx",
+        "NIHMS640898-supplement-6.xlsx",
+        "NIHMS640898-supplement-7.xlsx",
+        "NIHMS640898-supplement-8.xlsx",
+        "NIHMS640898-supplement-9.xlsx"
+      ],
+      "timeout": 30,
+      "max_bytes": 60000000
+    },
+    "repair": {
+      "seeds": [
+        11,
+        23,
+        37,
+        51,
+        67
+      ],
+      "nodes": 1800,
+      "feature_dim": 32,
+      "negative_ratio": 1,
+      "corrections": [
+        5,
+        20,
+        50
+      ],
+      "ridge": 1.0,
+      "test_fraction": 0.2,
+      "replay_tolerance": 1e-08
+    },
+    "search": {
+      "seeds": [
+        11,
+        23,
+        37
+      ],
+      "query_count": 12,
+      "target_count": 80,
+      "motif_length": 8,
+      "block_size": 32,
+      "hidden_dim": 16,
+      "residual_scale": 0.5,
+      "exact_tolerance": 1e-09,
+      "required_speedup": 2.0,
+      "algorithm": "cached",
+      "leaf_pairs": 64
+    },
+    "folds": {
+      "min_length": 30,
+      "max_length": 90,
+      "max_records": 240,
+      "min_loop": 3,
+      "alpha": 0.1,
+      "calibration_fraction": 0.5,
+      "query_count": 8,
+      "enumeration_max_length": 15
+    },
+    "library": {
+      "risk": 0.1,
+      "failure_confidence": 0.05,
+      "crosstalk_threshold": 0.1,
+      "synthetic_panels": 2000,
+      "synthetic_panel_size": 26
+    },
+    "chemistry": {
+      "min_matched_groups": 100,
+      "min_independent_sources": 5,
+      "min_records_per_group": 2,
+      "min_test_sources": 2,
+      "seeds": [
+        11,
+        23,
+        37
+      ],
+      "hash_features": 1024,
+      "ridge_grid": [
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0,
+        100000.0,
+        1000000.0
+      ],
+      "include_zero_change": true
+    },
+    "gates": {
+      "scope": "Bounded falsification pilots; algorithmic feasibility is not novelty or biological validation.",
+      "source_controls": "No training/test split based on downloaded row order; no simulated result counted as real assay success.",
+      "novelty": "A prototype matching a standard sufficient-statistics, branch-and-bound, or grammar algorithm is not a new-method pass.",
+      "post_pilot": "These are post-pilot computational/regularization controls after the initial search and chemistry outcomes were inspected. The folding parser repair rejects and logs invalid source records without changing their labels."
+    },
+    "parent_config": "configs/rna_ijcai_pilots_20261109.yaml"
+  },
+  "source_sha256": {
+    "scripts/run_ijcai_pilots.py": "f73ec9c9c46d5544957bee7f95586ca1f5e8f9af08859d4f3cb17cf0b451999e",
+    "src/models/ijcai_pilots.py": "6a02e0ee9624c7c084d41ab647850f439b3493dd1f5f87fcfe3040c28569ef9a"
+  },
+  "scope": {
+    "scope": "Bounded falsification pilots; algorithmic feasibility is not novelty or biological validation.",
+    "source_controls": "No training/test split based on downloaded row order; no simulated result counted as real assay success.",
+    "novelty": "A prototype matching a standard sufficient-statistics, branch-and-bound, or grammar algorithm is not a new-method pass.",
+    "post_pilot": "These are post-pilot computational/regularization controls after the initial search and chemistry outcomes were inspected. The folding parser repair rejects and logs invalid source records without changing their labels."
+  },
+  "command": [
+    "scripts/run_ijcai_pilots.py",
+    "--config",
+    "configs/rna_ijcai_pilot_controls_20261109.yaml",
+    "--only",
+    "search"
+  ]
+}

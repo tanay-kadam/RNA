@@ -1,0 +1,624 @@
+{
+  "status": "complete",
+  "task": "sites",
+  "selection": {
+    "task": "sites",
+    "settings": {
+      "counts": 0,
+      "max": 1,
+      "lse": 0,
+      "attention": 1,
+      "fixed_interval": 0,
+      "interval": 0,
+      "shuffled_interval": 1
+    },
+    "mean_validation_ap": {
+      "counts": 0.6039692808331454,
+      "max": 0.6027150715704963,
+      "lse": 0.5995991347677504,
+      "attention": 0.6030291514791913,
+      "fixed_interval": 0.59935638922413,
+      "interval": 0.5998763299918561,
+      "shuffled_interval": 0.5997404102952552
+    },
+    "candidate": "interval",
+    "control": "counts",
+    "paired_validation_differences": [
+      -0.0059783670149192725,
+      -0.0017217312638000415,
+      -0.004578754245148753
+    ],
+    "validation_ap_gain": -0.004092950841289245,
+    "accuracy_screen_passed": false,
+    "selection_basis": "validation only; final test scores not computed",
+    "selected_checkpoint_sha256": {
+      "counts_11": "76b2309622c5b742a37e63f1ceb6e5dcfa1eb08e353c0e1a577393ebcf6d621b",
+      "counts_23": "024e9f47f046f4d3cec76fd8d9c5d61ecf3c277121089e720148821599ae7f8c",
+      "counts_37": "b7822b687da2bbb0c9acb7ed4473a284cc82f3c0ec101aeacb29230d109209e7",
+      "max_11": "20ad53cdedddf34a14765f4c20a9db6d2cdf475b81edbf14e8f9207d6e5233bd",
+      "max_23": "1820ed37f3bbbefbf1be46d1ca0efc5870d9eaa15be2cac2fb9848c93418927a",
+      "max_37": "08ea7f9279963fa9099cc077ee7f74c8c78b4c1d9f862b7edee0124030a84926",
+      "lse_11": "a196ae82a4f66068cb24244bc76df0875e31b2e71d4f5f6e122d4e3416f50f85",
+      "lse_23": "4b4b1f930a985295393b26c26e43dc3eb96b3e0b871707778426dc77294f9c6b",
+      "lse_37": "7bc39928399e3fda8be694b207f81ef29dfc0bb9aa37f1e2818b5c4a30445c96",
+      "attention_11": "a45c1bfa445449dd2e2860d9c57d9282f21c863ea3c30fc699846b15e408662f",
+      "attention_23": "1ff9ffa5aa98e2a05f44701b670c4a02d0037c6977535aa4ac755a73bd0dfc8d",
+      "attention_37": "2138d7c9e1d24b7fd988d47fd880d8f587ffd404ae7de289179c1a33c0a1a456",
+      "fixed_interval_11": "04db2e48f227795e44328b3a78897479bd49b14cb5d7b4d2ae29ba616fccf5f6",
+      "fixed_interval_23": "e49ec68b3098f5b1f52502386758640c8d18d06447661168f406586927dffa58",
+      "fixed_interval_37": "66fd42b36111e924a3e953c254210d72add3d80602651cf82a6606ab1eb8b639",
+      "interval_11": "5b4aea0be5a75c59e6f271f429c19d95b415a28815fe9d7f70eef83592576e9d",
+      "interval_23": "e2669d42ef17c5e3ee6f662d779e7394b9af92c11dc3d8e3dc3bbe634fefc6d6",
+      "interval_37": "734e27a5e483279d48a7dfcd12c2b7fdbd7a59eb9cf941ddff36935b732833ac",
+      "shuffled_interval_11": "15e6b50b1c73177d24853d192c061fa153efa608582af5bf5c6d5de1e257bc2e",
+      "shuffled_interval_23": "90ffe9a436cdd95d85194c04477751eb125016a124a52caae05295e1eba6ed59",
+      "shuffled_interval_37": "a44788534880cf7b4230f2adc267fc24ed43a335b2bf6fdd93a51d321ecff415"
+    }
+  },
+  "results": [
+    {
+      "mode": "counts",
+      "seed": 11,
+      "setting": 0,
+      "val": {
+        "ap": 0.6117801988131495,
+        "auroc": 0.6471076319065404
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6814018327693252,
+        "auroc": 0.6233552631578948
+      },
+      "test": {
+        "ap": 0.6350260690610852,
+        "auroc": 0.665401270405027
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8366323599546508,
+        "auroc": 0.5294117647058824
+      }
+    },
+    {
+      "mode": "counts",
+      "seed": 23,
+      "setting": 0,
+      "val": {
+        "ap": 0.6025051251171667,
+        "auroc": 0.6394256120527307
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6856871526338282,
+        "auroc": 0.6365131578947368
+      },
+      "test": {
+        "ap": 0.6381724597393409,
+        "auroc": 0.671414520866061
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7912471242121395,
+        "auroc": 0.3897058823529412
+      }
+    },
+    {
+      "mode": "counts",
+      "seed": 37,
+      "setting": 0,
+      "val": {
+        "ap": 0.5976225185691201,
+        "auroc": 0.6435278815155288
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6592010105526271,
+        "auroc": 0.6036184210526315
+      },
+      "test": {
+        "ap": 0.6397986417494603,
+        "auroc": 0.6718304760603784
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7917517709147238,
+        "auroc": 0.4117647058823529
+      }
+    },
+    {
+      "mode": "max",
+      "seed": 11,
+      "setting": 1,
+      "val": {
+        "ap": 0.6105101344188594,
+        "auroc": 0.6497623607520189
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6792300519141976,
+        "auroc": 0.6019736842105263
+      },
+      "test": {
+        "ap": 0.6420355805211693,
+        "auroc": 0.6718612116658698
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8202983983825762,
+        "auroc": 0.511029411764706
+      }
+    },
+    {
+      "mode": "max",
+      "seed": 23,
+      "setting": 1,
+      "val": {
+        "ap": 0.595726715193083,
+        "auroc": 0.6406254588400523
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6759024041114066,
+        "auroc": 0.636513157894737
+      },
+      "test": {
+        "ap": 0.6406175265157836,
+        "auroc": 0.6704262003961479
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8231984832718702,
+        "auroc": 0.4558823529411765
+      }
+    },
+    {
+      "mode": "max",
+      "seed": 37,
+      "setting": 1,
+      "val": {
+        "ap": 0.6019083650995467,
+        "auroc": 0.6474105461393597
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.659477379346801,
+        "auroc": 0.6217105263157895
+      },
+      "test": {
+        "ap": 0.6431887066306339,
+        "auroc": 0.6760255447032306
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7848836800198822,
+        "auroc": 0.41544117647058826
+      }
+    },
+    {
+      "mode": "lse",
+      "seed": 11,
+      "setting": 0,
+      "val": {
+        "ap": 0.607620746945795,
+        "auroc": 0.6482391713747646
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6689721563181996,
+        "auroc": 0.59375
+      },
+      "test": {
+        "ap": 0.6398257556857374,
+        "auroc": 0.6688853220408443
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8220327696362707,
+        "auroc": 0.5036764705882353
+      }
+    },
+    {
+      "mode": "lse",
+      "seed": 23,
+      "setting": 0,
+      "val": {
+        "ap": 0.5987564404664139,
+        "auroc": 0.6396238309553448
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.669050350168702,
+        "auroc": 0.611842105263158
+      },
+      "test": {
+        "ap": 0.6371697666317239,
+        "auroc": 0.6676231131753295
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7968084326874249,
+        "auroc": 0.41911764705882354
+      }
+    },
+    {
+      "mode": "lse",
+      "seed": 37,
+      "setting": 0,
+      "val": {
+        "ap": 0.5924202168910424,
+        "auroc": 0.6398332216157554
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6698747845682929,
+        "auroc": 0.6332236842105263
+      },
+      "test": {
+        "ap": 0.6350902921772351,
+        "auroc": 0.6657899050611298
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7810869161463854,
+        "auroc": 0.3897058823529412
+      }
+    },
+    {
+      "mode": "attention",
+      "seed": 11,
+      "setting": 1,
+      "val": {
+        "ap": 0.6106886296993193,
+        "auroc": 0.6503126496217563
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6631569690470529,
+        "auroc": 0.5888157894736843
+      },
+      "test": {
+        "ap": 0.6421427451153866,
+        "auroc": 0.6708564988730278
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8151468260958918,
+        "auroc": 0.5036764705882353
+      }
+    },
+    {
+      "mode": "attention",
+      "seed": 23,
+      "setting": 1,
+      "val": {
+        "ap": 0.5958941743779773,
+        "auroc": 0.639237926521753
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6806043837084828,
+        "auroc": 0.6332236842105263
+      },
+      "test": {
+        "ap": 0.6399500296186958,
+        "auroc": 0.6696502971108532
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8162128819281421,
+        "auroc": 0.4448529411764706
+      }
+    },
+    {
+      "mode": "attention",
+      "seed": 37,
+      "setting": 1,
+      "val": {
+        "ap": 0.6025046503602773,
+        "auroc": 0.6473438347856617
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6542005724924626,
+        "auroc": 0.600328947368421
+      },
+      "test": {
+        "ap": 0.6426693395254353,
+        "auroc": 0.6751424083054436
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7761776818000314,
+        "auroc": 0.3970588235294118
+      }
+    },
+    {
+      "mode": "fixed_interval",
+      "seed": 11,
+      "setting": 0,
+      "val": {
+        "ap": 0.6054372127687202,
+        "auroc": 0.6456980752657282
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6812974873786469,
+        "auroc": 0.6282894736842105
+      },
+      "test": {
+        "ap": 0.6366212766676573,
+        "auroc": 0.6674533843316712
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7984390299989184,
+        "auroc": 0.3970588235294118
+      }
+    },
+    {
+      "mode": "fixed_interval",
+      "seed": 23,
+      "setting": 0,
+      "val": {
+        "ap": 0.6016995215199079,
+        "auroc": 0.6397090555076765
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6694683609729635,
+        "auroc": 0.618421052631579
+      },
+      "test": {
+        "ap": 0.6383776352111346,
+        "auroc": 0.6750679598388087
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7908568037091717,
+        "auroc": 0.4595588235294118
+      }
+    },
+    {
+      "mode": "fixed_interval",
+      "seed": 37,
+      "setting": 0,
+      "val": {
+        "ap": 0.590932433383762,
+        "auroc": 0.6419172332343834
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6714683255088375,
+        "auroc": 0.6233552631578947
+      },
+      "test": {
+        "ap": 0.6459677895616242,
+        "auroc": 0.6693156205177242
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8118082637734927,
+        "auroc": 0.4411764705882353
+      }
+    },
+    {
+      "mode": "interval",
+      "seed": 11,
+      "setting": 0,
+      "val": {
+        "ap": 0.6058018317982302,
+        "auroc": 0.6457571259855086
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6773431249129007,
+        "auroc": 0.6233552631578948
+      },
+      "test": {
+        "ap": 0.6366334362982606,
+        "auroc": 0.6669865446349292
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7955168256622844,
+        "auroc": 0.4007352941176471
+      }
+    },
+    {
+      "mode": "interval",
+      "seed": 23,
+      "setting": 0,
+      "val": {
+        "ap": 0.6007833938533667,
+        "auroc": 0.6422373838935171
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6860961465677777,
+        "auroc": 0.6398026315789475
+      },
+      "test": {
+        "ap": 0.6374365388019105,
+        "auroc": 0.6724902670582611
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7931027856225797,
+        "auroc": 0.42647058823529416
+      }
+    },
+    {
+      "mode": "interval",
+      "seed": 37,
+      "setting": 0,
+      "val": {
+        "ap": 0.5930437643239713,
+        "auroc": 0.6411754285167097
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6735674556496588,
+        "auroc": 0.6266447368421052
+      },
+      "test": {
+        "ap": 0.6423050078666048,
+        "auroc": 0.6693012772351615
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8034624878034224,
+        "auroc": 0.41911764705882354
+      }
+    },
+    {
+      "mode": "shuffled_interval",
+      "seed": 11,
+      "setting": 1,
+      "val": {
+        "ap": 0.6054396373168562,
+        "auroc": 0.6454092055284241
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6783984720048332,
+        "auroc": 0.625
+      },
+      "test": {
+        "ap": 0.6365019281802419,
+        "auroc": 0.6673089269858616
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7956493480134769,
+        "auroc": 0.4007352941176471
+      }
+    },
+    {
+      "mode": "shuffled_interval",
+      "seed": 23,
+      "setting": 1,
+      "val": {
+        "ap": 0.6003780622146495,
+        "auroc": 0.6413165118580229
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6856086573312071,
+        "auroc": 0.6381578947368421
+      },
+      "test": {
+        "ap": 0.6390942954006011,
+        "auroc": 0.6743671880336043
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.7956124144506669,
+        "auroc": 0.4227941176470589
+      }
+    },
+    {
+      "mode": "shuffled_interval",
+      "seed": 37,
+      "setting": 1,
+      "val": {
+        "ap": 0.5934035313542597,
+        "auroc": 0.6417841297200677
+      },
+      "val_overlap": {
+        "candidates": 51,
+        "observed": 32,
+        "ap": 0.6804005742157896,
+        "auroc": 0.6299342105263157
+      },
+      "test": {
+        "ap": 0.642580785566297,
+        "auroc": 0.669420121576395
+      },
+      "test_overlap": {
+        "candidates": 42,
+        "observed": 34,
+        "ap": 0.8024694720012762,
+        "auroc": 0.4227941176470588
+      }
+    }
+  ],
+  "fixture_only": false,
+  "coverage": {
+    "train": {
+      "pairs": 5260,
+      "observed_sites": 14222,
+      "retained_observed_sites": 14140,
+      "observed_records_truncated": 14,
+      "pairs_with_overlap": 70
+    },
+    "val": {
+      "pairs": 3540,
+      "observed_sites": 12332,
+      "retained_observed_sites": 11888,
+      "observed_records_truncated": 7,
+      "pairs_with_overlap": 51
+    },
+    "test": {
+      "pairs": 2420,
+      "observed_sites": 9602,
+      "retained_observed_sites": 9108,
+      "observed_records_truncated": 20,
+      "pairs_with_overlap": 42
+    },
+    "length_scale": 11.061562538146973,
+    "declared_footprint": "strongest canonical seed interval, not measured Ago footprint"
+  },
+  "diagnostics": [],
+  "descriptive_head_group_bootstrap_95_interval_ap_difference": {
+    "val": [
+      -0.0068605594217281555,
+      0.0044989381173012625
+    ],
+    "test": [
+      -0.0036514044125208088,
+      0.005885241529887908
+    ]
+  },
+  "bootstrap_scope": "conditional on reused split and weak labels; head groups only; shared tails/sources remain dependencies",
+  "limitation": "compact prototype on reused internal recorded/unreported candidate cohorts; no independent external or literature-first validation"
+}

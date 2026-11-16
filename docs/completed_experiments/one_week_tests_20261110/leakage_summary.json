@@ -1,0 +1,397 @@
+{
+  "status": "complete",
+  "audit": {
+    "prefix": {
+      "relations": 559,
+      "crossing_relations": 0,
+      "crossing_nodes": 0,
+      "components": 9276
+    },
+    "full_exact": {
+      "relations": 430,
+      "crossing_relations": 0,
+      "crossing_nodes": 0,
+      "components": 9405
+    },
+    "processing": {
+      "relations": 55,
+      "crossing_relations": 9,
+      "crossing_nodes": 17,
+      "components": 9781
+    },
+    "seed": {
+      "relations": 760,
+      "crossing_relations": 186,
+      "crossing_nodes": 284,
+      "components": 9115
+    },
+    "full_alignment": {
+      "relations": 683,
+      "crossing_relations": 14,
+      "crossing_nodes": 17,
+      "components": 9322
+    }
+  },
+  "alignment": {
+    "sketch_candidate_pairs": 2087,
+    "candidate_cap_reached": false,
+    "alignments_scored": 1645,
+    "length_excluded": 14,
+    "frequent_sketch_kmers_excluded": 4,
+    "definition": "global alignment score (matches minus mismatch/gap penalties) / max length >= threshold; sufficient for identity, conservative with gaps",
+    "limitation": "sketch candidate discovery is approximate; not exhaustive all-pairs homology exclusion"
+  },
+  "results": [
+    {
+      "split": "original",
+      "mode": "sequence",
+      "seed": 11,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.6185860478672199,
+        "auroc": 0.6024646444867557
+      },
+      "test": {
+        "ap": 0.6230832079862105,
+        "auroc": 0.6079626705946075
+      }
+    },
+    {
+      "split": "original",
+      "mode": "sequence",
+      "seed": 23,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.6354687623373563,
+        "auroc": 0.6129637311306293
+      },
+      "test": {
+        "ap": 0.6083936435542574,
+        "auroc": 0.6101239459461159
+      }
+    },
+    {
+      "split": "original",
+      "mode": "sequence",
+      "seed": 37,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.6356384362371992,
+        "auroc": 0.6165140971171955
+      },
+      "test": {
+        "ap": 0.6072643658155293,
+        "auroc": 0.6186077112376889
+      }
+    },
+    {
+      "split": "original",
+      "mode": "pairing",
+      "seed": 11,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.6701769618077635,
+        "auroc": 0.6850712005544548
+      },
+      "test": {
+        "ap": 0.6573916440754322,
+        "auroc": 0.6683998076538271
+      }
+    },
+    {
+      "split": "original",
+      "mode": "pairing",
+      "seed": 23,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.6892835711444258,
+        "auroc": 0.701880045036573
+      },
+      "test": {
+        "ap": 0.669258416408244,
+        "auroc": 0.6829064386728951
+      }
+    },
+    {
+      "split": "original",
+      "mode": "pairing",
+      "seed": 37,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.6758043381708183,
+        "auroc": 0.696345802555336
+      },
+      "test": {
+        "ap": 0.6651402411233412,
+        "auroc": 0.6789086554730134
+      }
+    },
+    {
+      "split": "original",
+      "mode": "graph",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.6516208088972947,
+        "auroc": 0.6507243725668528
+      },
+      "test": {
+        "ap": 0.6440437372556167,
+        "auroc": 0.6482904133871261
+      }
+    },
+    {
+      "split": "original",
+      "mode": "graph",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.639593819339435,
+        "auroc": 0.6316095937175527
+      },
+      "test": {
+        "ap": 0.6364870661700922,
+        "auroc": 0.6281579711040733
+      }
+    },
+    {
+      "split": "original",
+      "mode": "graph",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.6523736840733763,
+        "auroc": 0.6499179396540842
+      },
+      "test": {
+        "ap": 0.6452623924007397,
+        "auroc": 0.6519581908983383
+      }
+    },
+    {
+      "split": "original",
+      "mode": "graph_pairing",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.6789281866681127,
+        "auroc": 0.6900128565502707
+      },
+      "test": {
+        "ap": 0.6718224518806065,
+        "auroc": 0.6831851101433274
+      }
+    },
+    {
+      "split": "original",
+      "mode": "graph_pairing",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.680307445516348,
+        "auroc": 0.6950575710652902
+      },
+      "test": {
+        "ap": 0.6837817485663418,
+        "auroc": 0.6974696420957351
+      }
+    },
+    {
+      "split": "original",
+      "mode": "graph_pairing",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.6754967105193643,
+        "auroc": 0.6858853628561639
+      },
+      "test": {
+        "ap": 0.6775858646533919,
+        "auroc": 0.6899077974582228
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "sequence",
+      "seed": 11,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.5659258702206929,
+        "auroc": 0.5833044463596029
+      },
+      "test": {
+        "ap": 0.5439180156946644,
+        "auroc": 0.5511857113585138
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "sequence",
+      "seed": 23,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.5545723721200791,
+        "auroc": 0.5697738517028951
+      },
+      "test": {
+        "ap": 0.5350903982310162,
+        "auroc": 0.5412772351615327
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "sequence",
+      "seed": 37,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.5467624502666637,
+        "auroc": 0.5550973538893677
+      },
+      "test": {
+        "ap": 0.5297605374366546,
+        "auroc": 0.5427989891400862
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "pairing",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.600100851148362,
+        "auroc": 0.6253718599380765
+      },
+      "test": {
+        "ap": 0.6357643150696217,
+        "auroc": 0.656821255378731
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "pairing",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.5977562218924002,
+        "auroc": 0.6241499888282422
+      },
+      "test": {
+        "ap": 0.639505162157811,
+        "auroc": 0.6593087903831706
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "pairing",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.6012317851939833,
+        "auroc": 0.6270441124836413
+      },
+      "test": {
+        "ap": 0.6393712007787866,
+        "auroc": 0.6594843248411993
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "graph",
+      "seed": 11,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.5646782924921695,
+        "auroc": 0.5838250502729101
+      },
+      "test": {
+        "ap": 0.5593551576310714,
+        "auroc": 0.5825435421077796
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "graph",
+      "seed": 23,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.5632752797994398,
+        "auroc": 0.582126304701714
+      },
+      "test": {
+        "ap": 0.5583192626980066,
+        "auroc": 0.5769291715046787
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "graph",
+      "seed": 37,
+      "decay": 0.001,
+      "val": {
+        "ap": 0.5612271720396452,
+        "auroc": 0.5834021194420504
+      },
+      "test": {
+        "ap": 0.5575357342366978,
+        "auroc": 0.5806119800560071
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "graph_pairing",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.6206414908046051,
+        "auroc": 0.6530548373711258
+      },
+      "test": {
+        "ap": 0.6507422937404764,
+        "auroc": 0.6794556382760741
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "graph_pairing",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.6137627686306186,
+        "auroc": 0.6407592007405281
+      },
+      "test": {
+        "ap": 0.6410427849687692,
+        "auroc": 0.6656451062085923
+      }
+    },
+    {
+      "split": "combined",
+      "mode": "graph_pairing",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.6149862609987176,
+        "auroc": 0.6472761658527243
+      },
+      "test": {
+        "ap": 0.6508964820146016,
+        "auroc": 0.6768492589304009
+      }
+    }
+  ],
+  "cohort_sizes": {
+    "original": {
+      "train": 8432,
+      "val": 1246,
+      "test": 1954
+    },
+    "combined": {
+      "train": 5260,
+      "val": 3540,
+      "test": 2420
+    }
+  },
+  "common_test_nodes": 129,
+  "limitation": "new cohorts differ; AP changes cannot be assigned solely to leakage; original-prefix constraints retained; approximate alignment candidate discovery",
+  "elapsed_seconds": 108.7212541103363
+}

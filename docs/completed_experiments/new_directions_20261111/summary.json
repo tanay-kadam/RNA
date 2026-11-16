@@ -1,0 +1,1446 @@
+{
+  "fit_count": 84,
+  "prediction_files_checked": 30,
+  "source_checks": {
+    "translation/seed_11": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "reconstructed-and-hash-matched source_versions/851a7c6dd63a7d7244dd33015eb823e354babbaeb45ba66723d4d11220163c09_new_directions_tests_plan_20261110.md",
+        "configs/rna_new_directions_20261110.yaml": "reconstructed-and-hash-matched source_versions/ac5c39adc240730871afabded1ced1235644ab164f7f99f3d4c2733ad0ff42b0_rna_new_directions_20261110.yaml"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "translation/seed_23": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "reconstructed-and-hash-matched source_versions/851a7c6dd63a7d7244dd33015eb823e354babbaeb45ba66723d4d11220163c09_new_directions_tests_plan_20261110.md",
+        "configs/rna_new_directions_20261110.yaml": "reconstructed-and-hash-matched source_versions/ac5c39adc240730871afabded1ced1235644ab164f7f99f3d4c2733ad0ff42b0_rna_new_directions_20261110.yaml"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "translation/seed_37": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "reconstructed-and-hash-matched source_versions/851a7c6dd63a7d7244dd33015eb823e354babbaeb45ba66723d4d11220163c09_new_directions_tests_plan_20261110.md",
+        "configs/rna_new_directions_20261110.yaml": "reconstructed-and-hash-matched source_versions/ac5c39adc240730871afabded1ced1235644ab164f7f99f3d4c2733ad0ff42b0_rna_new_directions_20261110.yaml"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "terminator": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "current",
+        "src/models/new_function_pilots.py": "current"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "switch": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "current",
+        "src/models/new_function_pilots.py": "current"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "paths": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "current",
+        "src/models/new_function_pilots.py": "function_before_gff_fix.tar.gz:src/models/new_function_pilots.py"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "probing_audit": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "reconstructed-and-hash-matched source_versions/851a7c6dd63a7d7244dd33015eb823e354babbaeb45ba66723d4d11220163c09_new_directions_tests_plan_20261110.md",
+        "configs/rna_new_directions_20261110.yaml": "reconstructed-and-hash-matched source_versions/ac5c39adc240730871afabded1ced1235644ab164f7f99f3d4c2733ad0ff42b0_rna_new_directions_20261110.yaml"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "paths_audit": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "function_first_format_attempt.tar.gz:scripts/run_new_function_pilots.py",
+        "src/models/new_function_pilots.py": "function_first_format_attempt.tar.gz:src/models/new_function_pilots.py"
+      },
+      "unrecovered_metadata_hashes": {}
+    },
+    "switch_states": {
+      "matched_sources": {
+        "scripts/run_new_directions.py": "current",
+        "src/models/new_directions.py": "current",
+        "docs/new_directions_tests_plan_20261110.md": "current",
+        "configs/rna_new_directions_20261110.yaml": "current",
+        "scripts/run_new_function_pilots.py": "current",
+        "src/models/new_function_pilots.py": "function_before_gff_fix.tar.gz:src/models/new_function_pilots.py"
+      },
+      "unrecovered_metadata_hashes": {}
+    }
+  },
+  "translation": {
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "passed": false,
+    "mean_metrics": {
+      "ridge": {
+        "train": 0.5117448568344116,
+        "validation_layout": 0.7388021349906921,
+        "test_layout": 0.36355718970298767,
+        "validation_length": 0.6906709671020508,
+        "test_length": 0.8396245837211609
+      },
+      "features": {
+        "train": 0.4437684416770935,
+        "validation_layout": 0.595649778842926,
+        "test_layout": 0.5303837855656942,
+        "validation_length": 0.6219491759936014,
+        "test_length": 0.7668401996294657
+      },
+      "cnn": {
+        "train": 0.3827304740746816,
+        "validation_layout": 0.47823331753412884,
+        "test_layout": 1.729854663213094,
+        "validation_length": 0.7191793918609619,
+        "test_length": 0.8607259591420492
+      },
+      "framepool": {
+        "train": 0.2917190094788869,
+        "validation_layout": 0.45826295018196106,
+        "test_layout": 0.6714674830436707,
+        "validation_length": 0.5388902823130289,
+        "test_length": 0.6949021220207214
+      },
+      "no_reinit": {
+        "train": 0.37627701958020526,
+        "validation_layout": 0.5339411497116089,
+        "test_layout": 0.5817384123802185,
+        "validation_length": 0.5479399959246317,
+        "test_length": 0.6800577441851298
+      },
+      "scan": {
+        "train": 0.3647171159585317,
+        "validation_layout": 0.4713302453358968,
+        "test_layout": 0.5084003905455271,
+        "validation_length": 0.5367848873138428,
+        "test_length": 0.6866784493128458
+      }
+    }
+  },
+  "terminator": {
+    "status": "complete",
+    "data": {
+      "source_measurements": 5223,
+      "joined_unique_constructs": 1694,
+      "module_ids": 119,
+      "ambiguous_module_ids": [],
+      "repeated_core_modifier_pairs_across_contexts": 301,
+      "contexts": {
+        "S19": 260,
+        "S20": 254,
+        "S18": 251,
+        "S21": 240,
+        "S16": 237,
+        "S22": 228,
+        "S10": 224
+      },
+      "source_sha256": {
+        "terminator_publisher.xlsx": "530bee93133e18a774ad48d918afb11802d033d1de140dffae3917d8fd628603",
+        "terminator_sequences_publisher.zip": "49526c9fd6a3b9352328278082a483f280a9f2b6464d364421dc1ae49e7a2dca"
+      }
+    },
+    "counts": {
+      "train": 589,
+      "validation_combination": 80,
+      "test_combination": 70,
+      "validation_context": 464,
+      "test_context": 491
+    },
+    "models": {
+      "ridge": {
+        "metrics": {
+          "train": {
+            "mae": 0.0578233040869236
+          },
+          "validation_combination": {
+            "mae": 0.085709348320961
+          },
+          "test_combination": {
+            "mae": 0.0719643384218216
+          },
+          "validation_context": {
+            "mae": 0.06505880504846573
+          },
+          "test_context": {
+            "mae": 0.08006666600704193
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "ridge",
+            "seed": 11,
+            "penalty": 100.0,
+            "epoch": null,
+            "validation": {
+              "validation_combination": {
+                "mae": 0.085709348320961
+              },
+              "validation_context": {
+                "mae": 0.06505880504846573
+              }
+            },
+            "metrics": {
+              "train": {
+                "mae": 0.0578233040869236
+              },
+              "validation_combination": {
+                "mae": 0.085709348320961
+              },
+              "test_combination": {
+                "mae": 0.0719643384218216
+              },
+              "validation_context": {
+                "mae": 0.06505880504846573
+              },
+              "test_context": {
+                "mae": 0.08006666600704193
+              }
+            }
+          }
+        ]
+      },
+      "boosting": {
+        "metrics": {
+          "train": {
+            "mae": 0.013598582872190125
+          },
+          "validation_combination": {
+            "mae": 0.08290120611727307
+          },
+          "test_combination": {
+            "mae": 0.07381898430310874
+          },
+          "validation_context": {
+            "mae": 0.0556599925074494
+          },
+          "test_context": {
+            "mae": 0.06472756788677597
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "boosting",
+            "seed": 11,
+            "penalty": 0.1,
+            "epoch": null,
+            "validation": {
+              "validation_combination": {
+                "mae": 0.08290120611727307
+              },
+              "validation_context": {
+                "mae": 0.0556599925074494
+              }
+            },
+            "metrics": {
+              "train": {
+                "mae": 0.013598582872190125
+              },
+              "validation_combination": {
+                "mae": 0.08290120611727307
+              },
+              "test_combination": {
+                "mae": 0.07381898430310874
+              },
+              "validation_context": {
+                "mae": 0.0556599925074494
+              },
+              "test_context": {
+                "mae": 0.06472756788677597
+              }
+            }
+          }
+        ]
+      },
+      "direct": {
+        "metrics": {
+          "train": {
+            "mae": 0.035523734986782074
+          },
+          "validation_combination": {
+            "mae": 0.08210311830043793
+          },
+          "test_combination": {
+            "mae": 0.07418549805879593
+          },
+          "validation_context": {
+            "mae": 0.05748419091105461
+          },
+          "test_context": {
+            "mae": 0.08927420526742935
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "direct",
+            "seed": 11,
+            "penalty": 0.0001,
+            "epoch": 67,
+            "validation": {
+              "validation_combination": {
+                "mae": 0.09227299690246582
+              },
+              "validation_context": {
+                "mae": 0.09124502539634705
+              }
+            },
+            "metrics": {
+              "train": {
+                "mae": 0.03276107460260391
+              },
+              "validation_combination": {
+                "mae": 0.09227299690246582
+              },
+              "test_combination": {
+                "mae": 0.08848460018634796
+              },
+              "validation_context": {
+                "mae": 0.09124502539634705
+              },
+              "test_context": {
+                "mae": 0.09604198485612869
+              }
+            }
+          },
+          {
+            "mode": "direct",
+            "seed": 23,
+            "penalty": 0.01,
+            "epoch": 50,
+            "validation": {
+              "validation_combination": {
+                "mae": 0.08365917950868607
+              },
+              "validation_context": {
+                "mae": 0.05986754968762398
+              }
+            },
+            "metrics": {
+              "train": {
+                "mae": 0.04117473587393761
+              },
+              "validation_combination": {
+                "mae": 0.08365917950868607
+              },
+              "test_combination": {
+                "mae": 0.07750283181667328
+              },
+              "validation_context": {
+                "mae": 0.05986754968762398
+              },
+              "test_context": {
+                "mae": 0.09888432174921036
+              }
+            }
+          },
+          {
+            "mode": "direct",
+            "seed": 37,
+            "penalty": 0.01,
+            "epoch": 44,
+            "validation": {
+              "validation_combination": {
+                "mae": 0.08614091575145721
+              },
+              "validation_context": {
+                "mae": 0.05965680629014969
+              }
+            },
+            "metrics": {
+              "train": {
+                "mae": 0.04526837170124054
+              },
+              "validation_combination": {
+                "mae": 0.08614091575145721
+              },
+              "test_combination": {
+                "mae": 0.07402275502681732
+              },
+              "validation_context": {
+                "mae": 0.05965680629014969
+              },
+              "test_context": {
+                "mae": 0.09334564208984375
+              }
+            }
+          }
+        ]
+      },
+      "boundary": {
+        "metrics": {
+          "train": {
+            "mae": 0.02778446115553379
+          },
+          "validation_combination": {
+            "mae": 0.1366715133190155
+          },
+          "test_combination": {
+            "mae": 0.1043669581413269
+          },
+          "validation_context": {
+            "mae": 0.07208750396966934
+          },
+          "test_context": {
+            "mae": 0.09806099534034729
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "boundary",
+            "seed": 11,
+            "penalty": 0.01,
+            "epoch": 28,
+            "validation": {
+              "validation_combination": {
+                "mae": 0.1412484049797058
+              },
+              "validation_context": {
+                "mae": 0.11874929070472717
+              }
+            },
+            "metrics": {
+              "train": {
+                "mae": 0.03687898814678192
+              },
+              "validation_combination": {
+                "mae": 0.1412484049797058
+              },
+              "test_combination": {
+                "mae": 0.10507293045520782
+              },
+              "validation_context": {
+                "mae": 0.11874929070472717
+              },
+              "test_context": {
+                "mae": 0.11033404618501663
+              }
+            }
+          },
+          {
+            "mode": "boundary",
+            "seed": 23,
+            "penalty": 0.01,
+            "epoch": 44,
+            "validation": {
+              "validation_combination": {
+                "mae": 0.18053486943244934
+              },
+              "validation_context": {
+                "mae": 0.0961415022611618
+              }
+            },
+            "metrics": {
+              "train": {
+                "mae": 0.028096070513129234
+              },
+              "validation_combination": {
+                "mae": 0.18053486943244934
+              },
+              "test_combination": {
+                "mae": 0.1367134004831314
+              },
+              "validation_context": {
+                "mae": 0.0961415022611618
+              },
+              "test_context": {
+                "mae": 0.14320842921733856
+              }
+            }
+          },
+          {
+            "mode": "boundary",
+            "seed": 37,
+            "penalty": 0.01,
+            "epoch": 30,
+            "validation": {
+              "validation_combination": {
+                "mae": 0.114148810505867
+              },
+              "validation_context": {
+                "mae": 0.07454951107501984
+              }
+            },
+            "metrics": {
+              "train": {
+                "mae": 0.0321338064968586
+              },
+              "validation_combination": {
+                "mae": 0.114148810505867
+              },
+              "test_combination": {
+                "mae": 0.09917623549699783
+              },
+              "validation_context": {
+                "mae": 0.07454951107501984
+              },
+              "test_context": {
+                "mae": 0.11884943395853043
+              }
+            }
+          }
+        ]
+      }
+    },
+    "validation_gates": {
+      "validation_combination": {
+        "candidate_mae": 0.1366715133190155,
+        "control_mae": 0.08210311830043793,
+        "relative_gain": -0.6646324299023185,
+        "passed": false
+      },
+      "validation_context": {
+        "candidate_mae": 0.07208750396966934,
+        "control_mae": 0.0556599925074494,
+        "relative_gain": -0.29514038220578853,
+        "passed": false
+      }
+    },
+    "passed": false,
+    "limitation": "Bilinear boundary prototype; no shuffled-boundary ablation or new wet-lab validation. Passing prediction gates alone is insufficient."
+  },
+  "switch": {
+    "status": "complete",
+    "counts": {
+      "train": 2508,
+      "validation_round": 1325,
+      "test_round": 3395
+    },
+    "source_groups": {
+      "train": [
+        "Ribologic_FMN",
+        "Ribologic_Theo",
+        "Ribologic_Trp"
+      ],
+      "validation_round": [
+        "1_FMN",
+        "2_FMN",
+        "3_FMN",
+        "4_FMN"
+      ],
+      "test_round": [
+        "5_FMN",
+        "6_FMN",
+        "7_FMN",
+        "8_Theo",
+        "8_Trp"
+      ]
+    },
+    "models": {
+      "ridge": {
+        "metrics": {
+          "train": {
+            "ratio_mae": 0.36461496353149414,
+            "endpoint_mae": [
+              0.6851597428321838,
+              0.6814472675323486
+            ]
+          },
+          "validation_round": {
+            "ratio_mae": 0.514217734336853,
+            "endpoint_mae": [
+              0.8961142301559448,
+              0.9620808362960815
+            ]
+          },
+          "test_round": {
+            "ratio_mae": 0.6883187890052795,
+            "endpoint_mae": [
+              1.0938879251480103,
+              1.0205148458480835
+            ]
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "ridge",
+            "seed": 11,
+            "penalty": 100.0,
+            "epoch": null,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.514217734336853,
+                "endpoint_mae": [
+                  0.8961142301559448,
+                  0.9620808362960815
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.36461496353149414,
+                "endpoint_mae": [
+                  0.6851597428321838,
+                  0.6814472675323486
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.514217734336853,
+                "endpoint_mae": [
+                  0.8961142301559448,
+                  0.9620808362960815
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 0.6883187890052795,
+                "endpoint_mae": [
+                  1.0938879251480103,
+                  1.0205148458480835
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "switch_direct": {
+        "metrics": {
+          "train": {
+            "ratio_mae": 0.36522555351257324,
+            "endpoint_mae": [
+              0.6892220973968506,
+              0.6891303062438965
+            ]
+          },
+          "validation_round": {
+            "ratio_mae": 0.4992732107639313,
+            "endpoint_mae": [
+              0.8397934436798096,
+              0.9264709949493408
+            ]
+          },
+          "test_round": {
+            "ratio_mae": 0.6741385459899902,
+            "endpoint_mae": [
+              0.9806081652641296,
+              0.9544805288314819
+            ]
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "switch_direct",
+            "seed": 11,
+            "penalty": 0.01,
+            "epoch": 11,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.5031137466430664,
+                "endpoint_mae": [
+                  0.8241334557533264,
+                  0.9236811399459839
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.3665395975112915,
+                "endpoint_mae": [
+                  0.7044508457183838,
+                  0.7009863257408142
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.5031137466430664,
+                "endpoint_mae": [
+                  0.8241334557533264,
+                  0.9236811399459839
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 0.674470841884613,
+                "endpoint_mae": [
+                  0.9927589297294617,
+                  0.9680797457695007
+                ]
+              }
+            }
+          },
+          {
+            "mode": "switch_direct",
+            "seed": 23,
+            "penalty": 0.01,
+            "epoch": 11,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.49577510356903076,
+                "endpoint_mae": [
+                  0.9247947931289673,
+                  0.9947372674942017
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.36803963780403137,
+                "endpoint_mae": [
+                  0.7023425698280334,
+                  0.6874458193778992
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.49577510356903076,
+                "endpoint_mae": [
+                  0.9247947931289673,
+                  0.9947372674942017
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 0.6758794784545898,
+                "endpoint_mae": [
+                  1.0232595205307007,
+                  0.9838293194770813
+                ]
+              }
+            }
+          },
+          {
+            "mode": "switch_direct",
+            "seed": 37,
+            "penalty": 0.01,
+            "epoch": 10,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.5059630274772644,
+                "endpoint_mae": [
+                  0.8025814890861511,
+                  0.88819420337677
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.3661143481731415,
+                "endpoint_mae": [
+                  0.69358891248703,
+                  0.7084577679634094
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.5059630274772644,
+                "endpoint_mae": [
+                  0.8025814890861511,
+                  0.88819420337677
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 0.6766780018806458,
+                "endpoint_mae": [
+                  0.9472282528877258,
+                  0.9358733892440796
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "switch_residual": {
+        "metrics": {
+          "train": {
+            "ratio_mae": 0.3859080374240875,
+            "endpoint_mae": [
+              0.678458034992218,
+              0.6779618859291077
+            ]
+          },
+          "validation_round": {
+            "ratio_mae": 0.5530617237091064,
+            "endpoint_mae": [
+              0.8933738470077515,
+              1.0207977294921875
+            ]
+          },
+          "test_round": {
+            "ratio_mae": 0.7392886877059937,
+            "endpoint_mae": [
+              1.0879473686218262,
+              1.0145103931427002
+            ]
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "switch_residual",
+            "seed": 11,
+            "penalty": 0.01,
+            "epoch": 10,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.5610284805297852,
+                "endpoint_mae": [
+                  0.8744791746139526,
+                  1.003099799156189
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.409299373626709,
+                "endpoint_mae": [
+                  0.7009657025337219,
+                  0.7256034016609192
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.5610284805297852,
+                "endpoint_mae": [
+                  0.8744791746139526,
+                  1.003099799156189
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 0.7475666999816895,
+                "endpoint_mae": [
+                  1.0597671270370483,
+                  1.0046828985214233
+                ]
+              }
+            }
+          },
+          {
+            "mode": "switch_residual",
+            "seed": 23,
+            "penalty": 0.01,
+            "epoch": 14,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.5704210996627808,
+                "endpoint_mae": [
+                  0.9467977285385132,
+                  1.0551512241363525
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.39113131165504456,
+                "endpoint_mae": [
+                  0.685328483581543,
+                  0.6772907376289368
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.5704210996627808,
+                "endpoint_mae": [
+                  0.9467977285385132,
+                  1.0551512241363525
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 0.7532724142074585,
+                "endpoint_mae": [
+                  1.125195026397705,
+                  1.0332399606704712
+                ]
+              }
+            }
+          },
+          {
+            "mode": "switch_residual",
+            "seed": 37,
+            "penalty": 0.01,
+            "epoch": 10,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.5617688298225403,
+                "endpoint_mae": [
+                  0.9165463447570801,
+                  1.0309048891067505
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.38813528418540955,
+                "endpoint_mae": [
+                  0.6926186680793762,
+                  0.6839333176612854
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.5617688298225403,
+                "endpoint_mae": [
+                  0.9165463447570801,
+                  1.0309048891067505
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 0.7408164143562317,
+                "endpoint_mae": [
+                  1.1078531742095947,
+                  1.0339128971099854
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "switch_shared_only": {
+        "metrics": {
+          "train": {
+            "ratio_mae": 0.8169685006141663,
+            "endpoint_mae": [
+              1.4703340530395508,
+              1.5612406730651855
+            ]
+          },
+          "validation_round": {
+            "ratio_mae": 1.241868019104004,
+            "endpoint_mae": [
+              1.2654428482055664,
+              1.4680731296539307
+            ]
+          },
+          "test_round": {
+            "ratio_mae": 1.475764274597168,
+            "endpoint_mae": [
+              1.4518859386444092,
+              1.5534473657608032
+            ]
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "switch_shared_only",
+            "seed": 11,
+            "penalty": 0.0001,
+            "epoch": 0,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 1.241868019104004,
+                "endpoint_mae": [
+                  1.370471715927124,
+                  1.5080629587173462
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.8169685006141663,
+                "endpoint_mae": [
+                  1.5862339735031128,
+                  1.6419039964675903
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 1.241868019104004,
+                "endpoint_mae": [
+                  1.370471715927124,
+                  1.5080629587173462
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 1.475764274597168,
+                "endpoint_mae": [
+                  1.517606496810913,
+                  1.5977773666381836
+                ]
+              }
+            }
+          },
+          {
+            "mode": "switch_shared_only",
+            "seed": 23,
+            "penalty": 0.0001,
+            "epoch": 0,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 1.241868019104004,
+                "endpoint_mae": [
+                  1.2575886249542236,
+                  1.4682902097702026
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.8169685006141663,
+                "endpoint_mae": [
+                  1.4559005498886108,
+                  1.551070213317871
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 1.241868019104004,
+                "endpoint_mae": [
+                  1.2575886249542236,
+                  1.4682902097702026
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 1.475764274597168,
+                "endpoint_mae": [
+                  1.4364120960235596,
+                  1.5446199178695679
+                ]
+              }
+            }
+          },
+          {
+            "mode": "switch_shared_only",
+            "seed": 37,
+            "penalty": 0.0001,
+            "epoch": 0,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 1.241868019104004,
+                "endpoint_mae": [
+                  1.182511568069458,
+                  1.4469590187072754
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.8169685006141663,
+                "endpoint_mae": [
+                  1.3731735944747925,
+                  1.498063564300537
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 1.241868019104004,
+                "endpoint_mae": [
+                  1.182511568069458,
+                  1.4469590187072754
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 1.475764274597168,
+                "endpoint_mae": [
+                  1.4132102727890015,
+                  1.5268634557724
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "switch_coupled": {
+        "metrics": {
+          "train": {
+            "ratio_mae": 0.5306616425514221,
+            "endpoint_mae": [
+              0.6440628170967102,
+              0.720193088054657
+            ]
+          },
+          "validation_round": {
+            "ratio_mae": 0.9698401093482971,
+            "endpoint_mae": [
+              0.8560457825660706,
+              1.360390305519104
+            ]
+          },
+          "test_round": {
+            "ratio_mae": 1.0757747888565063,
+            "endpoint_mae": [
+              1.0926945209503174,
+              1.3628090620040894
+            ]
+          }
+        },
+        "selected_fits": [
+          {
+            "mode": "switch_coupled",
+            "seed": 11,
+            "penalty": 0.01,
+            "epoch": 24,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.9885267019271851,
+                "endpoint_mae": [
+                  0.8736016750335693,
+                  1.363909125328064
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.5469768643379211,
+                "endpoint_mae": [
+                  0.6540679335594177,
+                  0.7217774987220764
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.9885267019271851,
+                "endpoint_mae": [
+                  0.8736016750335693,
+                  1.363909125328064
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 1.0829722881317139,
+                "endpoint_mae": [
+                  1.1111795902252197,
+                  1.3756401538848877
+                ]
+              }
+            }
+          },
+          {
+            "mode": "switch_coupled",
+            "seed": 23,
+            "penalty": 0.01,
+            "epoch": 25,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.9735944271087646,
+                "endpoint_mae": [
+                  0.8807271718978882,
+                  1.385301947593689
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.5388011336326599,
+                "endpoint_mae": [
+                  0.6435509324073792,
+                  0.7373306751251221
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.9735944271087646,
+                "endpoint_mae": [
+                  0.8807271718978882,
+                  1.385301947593689
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 1.0762726068496704,
+                "endpoint_mae": [
+                  1.0800111293792725,
+                  1.362607717514038
+                ]
+              }
+            }
+          },
+          {
+            "mode": "switch_coupled",
+            "seed": 37,
+            "penalty": 0.01,
+            "epoch": 22,
+            "validation": {
+              "validation_round": {
+                "ratio_mae": 0.974470317363739,
+                "endpoint_mae": [
+                  0.8503504991531372,
+                  1.3571319580078125
+                ]
+              }
+            },
+            "metrics": {
+              "train": {
+                "ratio_mae": 0.532913863658905,
+                "endpoint_mae": [
+                  0.6516575217247009,
+                  0.7326858043670654
+                ]
+              },
+              "validation_round": {
+                "ratio_mae": 0.974470317363739,
+                "endpoint_mae": [
+                  0.8503504991531372,
+                  1.3571319580078125
+                ]
+              },
+              "test_round": {
+                "ratio_mae": 1.0867719650268555,
+                "endpoint_mae": [
+                  1.097651720046997,
+                  1.3725333213806152
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "new_vienna": {
+        "metrics": {
+          "train": {
+            "ratio_mae": 0.8169685006141663,
+            "endpoint_mae": [
+              1.68057119846344,
+              1.736948013305664
+            ]
+          },
+          "validation_round": {
+            "ratio_mae": 1.241868019104004,
+            "endpoint_mae": [
+              1.3323590755462646,
+              1.5174057483673096
+            ]
+          },
+          "test_round": {
+            "ratio_mae": 1.475764274597168,
+            "endpoint_mae": [
+              1.568953037261963,
+              1.6454589366912842
+            ]
+          }
+        }
+      },
+      "author_vienna": {
+        "metrics": {
+          "train": {
+            "ratio_mae": 0.8174083828926086,
+            "endpoint_mae": [
+              1.6871699094772339,
+              1.7418287992477417
+            ]
+          },
+          "validation_round": {
+            "ratio_mae": 1.241925835609436,
+            "endpoint_mae": [
+              1.3370332717895508,
+              1.519773244857788
+            ]
+          },
+          "test_round": {
+            "ratio_mae": 1.475759744644165,
+            "endpoint_mae": [
+              1.5728663206100464,
+              1.6483675241470337
+            ]
+          }
+        }
+      },
+      "author_eternafold": {
+        "metrics": {
+          "train": {
+            "ratio_mae": 0.6833502650260925,
+            "endpoint_mae": [
+              0.9837575554847717,
+              1.1361966133117676
+            ]
+          },
+          "validation_round": {
+            "ratio_mae": 1.0793371200561523,
+            "endpoint_mae": [
+              0.7962875366210938,
+              1.1926798820495605
+            ]
+          },
+          "test_round": {
+            "ratio_mae": 1.1783156394958496,
+            "endpoint_mae": [
+              1.0804564952850342,
+              1.2432730197906494
+            ]
+          }
+        }
+      }
+    },
+    "validation_gate": {
+      "best_control": "switch_direct",
+      "relative_ratio_gain": -0.9425038004029052,
+      "constituent_endpoints_not_worse": false,
+      "passed": false
+    },
+    "limitation": "Round-disjoint pilot with exact sequence exclusion; scaffold-family separation and pretraining-exposure audit remain necessary. No identifiable mechanistic-rate claim."
+  },
+  "paths": {
+    "status": "complete",
+    "metrics": {
+      "validation": {
+        "random": {
+          "cases": 72,
+          "success_rate": 0.0,
+          "restricted_mean_queries": 81.0,
+          "success_by_budget": {
+            "10": 0.0,
+            "20": 0.0,
+            "40": 0.0,
+            "80": 0.0
+          }
+        },
+        "uncertainty": {
+          "cases": 72,
+          "success_rate": 0.0,
+          "restricted_mean_queries": 81.0,
+          "success_by_budget": {
+            "10": 0.0,
+            "20": 0.0,
+            "40": 0.0,
+            "80": 0.0
+          }
+        },
+        "optimistic": {
+          "cases": 72,
+          "success_rate": 1.0,
+          "restricted_mean_queries": 14.333333333333334,
+          "success_by_budget": {
+            "10": 0.5833333333333334,
+            "20": 0.8333333333333334,
+            "40": 0.9166666666666666,
+            "80": 1.0
+          }
+        },
+        "thompson": {
+          "cases": 72,
+          "success_rate": 0.9861111111111112,
+          "restricted_mean_queries": 16.791666666666668,
+          "success_by_budget": {
+            "10": 0.2638888888888889,
+            "20": 0.8055555555555556,
+            "40": 0.9722222222222222,
+            "80": 0.9861111111111112
+          }
+        },
+        "frontier": {
+          "cases": 72,
+          "success_rate": 1.0,
+          "restricted_mean_queries": 13.708333333333334,
+          "success_by_budget": {
+            "10": 0.5833333333333334,
+            "20": 0.8333333333333334,
+            "40": 0.9583333333333334,
+            "80": 1.0
+          }
+        }
+      },
+      "test": {
+        "random": {
+          "cases": 108,
+          "success_rate": 0.0,
+          "restricted_mean_queries": 81.0,
+          "success_by_budget": {
+            "10": 0.0,
+            "20": 0.0,
+            "40": 0.0,
+            "80": 0.0
+          }
+        },
+        "uncertainty": {
+          "cases": 108,
+          "success_rate": 0.0,
+          "restricted_mean_queries": 81.0,
+          "success_by_budget": {
+            "10": 0.0,
+            "20": 0.0,
+            "40": 0.0,
+            "80": 0.0
+          }
+        },
+        "optimistic": {
+          "cases": 108,
+          "success_rate": 0.9722222222222222,
+          "restricted_mean_queries": 13.38888888888889,
+          "success_by_budget": {
+            "10": 0.6388888888888888,
+            "20": 0.8611111111111112,
+            "40": 0.9722222222222222,
+            "80": 0.9722222222222222
+          }
+        },
+        "thompson": {
+          "cases": 108,
+          "success_rate": 1.0,
+          "restricted_mean_queries": 19.537037037037038,
+          "success_by_budget": {
+            "10": 0.12962962962962962,
+            "20": 0.7129629629629629,
+            "40": 0.9351851851851852,
+            "80": 1.0
+          }
+        },
+        "frontier": {
+          "cases": 108,
+          "success_rate": 1.0,
+          "restricted_mean_queries": 12.13888888888889,
+          "success_by_budget": {
+            "10": 0.5833333333333334,
+            "20": 0.9166666666666666,
+            "40": 1.0,
+            "80": 1.0
+          }
+        }
+      }
+    },
+    "validation_gate": {
+      "best_control": "optimistic",
+      "relative_query_gain": 0.043604651162790664,
+      "passed": false
+    },
+    "limitation": "Existing-style bidirectional frontier prototype; no general regret bound or novel acquisition theorem. Related ribozyme families and overlapping endpoint pairs limit independent evidence.",
+    "verified_trajectories": 900
+  },
+  "probing": {
+    "status": "data_blocked",
+    "candidate_assays": 72,
+    "eligible_assays": 5,
+    "independent_system_names": [
+      "adenine riboswitch, add",
+      "cidgmp riboswitch, v. cholerae",
+      "glycine riboswitch, f. nucleatum",
+      "p4-p6 domain, tetrahymena ribozyme",
+      "trna phenylalanine (yeast)"
+    ],
+    "systems": 5,
+    "required": 6,
+    "note": "Header reference and experimental-unit audit only; reference pairing verification still required before structure-recovery replay."
+  },
+  "checkpoint_replays": [
+    {
+      "task": "translation",
+      "mode": "scan",
+      "seed": 11,
+      "rows": 64,
+      "maximum_error": 1.0893060675698507e-06
+    },
+    {
+      "task": "translation",
+      "mode": "framepool",
+      "seed": 11,
+      "rows": 64,
+      "maximum_error": 8.554301942353959e-07
+    },
+    {
+      "task": "terminator",
+      "mode": "boundary",
+      "seed": 11,
+      "rows": 64,
+      "maximum_error": 1.1920928955078125e-07
+    },
+    {
+      "task": "switch",
+      "mode": "switch_coupled",
+      "seed": 11,
+      "rows": 64,
+      "maximum_error": 7.62939453125e-06
+    }
+  ],
+  "pytest": {
+    "passed": 492,
+    "log_sha256": "d08ac0224bdc129c2182456fd069b8407907f5210343613a83c8535969602642"
+  },
+  "status": "complete"
+}

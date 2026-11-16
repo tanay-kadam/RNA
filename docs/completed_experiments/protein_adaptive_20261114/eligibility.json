@@ -1,0 +1,78 @@
+{
+  "SPA_STAAU_Tsuboyama_2023_1LP1": {
+    "split": "train",
+    "length": 55,
+    "eligible": 2105,
+    "selected": 96,
+    "excluded": {},
+    "selected_edit_counts": {
+      "2": 60,
+      "1": 36
+    },
+    "csv_sha256": "0f3f55863f3fe920ac3a8ceb8907e7898482e6d788a23223ec1436dde0df1d8f"
+  },
+  "SPG2_STRSG_Tsuboyama_2023_5UBS": {
+    "split": "train",
+    "length": 56,
+    "eligible": 1451,
+    "selected": 96,
+    "excluded": {},
+    "selected_edit_counts": {
+      "1": 71,
+      "2": 25
+    },
+    "csv_sha256": "61aca6ea620615f07ac47a77794a14ca2cbb86652f90d395f7e30ca6dcdde51f"
+  },
+  "CBX4_HUMAN_Tsuboyama_2023_2K28": {
+    "split": "validation",
+    "length": 50,
+    "eligible": 2282,
+    "selected": 96,
+    "excluded": {},
+    "selected_edit_counts": {
+      "2": 56,
+      "1": 40
+    },
+    "csv_sha256": "3ffc9405e5f6e7467cedffb845e91f17baba09862dbb6d1750f54230c8ad3a0d"
+  },
+  "PIN1_HUMAN_Tsuboyama_2023_1I6C": {
+    "split": "test",
+    "length": 39,
+    "eligible": 802,
+    "selected": 96,
+    "excluded": {},
+    "selected_edit_counts": {
+      "1": 80,
+      "2": 16
+    },
+    "csv_sha256": "4b805e0a24543d68bb677230053c0c8548e93fae2ab4870a6c16fd13e170cc87"
+  },
+  "RD23A_HUMAN_Tsuboyama_2023_1IFY": {
+    "split": "test",
+    "length": 44,
+    "eligible": 1019,
+    "selected": 96,
+    "excluded": {},
+    "selected_edit_counts": {
+      "1": 77,
+      "2": 19
+    },
+    "csv_sha256": "41f6a378236f23bd42a2a0773545031996e15cdf8eb9347042178632eac8fbdc"
+  },
+  "PHOT_CHLRE_Chen_2023": {
+    "split": "test",
+    "length": 118,
+    "eligible": 6841,
+    "selected": 96,
+    "excluded": {
+      "mutation_count": 160688
+    },
+    "selected_edit_counts": {
+      "3": 11,
+      "4": 50,
+      "1": 29,
+      "2": 6
+    },
+    "csv_sha256": "f73e370f79addebf48786ecfee146ac592a9024b0772c844d5d98c7e3c140530"
+  }
+}

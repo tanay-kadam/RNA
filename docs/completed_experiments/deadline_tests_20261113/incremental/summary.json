@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "targets": 40,
+  "variants": 4000,
+  "mismatches": 0,
+  "delta_sha256": "6e9da10aa859b0fdeb531c5562dc3e0875cdacaa0bbc84757892cef66d515d26",
+  "timings": {
+    "full": [
+      5.374697806779295,
+      5.213906139601022,
+      5.17007318418473
+    ],
+    "local": [
+      0.30427673319354653,
+      0.2992411479353905,
+      0.4316922831349075
+    ],
+    "indexed": [
+      0.3961541298776865,
+      0.2421435988508165,
+      0.24598847888410091
+    ]
+  },
+  "median_seconds": {
+    "full": 5.213906139601022,
+    "local": 0.30427673319354653,
+    "indexed": 0.24598847888410091
+  },
+  "dictionary_seconds": 0.5820680051110685,
+  "target_index_seconds": 0.4061265243217349,
+  "indexed_speedup_over_local": 1.2369552207236036,
+  "indexed_speedup_over_full": 21.195733081700904,
+  "indexed_vs_local_break_even_variants_including_all_setup": 67814.31635859894,
+  "shallow_index_bytes": 37301200,
+  "functional": true,
+  "advantage_screen": true,
+  "scope": "exact canonical motif substitution deltas; synthetic variant batches of existing real RNA sequences"
+}

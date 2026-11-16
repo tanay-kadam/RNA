@@ -1,0 +1,72 @@
+{
+  "status": "eligible",
+  "assays": [
+    {
+      "assay": "Janzen_2022_fam1a1_ribozyme",
+      "rows": 1953,
+      "unique_sequences": 1953,
+      "components": [
+        1953
+      ],
+      "nontrivial_endpoint_pairs": 12,
+      "minimum_activity": 2.468344373,
+      "maximum_activity": 628.9341065,
+      "fraction_above_configured_threshold": 1.0,
+      "source_sha256": "81df6459ab160994fac4c7bb31276b1ff85e4a5d1547be6986f10bac035e14c0"
+    },
+    {
+      "assay": "Janzen_2022_fam1b1_ribozyme",
+      "rows": 1953,
+      "unique_sequences": 1953,
+      "components": [
+        1953
+      ],
+      "nontrivial_endpoint_pairs": 12,
+      "minimum_activity": 2.119293045,
+      "maximum_activity": 245.2236336,
+      "fraction_above_configured_threshold": 1.0,
+      "source_sha256": "edefb8d590e3de0ec2160c94dec151d6c0c9f8d3f9a34a96f1720e6b8f63d322"
+    },
+    {
+      "assay": "Janzen_2022_fam21_ribozyme",
+      "rows": 1953,
+      "unique_sequences": 1953,
+      "components": [
+        1953
+      ],
+      "nontrivial_endpoint_pairs": 12,
+      "minimum_activity": 3.240672966,
+      "maximum_activity": 1220.756957,
+      "fraction_above_configured_threshold": 1.0,
+      "source_sha256": "c769eece9c34450d7dde834c4d15646e5798d332694455f639e966a5569771a4"
+    },
+    {
+      "assay": "Janzen_2022_fam22_ribozyme",
+      "rows": 1953,
+      "unique_sequences": 1953,
+      "components": [
+        1953
+      ],
+      "nontrivial_endpoint_pairs": 12,
+      "minimum_activity": 2.65649757,
+      "maximum_activity": 1309.993422,
+      "fraction_above_configured_threshold": 1.0,
+      "source_sha256": "38cea9bbc3cd93af17beb6fc5f588ba39bb8a028c0541fb9b04e1ba9dcae011f"
+    },
+    {
+      "assay": "Janzen_2022_fam31_ribozyme",
+      "rows": 1953,
+      "unique_sequences": 1953,
+      "components": [
+        1953
+      ],
+      "nontrivial_endpoint_pairs": 12,
+      "minimum_activity": 2.557078184,
+      "maximum_activity": 68.93041376,
+      "fraction_above_configured_threshold": 1.0,
+      "source_sha256": "270a2fc8683382137185a25486e0ec22dce5569be71083d4cb0a8771c8fbadf8"
+    }
+  ],
+  "connected_eligible_assays": 5,
+  "reason": "Use the prespecified fraction of the weaker measured endpoint as the viability floor; zero activity is an uninformative diagnostic only."
+}

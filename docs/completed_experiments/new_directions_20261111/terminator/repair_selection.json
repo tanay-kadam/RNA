@@ -1,0 +1,90 @@
+{
+  "ridge": {
+    "train": {
+      "choices": 126,
+      "mean_target_error": 0.3129629631349373
+    },
+    "validation_combination": {
+      "choices": 45,
+      "mean_target_error": 0.30022222064435483
+    },
+    "test_combination": {
+      "choices": 24,
+      "mean_target_error": 0.3562499947535495
+    },
+    "validation_context": {
+      "choices": 84,
+      "mean_target_error": 0.3172817463609612
+    },
+    "test_context": {
+      "choices": 84,
+      "mean_target_error": 0.32248015759424087
+    }
+  },
+  "boosting": {
+    "train": {
+      "choices": 126,
+      "mean_target_error": 0.2425132267886684
+    },
+    "validation_combination": {
+      "choices": 45,
+      "mean_target_error": 0.29396296218037604
+    },
+    "test_combination": {
+      "choices": 24,
+      "mean_target_error": 0.3314583324827254
+    },
+    "validation_context": {
+      "choices": 84,
+      "mean_target_error": 0.29515873015459093
+    },
+    "test_context": {
+      "choices": 84,
+      "mean_target_error": 0.30833333373690647
+    }
+  },
+  "direct": {
+    "train": {
+      "choices": 126,
+      "mean_target_error": 0.263664020905419
+    },
+    "validation_combination": {
+      "choices": 45,
+      "mean_target_error": 0.30177777715855175
+    },
+    "test_combination": {
+      "choices": 24,
+      "mean_target_error": 0.35722222210218507
+    },
+    "validation_context": {
+      "choices": 84,
+      "mean_target_error": 0.30345237915891976
+    },
+    "test_context": {
+      "choices": 84,
+      "mean_target_error": 0.30132936608667177
+    }
+  },
+  "boundary": {
+    "train": {
+      "choices": 126,
+      "mean_target_error": 0.25096560792908784
+    },
+    "validation_combination": {
+      "choices": 45,
+      "mean_target_error": 0.3154814822392331
+    },
+    "test_combination": {
+      "choices": 24,
+      "mean_target_error": 0.3349305611724655
+    },
+    "validation_context": {
+      "choices": 84,
+      "mean_target_error": 0.2745238091087058
+    },
+    "test_context": {
+      "choices": 84,
+      "mean_target_error": 0.303293651546396
+    }
+  }
+}

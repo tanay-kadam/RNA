@@ -1,5 +1,30 @@
 # Non-Coding RNA Knowledge Graph
 
+**Laptop-return backup (November 16, 2026):** use the
+[current recovery guide](docs/LAPTOP_HANDOFF_20261116.md). It links the saved
+report, editable slides, offline demo, submission ZIP, earlier submission backup
+and compact experiment evidence. The professor approved presenting the current
+RNA results; the deck has not yet been shortened to the recommended predictive
+results outline. The latest complete Seeklab test receipt records 672 passing
+tests. Raw data, downloaded models and credentials remain outside GitHub.
+
+**Final course submission (November 14, 2026):** start with the
+[final reproduction and code-contribution guide](docs/FINAL_PROJECT_REPRODUCTION.md).
+The project is **Learning under Mature-Arm Uncertainty for ncRNA Interaction
+Prediction**. Final report, editable presentation, offline
+demo and submission ZIP are generated under `output/final_project/`.
+The supported contribution is a problem-specific implementation and controlled
+study; global algorithmic novelty and IJCAI-level novelty are not established.
+See [the exact claims and presentation questions](docs/FINAL_PROJECT_CLAIMS.md).
+The latest experiment receipt has **646 passing tests**. The new query-shared
+training objective was compared with five controls in 30 fresh fits. It did
+not pass the declared robustness/AP gate or outperform grid training; see
+[the completed training experiment](docs/arm_training_results.md).
+The earlier sensitivity
+analysis uses frozen learned checkpoints and does not inherit the original
+predictor's AP. Use the guide's verified environment rather than the older
+general installation block when reproducing the final study.
+
 **Moving to another computer:** start with [the complete November 7 project handoff](docs/PROJECT_HANDOFF_2026-11-07.md). It consolidates the research ideas, completed and negative results, current GPU work, restoration instructions, and all saved Markdown research notes. Raw data, embeddings, checkpoints, dependencies and large evidence archives are deliberately excluded from Git; their locations and recovery steps are documented in the handoff.
 
 Construct a knowledge graph of **non-coding RNA–RNA interactions** from

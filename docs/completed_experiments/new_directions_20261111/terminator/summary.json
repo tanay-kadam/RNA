@@ -1,0 +1,380 @@
+{
+  "status": "complete",
+  "data": {
+    "source_measurements": 5223,
+    "joined_unique_constructs": 1694,
+    "module_ids": 119,
+    "ambiguous_module_ids": [],
+    "repeated_core_modifier_pairs_across_contexts": 301,
+    "contexts": {
+      "S19": 260,
+      "S20": 254,
+      "S18": 251,
+      "S21": 240,
+      "S16": 237,
+      "S22": 228,
+      "S10": 224
+    },
+    "source_sha256": {
+      "terminator_publisher.xlsx": "530bee93133e18a774ad48d918afb11802d033d1de140dffae3917d8fd628603",
+      "terminator_sequences_publisher.zip": "49526c9fd6a3b9352328278082a483f280a9f2b6464d364421dc1ae49e7a2dca"
+    }
+  },
+  "counts": {
+    "train": 589,
+    "validation_combination": 80,
+    "test_combination": 70,
+    "validation_context": 464,
+    "test_context": 491
+  },
+  "models": {
+    "ridge": {
+      "metrics": {
+        "train": {
+          "mae": 0.0578233040869236
+        },
+        "validation_combination": {
+          "mae": 0.085709348320961
+        },
+        "test_combination": {
+          "mae": 0.0719643384218216
+        },
+        "validation_context": {
+          "mae": 0.06505880504846573
+        },
+        "test_context": {
+          "mae": 0.08006666600704193
+        }
+      },
+      "selected_fits": [
+        {
+          "mode": "ridge",
+          "seed": 11,
+          "penalty": 100.0,
+          "epoch": null,
+          "validation": {
+            "validation_combination": {
+              "mae": 0.085709348320961
+            },
+            "validation_context": {
+              "mae": 0.06505880504846573
+            }
+          },
+          "metrics": {
+            "train": {
+              "mae": 0.0578233040869236
+            },
+            "validation_combination": {
+              "mae": 0.085709348320961
+            },
+            "test_combination": {
+              "mae": 0.0719643384218216
+            },
+            "validation_context": {
+              "mae": 0.06505880504846573
+            },
+            "test_context": {
+              "mae": 0.08006666600704193
+            }
+          }
+        }
+      ]
+    },
+    "boosting": {
+      "metrics": {
+        "train": {
+          "mae": 0.013598582872190125
+        },
+        "validation_combination": {
+          "mae": 0.08290120611727307
+        },
+        "test_combination": {
+          "mae": 0.07381898430310874
+        },
+        "validation_context": {
+          "mae": 0.0556599925074494
+        },
+        "test_context": {
+          "mae": 0.06472756788677597
+        }
+      },
+      "selected_fits": [
+        {
+          "mode": "boosting",
+          "seed": 11,
+          "penalty": 0.1,
+          "epoch": null,
+          "validation": {
+            "validation_combination": {
+              "mae": 0.08290120611727307
+            },
+            "validation_context": {
+              "mae": 0.0556599925074494
+            }
+          },
+          "metrics": {
+            "train": {
+              "mae": 0.013598582872190125
+            },
+            "validation_combination": {
+              "mae": 0.08290120611727307
+            },
+            "test_combination": {
+              "mae": 0.07381898430310874
+            },
+            "validation_context": {
+              "mae": 0.0556599925074494
+            },
+            "test_context": {
+              "mae": 0.06472756788677597
+            }
+          }
+        }
+      ]
+    },
+    "direct": {
+      "metrics": {
+        "train": {
+          "mae": 0.035523734986782074
+        },
+        "validation_combination": {
+          "mae": 0.08210311830043793
+        },
+        "test_combination": {
+          "mae": 0.07418549805879593
+        },
+        "validation_context": {
+          "mae": 0.05748419091105461
+        },
+        "test_context": {
+          "mae": 0.08927420526742935
+        }
+      },
+      "selected_fits": [
+        {
+          "mode": "direct",
+          "seed": 11,
+          "penalty": 0.0001,
+          "epoch": 67,
+          "validation": {
+            "validation_combination": {
+              "mae": 0.09227299690246582
+            },
+            "validation_context": {
+              "mae": 0.09124502539634705
+            }
+          },
+          "metrics": {
+            "train": {
+              "mae": 0.03276107460260391
+            },
+            "validation_combination": {
+              "mae": 0.09227299690246582
+            },
+            "test_combination": {
+              "mae": 0.08848460018634796
+            },
+            "validation_context": {
+              "mae": 0.09124502539634705
+            },
+            "test_context": {
+              "mae": 0.09604198485612869
+            }
+          }
+        },
+        {
+          "mode": "direct",
+          "seed": 23,
+          "penalty": 0.01,
+          "epoch": 50,
+          "validation": {
+            "validation_combination": {
+              "mae": 0.08365917950868607
+            },
+            "validation_context": {
+              "mae": 0.05986754968762398
+            }
+          },
+          "metrics": {
+            "train": {
+              "mae": 0.04117473587393761
+            },
+            "validation_combination": {
+              "mae": 0.08365917950868607
+            },
+            "test_combination": {
+              "mae": 0.07750283181667328
+            },
+            "validation_context": {
+              "mae": 0.05986754968762398
+            },
+            "test_context": {
+              "mae": 0.09888432174921036
+            }
+          }
+        },
+        {
+          "mode": "direct",
+          "seed": 37,
+          "penalty": 0.01,
+          "epoch": 44,
+          "validation": {
+            "validation_combination": {
+              "mae": 0.08614091575145721
+            },
+            "validation_context": {
+              "mae": 0.05965680629014969
+            }
+          },
+          "metrics": {
+            "train": {
+              "mae": 0.04526837170124054
+            },
+            "validation_combination": {
+              "mae": 0.08614091575145721
+            },
+            "test_combination": {
+              "mae": 0.07402275502681732
+            },
+            "validation_context": {
+              "mae": 0.05965680629014969
+            },
+            "test_context": {
+              "mae": 0.09334564208984375
+            }
+          }
+        }
+      ]
+    },
+    "boundary": {
+      "metrics": {
+        "train": {
+          "mae": 0.02778446115553379
+        },
+        "validation_combination": {
+          "mae": 0.1366715133190155
+        },
+        "test_combination": {
+          "mae": 0.1043669581413269
+        },
+        "validation_context": {
+          "mae": 0.07208750396966934
+        },
+        "test_context": {
+          "mae": 0.09806099534034729
+        }
+      },
+      "selected_fits": [
+        {
+          "mode": "boundary",
+          "seed": 11,
+          "penalty": 0.01,
+          "epoch": 28,
+          "validation": {
+            "validation_combination": {
+              "mae": 0.1412484049797058
+            },
+            "validation_context": {
+              "mae": 0.11874929070472717
+            }
+          },
+          "metrics": {
+            "train": {
+              "mae": 0.03687898814678192
+            },
+            "validation_combination": {
+              "mae": 0.1412484049797058
+            },
+            "test_combination": {
+              "mae": 0.10507293045520782
+            },
+            "validation_context": {
+              "mae": 0.11874929070472717
+            },
+            "test_context": {
+              "mae": 0.11033404618501663
+            }
+          }
+        },
+        {
+          "mode": "boundary",
+          "seed": 23,
+          "penalty": 0.01,
+          "epoch": 44,
+          "validation": {
+            "validation_combination": {
+              "mae": 0.18053486943244934
+            },
+            "validation_context": {
+              "mae": 0.0961415022611618
+            }
+          },
+          "metrics": {
+            "train": {
+              "mae": 0.028096070513129234
+            },
+            "validation_combination": {
+              "mae": 0.18053486943244934
+            },
+            "test_combination": {
+              "mae": 0.1367134004831314
+            },
+            "validation_context": {
+              "mae": 0.0961415022611618
+            },
+            "test_context": {
+              "mae": 0.14320842921733856
+            }
+          }
+        },
+        {
+          "mode": "boundary",
+          "seed": 37,
+          "penalty": 0.01,
+          "epoch": 30,
+          "validation": {
+            "validation_combination": {
+              "mae": 0.114148810505867
+            },
+            "validation_context": {
+              "mae": 0.07454951107501984
+            }
+          },
+          "metrics": {
+            "train": {
+              "mae": 0.0321338064968586
+            },
+            "validation_combination": {
+              "mae": 0.114148810505867
+            },
+            "test_combination": {
+              "mae": 0.09917623549699783
+            },
+            "validation_context": {
+              "mae": 0.07454951107501984
+            },
+            "test_context": {
+              "mae": 0.11884943395853043
+            }
+          }
+        }
+      ]
+    }
+  },
+  "validation_gates": {
+    "validation_combination": {
+      "candidate_mae": 0.1366715133190155,
+      "control_mae": 0.08210311830043793,
+      "relative_gain": -0.6646324299023185,
+      "passed": false
+    },
+    "validation_context": {
+      "candidate_mae": 0.07208750396966934,
+      "control_mae": 0.0556599925074494,
+      "relative_gain": -0.29514038220578853,
+      "passed": false
+    }
+  },
+  "passed": false,
+  "limitation": "Bilinear boundary prototype; no shuffled-boundary ablation or new wet-lab validation. Passing prediction gates alone is insufficient."
+}

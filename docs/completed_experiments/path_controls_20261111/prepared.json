@@ -1,0 +1,85 @@
+[
+  {
+    "name": "Janzen_2022_fam1a1_ribozyme",
+    "phase": "control_selection",
+    "csv": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam1a1_ribozyme.csv",
+    "graph": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam1a1_ribozyme_graph.json",
+    "csv_sha256": "dfd0741270d5113092571ff937d5186a0b32103be8f29869a026f5cb093000c3",
+    "graph_sha256": "00dac4026d918f5096f851a58cfdc9685d130de9d6b60fc6cabf83708d950e04",
+    "status": "eligible"
+  },
+  {
+    "name": "Janzen_2022_fam1b1_ribozyme",
+    "phase": "control_selection",
+    "csv": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam1b1_ribozyme.csv",
+    "graph": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam1b1_ribozyme_graph.json",
+    "csv_sha256": "a4014f7d83a82acd4e784bc1ca22075fcb94c4142f93543dd1a88e4a73835945",
+    "graph_sha256": "7275c2e2a8af6fc4eb5a5862868bd74c659a5f026f9c9391db8f5113e3d63979",
+    "status": "eligible"
+  },
+  {
+    "name": "Janzen_2022_fam21_ribozyme",
+    "phase": "reused_comparison",
+    "csv": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam21_ribozyme.csv",
+    "graph": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam21_ribozyme_graph.json",
+    "csv_sha256": "fae633de33220d98347b4637870b5ca355d815a0b3d20ef29bd98c2ed415bab5",
+    "graph_sha256": "a8d94493480ce4a5a0145a778dcdb307ad51588b9eee2b0a9851b0917022fa67",
+    "status": "eligible"
+  },
+  {
+    "name": "Janzen_2022_fam22_ribozyme",
+    "phase": "reused_comparison",
+    "csv": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam22_ribozyme.csv",
+    "graph": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam22_ribozyme_graph.json",
+    "csv_sha256": "6e02b8d9d8978a13db5127ad51b1437ad7d8ad87b8668fe948fc3ebbe173fced",
+    "graph_sha256": "08ebbb99b0457f42115c38b90dd8f58c529e7ad2bf19183806213ae00c051cac",
+    "status": "eligible"
+  },
+  {
+    "name": "Janzen_2022_fam31_ribozyme",
+    "phase": "reused_comparison",
+    "csv": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam31_ribozyme.csv",
+    "graph": "results/runs/rna_new_directions_20261110_v1/paths_audit/Janzen_2022_fam31_ribozyme_graph.json",
+    "csv_sha256": "9c9a9aec295f8a27509ef19608c4afc5f2d4cc9be19f47a5e70e8b0112f5c97d",
+    "graph_sha256": "dd94f384170939bb90ba77e6a555973420474e7d2dcf1afb075dc6099fef2e5d",
+    "status": "eligible"
+  },
+  {
+    "name": "Beck_2022_ribozyme",
+    "phase": "fresh",
+    "status": "eligible",
+    "source_rows": 21321,
+    "missing_nonfinite_scores": 0,
+    "nodes": 21321,
+    "negative_activities": 0,
+    "exact_sequence_overlap_with_old": 0,
+    "components": [
+      21321
+    ],
+    "pairs": 12,
+    "csv": "results/runs/rna_path_controls_20261111_v1/prepared/Beck_2022_ribozyme.csv",
+    "graph": "results/runs/rna_path_controls_20261111_v1/prepared/Beck_2022_ribozyme_graph.json",
+    "csv_sha256": "80e99a434eac90586eb1ae6f57761b125edc9ebd7b3ee82391d10b5ee7801a10",
+    "graph_sha256": "bd4b864cd44f48a785e1b710ecc23d893708919b2a4fbfd501e346f1e113bc7c",
+    "source_sha256": "2e7d525ae246cff3f54a7bba89a173fb21f19507e904971042e798c4616ccc13"
+  },
+  {
+    "name": "Roberts_2023_hh_ribozyme",
+    "phase": "fresh",
+    "status": "eligible",
+    "source_rows": 9045,
+    "missing_nonfinite_scores": 0,
+    "nodes": 9045,
+    "negative_activities": 0,
+    "exact_sequence_overlap_with_old": 0,
+    "components": [
+      9045
+    ],
+    "pairs": 12,
+    "csv": "results/runs/rna_path_controls_20261111_v1/prepared/Roberts_2023_hh_ribozyme.csv",
+    "graph": "results/runs/rna_path_controls_20261111_v1/prepared/Roberts_2023_hh_ribozyme_graph.json",
+    "csv_sha256": "769cd4fc232108a71ca679f4ba8164084b52fd4424f42f1f551293a4b470c9f4",
+    "graph_sha256": "ef43bc6338c066bd0870bbaf0b15f8f83ebf4d5dcae23aa6af1e28917786cfff",
+    "source_sha256": "38ffb1cfba3e10398bcc41315ccffd2ce5202525c3c1b2ab8cf04e10356480d5"
+  }
+]

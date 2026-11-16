@@ -1,0 +1,23 @@
+{
+  "rows": 80086,
+  "counts": {
+    "train": 37104,
+    "validation_layout": 467,
+    "test_layout": 3533,
+    "validation_length": 16394,
+    "test_length": 22588
+  },
+  "layout_counts": {
+    "train": 241,
+    "validation_layout": 29,
+    "test_layout": 33,
+    "validation_length": 449,
+    "test_length": 837
+  },
+  "maximum_aug_events": 8,
+  "target_training_mean": 5.342076778411865,
+  "target_training_std": 1.1452969312667847,
+  "source_sha256": "616688bf949acb1e26ab4a5e98be61d96b1c1da301c1048eba2a2faf40b69db1",
+  "unique_full_sequences": true,
+  "near_identity_filter": "not performed; random synthetic library, exact sequence exclusion only"
+}

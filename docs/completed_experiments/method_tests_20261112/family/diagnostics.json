@@ -1,0 +1,434 @@
+[
+  {
+    "mode": "mean",
+    "seed": 11,
+    "maximum_known_family_mass": 0.9000000357627869,
+    "cap_violation": 0.5500000715255737
+  },
+  {
+    "mode": "mean",
+    "seed": 11,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6294705197637147,
+    "mean_probability_change": 0.021326206624507904,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "mean",
+    "seed": 11,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6576588233536471,
+    "mean_probability_change": 0.014135901816189289,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "mean",
+    "seed": 23,
+    "maximum_known_family_mass": 0.9000000357627869,
+    "cap_violation": 0.5500000715255737
+  },
+  {
+    "mode": "mean",
+    "seed": 23,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6115595783366539,
+    "mean_probability_change": 0.017970290035009384,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "mean",
+    "seed": 23,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6460215637492044,
+    "mean_probability_change": 0.011223006062209606,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "mean",
+    "seed": 37,
+    "maximum_known_family_mass": 0.9000000357627869,
+    "cap_violation": 0.5500000715255737
+  },
+  {
+    "mode": "mean",
+    "seed": 37,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6157412046411284,
+    "mean_probability_change": 0.020674675703048706,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "mean",
+    "seed": 37,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6514119883149849,
+    "mean_probability_change": 0.013468737713992596,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "attention",
+    "seed": 11,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "attention",
+    "seed": 11,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6296669328196275,
+    "mean_probability_change": 0.015338733792304993,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "attention",
+    "seed": 11,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6677179934423899,
+    "mean_probability_change": 0.012290891259908676,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "attention",
+    "seed": 23,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "attention",
+    "seed": 23,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6147189446553853,
+    "mean_probability_change": 0.015299069695174694,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "attention",
+    "seed": 23,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6451307548791013,
+    "mean_probability_change": 0.010515610687434673,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "attention",
+    "seed": 37,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "attention",
+    "seed": 37,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6191208814326644,
+    "mean_probability_change": 0.013208464719355106,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "attention",
+    "seed": 37,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6566516479897503,
+    "mean_probability_change": 0.009469917044043541,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "inverse",
+    "seed": 11,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "inverse",
+    "seed": 11,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6284576257526692,
+    "mean_probability_change": 0.0017751906998455524,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "inverse",
+    "seed": 11,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6650737428628466,
+    "mean_probability_change": 0.0008505230071023107,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "inverse",
+    "seed": 23,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "inverse",
+    "seed": 23,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6156712709683201,
+    "mean_probability_change": 0.0016567257698625326,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "inverse",
+    "seed": 23,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6465761267884251,
+    "mean_probability_change": 0.0007264997693710029,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "inverse",
+    "seed": 37,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "inverse",
+    "seed": 37,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6238988896641491,
+    "mean_probability_change": 0.0019709833431988955,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "inverse",
+    "seed": 37,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6472018209619347,
+    "mean_probability_change": 0.0007763922912999988,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "family_mean",
+    "seed": 11,
+    "maximum_known_family_mass": 0.9159405827522278,
+    "cap_violation": 0.5659406185150146
+  },
+  {
+    "mode": "family_mean",
+    "seed": 11,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6206194941178989,
+    "mean_probability_change": 0.00043121480848640203,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "family_mean",
+    "seed": 11,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6615339265633778,
+    "mean_probability_change": 0.00020109914476051927,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "family_mean",
+    "seed": 23,
+    "maximum_known_family_mass": 0.9210308194160461,
+    "cap_violation": 0.571030855178833
+  },
+  {
+    "mode": "family_mean",
+    "seed": 23,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6118553633645176,
+    "mean_probability_change": 0.0004983089165762067,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "family_mean",
+    "seed": 23,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6528429380021405,
+    "mean_probability_change": 0.0002902738924603909,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "family_mean",
+    "seed": 37,
+    "maximum_known_family_mass": 0.932037353515625,
+    "cap_violation": 0.5820373296737671
+  },
+  {
+    "mode": "family_mean",
+    "seed": 37,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6051153387488726,
+    "mean_probability_change": 0.000519786961376667,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "family_mean",
+    "seed": 37,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6558654438814375,
+    "mean_probability_change": 0.00019716865790542215,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "cap",
+    "seed": 11,
+    "maximum_known_family_mass": 0.3500000536441803,
+    "cap_violation": 5.960464477539063e-08
+  },
+  {
+    "mode": "cap",
+    "seed": 11,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6295300101082167,
+    "mean_probability_change": 0.01628297194838524,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "cap",
+    "seed": 11,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6575394587374914,
+    "mean_probability_change": 0.012484077364206314,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "cap",
+    "seed": 23,
+    "maximum_known_family_mass": 0.3500000536441803,
+    "cap_violation": 5.960464477539063e-08
+  },
+  {
+    "mode": "cap",
+    "seed": 23,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6174358575503229,
+    "mean_probability_change": 0.013859851285815239,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "cap",
+    "seed": 23,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6509059632014482,
+    "mean_probability_change": 0.010639233514666557,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "cap",
+    "seed": 37,
+    "maximum_known_family_mass": 0.3500000536441803,
+    "cap_violation": 5.960464477539063e-08
+  },
+  {
+    "mode": "cap",
+    "seed": 37,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6254838639575517,
+    "mean_probability_change": 0.012842156924307346,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "cap",
+    "seed": 37,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6587797914154834,
+    "mean_probability_change": 0.008532422594726086,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 11,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 11,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.626126535286839,
+    "mean_probability_change": 0.016432294622063637,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 11,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6648702890609226,
+    "mean_probability_change": 0.013273822143673897,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 23,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 23,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6162576870364367,
+    "mean_probability_change": 0.01553666777908802,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 23,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6497989472512908,
+    "mean_probability_change": 0.010547767393290997,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 37,
+    "maximum_known_family_mass": 1.0,
+    "cap_violation": 0.6499999761581421
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 37,
+    "phase": "val",
+    "repeated_neighbor_ap": 0.6227936537835005,
+    "mean_probability_change": 0.013276376761496067,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  },
+  {
+    "mode": "shuffled_cap",
+    "seed": 37,
+    "phase": "test",
+    "repeated_neighbor_ap": 0.6526314806291205,
+    "mean_probability_change": 0.009501616470515728,
+    "exact_deduplication_reference_probability_change": 0.0,
+    "stress_scope": "four postconstruction copies of one known-family neighbor; synthetic"
+  }
+]

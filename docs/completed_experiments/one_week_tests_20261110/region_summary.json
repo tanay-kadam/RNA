@@ -1,0 +1,251 @@
+{
+  "status": "complete",
+  "coverage": {
+    "train": {
+      "pairs": 8432,
+      "with_neighbor": 5705,
+      "with_region_overlap": 769,
+      "region_overlap_fraction": 0.09120018975332068,
+      "neighbor_limit": 16,
+      "location_source": "exact canonical six-base seed matches, not verified contacts"
+    },
+    "val": {
+      "pairs": 1246,
+      "with_neighbor": 487,
+      "with_region_overlap": 31,
+      "region_overlap_fraction": 0.024879614767255216,
+      "neighbor_limit": 16,
+      "location_source": "exact canonical six-base seed matches, not verified contacts"
+    },
+    "test": {
+      "pairs": 1954,
+      "with_neighbor": 926,
+      "with_region_overlap": 76,
+      "region_overlap_fraction": 0.038894575230296824,
+      "neighbor_limit": 16,
+      "location_source": "exact canonical six-base seed matches, not verified contacts"
+    }
+  },
+  "results": [
+    {
+      "mode": "pooled",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7527341456548338,
+        "auroc": 0.7557075096166481
+      },
+      "test": {
+        "ap": 0.7344066097220933,
+        "auroc": 0.7501888365885164
+      }
+    },
+    {
+      "mode": "pooled",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.751837503769764,
+        "auroc": 0.7615225865627149
+      },
+      "test": {
+        "ap": 0.7346488714947169,
+        "auroc": 0.7439344430603995
+      }
+    },
+    {
+      "mode": "pooled",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7209425086932733,
+        "auroc": 0.7163649199106483
+      },
+      "test": {
+        "ap": 0.704819529456342,
+        "auroc": 0.7078003916067506
+      }
+    },
+    {
+      "mode": "attention",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7495113494330744,
+        "auroc": 0.7634317456309628
+      },
+      "test": {
+        "ap": 0.7153540119557844,
+        "auroc": 0.7388439743580342
+      }
+    },
+    {
+      "mode": "attention",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7467471865116531,
+        "auroc": 0.7713827103875257
+      },
+      "test": {
+        "ap": 0.7393634141354432,
+        "auroc": 0.7538807097531871
+      }
+    },
+    {
+      "mode": "attention",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7370011530015461,
+        "auroc": 0.7483336725676257
+      },
+      "test": {
+        "ap": 0.7323885718860214,
+        "auroc": 0.7471664035351466
+      }
+    },
+    {
+      "mode": "region",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7508764457593649,
+        "auroc": 0.7630658878877898
+      },
+      "test": {
+        "ap": 0.7304881346312044,
+        "auroc": 0.7453351338723078
+      }
+    },
+    {
+      "mode": "region",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7374880554047683,
+        "auroc": 0.7542337727920356
+      },
+      "test": {
+        "ap": 0.7295030896947489,
+        "auroc": 0.7429025205101155
+      }
+    },
+    {
+      "mode": "region",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.734084921004232,
+        "auroc": 0.7492328581476777
+      },
+      "test": {
+        "ap": 0.7372407652378509,
+        "auroc": 0.75033236287216
+      }
+    },
+    {
+      "mode": "shuffled",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7478874102106439,
+        "auroc": 0.7588018416557382
+      },
+      "test": {
+        "ap": 0.7445106776731653,
+        "auroc": 0.7531787928915727
+      }
+    },
+    {
+      "mode": "shuffled",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7492644599259826,
+        "auroc": 0.7671985345078569
+      },
+      "test": {
+        "ap": 0.741945903973751,
+        "auroc": 0.7525240196997681
+      }
+    },
+    {
+      "mode": "shuffled",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7372674641969207,
+        "auroc": 0.7571168348667582
+      },
+      "test": {
+        "ap": 0.7392747989452628,
+        "auroc": 0.7527597380488178
+      }
+    },
+    {
+      "mode": "no_graph",
+      "seed": 11,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7355521102310837,
+        "auroc": 0.7517655212571078
+      },
+      "test": {
+        "ap": 0.7292152407373089,
+        "auroc": 0.7195726897768429
+      }
+    },
+    {
+      "mode": "no_graph",
+      "seed": 23,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7150746675848823,
+        "auroc": 0.7331222351331644
+      },
+      "test": {
+        "ap": 0.7190608605332354,
+        "auroc": 0.7217821564352681
+      }
+    },
+    {
+      "mode": "no_graph",
+      "seed": 37,
+      "decay": 0.01,
+      "val": {
+        "ap": 0.7191764085025804,
+        "auroc": 0.7400451911606708
+      },
+      "test": {
+        "ap": 0.7191118830502075,
+        "auroc": 0.7188508678101975
+      }
+    }
+  ],
+  "mean_ap": {
+    "pooled": {
+      "val": 0.741838052705957,
+      "test": 0.7246250035577173
+    },
+    "attention": {
+      "val": 0.7444198963154246,
+      "test": 0.729035332659083
+    },
+    "region": {
+      "val": 0.7408164740561217,
+      "test": 0.7324106631879347
+    },
+    "shuffled": {
+      "val": 0.744806444777849,
+      "test": 0.741910460197393
+    },
+    "no_graph": {
+      "val": 0.7232677287728487,
+      "test": 0.7224626614402506
+    }
+  },
+  "validation_gate_passed": false,
+  "limitation": "historical internal cohort; exact candidate seeds, capped one-hop support, no localization truth; no cold-mask training",
+  "elapsed_seconds": 90.15368580818176
+}

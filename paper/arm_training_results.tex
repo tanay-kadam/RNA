@@ -1,0 +1,48 @@
+\subsection{Shared-arm training: controlled outcome}
+The new experiment uses 300/171/100 eligible training/validation/test queries. After the fixed per-class cap,
+the stress cohorts contain 1,878/978/662 candidate records. The cap removes
+1,198 validation candidates and none from training or testing; 85 training
+queries lack one label class and are excluded. The ordinary BCE still uses
+all 5,260/3,540/2,420 train/validation/test supervised candidate pairs.
+These fresh fits retain the full RNA-FM features and trainable two-layer graph
+encoder; they are distinct from the earlier PCA/fixed-aggregation comparison.
+
+\begin{table}[t]
+\centering\small
+\caption{New training comparison. Means of three initialization metrics, not
+an ensemble. AP uses the original feature-max policy on all supervised
+candidates. Loss is exact shared-mixture query-mean hinge loss; lower is better.}
+\label{tab:armtraining}
+\begin{tabular}{lrrrrr}\toprule
+Training method & $\lambda$ & Val AP & Val loss & Test AP & Test loss\\\midrule
+Ordinary & 0.00 & 0.61980 & 0.64779 & 0.65962 & 0.80635 \\
+Random mixture & 0.10 & 0.61600 & 0.64005 & 0.65806 & 0.79405 \\
+Independent mixtures & 0.03 & 0.61687 & 0.63734 & 0.65426 & 0.75001 \\
+17-point grid & 0.10 & 0.61657 & 0.61174 & 0.65372 & 0.72684 \\
+Boundary search & 0.10 & 0.61561 & 0.61011 & 0.65397 & 0.72901 \\
+No pairing & 0.00 & 0.59495 & 0.52777 & 0.60259 & 0.57171 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Validation selects weight 0.1 for boundary search and the grid control.
+Boundary search reduces validation loss by 0.265\% versus the strongest eligible control (grid), below the declared 10\%
+gate. Its test loss is 0.299\% higher than grid. The paired relation-component bootstrap 95\% interval
+for boundary-minus-grid test loss is [-0.00922, 0.01625]; the experiment does not establish a boundary-search advantage.
+
+Relative to ordinary training, boundary search reduces test loss by 9.59\%, but original-policy AP falls by 0.565 percentage points, exceeding the allowed 0.5-point decline.
+No-pairing has lower stress loss but substantially worse AP and is validation
+ineligible. This control demonstrates why stress loss alone is insufficient.
+The extension \ArmOutcome{}. The result supports a working RNA-specific
+training implementation and a controlled negative comparison, rather than an
+improved algorithm or a cleared research-novelty claim. This reused corpus
+does not provide an untouched confirmatory test of the research direction.
+
+\paragraph{Verification and execution.}
+All 30 fits completed. The total of fit-process runtimes is 511.7 CPU seconds; fits ran concurrently, so this is not wall-clock time.
+The audit replayed 18 selected validation checkpoints, 1,800 actual-head
+mixture witnesses and 216 dense-grid comparisons. Maximum analytic/direct
+double-precision score discrepancy is 2.89e-15. The full repository suite passes \RepositoryTests{} tests with zero
+failures/errors/skips. A selection-receipt NumPy boolean serialization error
+was corrected after fitting; the fitted source and initial failure log remain
+preserved. AST comparison confirms training, preparation and loss/evaluation
+functions did not change. Local score, metric and bootstrap checks pass.

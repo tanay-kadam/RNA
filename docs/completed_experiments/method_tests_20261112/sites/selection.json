@@ -1,0 +1,54 @@
+{
+  "task": "sites",
+  "settings": {
+    "counts": 0,
+    "max": 1,
+    "lse": 0,
+    "attention": 1,
+    "fixed_interval": 0,
+    "interval": 0,
+    "shuffled_interval": 1
+  },
+  "mean_validation_ap": {
+    "counts": 0.6039692808331454,
+    "max": 0.6027150715704963,
+    "lse": 0.5995991347677504,
+    "attention": 0.6030291514791913,
+    "fixed_interval": 0.59935638922413,
+    "interval": 0.5998763299918561,
+    "shuffled_interval": 0.5997404102952552
+  },
+  "candidate": "interval",
+  "control": "counts",
+  "paired_validation_differences": [
+    -0.0059783670149192725,
+    -0.0017217312638000415,
+    -0.004578754245148753
+  ],
+  "validation_ap_gain": -0.004092950841289245,
+  "accuracy_screen_passed": false,
+  "selection_basis": "validation only; final test scores not computed",
+  "selected_checkpoint_sha256": {
+    "counts_11": "76b2309622c5b742a37e63f1ceb6e5dcfa1eb08e353c0e1a577393ebcf6d621b",
+    "counts_23": "024e9f47f046f4d3cec76fd8d9c5d61ecf3c277121089e720148821599ae7f8c",
+    "counts_37": "b7822b687da2bbb0c9acb7ed4473a284cc82f3c0ec101aeacb29230d109209e7",
+    "max_11": "20ad53cdedddf34a14765f4c20a9db6d2cdf475b81edbf14e8f9207d6e5233bd",
+    "max_23": "1820ed37f3bbbefbf1be46d1ca0efc5870d9eaa15be2cac2fb9848c93418927a",
+    "max_37": "08ea7f9279963fa9099cc077ee7f74c8c78b4c1d9f862b7edee0124030a84926",
+    "lse_11": "a196ae82a4f66068cb24244bc76df0875e31b2e71d4f5f6e122d4e3416f50f85",
+    "lse_23": "4b4b1f930a985295393b26c26e43dc3eb96b3e0b871707778426dc77294f9c6b",
+    "lse_37": "7bc39928399e3fda8be694b207f81ef29dfc0bb9aa37f1e2818b5c4a30445c96",
+    "attention_11": "a45c1bfa445449dd2e2860d9c57d9282f21c863ea3c30fc699846b15e408662f",
+    "attention_23": "1ff9ffa5aa98e2a05f44701b670c4a02d0037c6977535aa4ac755a73bd0dfc8d",
+    "attention_37": "2138d7c9e1d24b7fd988d47fd880d8f587ffd404ae7de289179c1a33c0a1a456",
+    "fixed_interval_11": "04db2e48f227795e44328b3a78897479bd49b14cb5d7b4d2ae29ba616fccf5f6",
+    "fixed_interval_23": "e49ec68b3098f5b1f52502386758640c8d18d06447661168f406586927dffa58",
+    "fixed_interval_37": "66fd42b36111e924a3e953c254210d72add3d80602651cf82a6606ab1eb8b639",
+    "interval_11": "5b4aea0be5a75c59e6f271f429c19d95b415a28815fe9d7f70eef83592576e9d",
+    "interval_23": "e2669d42ef17c5e3ee6f662d779e7394b9af92c11dc3d8e3dc3bbe634fefc6d6",
+    "interval_37": "734e27a5e483279d48a7dfcd12c2b7fdbd7a59eb9cf941ddff36935b732833ac",
+    "shuffled_interval_11": "15e6b50b1c73177d24853d192c061fa153efa608582af5bf5c6d5de1e257bc2e",
+    "shuffled_interval_23": "90ffe9a436cdd95d85194c04477751eb125016a124a52caae05295e1eba6ed59",
+    "shuffled_interval_37": "a44788534880cf7b4230f2adc267fc24ed43a335b2bf6fdd93a51d321ecff415"
+  }
+}

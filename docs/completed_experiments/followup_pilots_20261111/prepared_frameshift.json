@@ -1,0 +1,74 @@
+{
+  "frameshift": {
+    "source_rows": 13390,
+    "usable_parent_events": 14,
+    "unique_variant_pairs": 3354,
+    "parent_sizes": {
+      "HIV HXB2": 364,
+      "PLRV luteovirus": 332,
+      "herpes simplex - thymidine kinase": 297,
+      "Rous sarcoma virus": 293,
+      "human - HERV-K10": 293,
+      "SARS coronavirus": 282,
+      "human - OAZ1": 257,
+      "human - PEG10": 252,
+      "SIVmac239": 234,
+      "influenza a virus": 170,
+      "HCV - F protein": 164,
+      "human T-lymphotropic virus": 154,
+      "west nile virus": 150,
+      "PRRSV - nsp2TF": 112
+    },
+    "reference_events": [
+      "HCV - F protein",
+      "HIV HXB2",
+      "PLRV luteovirus",
+      "PRRSV - nsp2TF",
+      "Rous sarcoma virus",
+      "SARS coronavirus",
+      "SIVmac239",
+      "herpes simplex - thymidine kinase",
+      "human - HERV-K10",
+      "human - OAZ1",
+      "human - PEG10",
+      "human T-lymphotropic virus",
+      "influenza a virus",
+      "west nile virus"
+    ],
+    "eligible": true,
+    "outcome": "log1p measured minus-one-frame GFP reporter",
+    "status": "prepared",
+    "cohorts": {
+      "validation": [
+        "human - HERV-K10",
+        "herpes simplex - thymidine kinase",
+        "human - PEG10"
+      ],
+      "test": [
+        "PRRSV - nsp2TF",
+        "west nile virus",
+        "PLRV luteovirus"
+      ],
+      "train": [
+        "human - OAZ1",
+        "HCV - F protein",
+        "Rous sarcoma virus",
+        "human T-lymphotropic virus",
+        "SIVmac239",
+        "SARS coronavirus",
+        "HIV HXB2",
+        "influenza a virus"
+      ]
+    },
+    "dimensions": [
+      225,
+      113,
+      565
+    ],
+    "splits": {
+      "validation": 842,
+      "test": 594,
+      "train": 1918
+    }
+  }
+}

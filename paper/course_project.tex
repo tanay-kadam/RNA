@@ -1,0 +1,656 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2024}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,url,listings}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible}
+\input{generated_results}
+\makeatletter
+\renewcommand{\@noticestring}{NCSU ECE 592 / CSC 591 course project. November 2026.}
+\makeatother
+\title{Learning under Mature-Arm Uncertainty\\for ncRNA Interaction Prediction}
+\author{Tanay Kadam\\North Carolina State University\\NCSU ECE 592 / CSC 591}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Predicting interactions for an RNA absent from the training graph requires
+sequence information and careful treatment of biological dependencies. We
+implement an accession-linked mature-miRNA pairing branch for an RNA-FM and
+GraphSAGE predictor, compare genuine pairing with matched controls, and audit
+relations that cross sequence-based partitions. On the development partition,
+the selected training recipe achieves average precision (AP) 0.77535 versus
+0.74838 without pairing. On a stronger grouped cohort, a separate controlled
+architecture comparison achieves AP 0.64756 versus 0.55840 for the graph model
+without pairing. These are internal results with unreported candidates as
+negatives. We additionally implement a finite-region analysis of a frozen
+learned ReLU pairing head under a shared mature-arm feature mixture. Across
+32 cold queries, 64 common targets and three saved checkpoints, the full-range
+analysis certifies \FullCertCount{} top-five memberships versus
+\FullPairCount{} with a pairwise bound; endpoint-only checks falsely accept
+\FullEndpointFalse{} memberships. We further implement query-shared worst-mixture
+training and compare it with five controls in 30 fresh fits on the grouped
+partition. This extension \ArmOutcome{}. The contribution is a problem-specific
+implementation and controlled analysis. Established uncertain-ranking and
+neural-verification ideas underpin the sensitivity method; we do not establish
+a literature-first general algorithm or biological validation.
+\end{abstract}
+
+\section{Introduction}
+Non-coding RNAs participate in regulatory interactions whose experimental
+characterization is incomplete. A computational ranking can prioritize
+candidates, but database association labels, mature-miRNA biology and graph
+evaluation conventions describe different objects. A precursor record may
+map to more than one mature sequence, a sequence encoder may observe only a
+prefix of a long RNA, and related RNAs can cross an apparently cold partition.
+These issues motivate a prediction system that exposes its biological evidence
+and an evaluation that states precisely what is held out.
+
+Our primary task is binary candidate ranking: distinguish observed ncRNA--ncRNA
+pairs with eligible source evidence from matched unreported pairs, when at
+least one endpoint is absent from the training-node cohort. We use NPInter
+records~\cite{npinter}, genuine RNA-FM sequence representations~\cite{rnafm},
+and a locally implemented GraphSAGE-style encoder~\cite{sage}. The application
+is research prioritization, not a diagnostic tool or a claim that every
+high-scoring pair physically binds.
+
+\paragraph{Implemented contributions.}
+First, we implement a mature-arm evidence path linked through official miRBase
+accessions, rather than inferring a mature sequence from a display name. It
+scans full resolved targets and combines pairing evidence with an
+availability-gated graph scorer. Second, we evaluate this integration against
+RNA-only and shuffled-sequence controls, disentangle label expansion and
+cold-query masking, and add a relation-grouped architecture comparison.
+Third, we implement an exploratory sensitivity procedure that enumerates
+activation regions and score crossings of the \emph{trained} pairing head
+under a shared arm-feature mixture. This procedure provides a finite check
+of worst candidate ranks within a specified candidate list and input path.
+The accompanying offline demo exposes these ranks and their witnesses.
+Fourth, we move the arm-mixture analysis into training: one adversarial
+feature-mixture parameter applies jointly to all targets of a precursor. A
+boundary-search objective trains the same graph and pairing model and is
+compared with random augmentation, independent adversaries, a finite grid,
+ordinary training and a no-pairing control.
+
+These contributions go beyond running an unchanged model on a new dataset:
+they require problem-specific sequence mapping, a learned evidence branch,
+new split constraints, matched controls and analysis of the learned scorer.
+Their scope is a course implementation and empirical study. Neither the
+positive AP results nor the sensitivity implementation alone establishes
+global methodological novelty.
+
+\section{Related work and contribution boundary}
+RNA-FM supplies pretrained biological sequence representations~\cite{rnafm};
+we use its embeddings and do not train a new foundation model. GraphSAGE
+already provides inductive neighborhood aggregation~\cite{sage}.
+Canonical mature-miRNA seed complementarity and target-site classes are
+established biology~\cite{targetscan}, and miRBase supplies mature sequences
+and precursor relationships~\cite{mirbase}.
+
+Close RNA interaction methods limit our novelty claim. DeepLMI combines RNA-FM
+representations with graph learning for lncRNA--miRNA interaction
+prediction~\cite{deeplmi}. MiRInter-Trans uses an RNA foundation model and a
+sequence-based interaction predictor~\cite{mirinter}. Therefore, combining
+RNA-FM, graph learning and RNA interaction prediction is not a defensible
+first-of-its-kind claim. We do not reproduce those authors' software on this
+cohort and do not claim state-of-the-art performance over them.
+
+Uncertain top-$k$ queries and ranking stability under uncertain weights have
+well-developed geometric formulations~\cite{utk,stable}. Verification of ReLU
+networks is also established~\cite{reluplex}. ExactLine already partitions input
+line segments into affine neural regions~\cite{exactline}; it is a direct
+antecedent of our sensitivity calculation. Differentiable abstract
+interpretation~\cite{diffai} and adversarial ranking defenses~\cite{advrank}
+establish robust training and ranking objectives. Our restricted one-dimensional,
+single-hidden-layer analysis uses these principles in an RNA-specific
+counterfactual input path. It is not a new general uncertain-ranking problem,
+a replacement for a neural verification solver, or evidence that the assumed
+mixture describes actual arm expression.
+
+\section{Data and evaluation design}
+\paragraph{Data construction.}
+The sequence-covered cohort contains 9,835 RNA nodes. The primary prediction
+study uses RNA--RNA edges only; optional disease layers and earlier
+protein-context experiments do not enter these models. Rfam annotates RNA
+families and never supplies interaction edges. Eligible supervised positives
+retain \texttt{experimental\_direct} or \texttt{literature\_curated} source tags.
+These tags do not independently certify every interaction or its biological
+mechanism. Known pairs of all source classes are forbidden negative samples.
+
+Each observed evaluation pair has one saved subtype/degree-matched unreported
+candidate. Thus the evaluation sets are balanced by construction. An
+unreported pair is not an experimentally confirmed noninteraction. AP and
+AUROC measure candidate discrimination under this sampler; AP does not
+estimate precision over all possible RNA pairs.
+
+\paragraph{Cold-node study.}
+The initial partition uses 9,276 representative encoder-prefix sequence
+clusters, with the historical clustering criteria of 90\% identity and 80\%
+coverage. The first cohort contains 8,364 warm, 488 validation and 983 test
+RNAs. Every held-out RNA is absent from training structure and training
+candidates. Prefix clustering does not guarantee exhaustive family or full
+sequence homology separation.
+
+The expanded-label cold-training study uses 4,216 positive training pairs on
+partition 20261117, versus 1,243 retained legacy pairs. Both regimes share
+37,942 message edges, with every eligible supervised evidence pair removed
+from message topology. Validation and test have 623 and 977 observed pairs,
+respectively, each with one unreported candidate. Additional partitions
+20261119 and 20261120 reuse the same corpus with frozen choices. Their
+overlapping evidence is not independent external replication.
+
+\paragraph{Stronger relation grouping.}
+An audit found nine processing/mature-arm constraint links, 186 shared-seed
+constraint links and 14 conservative high-similarity alignment constraint
+links crossing the old boundaries. These are links in the grouping
+construction, not every related pair or distinct failed biological example.
+Connected components combining the declared relations give 8,556 groups,
+none of which crosses the new partition. The new cohort has 2,630 observed
+training, 1,770 validation and 1,210 test pairs, each with one matched
+unreported candidate. It contains 1,145 validation and 1,471 test nodes.
+
+Full-sequence similarity discovery uses approximate sketch candidates:
+2,087 candidates, 1,645 nonidentical alignments scored, 14 length exclusions
+and four frequent sketch k-mers excluded. This is a stronger explicit
+grouping audit, not a certificate of exhaustive homology disjointness.
+Only 129 test nodes overlap the old and new cohorts, so their absolute AP
+difference cannot be interpreted as a causal estimate of leakage inflation.
+
+\section{Prediction method}
+\subsection{Sequence and graph scorer}
+RNA-FM yields a 640-dimensional representation from the configured encoder
+input, capped at a 1,022-base sequence prefix in these runs. All conditions
+also receive the same full-sequence composition/length descriptors,
+mature-availability flags and RNA subtype information. The input transform
+uses training nodes only.
+
+The graph encoder applies two mean-aggregation layers with separate self
+and neighbor transforms:
+\begin{equation}
+ h_v^{(\ell+1)}=\operatorname{Dropout}\!\left(
+ \operatorname{ReLU}\!\left(W_s^{(\ell)}h_v^{(\ell)}+
+ W_n^{(\ell)}\frac{\sum_{u\in N_{\rm train}(v)}h_u^{(\ell)}}{
+ \max(1,|N_{\rm train}(v)|)}+b^{(\ell)}\right)\right).
+\end{equation}
+There are no entity-ID embeddings. Cold nodes retain a sequence/self path
+even when their training-graph neighborhood is empty. For a pair $(u,v)$,
+the decoder uses the symmetric representation
+$r_{uv}=[h_u\odot h_v;|h_u-h_v|]$.
+
+\subsection{Accession-linked pairing evidence}
+Official miRBase mature FASTA and human GFF records map precursor accessions
+to mature sequences. For a mature sequence $m$, we count canonical target
+motifs derived from positions 2--7 and 2--8: 6mer, 7mer-m8, 7mer-A1 and
+8mer channels. The implementation counts overlapping occurrences. For each
+class, the features include log count, count per kilobase and log count
+beyond the encoder prefix, giving 12 channels. The original predictor pools
+the two pair orientations and all mapped arms by coordinate-wise maximum.
+This can combine channels from different arms; it is a feature representation,
+not a coherent mechanistic model of an expressed arm.
+
+The 12 genuine channels occupy a shared 48-dimensional evidence interface.
+The no-pairing control supplies zero evidence. A composition-preserving
+dinucleotide shuffle supplies the shuffled control and associated null
+features. Shared unary inputs and training budgets prevent simply attributing
+a gain to arm availability or extra sequence length descriptors.
+
+The final logit is
+\begin{equation}
+ s_{uv}=D(r_{uv})+a_{uv}\,g(r_{uv},f_u,f_v)\,E(c_{uv}),\qquad
+ E(c)=w_2^\top\operatorname{ReLU}(W_1c+b_1)+b_2,
+ \label{eq:scorer}
+\end{equation}
+where $a_{uv}$ indicates any mapped mature arm and $g$ is a sigmoid gate.
+Channel normalization uses the legacy training subset and remains fixed
+between label regimes. The genuine, no-pairing and shuffled conditions use
+the same graph architecture.
+
+\subsection{Training and model selection}
+The cold-training factorial study varies legacy/expanded labels and
+intact/masked query neighborhoods. Every epoch samples 25\% of warm nodes
+as query heads. Both recipes use the same retained query blocks; the masked
+recipe also removes message edges incident to those heads. This is a
+problem-specific training recipe with antecedents in inductive graph
+learning and graph perturbation, rather than an invention of dropout.
+
+Each condition searches widths 64/128 with three initialization seeds
+(11, 23, 37), fixed dropout 0.3, Adam learning rate 0.001, a maximum of 250
+epochs and patience 30 after at least 30 epochs. The development matrix has
+72 fits and the frozen replication jobs bring the total to 108. Mean
+validation AP selects the expanded-label, masked-neighborhood, width-64
+recipe for all three conditions. Test results do not choose the primary
+configuration. The earlier test cohort had nevertheless been inspected in
+prior studies, which limits confirmatory interpretation.
+
+\section{Query-shared arm uncertainty during training}
+\label{sec:armtraining}
+The previous predictor pools arm channels by coordinate-wise maximum. We now
+add a distinct training objective on two separate, accession-mapped arm
+feature vectors. For one precursor $q$ and warm target $t$, define
+$c_{qt}(p)=c_{qt,A}+p(c_{qt,B}-c_{qt,A})$ for $p\in[0,1]$.
+The same $p$ applies to every target of $q$; training cannot choose a different
+arm mixture for each recorded/unreported comparison. This is a stress model,
+not an estimate of measured arm abundance or a biological claim of invariance.
+
+Let $P_q$ and $U_q$ be retained recorded and unreported targets. With margin
+one, the query loss and total objective are
+\begin{align}
+ L_q(p;\theta)&=\frac{1}{|P_q||U_q|}
+ \sum_{u\in U_q,t\in P_q}[1+s_{qu}(p;\theta)-s_{qt}(p;\theta)]_+,\\
+ J(\theta)&=\operatorname{BCE}_{\rm feature\mbox{-}max}(\theta)
+  +\lambda\frac{1}{|Q|}\sum_{q\in Q}\max_{p\in[0,1]}L_q(p;\theta).
+\end{align}
+The ordinary BCE retains the historical prediction policy. The second term
+exposes coherent arm alternatives during training, rather than only auditing
+a frozen model afterward. Because unreported candidates may be real
+interactions, this remains a surrogate ranking objective on incomplete labels.
+
+\paragraph{Boundary search and differentiation.}
+Zero dropout makes the existing single-ReLU pairing head piecewise affine in
+$p$. Between consecutive activation roots, every score difference is affine,
+so its hinge is convex. The averaged hinge sum is convex on that region and
+attains its maximum at an endpoint. Searching the union of activation roots
+and $\{0,1\}$ therefore suffices in real arithmetic; hinge zero crossings are
+unnecessary for maximization. This argument uses established piecewise-linear
+analysis rather than introducing a new general verification principle.
+The implementation selects the event in float64 and rebuilds its expression
+in PyTorch. For a selected interior root $p=-a/d$, gradients pass through
+$a$ and $d$, retaining the root's motion with model parameters. Discrete event
+selection is locally fixed; tied maximizing events can be nondifferentiable.
+Finite-difference tests cover a uniquely maximizing moving interior root.
+
+\paragraph{Matched evaluation.}
+All six modes train from scratch using the full RNA-FM and unary inputs,
+two mean-GraphSAGE layers, width 32, zero dropout, and the same initial state
+per seed. Warm-node and training-pair statistics alone normalize features.
+The existing grouped node partition and training-only message graph are fixed.
+Only cold queries from their own held-out partition enter validation/test
+stress cohorts; all their targets are warm and have no mapped mature arms.
+Require both labels and exactly two distinct mapped query arms. Keep every
+eligible query and cap each label class at 32 hash-selected targets. A shared
+target may occur under several queries.
+
+Controls use ordinary BCE, a uniform random shared mixture per query/epoch,
+independent worst mixtures for individual comparisons, a shared 17-point grid,
+or zero pairing evidence. The four augmented objectives test
+$\lambda\in\{0.03,0.1\}$ across seeds 11, 23 and 37. AdamW uses learning rate
+0.003, weight decay 0.001, gradient clipping 5, at most 140 epochs, a minimum
+30 epochs, and patience 20. Ordinary/no-pairing checkpoints maximize validation
+AP. Augmented checkpoints minimize exact shared validation loss subject to
+AP being within 0.005 of that seed's ordinary reference; an ineligible fit
+falls back to its greatest-AP checkpoint and remains marked as such.
+Choose the weight by the corresponding mean validation criterion and lock
+all selections before test scoring. The declared gate requires 10\% less
+worst-mixture loss than the strongest eligible control while preserving AP.
+The grid and no-pairing controls prevent attributing a generic regularization
+effect or ignored pairing evidence to the proposed search method.
+
+\section{Finite-region mature-arm sensitivity}
+\subsection{Counterfactual input path}
+For a test RNA with exactly two distinct mapped mature sequences, select
+64 common warm target RNAs with no mapped mature arms. This removes the
+second guide orientation from this sensitivity calculation. Hold embeddings,
+graph context, availability gate, normalization and checkpoint fixed. Scan
+each query arm separately and define
+\begin{equation}
+ c_t(p)=p c_{t,A}+(1-p)c_{t,B},\quad p\in I,\qquad
+ s_t(p)=\beta_t+\sum_{j=1}^{H}v_{tj}\max(0,\alpha_{tj}+p\delta_{tj}).
+ \label{eq:curve}
+\end{equation}
+The coefficients follow directly from Eq.~\ref{eq:scorer} and the fixed
+normalization. $p$ is shared across all targets for a query. Arm A/B are
+ordered sequence alternatives, not guaranteed measured 5p/3p annotations.
+Interpolating already transformed pairing features is a defined model-input
+path; it is not a physical expression or binding mixture.
+
+Importantly, Eq.~\ref{eq:curve} changes the original maximum-pooling policy.
+The AP measured for that original predictor does not establish the accuracy
+of this interpolation policy. We evaluate sensitivity only and do not select
+or retrain a predictor using the resulting certificates.
+
+\subsection{Rank bounds and finite enumeration}
+Define pessimistic rank by counting ties against the target:
+\begin{equation}
+ R_t(p)=1+\sum_{u\ne t}\mathbb{1}\{s_u(p)\geq s_t(p)\},\qquad
+ R_t^\star=\max_{p\in I}R_t(p).
+\end{equation}
+A robust top-$k$ membership requires $R_t^\star\leq k$ within the stated
+candidate set. An independent-score bound allows each target to take its
+own worst input; a stronger pairwise bound tests each competitor separately:
+\begin{equation}
+ B_t^{\rm pair}=1+\sum_{u\ne t}\mathbb{1}
+ \{\max_{p\in I}(s_u(p)-s_t(p))\geq0\}.
+\end{equation}
+Both can be loose because competitors may only outrank a target at
+incompatible mixture values.
+
+Our implementation first enumerates all hidden-unit activation roots
+$p=-\alpha_{tj}/\delta_{tj}$ inside $I$. Between successive roots, every
+score is affine. For each target it then finds every crossing with every
+competitor in each activation region, and evaluates boundaries, crossings
+and one point in each remaining open interval. It records the maximum
+rank and a witness mixture.
+
+\paragraph{Completeness under the stated mathematical model.}
+Within an activation region each score difference is affine. Its sign is
+constant between its roots. Therefore the rank is constant on each open
+cell created by the activation and score roots. Boundary evaluation covers
+ties and activation changes. Checking all cells and their boundaries
+attains the maximum rank in exact real arithmetic. With $T$ targets and
+$H$ hidden units there are at most $TH+1$ activation regions, followed by
+target-specific pair crossings. Our implementation uses float64 and a
+conservative $10^{-8}$ tie margin. These numerical checks are not a formal
+interval-arithmetic proof for arbitrary ill-conditioned coefficients.
+
+\paragraph{Frozen analysis protocol.}
+Select 32 of 80 eligible cold queries and 64 eligible warm targets by a
+SHA256 ordering of seed and node index, without using scores or outcomes.
+Replay three previously selected checkpoints. Evaluate $I=[0,1]$ and
+$I=[0.1,0.9]$, with $k=5$. Compare independent-score bounds, pairwise
+bounds, endpoint intersection and a 401-point grid. Endpoint/grid controls
+are approximations; they are not general certificates.
+
+\section{Results}
+\subsection{Pairing improves the internal prediction task}
+\begin{table}[t]
+\centering
+\caption{Selected cold-training models, mean AP $\pm$ sample SD across three
+initializations. All partitions reuse one corpus.}
+\begin{tabular}{lrrr}
+\toprule
+Partition & RNA baseline & Genuine pairing & Shuffled pairing\\
+\midrule
+20261117 & $.74838\pm.00229$ & $.77535\pm.01068$ & $.74818\pm.00521$\\
+20261119 & $.78939\pm.00390$ & $.80830\pm.01018$ & $.78361\pm.00998$\\
+20261120 & $.62203\pm.00368$ & $.64049\pm.01502$ & $.62366\pm.01030$\\
+\bottomrule
+\end{tabular}
+\label{tab:cold}
+\end{table}
+On partition 20261117, genuine pairing improves AP by 2.70 percentage
+points over the equally selected RNA baseline and 2.72 over shuffled
+pairing (Table~\ref{tab:cold}). Gains against the RNA baseline remain positive
+in the other partition means, at 1.89 and 1.85 points. The harder third
+partition shows much lower absolute AP and weaker seed consistency. Its
+pairing-versus-shuffled descriptive interval includes zero in the archived
+analysis. We therefore report an internal task benefit rather than uniform
+generalization.
+
+At the selected width and expanded supervision, adding query masking
+changes AP by +2.71, +2.82 and +2.51 points across the three partitions.
+Masking with legacy labels does not improve every partition. These
+factorial comparisons support the combined recipe; historical differences
+that also change topology cannot be attributed to masking alone.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/final_project/cold_results.pdf}
+\caption{Cold-training results from saved audited metrics. Error bars show
+initialization SD, not independent biological replication. Split variability
+is substantial.}
+\end{figure}
+
+The earlier single-model study gave AP 0.75179 versus 0.72835 for the RNA
+baseline. Its fixed source breakdown matters: on experimental-direct
+annotations, genuine pairing reached about 0.658 versus 0.655 for the RNA
+baseline and 0.666 for shuffled pairing. The overall gain concentrated in
+mapped-arm and literature-curated subsets. This prevents claiming a
+consistent direct-binding or every-RNA benefit.
+
+\subsection{Grouped architecture comparison}
+\begin{table}[t]
+\centering
+\caption{Controlled architecture ablations on the new grouped cohort.
+These use a 32-component sequence representation and fixed one-hop graph
+aggregation, not the larger historical two-layer GraphSAGE recipe.}
+\begin{tabular}{lr}
+\toprule
+Model & Mean test AP\\
+\midrule
+Sequence & 0.53626\\
+Sequence + pairing & 0.63821\\
+Sequence + graph & 0.55840\\
+Sequence + graph + pairing & \textbf{0.64756}\\
+\bottomrule
+\end{tabular}
+\label{tab:grouped}
+\end{table}
+The grouped experiment compares four separately trained configurations
+under shared features and selection budgets (Table~\ref{tab:grouped}).
+Adding pairing to the graph model improves AP by 8.92 points, with
+per-initialization gains +9.14, +8.27 and +9.34 points. Validation AP rises
+from 0.56306 to 0.61646. Pairing also improves the sequence-only scorer.
+This comparison supports useful pairing information after the declared
+grouping controls. It remains an internal same-corpus result with approximate
+similarity exclusion and weak negative labels.
+
+\input{arm_training_results}
+
+\subsection{The learned head has interior ranking changes}
+\begin{table}[t]
+\centering
+\caption{Sensitivity results summed over 32 queries and three checkpoints
+(96 query/checkpoint evaluations). Counts are target memberships and reuse
+the same biological queries. Endpoints/grid false acceptances are relative
+to the finite-region check with the declared tie margin.}
+\begin{tabular}{lrr}
+\toprule
+Quantity & $[0,1]$ & $[0.1,0.9]$\\
+\midrule
+Independent-score bound certificates & 65 & 87\\
+Pairwise bound certificates & 113 & 146\\
+Finite-region top-five memberships & 144 & 180\\
+Evaluations with at least one membership & 86/96 & 93/96\\
+Endpoint-only false acceptances & 9 & 10\\
+401-point grid false acceptances observed & 0 & 0\\
+Median enumeration time (seconds) & 0.148 & 0.117\\
+\bottomrule
+\end{tabular}
+\label{tab:sensitivity}
+\end{table}
+Across the full mixture interval, the finite-region check certifies 31
+additional memberships over the pairwise bound. The maximum discrepancy
+between the actual ReLU score and interpolation of its endpoint scores is
+0.68321 logits on the sampled grid. Thus endpoint-score interpolation cannot
+replace the learned-head calculation. Endpoint membership intersection
+falsely accepts nine memberships. The 401-point grid makes no false
+acceptances in this experiment; this observation does not establish a
+general guarantee for grids or an empirical advantage over this grid here.
+The method's measured benefit is tighter bounds than the conservative
+controls and detection of endpoint-only mistakes.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/final_project/arm_curves.pdf}
+\caption{An illustrative frozen-checkpoint case, showing actual score
+curves and ranks under the shared input mixture. Target identifiers are
+node indices. The example is selected after analysis for endpoint failures,
+then endpoint-blend error; it is explanatory and does not determine the
+aggregate result. The horizontal dotted line marks rank five.}
+\end{figure}
+
+\paragraph{Verification.}
+All three checkpoint hashes match the archived validation selection. Their
+saved validation predictions replay within the original $2\times10^{-5}$
+tolerances. Analytical curves match 122,880 direct PyTorch probe scores,
+with maximum absolute discrepancy $1.78\times10^{-15}$ in float64.
+All 12,288 worst-rank witnesses replay through the actual PyTorch model.
+Checks verify query/message disjointness, warm target membership and the
+nesting of rank bounds. Local coefficient replay also reproduces all
+12,288 witness ranks. The full experiment checkout passes
+\RepositoryTests{} repository tests with zero failures, errors or skips.
+These are automated same-project checks, not external review.
+
+\section{Limitations and interpretation}
+\paragraph{Contribution and novelty.}
+The result supports a useful implemented evidence path, a learned-head
+sensitivity analysis and a query-shared training objective. The new training
+extension fails its frozen performance gate and does not beat grid training.
+It does not establish an original general algorithm,
+state-of-the-art status, or an IJCAI-level contribution. A publication claim
+would require closer author-code comparisons, verified differentiation and
+substantially stronger external evidence. The course submission reports the
+implemented contribution at its actual level.
+
+\paragraph{Biological and statistical scope.}
+Database source annotations are heterogeneous, unreported candidates may
+be positives, and mature-arm mapping is incomplete. Long-sequence prefix
+embeddings and pretraining exposure remain limitations. Similarity discovery
+is approximate, and the repeated partitions share evidence. Three training
+initializations are not biological replicates. Earlier inspected test
+results and many exploratory pilots further limit confirmatory claims.
+
+\paragraph{Sensitivity scope.}
+The analysis covers a one-dimensional feature path, fixed graph/gate, one
+query arm source and a finite target list. It does not vary RNA-FM embeddings,
+graph topology, multiple independent arm proportions, isomiRs or model
+parameters. It does not estimate arm abundance or validate targets. A model
+whose pairing branch is weak can produce stable rankings while remaining
+inaccurate. Numerical finite-region checking and sampled neural replay do
+not amount to a machine-verified mathematical proof.
+
+\section{Implementation, reproducibility and code contribution}
+Code and run instructions accompany this report and the repository:
+\url{https://github.com/tanay-kadam/RNA}. The submission ZIP includes the
+current source snapshot, so reproducing the submitted implementation does
+not depend on whether the remote repository has been updated.
+
+Repository-authored modules implement accession mapping and feature extraction
+(\path{src/models/rna_pairing.py}), graph aggregation
+(\path{src/models/protein_context.py}), cold masking
+(\path{src/graph/cold_training.py}), grouping audits
+(\path{scripts/run_one_week_tests.py}) and finite-region sensitivity
+(\path{src/models/arm_sensitivity.py}).
+The new sensitivity runner is \path{scripts/run_final_project.py}.
+The new training objective and moving-root differentiation are implemented in
+\path{src/models/arm_training.py}; the controlled training and locked evaluation
+entry point is \path{scripts/run_arm_training.py}. Compact independent checks
+are in \path{scripts/verify_arm_training.py}, and saved trained curves are
+exported by \path{scripts/export_arm_training_demo.py}.
+Focused tests include an interior rank reversal, isolated crossing ties,
+random-curve dense-grid checks and affine-region equivalence.
+
+RNA-FM pretrained weights and external databases are reused assets, not
+original code or new training data. Existing library primitives provide
+optimization, PCA, metrics and numerical operations. AI assistance supported
+implementation, experiment orchestration, analysis and writing. This report
+does not claim that every line was manually authored by the student; the
+student remains responsible for reviewing and explaining the submission.
+
+\paragraph{Two reproduction levels.}
+The compact evidence and offline demo run without raw data, GPU access or
+foundation-model downloads. A full training rerun additionally requires the
+versioned source inputs, embeddings, splits and selected checkpoints listed
+in \path{docs/FINAL_PROJECT_REPRODUCTION.md}. A fresh current database
+download may differ from the historical snapshot and need not reproduce
+its numerical metrics.
+
+\begin{lstlisting}
+python scripts/build_final_project.py --config configs/final_submission.yaml
+python scripts/verify_arm_training.py --config configs/final_submission.yaml
+python scripts/run_final_project.py --config configs/rna_final_project.yaml
+pytest tests/ -q
+\end{lstlisting}
+
+\section{Conclusion}
+Accession-linked mature-miRNA pairing improves the declared internal cold-RNA
+candidate ranking task, including a stronger grouped architecture comparison.
+The learned pairing head also exhibits interior arm-mixture ranking changes
+that endpoint checks can miss. A finite-region implementation yields tighter
+worst-rank bounds while preserving the distinction between model sensitivity,
+prediction performance and biological truth. The completed deliverable is a
+reproducible course project with a bounded implementation contribution and
+explicit limitations.
+The additional query-shared training objective works computationally, but
+\ArmOutcome{}. Its comparison with grid training is a controlled negative
+result and motivates retaining the stronger predictive evidence as the
+project's principal demonstrated benefit.
+
+\begin{thebibliography}{13}
+\bibitem{exactline} M. Sotoudeh and A. V. Thakur. Computing Linear Restrictions
+of Neural Networks. \emph{NeurIPS}, 2019.
+\url{https://arxiv.org/abs/1908.06214}.
+\bibitem{diffai} M. Mirman, T. Gehr, and M. Vechev. Differentiable Abstract
+Interpretation for Provably Robust Neural Networks. \emph{ICML}, 2018.
+\url{https://proceedings.mlr.press/v80/mirman18b.html}.
+\bibitem{advrank} M. Zhou, Z. Niu, L. Wang, Q. Zhang, and G. Hua.
+Adversarial Ranking Attack and Defense. \emph{ECCV}, 2020.
+\url{https://arxiv.org/abs/2002.11293}.
+\bibitem{npinter} Y. Zheng et al. NPInter v5.0: ncRNA interaction database in a new era.
+\emph{Nucleic Acids Research}, 51(D1):D232--D239, 2023.
+\url{https://doi.org/10.1093/nar/gkac1002}.
+\bibitem{rnafm} J. Chen et al. Interpretable RNA Foundation Model from Unannotated Data
+for Highly Accurate RNA Structure and Function Predictions. 2022.
+\url{https://arxiv.org/abs/2204.00300}.
+\bibitem{sage} W. Hamilton, Z. Ying, and J. Leskovec. Inductive Representation Learning
+on Large Graphs. \emph{NeurIPS}, 2017.
+\url{https://proceedings.neurips.cc/paper/2017/hash/5dd9db5e033da9c6fb5ba83c7a7ebea9-Abstract.html}.
+\bibitem{targetscan} V. Agarwal, G. W. Bell, J.-W. Nam, and D. P. Bartel. Predicting
+effective microRNA target sites in mammalian mRNAs. \emph{eLife}, 4:e05005, 2015.
+\url{https://doi.org/10.7554/eLife.05005}.
+\bibitem{mirbase} miRBase. Official mature FASTA and genome-coordinate GFF downloads.
+\url{https://www.mirbase.org/download/}. Accessed November 14, 2026.
+\bibitem{deeplmi} Z. Huang et al. DeepLMI: deep feature mining with a globally enhanced
+graph convolutional network for robust lncRNA--miRNA interaction prediction.
+\emph{Bioinformatics}, 42(4):btag145, 2026.
+\url{https://doi.org/10.1093/bioinformatics/btag145}.
+\bibitem{mirinter} M. Nicolini et al. MiRInter-Trans: a transformer-based framework for
+microRNA interaction prediction. \emph{Bioinformatics Advances}, 6(1):vbag073, 2026.
+\url{https://doi.org/10.1093/bioadv/vbag073}.
+\bibitem{utk} K. Mouratidis and B. Tang. Exact Processing of Uncertain Top-k Queries
+in Multi-criteria Settings. \emph{PVLDB}, 11(8):866--879, 2018.
+\url{https://doi.org/10.14778/3204028.3204031}.
+\bibitem{stable} A. Asudeh, H. V. Jagadish, G. Miklau, and J. Stoyanovich.
+On Obtaining Stable Rankings. \emph{PVLDB}, 12(3):237--250, 2018.
+\url{https://arxiv.org/abs/1804.10990}.
+\bibitem{reluplex} G. Katz, C. Barrett, D. Dill, K. Julian, and M. Kochenderfer.
+Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks.
+\emph{CAV}, 2017. \url{https://arxiv.org/abs/1702.01135}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Evidence map and negative experiments}
+The main predictive table comes from
+\path{docs/completed_experiments/rna_cold_training/audited_results.json};
+the grouping comparison comes from
+\path{docs/completed_experiments/one_week_tests_20261110/leakage_summary.json}.
+The new sensitivity coefficients, bounds, probes, witnesses and hashes reside
+under \path{docs/completed_experiments/final_project_20261114/} in the
+local evidence bundle. The ZIP carries compact receipts and curve coefficients;
+raw sequences, training graphs, embeddings and checkpoints remain excluded.
+The 30-fit training extension and validation lock are documented under
+\path{docs/completed_experiments/arm_training_20261114/}. This compact evidence
+includes the six-method summary, per-trial validation receipts, test scores,
+query losses, mixture witnesses, local verification and the 646-test receipt.
+The original fitted runner is preserved with the receipt-serialization
+correction; it is not a separate model or additional experimental result.
+
+The repository preserves exploratory alternatives rather than presenting all
+of them as successes. Region routing did not beat its shuffled-location
+control. Conditional specificity, few-shot adaptation, arm-coherent pooling,
+edit regularization, site-interval pooling and alternative sampling did not
+establish the intended validation advantages. Some biological directions
+could not be fitted because their required matched labels were unavailable;
+they are data-gated, not disproven. Exact motif editing worked as a constrained
+computational tool but did not establish a new general algorithm. These
+searches are historical context, not additional independent confirmation of
+the final predictor.
+
+\section{Compact demonstration protocol}
+Open \texttt{demo.html} from the submission directory in a browser. Select an
+example from the newly trained models and move its mixture slider. Every
+target of that query shares one value of $p$. The table recomputes hinge loss
+for all six training modes, compares it with each model's worst loss and
+provides a full-precision attaining mixture button. The three new examples
+use hash-selected test queries and seed 11, independently of outcomes.
+The aggregate six-method table uses all eligible queries and three seeds.
+
+The lower section retains the earlier frozen-model sensitivity demonstration.
+Select an
+illustrative query/checkpoint and move the arm-weight slider. The table
+recomputes all 64 curve scores locally, shows the current top 12, and compares
+the current rank to the recorded full-interval worst rank. A witness button
+evaluates the saved full-precision mixture even when the slider's visible
+position is rounded. Full-precision witnesses are also preserved in the
+evidence arrays. The demo requires no server or credentials.
+\end{document}

@@ -1,0 +1,28 @@
+{
+  "date_local": "2026-11-12",
+  "timezone": "America/Indianapolis",
+  "kind": "read_only_training_input_feasibility_audit",
+  "remote_root": "/home/tkadam/rna_remote",
+  "sequence_bank": "results/runs/rna_pairing_20261102_v1/sequence_bank.json",
+  "protocol": "results/runs/rna_one_week_tests_20261110_leakage_envfix/leakage/combined_protocol.npz",
+  "arm_count_histogram": {"0": 8615, "1": 408, "2": 812},
+  "counts": {
+    "training_pairs": 5260,
+    "mapped_pairs": 2558,
+    "multiple_witness_pairs": 2011,
+    "coordinate_max_not_equal_to_any_witness": 398,
+    "some_arm_has_exactly_one_sixmer_site": 841,
+    "some_arm_has_multiple_sixmer_sites": 1702,
+    "some_arm_has_overlapping_sixmer_sites": 67,
+    "nodes_with_neighbors": 3585,
+    "nodes_with_repeated_neighbor_seed_set": 797
+  },
+  "scope": "Training inputs only; candidates include observed and unreported pairs. No new models fitted or validation/test outcomes scored.",
+  "comparison_tolerance": {"rtol": 0.000001, "atol": 0.00000001},
+  "caveats": [
+    "Single-site counts are preliminary eligibility, not counts of verified feasible paired/sham edits.",
+    "Coordinatewise feature maxima need not equal a real arm record; this does not establish prediction error or mislabeling.",
+    "Neighbor seed-set equality is not exhaustive homology or molecular identity.",
+    "This small audit receipt does not contain source hashes and is not a model-training evidence manifest."
+  ]
+}

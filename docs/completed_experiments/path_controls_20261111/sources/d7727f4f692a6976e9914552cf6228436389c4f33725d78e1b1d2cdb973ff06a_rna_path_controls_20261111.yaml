@@ -1,0 +1,54 @@
+run_name: rna_path_controls_20261111_v1
+seed: 20261110
+results_dir: results/runs
+design_file: docs/path_controls_plan_20261111.md
+historical_run: results/runs/rna_new_directions_20261110_v1
+raw_dir: data/raw/path_controls_20261111
+feature_coverage: data/embeddings/meeting_20261022/feature_coverage.json
+fetch:
+  timeout: 90
+  maximum_bytes: 10000000
+  sources:
+    Beck_2022_ribozyme.parquet: https://huggingface.co/datasets/Marks-lab/RNAgym/resolve/main/fitness_prediction/assays/Beck_2022_ribozyme.parquet
+    Roberts_2023_hh_ribozyme.parquet: https://huggingface.co/datasets/Marks-lab/RNAgym/resolve/main/fitness_prediction/assays/Roberts_2023_hh_ribozyme.parquet
+    reference.csv: https://raw.githubusercontent.com/MarksLab-DasLab/RNAGym/main/fitness/reference_sheet_final.csv
+sources:
+  - https://arxiv.org/abs/1603.03490
+  - https://cdn.aaai.org/ojs/13879/13879-40-17397-1-2-20201228.pdf
+  - https://arxiv.org/abs/1711.07329
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9421044/
+  - https://elifesciences.org/articles/80360
+policies:
+  - frontier
+  - optimistic
+  - thompson
+  - bidirectional_bfs
+  - bidirectional_goal
+  - lazy_forward
+  - lazy_backward
+  - lazy_alternate
+  - lazy_bisection
+  - lazy_failfast
+  - lazy_probability_failfast
+seeds: [11, 23, 37]
+threads: 4
+bootstrap_samples: 2000
+posterior:
+  dimensions: 16
+  prior_precision: 1.0
+  observation_variance: 1.0
+  confidence_multiplier: 2.0
+  inactive_log_value: -20.0
+endpoints:
+  pairs_per_assay: 12
+  minimum_distance: 4
+  minimum_component: 50
+  minimum_positive_pairs: 8
+  viability_fraction: 0.5
+budget: 80
+report_budgets: [5, 10, 20, 40, 80]
+relative_query_gain: 0.2
+fresh_assays: [Beck_2022_ribozyme, Roberts_2023_hh_ribozyme]
+fresh_validation:
+  maximum_nodes: 50000
+  require_nonnegative_activity: true

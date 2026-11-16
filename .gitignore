@@ -5,6 +5,8 @@ __pycache__/
 *.so
 .Python
 .venv/
+.method_env/
+.cache/
 venv/
 env/
 .eggs/
@@ -94,3 +96,39 @@ results/**/verified_sources.zip
 *.key
 *.p12
 *.pfx
+
+# Reproducible deadline-study score arrays remain local evidence artifacts.
+docs/completed_experiments/deadline_tests_20261113/**/*.npz
+
+# Derived curve coefficients and final deliverable bundles are generated locally.
+docs/completed_experiments/final_project_20261114/*.npz
+output/final_project/*.zip
+output/final_project/source_snapshot/
+paper/*.toc
+paper/*.lof
+paper/*.lot
+tmp/submission_smoke_*/
+tmp/pdfs/
+tmp/remote_final.py
+results/final_presentation_*/
+docs/completed_experiments/arm_training_20261114/**/*.npz
+output/final_project_backup_before_arm_training/
+tmp/arm_*.py
+tmp/protein_adaptive*.py
+docs/completed_experiments/protein_adaptive_20261114/*.npz
+docs/completed_experiments/protein_adaptive_20261114/*.zip
+docs/completed_experiments/protein_adaptive_20261114/cohort.json
+
+# Laptop-return handoff: retain compact experiment evidence and deliverables.
+!docs/completed_experiments/deadline_tests_20261113/**/*.npz
+!docs/completed_experiments/final_project_20261114/*.npz
+!docs/completed_experiments/arm_training_20261114/**/*.npz
+!docs/completed_experiments/protein_adaptive_20261114/*.npz
+!docs/completed_experiments/protein_adaptive_20261114/*.zip
+!docs/completed_experiments/protein_adaptive_20261114/cohort.json
+!output/final_project/*.zip
+!output/final_project_backup_before_arm_training/
+!output/final_project_backup_before_arm_training/**
+tmp/github_untracked.txt
+tmp/github_staged.txt
+.pytest_cache/

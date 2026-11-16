@@ -1,0 +1,18 @@
+{
+  "config_sha256": "1bf96d375034bf4853629f845ddbeae7a626c90490fdacb4f45fcf451c95129f",
+  "python": "3.10.12",
+  "source_sha256": {
+    "scripts/run_ijcai_pilots.py": "102bb5a9a070eb3cd25305b683ac250c705a4e236559ad19afb67c049d0405bf",
+    "src/models/ijcai_pilots.py": "51ebfddd77190a7b893f6d51f9a580e30f26b33241d6b41e2364bc8b67d75a94"
+  },
+  "scope": {
+    "scope": "Bounded falsification pilots; algorithmic feasibility is not novelty or biological validation.",
+    "source_controls": "No training/test split based on downloaded row order; no simulated result counted as real assay success.",
+    "novelty": "A prototype matching a standard sufficient-statistics, branch-and-bound, or grammar algorithm is not a new-method pass."
+  },
+  "command": [
+    "scripts/run_ijcai_pilots.py",
+    "--only",
+    "folds"
+  ]
+}

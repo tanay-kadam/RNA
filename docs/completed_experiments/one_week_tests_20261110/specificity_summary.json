@@ -1,0 +1,200 @@
+{
+  "status": "complete",
+  "blocks": {
+    "train": 2500,
+    "val": 2500,
+    "test": 2500
+  },
+  "results": [
+    {
+      "mode": "edge_linear",
+      "seed": 11,
+      "val": {
+        "block_accuracy": 0.6952,
+        "ap": 0.6049325722109693,
+        "auroc": 0.6511391831066475
+      },
+      "test": {
+        "block_accuracy": 0.6452,
+        "ap": 0.602838448625346,
+        "auroc": 0.6099395618153036
+      }
+    },
+    {
+      "mode": "edge_linear",
+      "seed": 23,
+      "val": {
+        "block_accuracy": 0.6874,
+        "ap": 0.6102534468088125,
+        "auroc": 0.6510077834946628
+      },
+      "test": {
+        "block_accuracy": 0.6416,
+        "ap": 0.6008013963254424,
+        "auroc": 0.6067725548411835
+      }
+    },
+    {
+      "mode": "edge_linear",
+      "seed": 37,
+      "val": {
+        "block_accuracy": 0.6918,
+        "ap": 0.6145582442194565,
+        "auroc": 0.6573561882776087
+      },
+      "test": {
+        "block_accuracy": 0.6552,
+        "ap": 0.6046518653103502,
+        "auroc": 0.6098379410159357
+      }
+    },
+    {
+      "mode": "conditional_linear",
+      "seed": 11,
+      "val": {
+        "block_accuracy": 0.7041999999999999,
+        "ap": 0.6294628671908085,
+        "auroc": 0.6350955481296167
+      },
+      "test": {
+        "block_accuracy": 0.658,
+        "ap": 0.5932270760936278,
+        "auroc": 0.6103586166580586
+      }
+    },
+    {
+      "mode": "conditional_linear",
+      "seed": 23,
+      "val": {
+        "block_accuracy": 0.6946,
+        "ap": 0.635619987596344,
+        "auroc": 0.6407096609632366
+      },
+      "test": {
+        "block_accuracy": 0.6548,
+        "ap": 0.5926446493984701,
+        "auroc": 0.6077730482782607
+      }
+    },
+    {
+      "mode": "conditional_linear",
+      "seed": 37,
+      "val": {
+        "block_accuracy": 0.699,
+        "ap": 0.6335845993598477,
+        "auroc": 0.6412945180597173
+      },
+      "test": {
+        "block_accuracy": 0.664,
+        "ap": 0.5939617060896653,
+        "auroc": 0.60909935685558
+      }
+    },
+    {
+      "mode": "edge_neural",
+      "seed": 11,
+      "val": {
+        "block_accuracy": 0.7116,
+        "ap": 0.6198652703093924,
+        "auroc": 0.6648330838458348
+      },
+      "test": {
+        "block_accuracy": 0.67,
+        "ap": 0.6196894431679054,
+        "auroc": 0.6345496050931925
+      }
+    },
+    {
+      "mode": "edge_neural",
+      "seed": 23,
+      "val": {
+        "block_accuracy": 0.7104,
+        "ap": 0.6190898279104633,
+        "auroc": 0.6641528976190906
+      },
+      "test": {
+        "block_accuracy": 0.6676,
+        "ap": 0.618960053019219,
+        "auroc": 0.6351331389617287
+      }
+    },
+    {
+      "mode": "edge_neural",
+      "seed": 37,
+      "val": {
+        "block_accuracy": 0.7253999999999999,
+        "ap": 0.6235715870106835,
+        "auroc": 0.6695119406176813
+      },
+      "test": {
+        "block_accuracy": 0.6688,
+        "ap": 0.6221189723551177,
+        "auroc": 0.6381063330710749
+      }
+    },
+    {
+      "mode": "conditional_neural",
+      "seed": 11,
+      "val": {
+        "block_accuracy": 0.7262,
+        "ap": 0.6253001813210279,
+        "auroc": 0.6553877705608186
+      },
+      "test": {
+        "block_accuracy": 0.6756,
+        "ap": 0.6098836608831621,
+        "auroc": 0.6338791173447847
+      }
+    },
+    {
+      "mode": "conditional_neural",
+      "seed": 23,
+      "val": {
+        "block_accuracy": 0.723,
+        "ap": 0.6390053993399925,
+        "auroc": 0.6546354433706318
+      },
+      "test": {
+        "block_accuracy": 0.6772,
+        "ap": 0.6076727123457395,
+        "auroc": 0.6316120306454805
+      }
+    },
+    {
+      "mode": "conditional_neural",
+      "seed": 37,
+      "val": {
+        "block_accuracy": 0.7222,
+        "ap": 0.6406136214570228,
+        "auroc": 0.6558850279159765
+      },
+      "test": {
+        "block_accuracy": 0.6792,
+        "ap": 0.6017309977211783,
+        "auroc": 0.6250789656469316
+      }
+    }
+  ],
+  "mean_block_accuracy": {
+    "edge_linear": {
+      "val": 0.6914666666666666,
+      "test": 0.6473333333333333
+    },
+    "conditional_linear": {
+      "val": 0.6992666666666666,
+      "test": 0.6589333333333335
+    },
+    "edge_neural": {
+      "val": 0.7158000000000001,
+      "test": 0.6688000000000001
+    },
+    "conditional_neural": {
+      "val": 0.7237999999999999,
+      "test": 0.6773333333333333
+    }
+  },
+  "validation_gate_passed": false,
+  "endpoint_additive_accuracy": 0.5,
+  "limitation": "swapped pairs are unreported, not confirmed negative; blocks share RNAs and are dependent",
+  "elapsed_seconds": 21.569743633270264
+}

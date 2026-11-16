@@ -1,0 +1,79 @@
+{
+  "training_positives": 1282,
+  "assignments": {
+    "independent": {
+      "solver": "independent sampling",
+      "success": true,
+      "pairs": 1282,
+      "unique_pairs": 1282,
+      "target_marginal_l1": 1440,
+      "guide_stratum_l1": 1318,
+      "mean_nuisance_cost": 0.7658273568798246,
+      "wall_seconds": 3.9498127810657024
+    },
+    "nuisance": {
+      "solver": "independent sampling",
+      "success": true,
+      "pairs": 1282,
+      "unique_pairs": 1282,
+      "target_marginal_l1": 1812,
+      "guide_stratum_l1": 888,
+      "mean_nuisance_cost": 0.11128871378528067,
+      "wall_seconds": 4.171963955275714
+    },
+    "degree": {
+      "solver": "scipy.linprog",
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": 75.20955208073852,
+      "candidate_edges": 130304,
+      "pairs": 1282,
+      "unique_pairs": 1282,
+      "target_marginal_l1": 0,
+      "guide_stratum_l1": 1154,
+      "mean_nuisance_cost": 0.7034341980893508,
+      "wall_seconds": 35.00354931410402
+    },
+    "degree_nuisance": {
+      "solver": "scipy.linprog",
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": 407.6024398062979,
+      "candidate_edges": 130304,
+      "pairs": 1282,
+      "unique_pairs": 1282,
+      "target_marginal_l1": 0,
+      "guide_stratum_l1": 902,
+      "mean_nuisance_cost": 0.3179421466012455,
+      "wall_seconds": 34.447456911206245
+    },
+    "joint": {
+      "solver": "scipy.milp",
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": 1041.8739671926216,
+      "mip_gap": 0.0,
+      "candidate_edges": 130304,
+      "pairs": 1282,
+      "unique_pairs": 1282,
+      "target_marginal_l1": 0,
+      "guide_stratum_l1": 28,
+      "mean_nuisance_cost": 0.37587625546709236,
+      "wall_seconds": 6.100750907789916
+    }
+  },
+  "evaluation": {
+    "val": {
+      "fixed_candidates": 2949,
+      "alternate_candidates": 2952
+    },
+    "test": {
+      "fixed_candidates": 1547,
+      "alternate_candidates": 1546
+    }
+  },
+  "scope": "recorded versus unreported; per-guide strata imply corresponding seed-family marginals; exact assignment is established optimization"
+}

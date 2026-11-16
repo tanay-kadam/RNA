@@ -1,0 +1,1672 @@
+[
+  {
+    "mode": "direct",
+    "weight_decay": 0.0001,
+    "seed": 23,
+    "selected_epoch": 16,
+    "validation_score": 0.1827603578567505,
+    "seconds": 0.6226798379793763,
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "wasserstein": 0.19987861812114716,
+          "tail_mae": 0.2176165133714676
+        }
+      },
+      {
+        "epoch": 1,
+        "validation": {
+          "wasserstein": 0.19305433332920074,
+          "tail_mae": 0.2197112739086151
+        }
+      },
+      {
+        "epoch": 2,
+        "validation": {
+          "wasserstein": 0.19222824275493622,
+          "tail_mae": 0.22168013453483582
+        }
+      },
+      {
+        "epoch": 3,
+        "validation": {
+          "wasserstein": 0.1922319382429123,
+          "tail_mae": 0.21997539699077606
+        }
+      },
+      {
+        "epoch": 4,
+        "validation": {
+          "wasserstein": 0.19081518054008484,
+          "tail_mae": 0.21582330763339996
+        }
+      },
+      {
+        "epoch": 5,
+        "validation": {
+          "wasserstein": 0.1874619424343109,
+          "tail_mae": 0.21130385994911194
+        }
+      },
+      {
+        "epoch": 6,
+        "validation": {
+          "wasserstein": 0.18561093509197235,
+          "tail_mae": 0.21027465164661407
+        }
+      },
+      {
+        "epoch": 7,
+        "validation": {
+          "wasserstein": 0.1846541315317154,
+          "tail_mae": 0.20993661880493164
+        }
+      },
+      {
+        "epoch": 8,
+        "validation": {
+          "wasserstein": 0.18322761356830597,
+          "tail_mae": 0.2080295830965042
+        }
+      },
+      {
+        "epoch": 9,
+        "validation": {
+          "wasserstein": 0.18327400088310242,
+          "tail_mae": 0.20866899192333221
+        }
+      },
+      {
+        "epoch": 10,
+        "validation": {
+          "wasserstein": 0.18352235853672028,
+          "tail_mae": 0.20925642549991608
+        }
+      },
+      {
+        "epoch": 11,
+        "validation": {
+          "wasserstein": 0.1833471804857254,
+          "tail_mae": 0.20892024040222168
+        }
+      },
+      {
+        "epoch": 12,
+        "validation": {
+          "wasserstein": 0.18344880640506744,
+          "tail_mae": 0.20887625217437744
+        }
+      },
+      {
+        "epoch": 13,
+        "validation": {
+          "wasserstein": 0.18359296023845673,
+          "tail_mae": 0.20827876031398773
+        }
+      },
+      {
+        "epoch": 14,
+        "validation": {
+          "wasserstein": 0.18362756073474884,
+          "tail_mae": 0.20885762572288513
+        }
+      },
+      {
+        "epoch": 15,
+        "validation": {
+          "wasserstein": 0.18343517184257507,
+          "tail_mae": 0.2092708796262741
+        }
+      },
+      {
+        "epoch": 16,
+        "validation": {
+          "wasserstein": 0.1827603578567505,
+          "tail_mae": 0.20958282053470612
+        }
+      },
+      {
+        "epoch": 17,
+        "validation": {
+          "wasserstein": 0.18384692072868347,
+          "tail_mae": 0.20973752439022064
+        }
+      },
+      {
+        "epoch": 18,
+        "validation": {
+          "wasserstein": 0.18461254239082336,
+          "tail_mae": 0.21016626060009003
+        }
+      },
+      {
+        "epoch": 19,
+        "validation": {
+          "wasserstein": 0.18469533324241638,
+          "tail_mae": 0.2096959799528122
+        }
+      },
+      {
+        "epoch": 20,
+        "validation": {
+          "wasserstein": 0.18460214138031006,
+          "tail_mae": 0.2102210372686386
+        }
+      },
+      {
+        "epoch": 21,
+        "validation": {
+          "wasserstein": 0.1842437982559204,
+          "tail_mae": 0.20915023982524872
+        }
+      },
+      {
+        "epoch": 22,
+        "validation": {
+          "wasserstein": 0.18447257578372955,
+          "tail_mae": 0.21008141338825226
+        }
+      },
+      {
+        "epoch": 23,
+        "validation": {
+          "wasserstein": 0.18554791808128357,
+          "tail_mae": 0.2109534740447998
+        }
+      },
+      {
+        "epoch": 24,
+        "validation": {
+          "wasserstein": 0.18559786677360535,
+          "tail_mae": 0.21190319955348969
+        }
+      },
+      {
+        "epoch": 25,
+        "validation": {
+          "wasserstein": 0.18473467230796814,
+          "tail_mae": 0.21330109238624573
+        }
+      },
+      {
+        "epoch": 26,
+        "validation": {
+          "wasserstein": 0.18501020967960358,
+          "tail_mae": 0.21468140184879303
+        }
+      },
+      {
+        "epoch": 27,
+        "validation": {
+          "wasserstein": 0.18599197268486023,
+          "tail_mae": 0.21656100451946259
+        }
+      },
+      {
+        "epoch": 28,
+        "validation": {
+          "wasserstein": 0.1880868673324585,
+          "tail_mae": 0.21795310080051422
+        }
+      },
+      {
+        "epoch": 29,
+        "validation": {
+          "wasserstein": 0.18533100187778473,
+          "tail_mae": 0.21456830203533173
+        }
+      },
+      {
+        "epoch": 30,
+        "validation": {
+          "wasserstein": 0.1851470023393631,
+          "tail_mae": 0.21434155106544495
+        }
+      },
+      {
+        "epoch": 31,
+        "validation": {
+          "wasserstein": 0.1851142942905426,
+          "tail_mae": 0.21307270228862762
+        }
+      }
+    ]
+  },
+  {
+    "mode": "direct",
+    "weight_decay": 0.01,
+    "seed": 23,
+    "selected_epoch": 16,
+    "validation_score": 0.18276391923427582,
+    "seconds": 0.6007120232097805,
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "wasserstein": 0.1998816579580307,
+          "tail_mae": 0.217616468667984
+        }
+      },
+      {
+        "epoch": 1,
+        "validation": {
+          "wasserstein": 0.19305814802646637,
+          "tail_mae": 0.21970875561237335
+        }
+      },
+      {
+        "epoch": 2,
+        "validation": {
+          "wasserstein": 0.1922309398651123,
+          "tail_mae": 0.2216753214597702
+        }
+      },
+      {
+        "epoch": 3,
+        "validation": {
+          "wasserstein": 0.19223497807979584,
+          "tail_mae": 0.2199709415435791
+        }
+      },
+      {
+        "epoch": 4,
+        "validation": {
+          "wasserstein": 0.19081878662109375,
+          "tail_mae": 0.215818390250206
+        }
+      },
+      {
+        "epoch": 5,
+        "validation": {
+          "wasserstein": 0.18746650218963623,
+          "tail_mae": 0.21130017936229706
+        }
+      },
+      {
+        "epoch": 6,
+        "validation": {
+          "wasserstein": 0.1856151670217514,
+          "tail_mae": 0.21027077734470367
+        }
+      },
+      {
+        "epoch": 7,
+        "validation": {
+          "wasserstein": 0.18466059863567352,
+          "tail_mae": 0.20993483066558838
+        }
+      },
+      {
+        "epoch": 8,
+        "validation": {
+          "wasserstein": 0.1832221895456314,
+          "tail_mae": 0.20801833271980286
+        }
+      },
+      {
+        "epoch": 9,
+        "validation": {
+          "wasserstein": 0.18325793743133545,
+          "tail_mae": 0.20865173637866974
+        }
+      },
+      {
+        "epoch": 10,
+        "validation": {
+          "wasserstein": 0.18347905576229095,
+          "tail_mae": 0.2092086374759674
+        }
+      },
+      {
+        "epoch": 11,
+        "validation": {
+          "wasserstein": 0.18336403369903564,
+          "tail_mae": 0.20889143645763397
+        }
+      },
+      {
+        "epoch": 12,
+        "validation": {
+          "wasserstein": 0.18346944451332092,
+          "tail_mae": 0.20886754989624023
+        }
+      },
+      {
+        "epoch": 13,
+        "validation": {
+          "wasserstein": 0.1835881471633911,
+          "tail_mae": 0.20825855433940887
+        }
+      },
+      {
+        "epoch": 14,
+        "validation": {
+          "wasserstein": 0.18363173305988312,
+          "tail_mae": 0.20882976055145264
+        }
+      },
+      {
+        "epoch": 15,
+        "validation": {
+          "wasserstein": 0.18342672288417816,
+          "tail_mae": 0.2092333883047104
+        }
+      },
+      {
+        "epoch": 16,
+        "validation": {
+          "wasserstein": 0.18276391923427582,
+          "tail_mae": 0.2095358669757843
+        }
+      },
+      {
+        "epoch": 17,
+        "validation": {
+          "wasserstein": 0.18391646444797516,
+          "tail_mae": 0.2097439020872116
+        }
+      },
+      {
+        "epoch": 18,
+        "validation": {
+          "wasserstein": 0.1848175972700119,
+          "tail_mae": 0.21038484573364258
+        }
+      },
+      {
+        "epoch": 19,
+        "validation": {
+          "wasserstein": 0.18497870862483978,
+          "tail_mae": 0.21001972258090973
+        }
+      },
+      {
+        "epoch": 20,
+        "validation": {
+          "wasserstein": 0.18488354980945587,
+          "tail_mae": 0.21048924326896667
+        }
+      },
+      {
+        "epoch": 21,
+        "validation": {
+          "wasserstein": 0.18443609774112701,
+          "tail_mae": 0.20927168428897858
+        }
+      },
+      {
+        "epoch": 22,
+        "validation": {
+          "wasserstein": 0.18468710780143738,
+          "tail_mae": 0.21026025712490082
+        }
+      },
+      {
+        "epoch": 23,
+        "validation": {
+          "wasserstein": 0.18578048050403595,
+          "tail_mae": 0.21112558245658875
+        }
+      },
+      {
+        "epoch": 24,
+        "validation": {
+          "wasserstein": 0.18577918410301208,
+          "tail_mae": 0.21191011369228363
+        }
+      },
+      {
+        "epoch": 25,
+        "validation": {
+          "wasserstein": 0.18488240242004395,
+          "tail_mae": 0.21319781243801117
+        }
+      },
+      {
+        "epoch": 26,
+        "validation": {
+          "wasserstein": 0.1852540671825409,
+          "tail_mae": 0.21477797627449036
+        }
+      },
+      {
+        "epoch": 27,
+        "validation": {
+          "wasserstein": 0.18626055121421814,
+          "tail_mae": 0.21663682162761688
+        }
+      },
+      {
+        "epoch": 28,
+        "validation": {
+          "wasserstein": 0.18800635635852814,
+          "tail_mae": 0.21744684875011444
+        }
+      },
+      {
+        "epoch": 29,
+        "validation": {
+          "wasserstein": 0.18470366299152374,
+          "tail_mae": 0.21286897361278534
+        }
+      },
+      {
+        "epoch": 30,
+        "validation": {
+          "wasserstein": 0.18371982872486115,
+          "tail_mae": 0.2115570604801178
+        }
+      },
+      {
+        "epoch": 31,
+        "validation": {
+          "wasserstein": 0.18400928378105164,
+          "tail_mae": 0.21086598932743073
+        }
+      }
+    ]
+  },
+  {
+    "mode": "location_scale",
+    "weight_decay": 0.0001,
+    "seed": 23,
+    "selected_epoch": 25,
+    "validation_score": 0.1834273785352707,
+    "seconds": 0.939112339168787,
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "wasserstein": 0.20930489897727966,
+          "tail_mae": 0.29306888580322266
+        }
+      },
+      {
+        "epoch": 1,
+        "validation": {
+          "wasserstein": 0.1988639533519745,
+          "tail_mae": 0.2570803165435791
+        }
+      },
+      {
+        "epoch": 2,
+        "validation": {
+          "wasserstein": 0.19519184529781342,
+          "tail_mae": 0.24554207921028137
+        }
+      },
+      {
+        "epoch": 3,
+        "validation": {
+          "wasserstein": 0.1960742026567459,
+          "tail_mae": 0.2444341480731964
+        }
+      },
+      {
+        "epoch": 4,
+        "validation": {
+          "wasserstein": 0.19820377230644226,
+          "tail_mae": 0.2448171228170395
+        }
+      },
+      {
+        "epoch": 5,
+        "validation": {
+          "wasserstein": 0.19374516606330872,
+          "tail_mae": 0.23756597936153412
+        }
+      },
+      {
+        "epoch": 6,
+        "validation": {
+          "wasserstein": 0.18778613209724426,
+          "tail_mae": 0.22859691083431244
+        }
+      },
+      {
+        "epoch": 7,
+        "validation": {
+          "wasserstein": 0.18680599331855774,
+          "tail_mae": 0.2251826822757721
+        }
+      },
+      {
+        "epoch": 8,
+        "validation": {
+          "wasserstein": 0.18786124885082245,
+          "tail_mae": 0.22498726844787598
+        }
+      },
+      {
+        "epoch": 9,
+        "validation": {
+          "wasserstein": 0.1918180286884308,
+          "tail_mae": 0.22956541180610657
+        }
+      },
+      {
+        "epoch": 10,
+        "validation": {
+          "wasserstein": 0.19332458078861237,
+          "tail_mae": 0.23170213401317596
+        }
+      },
+      {
+        "epoch": 11,
+        "validation": {
+          "wasserstein": 0.1923426389694214,
+          "tail_mae": 0.23194369673728943
+        }
+      },
+      {
+        "epoch": 12,
+        "validation": {
+          "wasserstein": 0.18945160508155823,
+          "tail_mae": 0.22918178141117096
+        }
+      },
+      {
+        "epoch": 13,
+        "validation": {
+          "wasserstein": 0.1908779889345169,
+          "tail_mae": 0.23180603981018066
+        }
+      },
+      {
+        "epoch": 14,
+        "validation": {
+          "wasserstein": 0.19370603561401367,
+          "tail_mae": 0.2367594689130783
+        }
+      },
+      {
+        "epoch": 15,
+        "validation": {
+          "wasserstein": 0.19043834507465363,
+          "tail_mae": 0.23379847407341003
+        }
+      },
+      {
+        "epoch": 16,
+        "validation": {
+          "wasserstein": 0.18832428753376007,
+          "tail_mae": 0.22979535162448883
+        }
+      },
+      {
+        "epoch": 17,
+        "validation": {
+          "wasserstein": 0.18959872424602509,
+          "tail_mae": 0.23316867649555206
+        }
+      },
+      {
+        "epoch": 18,
+        "validation": {
+          "wasserstein": 0.18853385746479034,
+          "tail_mae": 0.23216964304447174
+        }
+      },
+      {
+        "epoch": 19,
+        "validation": {
+          "wasserstein": 0.18755869567394257,
+          "tail_mae": 0.23079359531402588
+        }
+      },
+      {
+        "epoch": 20,
+        "validation": {
+          "wasserstein": 0.1861095428466797,
+          "tail_mae": 0.22724780440330505
+        }
+      },
+      {
+        "epoch": 21,
+        "validation": {
+          "wasserstein": 0.1850247085094452,
+          "tail_mae": 0.2245205193758011
+        }
+      },
+      {
+        "epoch": 22,
+        "validation": {
+          "wasserstein": 0.18478886783123016,
+          "tail_mae": 0.22372551262378693
+        }
+      },
+      {
+        "epoch": 23,
+        "validation": {
+          "wasserstein": 0.1839149296283722,
+          "tail_mae": 0.22215913236141205
+        }
+      },
+      {
+        "epoch": 24,
+        "validation": {
+          "wasserstein": 0.1840830147266388,
+          "tail_mae": 0.22155387699604034
+        }
+      },
+      {
+        "epoch": 25,
+        "validation": {
+          "wasserstein": 0.1834273785352707,
+          "tail_mae": 0.2203204333782196
+        }
+      },
+      {
+        "epoch": 26,
+        "validation": {
+          "wasserstein": 0.18379953503608704,
+          "tail_mae": 0.2205948382616043
+        }
+      },
+      {
+        "epoch": 27,
+        "validation": {
+          "wasserstein": 0.1837231069803238,
+          "tail_mae": 0.220543771982193
+        }
+      },
+      {
+        "epoch": 28,
+        "validation": {
+          "wasserstein": 0.18744726479053497,
+          "tail_mae": 0.2242567241191864
+        }
+      },
+      {
+        "epoch": 29,
+        "validation": {
+          "wasserstein": 0.1880415678024292,
+          "tail_mae": 0.22508111596107483
+        }
+      },
+      {
+        "epoch": 30,
+        "validation": {
+          "wasserstein": 0.18678973615169525,
+          "tail_mae": 0.22431516647338867
+        }
+      },
+      {
+        "epoch": 31,
+        "validation": {
+          "wasserstein": 0.18701253831386566,
+          "tail_mae": 0.22403421998023987
+        }
+      },
+      {
+        "epoch": 32,
+        "validation": {
+          "wasserstein": 0.18816901743412018,
+          "tail_mae": 0.22413624823093414
+        }
+      },
+      {
+        "epoch": 33,
+        "validation": {
+          "wasserstein": 0.18732689321041107,
+          "tail_mae": 0.22302886843681335
+        }
+      },
+      {
+        "epoch": 34,
+        "validation": {
+          "wasserstein": 0.18807901442050934,
+          "tail_mae": 0.22415973246097565
+        }
+      },
+      {
+        "epoch": 35,
+        "validation": {
+          "wasserstein": 0.18590866029262543,
+          "tail_mae": 0.22274520993232727
+        }
+      },
+      {
+        "epoch": 36,
+        "validation": {
+          "wasserstein": 0.18600977957248688,
+          "tail_mae": 0.22179676592350006
+        }
+      },
+      {
+        "epoch": 37,
+        "validation": {
+          "wasserstein": 0.18694019317626953,
+          "tail_mae": 0.2219162881374359
+        }
+      },
+      {
+        "epoch": 38,
+        "validation": {
+          "wasserstein": 0.1878562867641449,
+          "tail_mae": 0.22332778573036194
+        }
+      },
+      {
+        "epoch": 39,
+        "validation": {
+          "wasserstein": 0.18828953802585602,
+          "tail_mae": 0.2238842397928238
+        }
+      },
+      {
+        "epoch": 40,
+        "validation": {
+          "wasserstein": 0.18716979026794434,
+          "tail_mae": 0.2239598035812378
+        }
+      }
+    ]
+  },
+  {
+    "mode": "location_scale",
+    "weight_decay": 0.01,
+    "seed": 23,
+    "selected_epoch": 25,
+    "validation_score": 0.18332652747631073,
+    "seconds": 0.8873482611961663,
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "wasserstein": 0.2093091458082199,
+          "tail_mae": 0.2930830419063568
+        }
+      },
+      {
+        "epoch": 1,
+        "validation": {
+          "wasserstein": 0.19886627793312073,
+          "tail_mae": 0.2570955157279968
+        }
+      },
+      {
+        "epoch": 2,
+        "validation": {
+          "wasserstein": 0.19519294798374176,
+          "tail_mae": 0.24555400013923645
+        }
+      },
+      {
+        "epoch": 3,
+        "validation": {
+          "wasserstein": 0.1960749626159668,
+          "tail_mae": 0.24445196986198425
+        }
+      },
+      {
+        "epoch": 4,
+        "validation": {
+          "wasserstein": 0.1981203258037567,
+          "tail_mae": 0.2447907030582428
+        }
+      },
+      {
+        "epoch": 5,
+        "validation": {
+          "wasserstein": 0.19355949759483337,
+          "tail_mae": 0.23746371269226074
+        }
+      },
+      {
+        "epoch": 6,
+        "validation": {
+          "wasserstein": 0.18767473101615906,
+          "tail_mae": 0.2285364717245102
+        }
+      },
+      {
+        "epoch": 7,
+        "validation": {
+          "wasserstein": 0.18689458072185516,
+          "tail_mae": 0.225258007645607
+        }
+      },
+      {
+        "epoch": 8,
+        "validation": {
+          "wasserstein": 0.18799231946468353,
+          "tail_mae": 0.22512301802635193
+        }
+      },
+      {
+        "epoch": 9,
+        "validation": {
+          "wasserstein": 0.19185687601566315,
+          "tail_mae": 0.2296493500471115
+        }
+      },
+      {
+        "epoch": 10,
+        "validation": {
+          "wasserstein": 0.19325730204582214,
+          "tail_mae": 0.23168423771858215
+        }
+      },
+      {
+        "epoch": 11,
+        "validation": {
+          "wasserstein": 0.19228383898735046,
+          "tail_mae": 0.23193897306919098
+        }
+      },
+      {
+        "epoch": 12,
+        "validation": {
+          "wasserstein": 0.18944986164569855,
+          "tail_mae": 0.22922861576080322
+        }
+      },
+      {
+        "epoch": 13,
+        "validation": {
+          "wasserstein": 0.19091200828552246,
+          "tail_mae": 0.2318793535232544
+        }
+      },
+      {
+        "epoch": 14,
+        "validation": {
+          "wasserstein": 0.19376836717128754,
+          "tail_mae": 0.23686334490776062
+        }
+      },
+      {
+        "epoch": 15,
+        "validation": {
+          "wasserstein": 0.1905183494091034,
+          "tail_mae": 0.2339574545621872
+        }
+      },
+      {
+        "epoch": 16,
+        "validation": {
+          "wasserstein": 0.18847393989562988,
+          "tail_mae": 0.23006801307201385
+        }
+      },
+      {
+        "epoch": 17,
+        "validation": {
+          "wasserstein": 0.18960949778556824,
+          "tail_mae": 0.23313455283641815
+        }
+      },
+      {
+        "epoch": 18,
+        "validation": {
+          "wasserstein": 0.18833689391613007,
+          "tail_mae": 0.23179444670677185
+        }
+      },
+      {
+        "epoch": 19,
+        "validation": {
+          "wasserstein": 0.1875016689300537,
+          "tail_mae": 0.23075291514396667
+        }
+      },
+      {
+        "epoch": 20,
+        "validation": {
+          "wasserstein": 0.1862337738275528,
+          "tail_mae": 0.22745312750339508
+        }
+      },
+      {
+        "epoch": 21,
+        "validation": {
+          "wasserstein": 0.18511077761650085,
+          "tail_mae": 0.22467343509197235
+        }
+      },
+      {
+        "epoch": 22,
+        "validation": {
+          "wasserstein": 0.1848573386669159,
+          "tail_mae": 0.22384409606456757
+        }
+      },
+      {
+        "epoch": 23,
+        "validation": {
+          "wasserstein": 0.18395273387432098,
+          "tail_mae": 0.22223888337612152
+        }
+      },
+      {
+        "epoch": 24,
+        "validation": {
+          "wasserstein": 0.18407034873962402,
+          "tail_mae": 0.22155968844890594
+        }
+      },
+      {
+        "epoch": 25,
+        "validation": {
+          "wasserstein": 0.18332652747631073,
+          "tail_mae": 0.2202209085226059
+        }
+      },
+      {
+        "epoch": 26,
+        "validation": {
+          "wasserstein": 0.18364658951759338,
+          "tail_mae": 0.22044335305690765
+        }
+      },
+      {
+        "epoch": 27,
+        "validation": {
+          "wasserstein": 0.18362464010715485,
+          "tail_mae": 0.22044529020786285
+        }
+      },
+      {
+        "epoch": 28,
+        "validation": {
+          "wasserstein": 0.1874438375234604,
+          "tail_mae": 0.22393158078193665
+        }
+      },
+      {
+        "epoch": 29,
+        "validation": {
+          "wasserstein": 0.1880176067352295,
+          "tail_mae": 0.22469757497310638
+        }
+      },
+      {
+        "epoch": 30,
+        "validation": {
+          "wasserstein": 0.1867973804473877,
+          "tail_mae": 0.22403064370155334
+        }
+      },
+      {
+        "epoch": 31,
+        "validation": {
+          "wasserstein": 0.1871323138475418,
+          "tail_mae": 0.2240023910999298
+        }
+      },
+      {
+        "epoch": 32,
+        "validation": {
+          "wasserstein": 0.18825200200080872,
+          "tail_mae": 0.2241123765707016
+        }
+      },
+      {
+        "epoch": 33,
+        "validation": {
+          "wasserstein": 0.1866932213306427,
+          "tail_mae": 0.22233228385448456
+        }
+      },
+      {
+        "epoch": 34,
+        "validation": {
+          "wasserstein": 0.18753226101398468,
+          "tail_mae": 0.22339721024036407
+        }
+      },
+      {
+        "epoch": 35,
+        "validation": {
+          "wasserstein": 0.1861642599105835,
+          "tail_mae": 0.22249016165733337
+        }
+      },
+      {
+        "epoch": 36,
+        "validation": {
+          "wasserstein": 0.18511977791786194,
+          "tail_mae": 0.22104685008525848
+        }
+      },
+      {
+        "epoch": 37,
+        "validation": {
+          "wasserstein": 0.18651795387268066,
+          "tail_mae": 0.2222486436367035
+        }
+      },
+      {
+        "epoch": 38,
+        "validation": {
+          "wasserstein": 0.1902562528848648,
+          "tail_mae": 0.22582709789276123
+        }
+      },
+      {
+        "epoch": 39,
+        "validation": {
+          "wasserstein": 0.18784138560295105,
+          "tail_mae": 0.22423170506954193
+        }
+      },
+      {
+        "epoch": 40,
+        "validation": {
+          "wasserstein": 0.18654705584049225,
+          "tail_mae": 0.22403626143932343
+        }
+      }
+    ]
+  },
+  {
+    "mode": "transport",
+    "weight_decay": 0.0001,
+    "seed": 23,
+    "selected_epoch": 26,
+    "validation_score": 0.18285134434700012,
+    "seconds": 1.4191599609330297,
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "wasserstein": 0.20114819705486298,
+          "tail_mae": 0.2307748943567276
+        }
+      },
+      {
+        "epoch": 1,
+        "validation": {
+          "wasserstein": 0.19519267976284027,
+          "tail_mae": 0.22983399033546448
+        }
+      },
+      {
+        "epoch": 2,
+        "validation": {
+          "wasserstein": 0.19714300334453583,
+          "tail_mae": 0.2279413640499115
+        }
+      },
+      {
+        "epoch": 3,
+        "validation": {
+          "wasserstein": 0.19655799865722656,
+          "tail_mae": 0.22499342262744904
+        }
+      },
+      {
+        "epoch": 4,
+        "validation": {
+          "wasserstein": 0.19581790268421173,
+          "tail_mae": 0.22143681347370148
+        }
+      },
+      {
+        "epoch": 5,
+        "validation": {
+          "wasserstein": 0.19317176938056946,
+          "tail_mae": 0.22034314274787903
+        }
+      },
+      {
+        "epoch": 6,
+        "validation": {
+          "wasserstein": 0.1904720515012741,
+          "tail_mae": 0.22273437678813934
+        }
+      },
+      {
+        "epoch": 7,
+        "validation": {
+          "wasserstein": 0.19127537310123444,
+          "tail_mae": 0.2244069129228592
+        }
+      },
+      {
+        "epoch": 8,
+        "validation": {
+          "wasserstein": 0.19274604320526123,
+          "tail_mae": 0.22495143115520477
+        }
+      },
+      {
+        "epoch": 9,
+        "validation": {
+          "wasserstein": 0.19311539828777313,
+          "tail_mae": 0.22580191493034363
+        }
+      },
+      {
+        "epoch": 10,
+        "validation": {
+          "wasserstein": 0.19493162631988525,
+          "tail_mae": 0.22758646309375763
+        }
+      },
+      {
+        "epoch": 11,
+        "validation": {
+          "wasserstein": 0.19480647146701813,
+          "tail_mae": 0.22650207579135895
+        }
+      },
+      {
+        "epoch": 12,
+        "validation": {
+          "wasserstein": 0.19396653771400452,
+          "tail_mae": 0.22626642882823944
+        }
+      },
+      {
+        "epoch": 13,
+        "validation": {
+          "wasserstein": 0.1918533891439438,
+          "tail_mae": 0.22342738509178162
+        }
+      },
+      {
+        "epoch": 14,
+        "validation": {
+          "wasserstein": 0.1915237456560135,
+          "tail_mae": 0.22186659276485443
+        }
+      },
+      {
+        "epoch": 15,
+        "validation": {
+          "wasserstein": 0.19091877341270447,
+          "tail_mae": 0.22126731276512146
+        }
+      },
+      {
+        "epoch": 16,
+        "validation": {
+          "wasserstein": 0.19004638493061066,
+          "tail_mae": 0.2204940766096115
+        }
+      },
+      {
+        "epoch": 17,
+        "validation": {
+          "wasserstein": 0.18909518420696259,
+          "tail_mae": 0.22025223076343536
+        }
+      },
+      {
+        "epoch": 18,
+        "validation": {
+          "wasserstein": 0.18890461325645447,
+          "tail_mae": 0.22204601764678955
+        }
+      },
+      {
+        "epoch": 19,
+        "validation": {
+          "wasserstein": 0.1889009028673172,
+          "tail_mae": 0.22426773607730865
+        }
+      },
+      {
+        "epoch": 20,
+        "validation": {
+          "wasserstein": 0.1882840394973755,
+          "tail_mae": 0.22167205810546875
+        }
+      },
+      {
+        "epoch": 21,
+        "validation": {
+          "wasserstein": 0.18719293177127838,
+          "tail_mae": 0.22001579403877258
+        }
+      },
+      {
+        "epoch": 22,
+        "validation": {
+          "wasserstein": 0.18527516722679138,
+          "tail_mae": 0.2180970013141632
+        }
+      },
+      {
+        "epoch": 23,
+        "validation": {
+          "wasserstein": 0.1849404275417328,
+          "tail_mae": 0.21666987240314484
+        }
+      },
+      {
+        "epoch": 24,
+        "validation": {
+          "wasserstein": 0.1839313954114914,
+          "tail_mae": 0.2168358713388443
+        }
+      },
+      {
+        "epoch": 25,
+        "validation": {
+          "wasserstein": 0.18303267657756805,
+          "tail_mae": 0.21600982546806335
+        }
+      },
+      {
+        "epoch": 26,
+        "validation": {
+          "wasserstein": 0.18285134434700012,
+          "tail_mae": 0.2163439840078354
+        }
+      },
+      {
+        "epoch": 27,
+        "validation": {
+          "wasserstein": 0.1842496693134308,
+          "tail_mae": 0.220255047082901
+        }
+      },
+      {
+        "epoch": 28,
+        "validation": {
+          "wasserstein": 0.18493331968784332,
+          "tail_mae": 0.22204114496707916
+        }
+      },
+      {
+        "epoch": 29,
+        "validation": {
+          "wasserstein": 0.18575288355350494,
+          "tail_mae": 0.21938857436180115
+        }
+      },
+      {
+        "epoch": 30,
+        "validation": {
+          "wasserstein": 0.183146670460701,
+          "tail_mae": 0.21665704250335693
+        }
+      },
+      {
+        "epoch": 31,
+        "validation": {
+          "wasserstein": 0.1864679902791977,
+          "tail_mae": 0.22011034190654755
+        }
+      },
+      {
+        "epoch": 32,
+        "validation": {
+          "wasserstein": 0.1858532726764679,
+          "tail_mae": 0.22092722356319427
+        }
+      },
+      {
+        "epoch": 33,
+        "validation": {
+          "wasserstein": 0.18557919561862946,
+          "tail_mae": 0.2223331183195114
+        }
+      },
+      {
+        "epoch": 34,
+        "validation": {
+          "wasserstein": 0.18605099618434906,
+          "tail_mae": 0.22424627840518951
+        }
+      },
+      {
+        "epoch": 35,
+        "validation": {
+          "wasserstein": 0.1859796792268753,
+          "tail_mae": 0.22035063803195953
+        }
+      },
+      {
+        "epoch": 36,
+        "validation": {
+          "wasserstein": 0.18474385142326355,
+          "tail_mae": 0.22194036841392517
+        }
+      },
+      {
+        "epoch": 37,
+        "validation": {
+          "wasserstein": 0.18366985023021698,
+          "tail_mae": 0.22260801494121552
+        }
+      },
+      {
+        "epoch": 38,
+        "validation": {
+          "wasserstein": 0.1833362579345703,
+          "tail_mae": 0.2251410037279129
+        }
+      },
+      {
+        "epoch": 39,
+        "validation": {
+          "wasserstein": 0.18437497317790985,
+          "tail_mae": 0.22763605415821075
+        }
+      },
+      {
+        "epoch": 40,
+        "validation": {
+          "wasserstein": 0.18340475857257843,
+          "tail_mae": 0.22714388370513916
+        }
+      },
+      {
+        "epoch": 41,
+        "validation": {
+          "wasserstein": 0.184310182929039,
+          "tail_mae": 0.22580984234809875
+        }
+      }
+    ]
+  },
+  {
+    "mode": "transport",
+    "weight_decay": 0.01,
+    "seed": 23,
+    "selected_epoch": 26,
+    "validation_score": 0.18284888565540314,
+    "seconds": 1.3887147312052548,
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "wasserstein": 0.2011474072933197,
+          "tail_mae": 0.23077036440372467
+        }
+      },
+      {
+        "epoch": 1,
+        "validation": {
+          "wasserstein": 0.19519327580928802,
+          "tail_mae": 0.2298276722431183
+        }
+      },
+      {
+        "epoch": 2,
+        "validation": {
+          "wasserstein": 0.19714495539665222,
+          "tail_mae": 0.22793395817279816
+        }
+      },
+      {
+        "epoch": 3,
+        "validation": {
+          "wasserstein": 0.19655999541282654,
+          "tail_mae": 0.22498629987239838
+        }
+      },
+      {
+        "epoch": 4,
+        "validation": {
+          "wasserstein": 0.1958204060792923,
+          "tail_mae": 0.2214335948228836
+        }
+      },
+      {
+        "epoch": 5,
+        "validation": {
+          "wasserstein": 0.19317598640918732,
+          "tail_mae": 0.22033628821372986
+        }
+      },
+      {
+        "epoch": 6,
+        "validation": {
+          "wasserstein": 0.19047553837299347,
+          "tail_mae": 0.222725048661232
+        }
+      },
+      {
+        "epoch": 7,
+        "validation": {
+          "wasserstein": 0.19127905368804932,
+          "tail_mae": 0.2243996113538742
+        }
+      },
+      {
+        "epoch": 8,
+        "validation": {
+          "wasserstein": 0.19275256991386414,
+          "tail_mae": 0.22494663298130035
+        }
+      },
+      {
+        "epoch": 9,
+        "validation": {
+          "wasserstein": 0.19312186539173126,
+          "tail_mae": 0.225798562169075
+        }
+      },
+      {
+        "epoch": 10,
+        "validation": {
+          "wasserstein": 0.19494125247001648,
+          "tail_mae": 0.22758658230304718
+        }
+      },
+      {
+        "epoch": 11,
+        "validation": {
+          "wasserstein": 0.1948186159133911,
+          "tail_mae": 0.22649964690208435
+        }
+      },
+      {
+        "epoch": 12,
+        "validation": {
+          "wasserstein": 0.19397486746311188,
+          "tail_mae": 0.22625617682933807
+        }
+      },
+      {
+        "epoch": 13,
+        "validation": {
+          "wasserstein": 0.1918536275625229,
+          "tail_mae": 0.22340820729732513
+        }
+      },
+      {
+        "epoch": 14,
+        "validation": {
+          "wasserstein": 0.19151565432548523,
+          "tail_mae": 0.22184081375598907
+        }
+      },
+      {
+        "epoch": 15,
+        "validation": {
+          "wasserstein": 0.19089831411838531,
+          "tail_mae": 0.22124086320400238
+        }
+      },
+      {
+        "epoch": 16,
+        "validation": {
+          "wasserstein": 0.1900341808795929,
+          "tail_mae": 0.22046950459480286
+        }
+      },
+      {
+        "epoch": 17,
+        "validation": {
+          "wasserstein": 0.189077228307724,
+          "tail_mae": 0.2202155590057373
+        }
+      },
+      {
+        "epoch": 18,
+        "validation": {
+          "wasserstein": 0.1888817697763443,
+          "tail_mae": 0.22200116515159607
+        }
+      },
+      {
+        "epoch": 19,
+        "validation": {
+          "wasserstein": 0.18890665471553802,
+          "tail_mae": 0.22429659962654114
+        }
+      },
+      {
+        "epoch": 20,
+        "validation": {
+          "wasserstein": 0.18827560544013977,
+          "tail_mae": 0.22170326113700867
+        }
+      },
+      {
+        "epoch": 21,
+        "validation": {
+          "wasserstein": 0.187180295586586,
+          "tail_mae": 0.2200218141078949
+        }
+      },
+      {
+        "epoch": 22,
+        "validation": {
+          "wasserstein": 0.1852588653564453,
+          "tail_mae": 0.21803636848926544
+        }
+      },
+      {
+        "epoch": 23,
+        "validation": {
+          "wasserstein": 0.18490059673786163,
+          "tail_mae": 0.21663694083690643
+        }
+      },
+      {
+        "epoch": 24,
+        "validation": {
+          "wasserstein": 0.18387116491794586,
+          "tail_mae": 0.2168150693178177
+        }
+      },
+      {
+        "epoch": 25,
+        "validation": {
+          "wasserstein": 0.18305924534797668,
+          "tail_mae": 0.21591117978096008
+        }
+      },
+      {
+        "epoch": 26,
+        "validation": {
+          "wasserstein": 0.18284888565540314,
+          "tail_mae": 0.21617725491523743
+        }
+      },
+      {
+        "epoch": 27,
+        "validation": {
+          "wasserstein": 0.1842377483844757,
+          "tail_mae": 0.22003234922885895
+        }
+      },
+      {
+        "epoch": 28,
+        "validation": {
+          "wasserstein": 0.18487490713596344,
+          "tail_mae": 0.22184304893016815
+        }
+      },
+      {
+        "epoch": 29,
+        "validation": {
+          "wasserstein": 0.1848309487104416,
+          "tail_mae": 0.218413844704628
+        }
+      },
+      {
+        "epoch": 30,
+        "validation": {
+          "wasserstein": 0.1828700751066208,
+          "tail_mae": 0.21500073373317719
+        }
+      },
+      {
+        "epoch": 31,
+        "validation": {
+          "wasserstein": 0.18563269078731537,
+          "tail_mae": 0.2188427448272705
+        }
+      },
+      {
+        "epoch": 32,
+        "validation": {
+          "wasserstein": 0.18524809181690216,
+          "tail_mae": 0.22017379105091095
+        }
+      },
+      {
+        "epoch": 33,
+        "validation": {
+          "wasserstein": 0.18498921394348145,
+          "tail_mae": 0.221396803855896
+        }
+      },
+      {
+        "epoch": 34,
+        "validation": {
+          "wasserstein": 0.1860814392566681,
+          "tail_mae": 0.22382746636867523
+        }
+      },
+      {
+        "epoch": 35,
+        "validation": {
+          "wasserstein": 0.18458116054534912,
+          "tail_mae": 0.2199094146490097
+        }
+      },
+      {
+        "epoch": 36,
+        "validation": {
+          "wasserstein": 0.1855088621377945,
+          "tail_mae": 0.22136744856834412
+        }
+      },
+      {
+        "epoch": 37,
+        "validation": {
+          "wasserstein": 0.18367373943328857,
+          "tail_mae": 0.2222316712141037
+        }
+      },
+      {
+        "epoch": 38,
+        "validation": {
+          "wasserstein": 0.18409620225429535,
+          "tail_mae": 0.22410848736763
+        }
+      },
+      {
+        "epoch": 39,
+        "validation": {
+          "wasserstein": 0.18442986905574799,
+          "tail_mae": 0.2260102927684784
+        }
+      },
+      {
+        "epoch": 40,
+        "validation": {
+          "wasserstein": 0.1848117560148239,
+          "tail_mae": 0.2256396859884262
+        }
+      },
+      {
+        "epoch": 41,
+        "validation": {
+          "wasserstein": 0.18468737602233887,
+          "tail_mae": 0.22467829287052155
+        }
+      }
+    ]
+  }
+]

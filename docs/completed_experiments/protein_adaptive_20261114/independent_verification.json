@@ -1,0 +1,184 @@
+{
+  "source_hashes_match": true,
+  "validation_selection_reproduced": true,
+  "test_records_recomputed": 1446,
+  "test_metric_values_checked": 5784,
+  "maximum_full_budget_error": 1.4519080138164497e-07,
+  "all_budgets_match": true,
+  "protein_level_recall_difference": [
+    -0.11499999999999999,
+    -0.06249999999999978,
+    -0.12750000000000006
+  ],
+  "exploratory_protein_bootstrap_recall_difference_95_percent": [
+    -0.12750000000000006,
+    -0.06249999999999978
+  ],
+  "uncertainty_warning": "Only three proteins; sampling seeds are not protein replicates.",
+  "budget_table": {
+    "0.25": {
+      "uniform_exact": {
+        "rmse": 0.054392835489182244,
+        "topk_recall": 0.695,
+        "fitness_spearman": 0.37094320853680596,
+        "replay_seconds": 0.012006432609632611
+      },
+      "uniform_residual": {
+        "rmse": 0.042912920474292515,
+        "topk_recall": 0.7691666666666668,
+        "fitness_spearman": 0.3888438234762163,
+        "replay_seconds": 0.011994878396702309
+      },
+      "stratified_equal": {
+        "rmse": 0.056636095837646706,
+        "topk_recall": 0.7033333333333333,
+        "fitness_spearman": 0.36511281425212516,
+        "replay_seconds": 0.027387221297249197
+      },
+      "neyman": {
+        "rmse": 0.05858958107501956,
+        "topk_recall": 0.6808333333333334,
+        "fitness_spearman": 0.3495880810273106,
+        "replay_seconds": 0.02594438639935106
+      },
+      "rank_uniform": {
+        "rmse": 0.04399344590209665,
+        "topk_recall": 0.7766666666666667,
+        "fitness_spearman": 0.3904209621993127,
+        "replay_seconds": 0.012186881395367284
+      },
+      "proposed": {
+        "rmse": 0.0596369826430031,
+        "topk_recall": 0.675,
+        "fitness_spearman": 0.35035472056429734,
+        "replay_seconds": 0.025165634516937038
+      }
+    },
+    "0.5": {
+      "uniform_exact": {
+        "rmse": 0.029698542623630985,
+        "topk_recall": 0.8441666666666666,
+        "fitness_spearman": 0.4175881714595768,
+        "replay_seconds": 0.01684038886645188
+      },
+      "uniform_residual": {
+        "rmse": 0.023951141190326163,
+        "topk_recall": 0.8783333333333333,
+        "fitness_spearman": 0.42743624525230595,
+        "replay_seconds": 0.01679692620721956
+      },
+      "stratified_equal": {
+        "rmse": 0.024470655090991264,
+        "topk_recall": 0.8524999999999999,
+        "fitness_spearman": 0.42395279435702654,
+        "replay_seconds": 0.038695651075492304
+      },
+      "neyman": {
+        "rmse": 0.02744887707680089,
+        "topk_recall": 0.82,
+        "fitness_spearman": 0.4089491770663773,
+        "replay_seconds": 0.03048763279026995
+      },
+      "rank_uniform": {
+        "rmse": 0.02470454486100101,
+        "topk_recall": 0.8808333333333332,
+        "fitness_spearman": 0.4260607704829083,
+        "replay_seconds": 0.01732325175156196
+      },
+      "proposed": {
+        "rmse": 0.03039581325408853,
+        "topk_recall": 0.8166666666666667,
+        "fitness_spearman": 0.40368488876831254,
+        "replay_seconds": 0.030503738562886913
+      }
+    },
+    "0.75": {
+      "uniform_exact": {
+        "rmse": 0.017096033692710694,
+        "topk_recall": 0.9166666666666666,
+        "fitness_spearman": 0.43543520528124435,
+        "replay_seconds": 0.021672812818239132
+      },
+      "uniform_residual": {
+        "rmse": 0.013896585243830145,
+        "topk_recall": 0.9391666666666667,
+        "fitness_spearman": 0.4395200307469705,
+        "replay_seconds": 0.02171697492400805
+      },
+      "stratified_equal": {
+        "rmse": 0.013377829853687908,
+        "topk_recall": 0.9225,
+        "fitness_spearman": 0.4421513836136733,
+        "replay_seconds": 0.05002697765206297
+      },
+      "neyman": {
+        "rmse": 0.014667288059434432,
+        "topk_recall": 0.9008333333333333,
+        "fitness_spearman": 0.4341630493760173,
+        "replay_seconds": 0.03573848033168663
+      },
+      "rank_uniform": {
+        "rmse": 0.014381676102569416,
+        "topk_recall": 0.9358333333333334,
+        "fitness_spearman": 0.4388336498462652,
+        "replay_seconds": 0.022563535634738705
+      },
+      "proposed": {
+        "rmse": 0.015678709278151307,
+        "topk_recall": 0.9125,
+        "fitness_spearman": 0.43620975764152653,
+        "replay_seconds": 0.03733589360490441
+      }
+    },
+    "1.0": {
+      "uniform_exact": {
+        "rmse": 8.857722490276887e-09,
+        "topk_recall": 1.0,
+        "fitness_spearman": 0.44739555073250137,
+        "replay_seconds": 0.026370397008334597
+      },
+      "uniform_residual": {
+        "rmse": 1.032323104978478e-08,
+        "topk_recall": 1.0,
+        "fitness_spearman": 0.44739555073250137,
+        "replay_seconds": 0.0262677670068418
+      },
+      "stratified_equal": {
+        "rmse": 1.0204186158116633e-08,
+        "topk_recall": 1.0,
+        "fitness_spearman": 0.44739555073250137,
+        "replay_seconds": 0.0606877932480226
+      },
+      "neyman": {
+        "rmse": 1.0204186158116633e-08,
+        "topk_recall": 1.0,
+        "fitness_spearman": 0.44739555073250137,
+        "replay_seconds": 0.04064254190307111
+      },
+      "rank_uniform": {
+        "rmse": 1.032323104978478e-08,
+        "topk_recall": 1.0,
+        "fitness_spearman": 0.44739555073250137,
+        "replay_seconds": 0.027376835855344932
+      },
+      "proposed": {
+        "rmse": 1.0204186158116633e-08,
+        "topk_recall": 1.0,
+        "fitness_spearman": 0.44739555073250137,
+        "replay_seconds": 0.04065551122184843
+      }
+    }
+  },
+  "proxy_and_full": {
+    "proxy": {
+      "rmse": 0.05697827165325483,
+      "topk_recall": 0.7833333333333332,
+      "fitness_spearman": 0.25306113221197324
+    },
+    "full": {
+      "rmse": 0.0,
+      "topk_recall": 1.0,
+      "fitness_spearman": 0.44739555073250137
+    }
+  }
+}

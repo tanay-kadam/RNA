@@ -1,0 +1,273 @@
+{
+  "status": "validation_gate_failed",
+  "candidate": "transport",
+  "validation_selected_control": "ridge_1000.0",
+  "relative_validation_gain": -0.06155243422952261,
+  "required_gain": 0.1,
+  "mean_seed_metrics": {
+    "direct": {
+      "validation": {
+        "wasserstein": 0.2397491087516149,
+        "tail_mae": 0.2352807621161143
+      },
+      "test": {
+        "wasserstein": 0.23252016802628836,
+        "tail_mae": 0.2864652971426646
+      },
+      "train": {
+        "wasserstein": 0.1256833349665006,
+        "tail_mae": 0.13105587164560953
+      },
+      "test_composition": {
+        "wasserstein": 0.22845682005087534,
+        "tail_mae": 0.2170225183169047
+      }
+    },
+    "location_scale": {
+      "validation": {
+        "wasserstein": 0.24793725709120432,
+        "tail_mae": 0.25366948544979095
+      },
+      "test": {
+        "wasserstein": 0.23512030144532522,
+        "tail_mae": 0.3496539294719696
+      },
+      "train": {
+        "wasserstein": 0.15320282181104025,
+        "tail_mae": 0.1663541297117869
+      },
+      "test_composition": {
+        "wasserstein": 0.2485487461090088,
+        "tail_mae": 0.21830697854359946
+      }
+    },
+    "transport": {
+      "validation": {
+        "wasserstein": 0.24424147109190622,
+        "tail_mae": 0.24673128624757132
+      },
+      "test": {
+        "wasserstein": 0.26170196135838825,
+        "tail_mae": 0.31755366921424866
+      },
+      "train": {
+        "wasserstein": 0.17455439269542694,
+        "tail_mae": 0.19175980985164642
+      },
+      "test_composition": {
+        "wasserstein": 0.2571335832277934,
+        "tail_mae": 0.2534886797269185
+      }
+    },
+    "ridge_0.1": {
+      "validation": {
+        "wasserstein": 0.23979486525058746,
+        "tail_mae": 0.24242007732391357
+      },
+      "test": {
+        "wasserstein": 0.2724619209766388,
+        "tail_mae": 0.3376523554325104
+      },
+      "train": {
+        "wasserstein": 0.12973275780677795,
+        "tail_mae": 0.13373681902885437
+      },
+      "test_composition": {
+        "wasserstein": 0.22632551193237305,
+        "tail_mae": 0.20880480110645294
+      }
+    },
+    "ridge_10.0": {
+      "validation": {
+        "wasserstein": 0.2391001135110855,
+        "tail_mae": 0.24345004558563232
+      },
+      "test": {
+        "wasserstein": 0.26728084683418274,
+        "tail_mae": 0.330046147108078
+      },
+      "train": {
+        "wasserstein": 0.1299922615289688,
+        "tail_mae": 0.13398967683315277
+      },
+      "test_composition": {
+        "wasserstein": 0.22539423406124115,
+        "tail_mae": 0.20848043262958527
+      }
+    },
+    "ridge_1000.0": {
+      "validation": {
+        "wasserstein": 0.2300795167684555,
+        "tail_mae": 0.224035382270813
+      },
+      "test": {
+        "wasserstein": 0.2499847263097763,
+        "tail_mae": 0.30941107869148254
+      },
+      "train": {
+        "wasserstein": 0.13613006472587585,
+        "tail_mae": 0.14080573618412018
+      },
+      "test_composition": {
+        "wasserstein": 0.21654385328292847,
+        "tail_mae": 0.20328395068645477
+      }
+    }
+  },
+  "prediction_files_verified": 12,
+  "neural_fits": 18,
+  "checkpoint_replays": [
+    {
+      "seed": 11,
+      "mode": "direct",
+      "rows": 64,
+      "maximum_error": 1.341104507446289e-07
+    },
+    {
+      "seed": 11,
+      "mode": "location_scale",
+      "rows": 64,
+      "maximum_error": 2.086162567138672e-07
+    },
+    {
+      "seed": 11,
+      "mode": "transport",
+      "rows": 64,
+      "maximum_error": 2.980232238769531e-07
+    },
+    {
+      "seed": 23,
+      "mode": "direct",
+      "rows": 64,
+      "maximum_error": 1.1920928955078125e-07
+    },
+    {
+      "seed": 23,
+      "mode": "location_scale",
+      "rows": 64,
+      "maximum_error": 7.748603820800781e-07
+    },
+    {
+      "seed": 23,
+      "mode": "transport",
+      "rows": 64,
+      "maximum_error": 5.960464477539063e-08
+    },
+    {
+      "seed": 37,
+      "mode": "direct",
+      "rows": 64,
+      "maximum_error": 1.4901161193847656e-07
+    },
+    {
+      "seed": 37,
+      "mode": "location_scale",
+      "rows": 64,
+      "maximum_error": 5.662441253662109e-07
+    },
+    {
+      "seed": 37,
+      "mode": "transport",
+      "rows": 64,
+      "maximum_error": 1.7881393432617188e-07
+    }
+  ],
+  "source_hash_checks": 9,
+  "eligible_cohort": {
+    "source_rows": 8551,
+    "annotated_rows": 8551,
+    "unique_observed_sequences": 4784,
+    "usable_parent_contexts": 32,
+    "minimum_required": 30,
+    "parent_sizes": {
+      "BCKDK": 356,
+      "ARRDC1": 352,
+      "EPHB2": 248,
+      "PRKCG": 238,
+      "CDC16": 229,
+      "EIF6": 227,
+      "AKR1A1": 212,
+      "DNAJC4": 206,
+      "ARHGAP33": 171,
+      "MCM7": 166,
+      "CAV3": 152,
+      "CPEB1": 151,
+      "DRD3": 139,
+      "ZNF12": 137,
+      "NOP16": 136,
+      "C15orf48": 136,
+      "REC8": 131,
+      "SUN3": 129,
+      "WRAP53": 114,
+      "GLIDR": 110,
+      "SPAG6": 110,
+      "TCF19": 107,
+      "TTC9C": 105,
+      "NEK1": 104,
+      "CDCA8": 100,
+      "CYP3A5": 96,
+      "PLCD1": 93,
+      "SLC10A3": 79,
+      "CNR1": 78,
+      "SNRNP27": 65,
+      "NUDT16": 60,
+      "TESPA1": 47
+    },
+    "normalization": "cell fractions / whole-assay bin sequencing fractions; unsmoothed counts",
+    "technical_primers": [
+      1,
+      2
+    ],
+    "eligible": true,
+    "status": "prepared",
+    "splits": {
+      "validation": 810,
+      "test": 1070,
+      "train": 2708,
+      "test_composition": 171
+    },
+    "cohorts": {
+      "validation": [
+        "NUDT16",
+        "CNR1",
+        "EIF6",
+        "SUN3",
+        "AKR1A1",
+        "NEK1"
+      ],
+      "test": [
+        "SPAG6",
+        "CPEB1",
+        "PRKCG",
+        "GLIDR",
+        "TTC9C",
+        "BCKDK"
+      ],
+      "train": [
+        "SNRNP27",
+        "WRAP53",
+        "EPHB2",
+        "DNAJC4",
+        "C15orf48",
+        "NOP16",
+        "ARRDC1",
+        "ARHGAP33",
+        "ZNF12",
+        "TCF19",
+        "DRD3",
+        "CDCA8",
+        "CDC16",
+        "CAV3",
+        "MCM7",
+        "PLCD1",
+        "REC8",
+        "CYP3A5",
+        "SLC10A3",
+        "TESPA1"
+      ]
+    },
+    "tail_bins": 4,
+    "feature_dimensions": 2199,
+    "reference_dimensions": 733
+  }
+}

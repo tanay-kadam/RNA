@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "date": "2026-11-10",
+  "tasks": {
+    "region": {
+      "status": "complete",
+      "validation_gate_passed": false,
+      "seconds": 90.15368580818176
+    },
+    "specificity": {
+      "status": "complete",
+      "validation_gate_passed": false,
+      "seconds": 21.569743633270264
+    },
+    "fewshot": {
+      "status": "complete",
+      "validation_gate_passed": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "seconds": 39.04795265197754
+    },
+    "leakage": {
+      "status": "complete",
+      "validation_gate_passed": null,
+      "seconds": 108.7212541103363
+    },
+    "casrx": {
+      "status": "complete",
+      "validation_gate_passed": false,
+      "seconds": 20.29224681854248
+    }
+  },
+  "model_fits": 260,
+  "tests": {
+    "passed": 474,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "verification": "verification.json",
+  "decision": "four proposed methods miss gates; grouped audit supports existing pairing contribution; no new IJCAI method established"
+}

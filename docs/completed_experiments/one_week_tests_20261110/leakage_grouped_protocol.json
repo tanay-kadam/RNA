@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "split": "cold_sequence",
+    "seed": 20261110,
+    "candidates": {
+      "train": {
+        "requested": 9970,
+        "retained": 9781,
+        "shortfall": 189,
+        "negatives_per_query": 1
+      },
+      "val": {
+        "requested": 23617,
+        "retained": 23307,
+        "shortfall": 310,
+        "negatives_per_query": 1
+      },
+      "test": {
+        "requested": 20616,
+        "retained": 20387,
+        "shortfall": 229,
+        "negatives_per_query": 1
+      },
+      "ranking": {
+        "requested": 1,
+        "retained": 1,
+        "shortfall": 0,
+        "negatives_per_query": 1
+      }
+    },
+    "positive_counts": {
+      "training_total": 33231,
+      "message_passing": 23261,
+      "supervision": 9970,
+      "validation": 23617,
+      "test": 20616,
+      "dropped_cross_cold": 4696
+    },
+    "cold_nodes": {
+      "validation": 1145,
+      "test": 1471
+    },
+    "exact_sequence_groups": 8556,
+    "grouping": "exact normalized encoder-input sequence, not homology"
+  },
+  "expanded": {
+    "eligible_warm_evidence_pairs": 2842,
+    "legacy_positives": 765,
+    "expanded_positives": 2630,
+    "extra_retained": 1865,
+    "extra_shortfall": 212,
+    "message_edges_before": 23261,
+    "message_edges_after": 21248,
+    "negative_matching_degree": "unchanged original structure degree bins",
+    "validation_test_candidates_unchanged": true
+  }
+}

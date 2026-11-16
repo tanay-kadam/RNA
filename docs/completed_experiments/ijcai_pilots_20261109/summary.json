@@ -1,0 +1,287 @@
+{
+  "status": "completed_bounded_pilots",
+  "date": "2026-11-09",
+  "results": {
+    "repair": {
+      "status": "restricted_algorithm_works_no_new_method_established",
+      "trials": 15,
+      "all_replays_pass": true,
+      "max_score_error": 2.96263014121223e-13,
+      "median_changed_fraction": 0.38466947960618847,
+      "median_solver_speedup": 0.7647563104612184,
+      "limits": "Supplied synthetic identity merges on real topology/features; standard ridge sufficient-statistics updates. Feature reconstruction/change detection is not incremental, so solver timing is not end-to-end speedup; no GNN unlearning or natural revision evaluation."
+    },
+    "search": {
+      "initial_branch_and_bound": {
+        "status": "mechanism_only_predictive_method_untested",
+        "trials": 36,
+        "all_exact": true,
+        "max_score_error": 3.552713678800501e-15,
+        "median_speedup": 0.013918946715107485,
+        "median_evaluated_fraction": 6.313847693699827e-05,
+        "speed_gate_pass": false,
+        "limits": "Real bacterial benchmark sequences; bounded neural residual is randomly initialized, not trained. Restricted ungapped 8-nt windows, no accessibility or full duplex grammar. Exactness is score-search correctness only. No biological gain or novel bound learned."
+      },
+      "cached_branch_and_bound": {
+        "status": "mechanism_only_predictive_method_untested",
+        "trials": 36,
+        "all_exact": true,
+        "max_score_error": 0.0,
+        "median_speedup": 0.4936257429442452,
+        "median_evaluated_fraction": 0.9894743615482423,
+        "speed_gate_pass": false,
+        "limits": "Real bacterial benchmark sequences; bounded neural residual is randomly initialized, not trained. Restricted ungapped 8-nt windows, no accessibility or full duplex grammar. Exactness is score-search correctness only. No biological gain or novel bound learned."
+      },
+      "ordinary_exact_filter": {
+        "status": "mechanism_only_predictive_method_untested",
+        "trials": 36,
+        "all_exact": true,
+        "max_score_error": 0.0,
+        "median_speedup": 12.425031197175963,
+        "median_evaluated_fraction": 0.00016689436117408755,
+        "speed_gate_pass": true,
+        "limits": "Real bacterial benchmark sequences; bounded neural residual is randomly initialized, not trained. Restricted ungapped 8-nt windows, no accessibility or full duplex grammar. Exactness is score-search correctness only. No biological gain or novel bound learned."
+      }
+    },
+    "folds": {
+      "status": "restricted_set_queries_work_novelty_unestablished",
+      "inventory": {
+        "all_records": 5397,
+        "grammar_excluded": 43,
+        "length_excluded": 2753,
+        "invalid_source_records": 4
+      },
+      "eligible_records": 2601,
+      "calibration_records": 120,
+      "test_records": 120,
+      "nominal_coverage": 0.9,
+      "reference_coverage": 0.8333333333333334,
+      "mean_possible_pair_fraction": 1.0,
+      "calibration_gap_per_base": 0.5057471264367817,
+      "mean_query_seconds": 0.17244734816486015,
+      "limits": "Fixed Nussinov score and ordinary max-sum inside/outside; reference-label sets are not physical ensembles. Restricted lengths and pseudoknot-free canonical references. Sequence-level random split lacks family metadata/independence. No improvement over an existing structured conformal implementation demonstrated."
+    },
+    "library": {
+      "status": "real_assay_evaluation_data_gated",
+      "supplement_inventory": [
+        {
+          "name": "NIHMS640898-supplement-3.xlsx",
+          "bytes": 1814,
+          "xlsx_archive": false
+        },
+        {
+          "name": "NIHMS640898-supplement-4.xlsx",
+          "bytes": 1817,
+          "xlsx_archive": false
+        },
+        {
+          "name": "NIHMS640898-supplement-5.xlsx",
+          "bytes": 1817,
+          "xlsx_archive": false
+        },
+        {
+          "name": "NIHMS640898-supplement-6.xlsx",
+          "bytes": 1817,
+          "xlsx_archive": false
+        },
+        {
+          "name": "NIHMS640898-supplement-7.xlsx",
+          "bytes": 1817,
+          "xlsx_archive": false
+        },
+        {
+          "name": "NIHMS640898-supplement-8.xlsx",
+          "bytes": 1817,
+          "xlsx_archive": false
+        },
+        {
+          "name": "NIHMS640898-supplement-9.xlsx",
+          "bytes": 1814,
+          "xlsx_archive": false
+        }
+      ],
+      "usable_spreadsheet_count": 0,
+      "independent_zero_failure_panels_required": 29,
+      "synthetic_stress_only": {
+        "test_panels": 1000,
+        "panel_size": 26,
+        "pointwise_threshold_whole_panel_coverage": 0.0,
+        "ordinary_max_residual_whole_panel_coverage": 0.902
+      },
+      "limits": "No real matrix ingested: supposed XLSX downloads returned non-XLSX content; Europe PMC reported article not open-access for supplementary service. Synthetic panels only demonstrate known simultaneous-calibration behavior. No RNA-library optimization or biological risk control validated."
+    },
+    "chemistry": {
+      "status": "restricted_contrast_models_evaluated",
+      "inventory": {
+        "downloaded_files": 12,
+        "unique_raw_rows": 38896,
+        "strict_in_vitro_rows": 24018,
+        "position_parse_excluded": 3773,
+        "matched_groups": 2285,
+        "contrasts": 3521,
+        "source_families": 22,
+        "exact_scaffolds": 768
+      },
+      "trials": [
+        {
+          "seed": 11,
+          "status": "completed",
+          "train": 1976,
+          "val": 1027,
+          "test": 400,
+          "test_source_families": 4,
+          "zero_change_mae": 3.060625,
+          "validation_zero_change_mae": 18.117254138266794,
+          "additive": {
+            "alpha": 100000.0,
+            "validation_mae": 18.095970166212084,
+            "test_mae": 3.0390848126235026,
+            "test_r2": -0.10668712467701091,
+            "prediction_replay": true
+          },
+          "contextual": {
+            "alpha": 100000.0,
+            "validation_mae": 18.085392269604615,
+            "test_mae": 3.0342695784265605,
+            "test_r2": -0.10500714369666375,
+            "prediction_replay": true
+          }
+        },
+        {
+          "seed": 23,
+          "status": "completed",
+          "train": 2511,
+          "val": 422,
+          "test": 544,
+          "test_source_families": 4,
+          "zero_change_mae": 9.944099264705883,
+          "validation_zero_change_mae": 14.46620853080569,
+          "additive": {
+            "alpha": 1000.0,
+            "validation_mae": 14.134460674112985,
+            "test_mae": 13.87687247289741,
+            "test_r2": -0.46311560520879147,
+            "prediction_replay": true
+          },
+          "contextual": {
+            "alpha": 1000.0,
+            "validation_mae": 14.217017736388527,
+            "test_mae": 13.859184558483273,
+            "test_r2": -0.4315169081202439,
+            "prediction_replay": true
+          }
+        },
+        {
+          "seed": 37,
+          "status": "completed",
+          "train": 1658,
+          "val": 1199,
+          "test": 592,
+          "test_source_families": 4,
+          "zero_change_mae": 13.115270270270269,
+          "validation_zero_change_mae": 17.240967472894077,
+          "additive": {
+            "alpha": 10000.0,
+            "validation_mae": 17.12392898961878,
+            "test_mae": 13.016381615777131,
+            "test_r2": -0.03590853470044286,
+            "prediction_replay": true
+          },
+          "contextual": {
+            "alpha": 10000.0,
+            "validation_mae": 17.095180365350654,
+            "test_mae": 12.995402875937948,
+            "test_r2": -0.032295799186021545,
+            "prediction_replay": true
+          }
+        }
+      ],
+      "limits": "Same-scaffold metadata-matched database contrasts, not independently verified causal chemistry effects. Patent title groups approximate families. Small hashed ridge edit models; no full ENsiRNA/FRAMEs/MoCHI comparison, no de novo chemistry, no external experiment. Outcome units are inhibition percentage points."
+    }
+  },
+  "mean_chemistry_test_mae_pp": {
+    "zero_change": 8.70666484499205,
+    "additive": 9.977446300432682,
+    "contextual": 9.962952337615928
+  },
+  "verdicts": {
+    "repair": "Exact restricted repair works, but standard sufficient statistics already provides it and no efficiency/new-method advantage was established.",
+    "search": "Both branch-and-bound pilots fail the preset speed gate. The ordinary exact filter is a stronger simple baseline; no learned predictive advantage was tested.",
+    "folds": "The restricted set representation executes, but observed coverage is below the target and pair-level conclusions are completely ambiguous. No useful new inference contribution demonstrated.",
+    "library": "Real assay test could not be completed from the checked sources; synthetic simultaneous calibration is an established baseline and not biological validation.",
+    "chemistry": "Matched contrasts exist, but contextual edit transfer does not reliably improve on the zero-change control across source/scaffold exclusions. No broad chemical-transfer benefit established."
+  },
+  "verification": {
+    "download_hashes_checked": 58,
+    "source_snapshots_checked": [
+      "results/runs/rna_ijcai_pilots_20261109_v1/folds_manifest.json",
+      "results/runs/rna_ijcai_pilots_20261109_v1/chemistry_manifest.json",
+      "results/runs/rna_ijcai_pilots_20261109_v1/repair_manifest.json",
+      "results/runs/rna_ijcai_pilots_20261109_v1/library_manifest.json",
+      "results/runs/rna_ijcai_pilots_20261109_v1/search_manifest.json",
+      "results/runs/rna_ijcai_pilot_controls_20261109_v1/folds_manifest.json",
+      "results/runs/rna_ijcai_pilot_controls_20261109_v1/chemistry_manifest.json",
+      "results/runs/rna_ijcai_pilot_controls_20261109_v1/search_manifest.json",
+      "results/runs/rna_ijcai_search_filter_20261109_v1/search_manifest.json"
+    ],
+    "graph_input_sha256": {
+      "graph": "04bad716fa013c06c7a02cef3eaac919eda6617fd08150612900e3df74c911d9",
+      "nodes": "66caf0ecd96f06b87e6f61c011f1fcc0f2d9a2b090729f705b3151445b894c0d",
+      "rna_features": "7f59d1d8598c456e1ad427a26a9237b4ade8955d86886be0623daa7e49f8c91d",
+      "coverage": "189b66df55d26697bc136e2ec35769e405426c35aa5ac4b869f07d9d520a0a36"
+    },
+    "chemical_prediction_replays": [
+      {
+        "seed": 11,
+        "model": "additive",
+        "mae": 3.0390848126235026,
+        "r2": -0.10668712467701091,
+        "max_replay_error": 0.0
+      },
+      {
+        "seed": 11,
+        "model": "contextual",
+        "mae": 3.0342695784265605,
+        "r2": -0.10500714369666375,
+        "max_replay_error": 0.0
+      },
+      {
+        "seed": 23,
+        "model": "additive",
+        "mae": 13.87687247289741,
+        "r2": -0.46311560520879147,
+        "max_replay_error": 0.0
+      },
+      {
+        "seed": 23,
+        "model": "contextual",
+        "mae": 13.859184558483273,
+        "r2": -0.4315169081202439,
+        "max_replay_error": 0.0
+      },
+      {
+        "seed": 37,
+        "model": "additive",
+        "mae": 13.016381615777131,
+        "r2": -0.03590853470044286,
+        "max_replay_error": 0.0
+      },
+      {
+        "seed": 37,
+        "model": "contextual",
+        "mae": 12.995402875937948,
+        "r2": -0.032295799186021545,
+        "max_replay_error": 0.0
+      }
+    ],
+    "fold_reference_coverage_recomputed": 0.8333333333333334,
+    "repository_tests": {
+      "tests": 458,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "scope": "Same-author scripted recomputation of stored evidence; not independent peer review."
+  },
+  "conclusion": "No candidate is established as a successful new IJCAI method. These are restricted prototypes/data audits, not a refutation of all possible methods in each direction. Post-pilot controls are disclosed separately."
+}

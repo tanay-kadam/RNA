@@ -1,0 +1,217 @@
+{
+  "status": "complete",
+  "cases": 120,
+  "modes": {
+    "exact": {
+      "feasible": 118,
+      "mean_cost_on_own_feasible": 1.3728813559322033,
+      "total_seconds": 0.11973821464926004,
+      "common_with_exact": 118,
+      "mean_cost_common": 1.3728813559322033,
+      "exact_mean_cost_common": 1.3728813559322033
+    },
+    "coverage": {
+      "feasible": 87,
+      "mean_cost_on_own_feasible": 1.0229885057471264,
+      "total_seconds": 0.15023576840758324,
+      "common_with_exact": 87,
+      "mean_cost_common": 1.0229885057471264,
+      "exact_mean_cost_common": 1.0229885057471264
+    },
+    "preserve": {
+      "feasible": 87,
+      "mean_cost_on_own_feasible": 1.0229885057471264,
+      "total_seconds": 0.15017374930903316,
+      "common_with_exact": 87,
+      "mean_cost_common": 1.0229885057471264,
+      "exact_mean_cost_common": 1.0229885057471264
+    },
+    "adjacent": {
+      "feasible": 93,
+      "mean_cost_on_own_feasible": 2.086021505376344,
+      "total_seconds": 0.25929864030331373,
+      "common_with_exact": 93,
+      "mean_cost_common": 2.086021505376344,
+      "exact_mean_cost_common": 1.3118279569892473
+    }
+  },
+  "exhaustive_checks": [
+    {
+      "node": 3798,
+      "feasible": true,
+      "cost": 1,
+      "examined": 4,
+      "seconds": 0.000241975300014019
+    },
+    {
+      "node": 7482,
+      "feasible": true,
+      "cost": 1,
+      "examined": 2,
+      "seconds": 0.00012346124276518822
+    },
+    {
+      "node": 6213,
+      "feasible": true,
+      "cost": 1,
+      "examined": 13,
+      "seconds": 0.0008080187253654003
+    },
+    {
+      "node": 3439,
+      "feasible": true,
+      "cost": 1,
+      "examined": 4,
+      "seconds": 0.0002329070121049881
+    },
+    {
+      "node": 5528,
+      "feasible": true,
+      "cost": 2,
+      "examined": 21,
+      "seconds": 0.0013309656642377377
+    },
+    {
+      "node": 9520,
+      "feasible": true,
+      "cost": 2,
+      "examined": 128,
+      "seconds": 0.006471517961472273
+    },
+    {
+      "node": 2830,
+      "feasible": true,
+      "cost": 2,
+      "examined": 84,
+      "seconds": 0.0052336291410028934
+    },
+    {
+      "node": 9040,
+      "feasible": true,
+      "cost": 1,
+      "examined": 16,
+      "seconds": 0.0009695650078356266
+    },
+    {
+      "node": 3860,
+      "feasible": true,
+      "cost": 1,
+      "examined": 10,
+      "seconds": 0.0006057610735297203
+    },
+    {
+      "node": 9565,
+      "feasible": true,
+      "cost": 1,
+      "examined": 3,
+      "seconds": 0.00017910590395331383
+    },
+    {
+      "node": 8298,
+      "feasible": true,
+      "cost": 1,
+      "examined": 6,
+      "seconds": 0.00035487813875079155
+    },
+    {
+      "node": 9703,
+      "feasible": true,
+      "cost": 1,
+      "examined": 2,
+      "seconds": 0.0001201992854475975
+    },
+    {
+      "node": 8457,
+      "feasible": true,
+      "cost": 1,
+      "examined": 6,
+      "seconds": 0.00034399284049868584
+    },
+    {
+      "node": 4895,
+      "feasible": true,
+      "cost": 2,
+      "examined": 92,
+      "seconds": 0.005316118244081736
+    },
+    {
+      "node": 1914,
+      "feasible": true,
+      "cost": 2,
+      "examined": 21,
+      "seconds": 0.0011422350071370602
+    },
+    {
+      "node": 2101,
+      "feasible": true,
+      "cost": 2,
+      "examined": 17,
+      "seconds": 0.0009232382290065289
+    },
+    {
+      "node": 8451,
+      "feasible": true,
+      "cost": 1,
+      "examined": 15,
+      "seconds": 0.0008030310273170471
+    },
+    {
+      "node": 2329,
+      "feasible": true,
+      "cost": 3,
+      "examined": 211,
+      "seconds": 0.012073488906025887
+    },
+    {
+      "node": 8320,
+      "feasible": true,
+      "cost": 1,
+      "examined": 3,
+      "seconds": 0.0001730700023472309
+    },
+    {
+      "node": 4359,
+      "feasible": true,
+      "cost": 1,
+      "examined": 3,
+      "seconds": 0.00017887214198708534
+    },
+    {
+      "node": 4897,
+      "feasible": true,
+      "cost": 1,
+      "examined": 15,
+      "seconds": 0.0008053197525441647
+    },
+    {
+      "node": 4955,
+      "feasible": true,
+      "cost": 1,
+      "examined": 11,
+      "seconds": 0.0006099180318415165
+    },
+    {
+      "node": 3416,
+      "feasible": true,
+      "cost": 1,
+      "examined": 6,
+      "seconds": 0.0003316309303045273
+    },
+    {
+      "node": 8338,
+      "feasible": true,
+      "cost": 1,
+      "examined": 9,
+      "seconds": 0.0004912628792226315
+    }
+  ],
+  "invalid_outputs": 0,
+  "index_seconds": 0.5804169899784029,
+  "motifs": 5503,
+  "states": 7495,
+  "control": "coverage",
+  "relative_edit_gain_common": 0.0,
+  "advantage_screen": false,
+  "functional": true,
+  "scope": "substitution-only constrained real RNA fragments; seed motifs, not binding outcomes"
+}

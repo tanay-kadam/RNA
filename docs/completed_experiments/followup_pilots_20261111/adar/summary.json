@@ -1,0 +1,32 @@
+{
+  "status": "data_blocked_in_bounded_audit",
+  "method_fitted": false,
+  "mirror_run_count": 90,
+  "mirror_fastq_bytes": 124113430638,
+  "example_columns": [
+    "Unnamed: 0",
+    "A",
+    "C",
+    "G",
+    "T",
+    "coverage",
+    "level",
+    "pos",
+    "ref",
+    "ref_base"
+  ],
+  "example_reference_count": 663,
+  "provided_example_reference_sequences": 663,
+  "guide_resolved_reference_targets_in_example": [
+    "GAPDH"
+  ],
+  "cluster_run_count": 60,
+  "cluster_amplicon_target": "Mecp2",
+  "requirements": {
+    "targets": 6,
+    "series": 2,
+    "joint_outcomes": true
+  },
+  "reason": "Downloaded source tables provide site-level editing or assay summaries; the usable guide-resolved reference example covers one gene. Raw MIRROR reads and guide/barcode reconstruction could permit more, but six-target linked outcomes across the declared series were not reconstructed. No desired-only labels inferred from marginals.",
+  "limitation": "This is a bounded reconstruction/data-readiness result, not proof the public raw reads cannot support the task. No joint-outcome method was tested."
+}

@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "tests/test_arm_sensitivity.py",
+        "-q"
+      ],
+      "log": "focused_tests.log",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_final_project.py"
+      ],
+      "log": "runner_console.log",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "tests/",
+        "-q",
+        "--junitxml=results/runs/rna_final_project_20261114_v1/final_tests.xml"
+      ],
+      "log": "final_tests.log",
+      "exit_code": 0
+    }
+  ],
+  "status": "complete"
+}

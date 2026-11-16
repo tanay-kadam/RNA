@@ -1,0 +1,21 @@
+run_name: rna_final_project_20261114_v1
+seed: 20261114
+results_dir: results/runs
+source_config: configs/rna_cold_training.yaml
+source_partition: 20261117
+source_condition: raw_seed
+initialization_seeds: [11, 23, 37]
+feature_coverage: data/embeddings/meeting_20261022/feature_coverage.json
+sequence_bank: results/runs/rna_pairing_20261102_v1/sequence_bank.json
+query_partition: test
+maximum_queries: 32
+maximum_targets: 64
+minimum_target_length: 80
+target_partition: warm
+target_arms: 0
+intervals: [[0.0, 1.0], [0.1, 0.9]]
+top_k: 5
+grid_points: 401
+rank_tolerance: 0.00000001
+threads: 4
+design_file: docs/final_project_plan.md

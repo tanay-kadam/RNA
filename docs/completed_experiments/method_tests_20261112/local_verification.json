@@ -1,0 +1,33 @@
+{
+  "status": "verified_locally",
+  "archive_sha256": "58a3c798a09df31c563db8d673a44c804468cbf2c1de9bbf4f200988649b5a9e",
+  "manifested_files_verified": 59,
+  "primary_and_alternate_prediction_arrays_recomputed": 216,
+  "full_remote_suite": {
+    "tests": 564,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 564
+  },
+  "final_current_checkout_suite": {
+    "tests": 582,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "supplemental_sha256": {
+    "full_current_checkout.xml": "2e79e3c5e3e94b6816ceae70830c4ae9fdd107a5df4eb0749765d2cd98c1d83b",
+    "full_current_checkout.log": "5455531dd4d5ad687bb33a1d36d1d28c99d5013441ca1154358ec1ef668577a7",
+    "current_checkout_test_status.json": "93124186ab6dc5b278e9a41e74ee1a4fed41b3094f7a678b906d81ab05bb52ff",
+    "current_checkout_test_inventory.json": "ff60fb5e54b3737211a2541f6de5f20ac0ff6e24302f959c3a73300d0aa77590",
+    "comparison.csv": "e306206566265f7d4ca1cfee5dacc842b87ef7507d17226cc14c1b568e46ca32"
+  },
+  "frozen_method_source_checks": {
+    "scripts/run_method_tests.py": "exact_bytes",
+    "src/models/method_tests.py": "exact_bytes",
+    "src/models/rna_pairing.py": "same_source_after_CRLF_to_LF",
+    "configs/rna_method_tests_20261112.yaml": "exact_bytes",
+    "docs/method_tests_plan_20261112.md": "exact_bytes"
+  }
+}

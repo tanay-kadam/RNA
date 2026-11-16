@@ -1,0 +1,52 @@
+{
+  "edit": {
+    "cases": 120,
+    "exact_feasible": 118,
+    "lookahead_feasible": 113,
+    "exact_mean_cost_common": 1.2831858407079646,
+    "lookahead_mean_cost_common": 1.2831858407079646,
+    "generic_search_optima": 117,
+    "generic_search_statuses": {
+      "optimal": 117,
+      "infeasible": 0,
+      "timeout": 0,
+      "cost_bound": 3
+    },
+    "exact_total_seconds": 0.12342877592891455,
+    "lookahead_total_seconds": 1.0714694340713322,
+    "generic_total_seconds": 1.6743906340561807,
+    "exact_seconds_on_generic_optima": 0.12013750802725554,
+    "generic_seconds_on_optima": 0.5614446280524135
+  },
+  "ambiguity": {
+    "queries": 128,
+    "exact_certificates": 72,
+    "pairwise_bound_certificates": 48,
+    "independent_bound_certificates": 24,
+    "queries_with_exact_additions_over_pairwise": 21,
+    "endpoint_false_certificates": 4,
+    "grid_false_certificates": 1
+  },
+  "timing": {
+    "variants": 4000,
+    "output_hash_checks": 24,
+    "median_seconds": {
+      "full": 5.197484822943807,
+      "local": 0.29040050506591797,
+      "indexed": 0.23531664442270994
+    },
+    "local_speedup": 1.2340839968134953,
+    "full_speedup": 22.08719589595766,
+    "descriptive_target_bootstrap_local_speedup_95": [
+      1.252885638397322,
+      1.2714538500283248
+    ],
+    "index_setup_seconds": 0.30011786380782723,
+    "indexed_setup_plus_workload_seconds": 0.5354345082305372,
+    "local_workload_seconds": 0.29040050506591797,
+    "beats_local_including_incremental_index_setup": false,
+    "dictionary_setup_is_common_and_excluded": true
+  },
+  "status": "complete",
+  "scope": "post-primary controls specified after initial diagnostics; unchanged algorithms and cohorts"
+}

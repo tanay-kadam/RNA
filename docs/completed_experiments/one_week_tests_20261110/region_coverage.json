@@ -1,0 +1,26 @@
+{
+  "train": {
+    "pairs": 8432,
+    "with_neighbor": 5705,
+    "with_region_overlap": 769,
+    "region_overlap_fraction": 0.09120018975332068,
+    "neighbor_limit": 16,
+    "location_source": "exact canonical six-base seed matches, not verified contacts"
+  },
+  "val": {
+    "pairs": 1246,
+    "with_neighbor": 487,
+    "with_region_overlap": 31,
+    "region_overlap_fraction": 0.024879614767255216,
+    "neighbor_limit": 16,
+    "location_source": "exact canonical six-base seed matches, not verified contacts"
+  },
+  "test": {
+    "pairs": 1954,
+    "with_neighbor": 926,
+    "with_region_overlap": 76,
+    "region_overlap_fraction": 0.038894575230296824,
+    "neighbor_limit": 16,
+    "location_source": "exact canonical six-base seed matches, not verified contacts"
+  }
+}

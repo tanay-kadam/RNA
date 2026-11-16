@@ -1,0 +1,458 @@
+{
+  "status": "complete",
+  "task": "sampling",
+  "selection": {
+    "task": "sampling",
+    "settings": {
+      "independent": 1,
+      "nuisance": 1,
+      "degree": 1,
+      "degree_nuisance": 0,
+      "joint": 1
+    },
+    "mean_validation_ap": {
+      "independent": 0.5844411930235839,
+      "nuisance": 0.5383032750013893,
+      "degree": 0.5648701392965293,
+      "degree_nuisance": 0.5607258859312283,
+      "joint": 0.5653844130209152
+    },
+    "candidate": "joint",
+    "control": "independent",
+    "paired_validation_differences": [
+      -0.018601283828642234,
+      -0.015457445888004906,
+      -0.023111610291359108
+    ],
+    "validation_ap_gain": -0.01905678000266864,
+    "accuracy_screen_passed": false,
+    "selection_basis": "validation only; final test scores not computed",
+    "selected_checkpoint_sha256": {
+      "independent_11": "339359838c4902c51f266e13d0d71125943c09518eaa7e6d0e229d37df5a72f3",
+      "independent_23": "46c6e7ff2692f22653391ac903b8126066e464bbfb8be8853790514cf60f9609",
+      "independent_37": "89a96ea70cf24f4622e8bf14de4704061abcffdc2cfd058adbfaed49a9d54bfa",
+      "nuisance_11": "62b0a0d28d16a4e30f81b93e1b9ce7532171cdbada058df7aea233a3f688c4d4",
+      "nuisance_23": "5a98d8eabc883f8cdeec0d6cd7d555a8d713e43d7b4b42a49f769c123e5834f1",
+      "nuisance_37": "8a9d5b9540f26fa3f0187fd42dd3eb7f5c11be9780021fd45e8d35c30cdfa8fa",
+      "degree_11": "b808f28b7b06de80714dcbed6305ecf1625c4e61dd44d1447d8da56007804698",
+      "degree_23": "89e859c9a15cda6365025419932813950acf189af7397faa76bf4418a35b60f3",
+      "degree_37": "a8d929e38a4cb7e25f803e452ba36354d7293f7769f82797ced5a6f715008c44",
+      "degree_nuisance_11": "97c1f05f7b925eb17eabb70a615ece72fdebe515b8de0c635446f250f50d2f86",
+      "degree_nuisance_23": "e545a2bfe3c9e191a0d3394ee915a3be045f15574c7582d055e83ebe96a8caef",
+      "degree_nuisance_37": "2f06b8ab0ad2a73c44e25a474112b5c32cbd5cb3a395c0cad8ba77d20150415a",
+      "joint_11": "58489397855f01a840d41564ab3ad9202f00763d55c33559e23ff80f9061da4f",
+      "joint_23": "c8e5e414d0d43a0345dd109c106d07f09de64485e7fb01f155436c461a48c509",
+      "joint_37": "ec37eef2f4daf3b25868a782175910f131694f32254d0b78189dbf044e0afe7e"
+    }
+  },
+  "results": [
+    {
+      "mode": "independent",
+      "seed": 11,
+      "setting": 1,
+      "val": {
+        "ap": 0.5844685315232996,
+        "auroc": 0.5858402923811995
+      },
+      "val_alternate": {
+        "ap": 0.571873163055906,
+        "auroc": 0.5435844331343043
+      },
+      "test": {
+        "ap": 0.626634018580775,
+        "auroc": 0.6363258020197159
+      },
+      "test_alternate": {
+        "ap": 0.6615044963877414,
+        "auroc": 0.6543523410579235
+      }
+    },
+    {
+      "mode": "independent",
+      "seed": 23,
+      "setting": 1,
+      "val": {
+        "ap": 0.5864947996868219,
+        "auroc": 0.596794008503561
+      },
+      "val_alternate": {
+        "ap": 0.5868433686473106,
+        "auroc": 0.571589423550062
+      },
+      "test": {
+        "ap": 0.6328572800613036,
+        "auroc": 0.6338655060487848
+      },
+      "test_alternate": {
+        "ap": 0.6833264673682846,
+        "auroc": 0.6725640094455666
+      }
+    },
+    {
+      "mode": "independent",
+      "seed": 37,
+      "setting": 1,
+      "val": {
+        "ap": 0.5823602478606303,
+        "auroc": 0.5884339520584616
+      },
+      "val_alternate": {
+        "ap": 0.5776908267678653,
+        "auroc": 0.5591257775721389
+      },
+      "test": {
+        "ap": 0.6220146604826207,
+        "auroc": 0.6171849667893472
+      },
+      "test_alternate": {
+        "ap": 0.6832153914438154,
+        "auroc": 0.6667467185693079
+      }
+    },
+    {
+      "mode": "nuisance",
+      "seed": 11,
+      "setting": 1,
+      "val": {
+        "ap": 0.5401130718704101,
+        "auroc": 0.538447014646657
+      },
+      "val_alternate": {
+        "ap": 0.5532422284254495,
+        "auroc": 0.5439039078737671
+      },
+      "test": {
+        "ap": 0.5598593980387283,
+        "auroc": 0.5565483652068688
+      },
+      "test_alternate": {
+        "ap": 0.6278576417090503,
+        "auroc": 0.6157968901927773
+      }
+    },
+    {
+      "mode": "nuisance",
+      "seed": 23,
+      "setting": 1,
+      "val": {
+        "ap": 0.5403235773131195,
+        "auroc": 0.5459718013677082
+      },
+      "val_alternate": {
+        "ap": 0.5575791815572639,
+        "auroc": 0.556910569105691
+      },
+      "test": {
+        "ap": 0.5561580607380763,
+        "auroc": 0.5555020708605354
+      },
+      "test_alternate": {
+        "ap": 0.6185962548524664,
+        "auroc": 0.623575592146992
+      }
+    },
+    {
+      "mode": "nuisance",
+      "seed": 37,
+      "setting": 1,
+      "val": {
+        "ap": 0.5344731758206381,
+        "auroc": 0.5385987982418861
+      },
+      "val_alternate": {
+        "ap": 0.5649463559571553,
+        "auroc": 0.5623333773988146
+      },
+      "test": {
+        "ap": 0.5489747068240498,
+        "auroc": 0.5455622745703674
+      },
+      "test_alternate": {
+        "ap": 0.6175550026284887,
+        "auroc": 0.6188979949090336
+      }
+    },
+    {
+      "mode": "degree",
+      "seed": 11,
+      "setting": 1,
+      "val": {
+        "ap": 0.5642736907092865,
+        "auroc": 0.5880609323744289
+      },
+      "val_alternate": {
+        "ap": 0.5421686808769624,
+        "auroc": 0.547885866731296
+      },
+      "test": {
+        "ap": 0.6074833753334961,
+        "auroc": 0.6306514101574121
+      },
+      "test_alternate": {
+        "ap": 0.640616065081334,
+        "auroc": 0.6496211899338776
+      }
+    },
+    {
+      "mode": "degree",
+      "seed": 23,
+      "setting": 1,
+      "val": {
+        "ap": 0.5693072624898698,
+        "auroc": 0.5985054835273405
+      },
+      "val_alternate": {
+        "ap": 0.5660531713299747,
+        "auroc": 0.5646298315964189
+      },
+      "test": {
+        "ap": 0.6236126123935903,
+        "auroc": 0.6554983937877527
+      },
+      "test_alternate": {
+        "ap": 0.6137767096923473,
+        "auroc": 0.62810758975715
+      }
+    },
+    {
+      "mode": "degree",
+      "seed": 37,
+      "setting": 1,
+      "val": {
+        "ap": 0.5610294646904315,
+        "auroc": 0.5761128037281731
+      },
+      "val_alternate": {
+        "ap": 0.5466075809918717,
+        "auroc": 0.540425029927806
+      },
+      "test": {
+        "ap": 0.6121735389881364,
+        "auroc": 0.6401248867628724
+      },
+      "test_alternate": {
+        "ap": 0.6074410495470457,
+        "auroc": 0.6085922189550632
+      }
+    },
+    {
+      "mode": "degree_nuisance",
+      "seed": 11,
+      "setting": 0,
+      "val": {
+        "ap": 0.5597681409248038,
+        "auroc": 0.5789382783508759
+      },
+      "val_alternate": {
+        "ap": 0.5614927523326538,
+        "auroc": 0.5683455615043955
+      },
+      "test": {
+        "ap": 0.6013814871037017,
+        "auroc": 0.6293744630638038
+      },
+      "test_alternate": {
+        "ap": 0.6127963690206745,
+        "auroc": 0.6250516711322798
+      }
+    },
+    {
+      "mode": "degree_nuisance",
+      "seed": 23,
+      "setting": 0,
+      "val": {
+        "ap": 0.5652511765565247,
+        "auroc": 0.5977479454020609
+      },
+      "val_alternate": {
+        "ap": 0.5680854585118222,
+        "auroc": 0.5741677132218477
+      },
+      "test": {
+        "ap": 0.6066776562259988,
+        "auroc": 0.6448967243967093
+      },
+      "test_alternate": {
+        "ap": 0.6187763168049241,
+        "auroc": 0.6383765474144352
+      }
+    },
+    {
+      "mode": "degree_nuisance",
+      "seed": 37,
+      "setting": 0,
+      "val": {
+        "ap": 0.5571583403123566,
+        "auroc": 0.5779857213032416
+      },
+      "val_alternate": {
+        "ap": 0.561770564095794,
+        "auroc": 0.5709927034907205
+      },
+      "test": {
+        "ap": 0.5854454907124704,
+        "auroc": 0.6149185528378645
+      },
+      "test_alternate": {
+        "ap": 0.6068075119416859,
+        "auroc": 0.6232040620622596
+      }
+    },
+    {
+      "mode": "joint",
+      "seed": 11,
+      "setting": 1,
+      "val": {
+        "ap": 0.5658672476946573,
+        "auroc": 0.5937771945608118
+      },
+      "val_alternate": {
+        "ap": 0.5609639248095384,
+        "auroc": 0.5730119123684462
+      },
+      "test": {
+        "ap": 0.6024707321366415,
+        "auroc": 0.6283448826846642
+      },
+      "test_alternate": {
+        "ap": 0.6111050345363741,
+        "auroc": 0.6214250689087895
+      }
+    },
+    {
+      "mode": "joint",
+      "seed": 23,
+      "setting": 1,
+      "val": {
+        "ap": 0.571037353798817,
+        "auroc": 0.6068305837505084
+      },
+      "val_alternate": {
+        "ap": 0.5722001399103261,
+        "auroc": 0.578476950081154
+      },
+      "test": {
+        "ap": 0.6080568402335595,
+        "auroc": 0.6388830390003711
+      },
+      "test_alternate": {
+        "ap": 0.6110500909753288,
+        "auroc": 0.6312890253025376
+      }
+    },
+    {
+      "mode": "joint",
+      "seed": 37,
+      "setting": 1,
+      "val": {
+        "ap": 0.5592486375692712,
+        "auroc": 0.5874887542154443
+      },
+      "val_alternate": {
+        "ap": 0.5596714358250152,
+        "auroc": 0.5730835187755672
+      },
+      "test": {
+        "ap": 0.5839317638833619,
+        "auroc": 0.6064078007427687
+      },
+      "test_alternate": {
+        "ap": 0.5962476712785343,
+        "auroc": 0.6155324678802201
+      }
+    }
+  ],
+  "fixture_only": false,
+  "coverage": {
+    "training_positives": 1282,
+    "assignments": {
+      "independent": {
+        "solver": "independent sampling",
+        "success": true,
+        "pairs": 1282,
+        "unique_pairs": 1282,
+        "target_marginal_l1": 1440,
+        "guide_stratum_l1": 1318,
+        "mean_nuisance_cost": 0.7658273568798246,
+        "wall_seconds": 3.9498127810657024
+      },
+      "nuisance": {
+        "solver": "independent sampling",
+        "success": true,
+        "pairs": 1282,
+        "unique_pairs": 1282,
+        "target_marginal_l1": 1812,
+        "guide_stratum_l1": 888,
+        "mean_nuisance_cost": 0.11128871378528067,
+        "wall_seconds": 4.171963955275714
+      },
+      "degree": {
+        "solver": "scipy.linprog",
+        "success": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": 75.20955208073852,
+        "candidate_edges": 130304,
+        "pairs": 1282,
+        "unique_pairs": 1282,
+        "target_marginal_l1": 0,
+        "guide_stratum_l1": 1154,
+        "mean_nuisance_cost": 0.7034341980893508,
+        "wall_seconds": 35.00354931410402
+      },
+      "degree_nuisance": {
+        "solver": "scipy.linprog",
+        "success": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": 407.6024398062979,
+        "candidate_edges": 130304,
+        "pairs": 1282,
+        "unique_pairs": 1282,
+        "target_marginal_l1": 0,
+        "guide_stratum_l1": 902,
+        "mean_nuisance_cost": 0.3179421466012455,
+        "wall_seconds": 34.447456911206245
+      },
+      "joint": {
+        "solver": "scipy.milp",
+        "success": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": 1041.8739671926216,
+        "mip_gap": 0.0,
+        "candidate_edges": 130304,
+        "pairs": 1282,
+        "unique_pairs": 1282,
+        "target_marginal_l1": 0,
+        "guide_stratum_l1": 28,
+        "mean_nuisance_cost": 0.37587625546709236,
+        "wall_seconds": 6.100750907789916
+      }
+    },
+    "evaluation": {
+      "val": {
+        "fixed_candidates": 2949,
+        "alternate_candidates": 2952
+      },
+      "test": {
+        "fixed_candidates": 1547,
+        "alternate_candidates": 1546
+      }
+    },
+    "scope": "recorded versus unreported; per-guide strata imply corresponding seed-family marginals; exact assignment is established optimization"
+  },
+  "diagnostics": [],
+  "descriptive_head_group_bootstrap_95_interval_ap_difference": {
+    "val": [
+      -0.03806088976141841,
+      0.007464042637490848
+    ],
+    "test": [
+      -0.05585878710941521,
+      -0.0010951292657721584
+    ]
+  },
+  "bootstrap_scope": "conditional on reused split and weak labels; head groups only; shared tails/sources remain dependencies",
+  "limitation": "compact prototype on reused internal recorded/unreported candidate cohorts; no independent external or literature-first validation"
+}

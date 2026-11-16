@@ -1,0 +1,39 @@
+{
+  "train": {
+    "eligible_queries": 300,
+    "recorded": 968,
+    "unreported": 910,
+    "queries_missing_one_class": 85,
+    "capped_targets": 0,
+    "excluded_orientations": {
+      "query_arm_count": 8503,
+      "target_arm_count": 13
+    }
+  },
+  "val": {
+    "eligible_queries": 171,
+    "recorded": 491,
+    "unreported": 487,
+    "queries_missing_one_class": 0,
+    "capped_targets": 1198,
+    "excluded_orientations": {
+      "target_not_warm": 297,
+      "query_arm_count": 1311,
+      "query_wrong_partition": 3198,
+      "target_arm_count": 5
+    }
+  },
+  "test": {
+    "eligible_queries": 100,
+    "recorded": 331,
+    "unreported": 331,
+    "queries_missing_one_class": 0,
+    "capped_targets": 0,
+    "excluded_orientations": {
+      "query_wrong_partition": 2166,
+      "target_not_warm": 155,
+      "query_arm_count": 1843,
+      "target_arm_count": 14
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "status": "verified_locally",
+  "archive": {
+    "archive": "results/runs/rna_deadline_tests_20261113_v1_evidence.zip",
+    "sha256": "0d4e40a3f45b49d1cf389a0c6b3031e032434616f03a5417568dbae5f3878c65",
+    "bytes": 12507253,
+    "files": 58
+  },
+  "manifested_payload_hashes": 57,
+  "source_checks": {
+    "configs/rna_deadline_tests_20261113.yaml": "exact_bytes",
+    "docs/deadline_tests_plan_20261113.md": "exact_bytes",
+    "src/models/deadline_projects.py": "exact_bytes",
+    "scripts/run_deadline_tests.py": "exact_bytes",
+    "scripts/verify_deadline_tests.py": "exact_bytes",
+    "tests/test_deadline_projects.py": "exact_bytes",
+    "configs/rna_deadline_controls_20261113.yaml": "exact_bytes",
+    "docs/deadline_controls_plan_20261113.md": "exact_bytes",
+    "scripts/check_deadline_controls.py": "exact_bytes"
+  },
+  "normalized_test_inventory_files": 79,
+  "tests": {
+    "focused_tests.xml": {
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_tests.xml": {
+      "tests": 625,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final_tests.xml": {
+      "tests": 629,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "independent_mixture_rank_checks": 32768,
+  "decay_action_prediction_array_pairs": 60,
+  "normalized_bin_prediction_arrays": 72,
+  "limitation": "local score consistency and hash verification; full input-based metric and checkpoint replay performed on Seeklab"
+}

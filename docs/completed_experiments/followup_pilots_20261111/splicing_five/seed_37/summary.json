@@ -1,0 +1,68 @@
+{
+  "direct": {
+    "selected_weight_decay": 0.0001,
+    "selected_epoch": 18,
+    "metrics": {
+      "validation": {
+        "wasserstein": 0.18291306495666504,
+        "tail_mae": 0.20349766314029694
+      },
+      "test": {
+        "wasserstein": 0.15027086436748505,
+        "tail_mae": 0.20353038609027863
+      },
+      "train": {
+        "wasserstein": 0.09073057770729065,
+        "tail_mae": 0.10869837552309036
+      },
+      "test_composition": {
+        "wasserstein": 0.1422441303730011,
+        "tail_mae": 0.1785968542098999
+      }
+    }
+  },
+  "location_scale": {
+    "selected_weight_decay": 0.01,
+    "selected_epoch": 18,
+    "metrics": {
+      "validation": {
+        "wasserstein": 0.19639845192432404,
+        "tail_mae": 0.22349514067173004
+      },
+      "test": {
+        "wasserstein": 0.1434745043516159,
+        "tail_mae": 0.18660150468349457
+      },
+      "train": {
+        "wasserstein": 0.1104496493935585,
+        "tail_mae": 0.1522321105003357
+      },
+      "test_composition": {
+        "wasserstein": 0.14489172399044037,
+        "tail_mae": 0.22502119839191437
+      }
+    }
+  },
+  "transport": {
+    "selected_weight_decay": 0.0001,
+    "selected_epoch": 24,
+    "metrics": {
+      "validation": {
+        "wasserstein": 0.19320175051689148,
+        "tail_mae": 0.22881127893924713
+      },
+      "test": {
+        "wasserstein": 0.1452036052942276,
+        "tail_mae": 0.18488268554210663
+      },
+      "train": {
+        "wasserstein": 0.10403821617364883,
+        "tail_mae": 0.1194634884595871
+      },
+      "test_composition": {
+        "wasserstein": 0.13747891783714294,
+        "tail_mae": 0.17748530209064484
+      }
+    }
+  }
+}
