@@ -1,5 +1,13 @@
 # Non-Coding RNA Knowledge Graph
 
+**Current presentation (November 18, 2026):**
+[RNA knowledge graph presentation](output/final_project/presentation_knowledge_graph.pptx)
+and [speaking guide](output/final_project/KG_PRESENTATION_GUIDE.md).
+The revised deck makes KG construction, evidence provenance, graph learning,
+pairing integration and the measured RNA results the main story. It retains
+the unsuccessful arm-training comparison and detailed checks as supporting
+material. The earlier report, deck and submission ZIP remain preserved.
+
 **Laptop-return backup (November 16, 2026):** use the
 [current recovery guide](docs/LAPTOP_HANDOFF_20261116.md). It links the saved
 report, editable slides, offline demo, submission ZIP, earlier submission backup

@@ -1,5 +1,10 @@
 # Recovering this project after returning the laptop
 
+**Presentation update, November 18:** the revised KG-centered deck is
+`output/final_project/presentation_knowledge_graph.pptx`; its speaking guide is
+`output/final_project/KG_PRESENTATION_GUIDE.md`. It supersedes the earlier
+nine-slide planning recommendation below. The old deck and ZIP are preserved.
+
 The professor has approved presenting the existing RNA results. Lead the
 presentation with sequence/graph/pairing prediction and its controls. The
 arm-uncertainty training extension failed its declared performance gate;

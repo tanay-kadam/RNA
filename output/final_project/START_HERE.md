@@ -1,5 +1,12 @@
 # RNA course project submission
 
+**Updated presentation, November 18:** use `presentation_knowledge_graph.pptx`
+and `KG_PRESENTATION_GUIDE.md` for the KG-centered talk (14 main slides plus
+four appendix slides). It explains the actual RNA-only learning projection,
+established model components, positive pairing comparisons and unsuccessful
+arm-training extension. The `presentation.pptx` and submission ZIP listed
+below preserve the earlier arm-centered version.
+
 **Learning under Mature-Arm Uncertainty for ncRNA Interaction Prediction**
 
 Tanay Kadam - North Carolina State University - ECE 592 / CSC 591
