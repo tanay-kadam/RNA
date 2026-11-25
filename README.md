@@ -1,5 +1,197 @@
 # Non-Coding RNA Knowledge Graph
 
+## Final report and code guide (November 25, 2026)
+
+**Submit only [the final PDF](output/final_project/final_report.pdf).**
+For editing, [download the complete Overleaf ZIP](output/final_project/RNA_Knowledge_Graph_Overleaf.zip),
+upload it as a new Overleaf project, select `main.tex` and use XeLaTeX. It uses
+NeurIPS 2024 formatting and includes this GitHub repository's link in its abstract.
+The editable source is [paper/course_project.tex](paper/course_project.tex), using
+[the official style](paper/neurips_2024.sty). A historical code ZIP is retained as
+an archive, but is not required for the final submission.
+
+The report describes an **evidence-attributed RNA knowledge graph for interaction
+prediction**. NPInter supplies interactions; Rfam supplies node annotations;
+miRBase supplies mature-arm sequences/mappings. The reported learning projection
+is RNA-only. Its selected GraphSAGE model uses adjacency and node features, not
+all stored provenance fields. RNA-FM and GraphSAGE are established models.
+
+### What was developed in this project
+
+Repository-authored code implements graph/evidence construction, RNA-specific
+pairing integration, simulated cold-head training, matched controls, relation
+ grouping, learned-head sensitivity, the shared-arm stress objective and demo.
+This does **not** claim invention of RNA-FM, GraphSAGE, seed pairing, robust
+ranking or activation-region verification. AI assistance supported code,
+experiments, analysis and writing; the student is responsible for reviewing and
+explaining the work. External author repositories, pretrained weights and
+public databases are reused assets and are not original project code.
+
+### Maintained final-project files, classes and functions
+
+| File / interface | What it does | Provenance |
+|---|---|---|
+| `src/datasets/npinter.py`: `InteractionEdge`, `iter_npinter_rows`, `parse_npinter_dir` | Represent and parse source-faithful interaction records | Project implementation; NPInter records reused |
+| `src/datasets/rfam.py`: `RfamFamily`, `RfamCatalog`, `load_rfam_families` | Load family catalog and annotate RNAs; never generate interaction edges | Project implementation; Rfam records reused |
+| `src/graph/build.py`: `GraphConfig`, `build_graph`, `add_disease_edges` | Apply configured RNA scope, consolidate undirected pairs, annotate KG; optional disease integration | Project implementation; NetworkX reused |
+| `src/graph/evidence.py` | Normalize source/method/publication fields and classify evidence consistently | Project implementation; annotations are not independent experimental verification |
+| `src/preprocessing/` | Normalize RNA types/identifiers, reconcile accessions and construct splits | Project implementation; clustering/alignment tools reused |
+| `src/models/protein_context.py`: `MeanSAGE`, `mean_adjacency` | Implement mean-neighborhood aggregation and graph/self transformations reused by the RNA scorer | Established GraphSAGE design implemented locally |
+| `src/models/rna_pairing.py`: `mature_references`, `SeedEvidence`, `PairingPredictor` | Resolve mature arms, scan target motifs, combine graph scores with gated pairing evidence | Project-specific integration; canonical seed classes reused |
+| `src/graph/cold_training.py` | Build expanded supervision and mask simulated cold-query neighborhoods | Project recipe using established inductive/graph-perturbation ideas |
+| `scripts/run_rna_cold_training.py` | Prepare, queue, select and replay equal-effort cold-training comparisons | Project orchestration; PyTorch/sklearn reused |
+| `scripts/run_one_week_tests.py`: `leakage_relations`, `leakage_task` | Build relation groups and compare sequence, graph and pairing ablations | Project audit/evaluation; standard numerical tools reused |
+| `src/models/arm_sensitivity.py`: `ArmCurve`, `certify_curve` | Represent frozen ReLU score curves; enumerate regions/crossings and return worst-rank witnesses | Project implementation of established verification/ranking ideas |
+| `scripts/run_final_project.py` | Select analysis queries without outcomes, replay checkpoints and verify neural score/rank witnesses | Project implementation; saved predictor checkpoints reused |
+| `src/models/arm_training.py`: `TorchArmCurve`, `pairing_curve`, `hinge_ranking`, `worst_mixture` | Build differentiable shared-arm curves, grouped ranking losses and worst-mixture searches | Project-specific objective/integration; robust ranking building blocks reused |
+| `scripts/run_arm_training.py`: `prepare`, `fit`, `select`, `finish` | Audit cohorts, train matched controls, lock validation selection, then score test | Project orchestration; existing features, architecture and optimizers reused |
+| `scripts/verify_arm_training.py`, `scripts/export_arm_training_demo.py` | Independently check saved metrics and export deterministic demo examples | Project implementation |
+| `scripts/build_final_project.py`, `src/web/final_project_demo.html` | Generate evidence tables/plots and an offline saved-model demonstration | Project implementation; Matplotlib/browser libraries reused |
+| `scripts/build_report_kg_figure.py`, `scripts/build_code_inventory.py` | Build the report's vector KG diagram and source-linked interface documentation | Project documentation tooling |
+| `tests/` | Parsing, graph construction, training, score/rank consistency and regression checks | Project-authored tests; pytest reused |
+| `configs/` | Freeze data scope, paths, feature/model settings, seeds and evaluation rules in YAML | Project run definitions |
+| `paper/course_project.tex`, `paper/arm_training_results.tex` | Final report narrative, methods and measured comparison tables | Project writing; official NeurIPS style reused unchanged |
+
+The [complete Python code inventory](docs/CODE_INVENTORY.md) lists each Python
+file and its classes/functions/methods, with interface descriptions and source
+line links. Tests and historical research branches are included for traceability;
+they are not all components of the selected RNA model. Additional ownership and
+input details are in [the reproduction guide](docs/FINAL_PROJECT_REPRODUCTION.md).
+
+### Review compact evidence on a new computer
+
+Use Python 3.10+ (the compact build was checked with Python 3.12):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate                 # Windows: .venv\Scripts\Activate.ps1
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-final-cpu.txt
+python -m pip install -e . --no-deps
+python scripts/verify_arm_training.py --config configs/final_submission.yaml
+python scripts/build_final_project.py --config configs/final_submission.yaml
+python -m pytest tests/test_arm_training.py tests/test_arm_sensitivity.py -q
+```
+
+Open `output/final_project/demo.html` directly in a browser. This replays saved
+scores; it performs no new foundation-model inference. `build_final_project.py`
+regenerates derived tables/plots/demo; it does not refit models or compile the PDF.
+
+### Build a new KG and feature bundle
+
+```bash
+python scripts/download_data.py
+python scripts/build_graph.py
+python scripts/report_links.py
+python scripts/extract_node_features.py
+python scripts/build_relation_embeddings.py
+python scripts/featurize_graph.py
+```
+
+These commands use `configs/rna_interaction.yaml`. Before any RNA-FM-based
+training, inspect the configured `feature_coverage.json` and require
+`rna_fm_used: true`. Source downloads, real sequences, pretrained weights and
+sufficient GPU capacity must be available. Rfam is not an interaction source.
+A new current database snapshot will not necessarily reproduce historical metrics.
+The original general KG baseline entry point is `python scripts/train_kg.py`;
+it is distinct from the selected mature-pairing experiment below.
+
+### Refit the reported cold and grouped comparisons
+
+Restore the historical inputs named by the YAML files and reproduction guide.
+Change run names and dependent input paths consistently to preserve archived runs.
+
+```bash
+python scripts/develop_rna_pairing.py --config configs/rna_pairing.yaml --action prepare
+python scripts/queue_rna_pairing.py --config configs/rna_pairing.yaml
+python scripts/run_rna_cold_training.py --config configs/rna_cold_training.yaml --action prepare
+python scripts/run_rna_cold_training.py --config configs/rna_cold_training.yaml --action queue
+python scripts/run_one_week_tests.py --config configs/rna_one_week_tests_20261110_leakage.yaml --task leakage
+```
+
+### Refit all 30 shared-arm training controls
+
+The following loops are Bash syntax. The YAML controls input paths, run name,
+architecture, seeds and schedule; restore its five required historical inputs first.
+
+```bash
+python scripts/run_arm_training.py --config configs/rna_arm_training.yaml prepare
+for seed in 11 23 37; do
+  python scripts/run_arm_training.py fit --mode ordinary --seed "$seed"
+  python scripts/run_arm_training.py fit --mode no_pairing --seed "$seed"
+done
+for mode in random independent grid exact; do
+  for weight in 0.03 0.1; do
+    for seed in 11 23 37; do
+      python scripts/run_arm_training.py fit --mode "$mode" --weight "$weight" --seed "$seed"
+    done
+  done
+done
+python scripts/run_arm_training.py select
+python scripts/run_arm_training.py finish
+python scripts/export_arm_training_demo.py
+```
+
+For the earlier frozen-checkpoint analysis:
+
+```bash
+python scripts/run_final_project.py --config configs/rna_final_project.yaml
+```
+
+### Compile the final report
+
+```bash
+python scripts/build_report_kg_figure.py
+cd paper
+pdflatex -interaction=nonstopmode -halt-on-error course_project.tex
+pdflatex -interaction=nonstopmode -halt-on-error course_project.tex
+```
+
+Alternatively, from the repository root, use Tectonic:
+
+```bash
+tectonic -X compile paper/course_project.tex --outdir output/final_project --keep-logs
+```
+
+To rebuild the self-contained Overleaf ZIP after compiling the final PDF:
+
+```bash
+python scripts/build_code_inventory.py
+python scripts/package_overleaf.py
+```
+
+The submission filename is `output/final_project/final_report.pdf`; copy the
+compiled `course_project.pdf` there after inspection. The style provenance and
+SHA256 receipt are in `paper/style_source.json`. The PDF is the only required
+course submission; its abstract links this repository.
+
+### Results and verification boundaries
+
+Primary AP is **0.77535 with pairing versus 0.74838 without pairing**.
+The separate grouped comparison is **0.64756 versus 0.55840**. The 30-fit
+arm-training follow-up completed and **did not outperform grid training or pass
+its declared gate**. The report includes these comparisons, sensitivity results,
+and explicit experiment-completion and presentation-future-work status tables.
+The proposed external benchmarking, independent corpus, PU evaluation, measured
+arm/cell context and wet-lab validation are not claimed as completed. External
+biological validation and matched author-code SOTA comparisons were not performed.
+
+The complete Seeklab environment passed **672 tests** (archived receipt:
+`docs/completed_experiments/protein_adaptive_20261114/pytest.xml`). That historical
+suite includes a separate unsuccessful protein pilot; its tests are not RNA
+biological evidence. A minimal laptop environment lacks optional DGL/author-code
+dependencies and cannot run every legacy graph test. Full-suite command:
+
+```bash
+python -m pytest tests/ -q
+```
+
+The sections below preserve earlier pipeline and research history. Their older
+metric/test counts belong to their stated experiments, not the final report's
+latest completion status.
+
+
+
 **Current presentation (November 18, 2026):**
 [RNA knowledge graph presentation](output/final_project/presentation_knowledge_graph.pptx)
 and [speaking guide](output/final_project/KG_PRESENTATION_GUIDE.md).

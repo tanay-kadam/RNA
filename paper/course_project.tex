@@ -9,32 +9,28 @@
 \makeatletter
 \renewcommand{\@noticestring}{NCSU ECE 592 / CSC 591 course project. November 2026.}
 \makeatother
-\title{Learning under Mature-Arm Uncertainty\\for ncRNA Interaction Prediction}
+\title{An RNA Knowledge Graph for Interaction Prediction\\with Sequence and Mature-miRNA Pairing Evidence}
 \author{Tanay Kadam\\North Carolina State University\\NCSU ECE 592 / CSC 591}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Predicting interactions for an RNA absent from the training graph requires
-sequence information and careful treatment of biological dependencies. We
-implement an accession-linked mature-miRNA pairing branch for an RNA-FM and
-GraphSAGE predictor, compare genuine pairing with matched controls, and audit
-relations that cross sequence-based partitions. On the development partition,
-the selected training recipe achieves average precision (AP) 0.77535 versus
-0.74838 without pairing. On a stronger grouped cohort, a separate controlled
-architecture comparison achieves AP 0.64756 versus 0.55840 for the graph model
-without pairing. These are internal results with unreported candidates as
-negatives. We additionally implement a finite-region analysis of a frozen
-learned ReLU pairing head under a shared mature-arm feature mixture. Across
-32 cold queries, 64 common targets and three saved checkpoints, the full-range
-analysis certifies \FullCertCount{} top-five memberships versus
-\FullPairCount{} with a pairwise bound; endpoint-only checks falsely accept
-\FullEndpointFalse{} memberships. We further implement query-shared worst-mixture
-training and compare it with five controls in 30 fresh fits on the grouped
-partition. This extension \ArmOutcome{}. The contribution is a problem-specific
-implementation and controlled analysis. Established uncertain-ranking and
-neural-verification ideas underpin the sensitivity method; we do not establish
-a literature-first general algorithm or biological validation.
+We construct an evidence-attributed RNA knowledge graph and investigate whether
+sequence representations, graph context and mature-miRNA pairing evidence can
+prioritize recorded RNA interactions for held-out RNAs. The pipeline normalizes
+NPInter interactions, retains available evidence provenance, annotates RNA
+entities, and learns from an RNA-only graph projection using pretrained RNA-FM
+features and a GraphSAGE-style encoder. An accession-linked pairing branch
+improves primary internal average precision (AP) from 0.74838 to 0.77535 against
+a matched no-pairing control. A separate relation-grouped architecture comparison
+obtains AP 0.64756 with graph and pairing versus 0.55840 without pairing.
+We also implement shared-arm sensitivity analysis and complete a 30-fit robust
+training comparison. The latter does not outperform grid training or pass its
+robustness/AP gate. These are internal candidate-ranking results with uncertain
+unreported negatives, not external biological validation or a state-of-the-art
+claim. The contribution is an implemented RNA-specific KG prediction pipeline
+and controlled empirical analysis. Code, configuration, evidence and running
+instructions: \url{https://github.com/tanay-kadam/RNA}.
 \end{abstract}
 
 \section{Introduction}
@@ -55,30 +51,34 @@ and a locally implemented GraphSAGE-style encoder~\cite{sage}. The application
 is research prioritization, not a diagnostic tool or a claim that every
 high-scoring pair physically binds.
 
-\paragraph{Implemented contributions.}
-First, we implement a mature-arm evidence path linked through official miRBase
-accessions, rather than inferring a mature sequence from a display name. It
-scans full resolved targets and combines pairing evidence with an
-availability-gated graph scorer. Second, we evaluate this integration against
-RNA-only and shuffled-sequence controls, disentangle label expansion and
-cold-query masking, and add a relation-grouped architecture comparison.
-Third, we implement an exploratory sensitivity procedure that enumerates
-activation regions and score crossings of the \emph{trained} pairing head
-under a shared arm-feature mixture. This procedure provides a finite check
-of worst candidate ranks within a specified candidate list and input path.
-The accompanying offline demo exposes these ranks and their witnesses.
-Fourth, we move the arm-mixture analysis into training: one adversarial
-feature-mixture parameter applies jointly to all targets of a precursor. A
-boundary-search objective trains the same graph and pairing model and is
-compared with random augmentation, independent adversaries, a finite grid,
-ordinary training and a no-pairing control.
+\paragraph{Motivation and implementation challenges.}
+Sequence-only models omit known interaction context, while graph-only models
+have limited information for new RNA entities. Integrating the two requires
+resolving identifiers and sequence coverage without introducing held-out edges
+into training. Database evidence is heterogeneous, and a precursor may map to
+two mature arms with different pairing sites. Moreover, related RNAs can cross
+an identifier-disjoint split. These limitations motivate an auditable KG
+construction process, a sequence-supported inductive scorer, candidate-specific
+pairing evidence, and explicit evaluation safeguards.
 
-These contributions go beyond running an unchanged model on a new dataset:
-they require problem-specific sequence mapping, a learned evidence branch,
-new split constraints, matched controls and analysis of the learned scorer.
-Their scope is a course implementation and empirical study. Neither the
-positive AP results nor the sensitivity implementation alone establishes
-global methodological novelty.
+\paragraph{Contributions achieved in this project.}
+\begin{itemize}
+\item An attributed RNA KG construction pipeline with RNA-scope filtering,
+identifier handling, duplicate-edge consolidation, family annotation and
+normalized source-evidence provenance.
+\item An implemented RNA-FM/graph predictor with an accession-linked,
+availability-gated mature-miRNA pairing branch that scans full resolved targets.
+\item Matched no-pairing/shuffled-pairing controls, cold-head training ablations,
+and a relation-grouped architecture comparison with reported internal AP gains.
+\item A frozen learned-head sensitivity analysis with worst-rank witnesses,
+and a completed query-shared robust-training extension with five controls.
+The extension's negative performance result is retained.
+\item Reproducible configurations, compact evidence, automated verification,
+and an offline demo, with code ownership and execution instructions.
+\end{itemize}
+RNA-FM, GraphSAGE, canonical seed pairing, robust ranking and ReLU-region
+analysis are established building blocks. Our implementation and experiments
+do not establish global methodological priority or a new general algorithm.
 
 \section{Related work and contribution boundary}
 RNA-FM supplies pretrained biological sequence representations~\cite{rnafm};
@@ -88,7 +88,10 @@ Canonical mature-miRNA seed complementarity and target-site classes are
 established biology~\cite{targetscan}, and miRBase supplies mature sequences
 and precursor relationships~\cite{mirbase}.
 
-Close RNA interaction methods limit our novelty claim. DeepLMI combines RNA-FM
+Close RNA interaction methods limit our novelty claim. ncRNAInter~\cite{ncrnainter}
+uses graph neural learning for lncRNA--miRNA interaction prediction, while
+SPGNN~\cite{spgnn} combines sequence pretraining and graph learning.
+DeepLMI combines RNA-FM
 representations with graph learning for lncRNA--miRNA interaction
 prediction~\cite{deeplmi}. MiRInter-Trans uses an RNA foundation model and a
 sequence-based interaction predictor~\cite{mirinter}. Therefore, combining
@@ -157,7 +160,36 @@ grouping audit, not a certificate of exhaustive homology disjointness.
 Only 129 test nodes overlap the old and new cohorts, so their absolute AP
 difference cannot be interpreted as a causal estimate of leakage inflation.
 
-\section{Prediction method}
+\section{Method: knowledge graph construction and prediction}
+\subsection{Attributed RNA knowledge graph}
+We represent the structured resource as $G=(V,E,A_V,A_E)$, where $V$ contains
+RNA entities, $E$ contains recorded RNA--RNA associations, and $A_V,A_E$ store
+node and edge attributes. Node attributes include identifiers, names, RNA
+biotypes and available Rfam annotations. Edge attributes retain interaction
+categories and available organism, source, publication, method and tissue/cell
+information. The graph builder consolidates reversed/duplicate pairs and
+normalizes evidence tuples rather than counting repeated records as independent
+support. Missing evidence remains missing.
+
+NPInter is the interaction source; Rfam~\cite{rfam} supplies family annotations, not edges.
+Official miRBase sequence and precursor/mature mappings support the pairing
+branch. Scope filters remove out-of-scope partners and self loops. Optional
+RNA--disease integration exists in the broader pipeline, but these reported
+models use an RNA-only learning projection. The selected GraphSAGE encoder
+consumes filtered adjacency and node features; retaining richer evidence
+metadata does not mean the encoder learns from every edge attribute or is a
+relation-specific KG embedding model. Figure~\ref{fig:kgmethod} illustrates
+this distinction.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/final_project/kg_method.pdf}
+\caption{Project pipeline. Structured interactions and annotations form an
+attributed RNA KG. An RNA-only, training-safe projection supplies adjacency
+to the sequence-supported graph encoder. Mature-miRNA pairing contributes a
+separate learned evidence score. Evidence provenance is retained for auditing;
+it is not all consumed by the selected encoder.}
+\label{fig:kgmethod}
+\end{figure}
 \subsection{Sequence and graph scorer}
 RNA-FM yields a 640-dimensional representation from the configured encoder
 input, capped at a 1,022-base sequence prefix in these runs. All conditions
@@ -223,7 +255,7 @@ recipe for all three conditions. Test results do not choose the primary
 configuration. The earlier test cohort had nevertheless been inspected in
 prior studies, which limits confirmatory interpretation.
 
-\section{Query-shared arm uncertainty during training}
+\subsection{Query-shared arm uncertainty during training}
 \label{sec:armtraining}
 The previous predictor pools arm channels by coordinate-wise maximum. We now
 add a distinct training objective on two separate, accession-mapped arm
@@ -286,8 +318,8 @@ worst-mixture loss than the strongest eligible control while preserving AP.
 The grid and no-pairing controls prevent attributing a generic regularization
 effect or ignored pairing evidence to the proposed search method.
 
-\section{Finite-region mature-arm sensitivity}
-\subsection{Counterfactual input path}
+\subsection{Finite-region mature-arm sensitivity}
+\paragraph{Counterfactual input path.}
 For a test RNA with exactly two distinct mapped mature sequences, select
 64 common warm target RNAs with no mapped mature arms. This removes the
 second guide orientation from this sensitivity calculation. Hold embeddings,
@@ -309,17 +341,17 @@ The AP measured for that original predictor does not establish the accuracy
 of this interpolation policy. We evaluate sensitivity only and do not select
 or retrain a predictor using the resulting certificates.
 
-\subsection{Rank bounds and finite enumeration}
+\paragraph{Rank bounds and finite enumeration.}
 Define pessimistic rank by counting ties against the target:
 \begin{equation}
- R_t(p)=1+\sum_{u\ne t}\mathbb{1}\{s_u(p)\geq s_t(p)\},\qquad
+ R_t(p)=1+\sum_{u\ne t}\mathbf{1}\{s_u(p)\geq s_t(p)\},\qquad
  R_t^\star=\max_{p\in I}R_t(p).
 \end{equation}
 A robust top-$k$ membership requires $R_t^\star\leq k$ within the stated
 candidate set. An independent-score bound allows each target to take its
 own worst input; a stronger pairwise bound tests each competitor separately:
 \begin{equation}
- B_t^{\rm pair}=1+\sum_{u\ne t}\mathbb{1}
+ B_t^{\rm pair}=1+\sum_{u\ne t}\mathbf{1}
  \{\max_{p\in I}(s_u(p)-s_t(p))\geq0\}.
 \end{equation}
 Both can be loose because competitors may only outrank a target at
@@ -356,10 +388,10 @@ are approximations; they are not general certificates.
 \begin{table}[t]
 \centering
 \caption{Selected cold-training models, mean AP $\pm$ sample SD across three
-initializations. All partitions reuse one corpus.}
+initializations. All partitions reuse one corpus; partition numbers are identifiers, not run dates.}
 \begin{tabular}{lrrr}
 \toprule
-Partition & RNA baseline & Genuine pairing & Shuffled pairing\\
+Partition & Graph/RNA-FM & + genuine pairing & + shuffled pairing\\
 \midrule
 20261117 & $.74838\pm.00229$ & $.77535\pm.01068$ & $.74818\pm.00521$\\
 20261119 & $.78939\pm.00390$ & $.80830\pm.01018$ & $.78361\pm.00998$\\
@@ -368,6 +400,7 @@ Partition & RNA baseline & Genuine pairing & Shuffled pairing\\
 \end{tabular}
 \label{tab:cold}
 \end{table}
+The no-pairing RNA baseline retains the same RNA-FM and GraphSAGE scorer.
 On partition 20261117, genuine pairing improves AP by 2.70 percentage
 points over the equally selected RNA baseline and 2.72 over shuffled
 pairing (Table~\ref{tab:cold}). Gains against the RNA baseline remain positive
@@ -420,6 +453,17 @@ under shared features and selection budgets (Table~\ref{tab:grouped}).
 Adding pairing to the graph model improves AP by 8.92 points, with
 per-initialization gains +9.14, +8.27 and +9.34 points. Validation AP rises
 from 0.56306 to 0.61646. Pairing also improves the sequence-only scorer.
+Graph context itself raises AP by 2.21 points over sequence alone and by
+0.93 points when pairing is already present. Thus the complete configuration
+performs best, but pairing accounts for the larger numerical gain; making
+the KG central to the pipeline does not establish it as the dominant source
+of predictive improvement.
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/final_project/grouped_results.pdf}
+\caption{Grouped architecture ablations. Both graph context and pairing help
+in this comparison, with the larger gain associated with pairing. This is a
+separate cohort/architecture from Table~\ref{tab:cold}.}
+\end{figure}
 This comparison supports useful pairing information after the declared
 grouping controls. It remains an internal same-corpus result with approximate
 similarity exclusion and weak negative labels.
@@ -476,9 +520,35 @@ with maximum absolute discrepancy $1.78\times10^{-15}$ in float64.
 All 12,288 worst-rank witnesses replay through the actual PyTorch model.
 Checks verify query/message disjointness, warm target membership and the
 nesting of rank bounds. Local coefficient replay also reproduces all
-12,288 witness ranks. The full experiment checkout passes
-\RepositoryTests{} repository tests with zero failures, errors or skips.
+12,288 witness ranks. The original RNA experiment checkout passed
+\RepositoryTests{} repository tests with zero failures, errors or skips;
+a later complete checkout passed 672 tests as recorded in the evidence appendix.
 These are automated same-project checks, not external review.
+
+\subsection{Completion of additional and follow-up experiments}
+Table~\ref{tab:completion} records the status supported by the repository,
+including the implemented arm-training follow-up. These experiments were
+completed on the recorded dates; presenting them in this final report does
+not imply they were newly rerun after the presentation. Only follow-ups supported by saved experiment evidence are listed as completed.
+\begin{table}[t]
+\centering\small
+\caption{Evidence-backed completion status. Counts refer to fits or evaluations
+as indicated, not independent biological datasets.}
+\label{tab:completion}
+\begin{tabular}{p{0.42\linewidth}p{0.50\linewidth}}\toprule
+Experiment or follow-up & Recorded outcome/status\\\midrule
+Cold-training and frozen split variants & 108 fits; internal pairing gains; Table~\ref{tab:cold}\\
+Grouping audit and architecture ablations & Completed; four-condition grouped comparison in Table~\ref{tab:grouped}\\
+Frozen-head arm sensitivity & 32 queries, three checkpoints; witnesses verified\\
+Shared-arm training extension & 30 fits completed; grid comparison does not pass gate\\
+External biological / wet-lab validation & Not performed; no success claim\\
+Published-author models on matched cohort & Not reproduced; no SOTA claim\\\bottomrule
+\end{tabular}
+\end{table}
+The separately explored protein-score correction pilot also completed and
+failed its gate (288 held-out variants, three proteins, 20 sampling seeds).
+It is documented in \path{docs/protein_adaptive_results.md}; it does not
+supply evidence for the RNA KG predictor and is not pooled with RNA metrics.
 
 \section{Limitations and interpretation}
 \paragraph{Contribution and novelty.}
@@ -486,10 +556,9 @@ The result supports a useful implemented evidence path, a learned-head
 sensitivity analysis and a query-shared training objective. The new training
 extension fails its frozen performance gate and does not beat grid training.
 It does not establish an original general algorithm,
-state-of-the-art status, or an IJCAI-level contribution. A publication claim
-would require closer author-code comparisons, verified differentiation and
-substantially stronger external evidence. The course submission reports the
-implemented contribution at its actual level.
+state-of-the-art status or global algorithmic priority. Stronger claims
+would require matched author-code comparisons, verified methodological
+differentiation and external evidence.
 
 \paragraph{Biological and statistical scope.}
 Database source annotations are heterogeneous, unreported candidates may
@@ -508,11 +577,44 @@ whose pairing branch is weak can produce stable rankings while remaining
 inaccurate. Numerical finite-region checking and sampled neural replay do
 not amount to a machine-verified mathematical proof.
 
-\section{Implementation, reproducibility and code contribution}
+\section{Future work and presentation commitments}
+The future-work slide in the presentation (slide 12, November 18) proposed fair
+published-model benchmarking on a shared protocol, an independent RNA corpus,
+positive--unlabeled evaluation, broader grouping/uncertainty checks and biological
+context/validation. These are research commitments, not completed results.
+Table~\ref{tab:future} makes their status explicit; lack of a completed result
+must not be interpreted as a negative experimental finding.
+
+\begin{table}[t]
+\centering\small
+\caption{Status of the specific future-work items listed in the presentation.
+No unperformed study is counted as a completed comparison.}
+\label{tab:future}
+\begin{tabular}{p{0.44\linewidth}p{0.48\linewidth}}\toprule
+Presentation future-work item & Status in this final report\\\midrule
+Competitive published models; identical candidates/splits & Not reproduced on the matched cohort; related work is contextual only\\
+Independent RNA interaction corpus & Not evaluated; all headline RNA results reuse NPInter\\
+Positive--unlabeled evaluation & Proposed follow-up; current negatives remain sampled unreported candidates\\
+Expand related-RNA grouping & Current audit and grouped ablations complete; broader exhaustive grouping not performed\\
+More runs and uncertainty reporting & Three initialization seeds and reported descriptive intervals complete; further runs not added\\
+Measured 5p/3p activity and tissue/cell evidence & Not incorporated into the reported models; mixtures remain declared stress inputs\\
+Experimental validation of top candidates & Not performed; no wet-lab claim\\\bottomrule
+\end{tabular}
+\end{table}
+The immediate priority is an external, matched-protocol comparison with verified
+source/sequence provenance and contamination checks. Positive--unlabeled methods
+should be evaluated under explicit observation assumptions. Measured arm activity
+and cell context would permit testing whether the assumed mixture path captures
+biological variation. Experimental validation would require resources beyond
+this computational study. The completed 30-fit arm-training extension and
+sensitivity verification are additions supported by saved evidence; they do not
+substitute for the external or biological studies above.
+
+\section{Code, experiment snippets and reproducibility}
 Code and run instructions accompany this report and the repository:
-\url{https://github.com/tanay-kadam/RNA}. The submission ZIP includes the
-current source snapshot, so reproducing the submitted implementation does
-not depend on whether the remote repository has been updated.
+\url{https://github.com/tanay-kadam/RNA}. Only this PDF is submitted. The GitHub repository provides source,
+configuration, compact evidence, and the README; no code ZIP is required.
+Raw databases, model weights and credentials are excluded from Git.
 
 Repository-authored modules implement accession mapping and feature extraction
 (\path{src/models/rna_pairing.py}), graph aggregation
@@ -547,6 +649,7 @@ its numerical metrics.
 \begin{lstlisting}
 python scripts/build_final_project.py --config configs/final_submission.yaml
 python scripts/verify_arm_training.py --config configs/final_submission.yaml
+python scripts/run_arm_training.py --config configs/rna_arm_training.yaml prepare
 python scripts/run_final_project.py --config configs/rna_final_project.yaml
 pytest tests/ -q
 \end{lstlisting}
@@ -587,8 +690,16 @@ on Large Graphs. \emph{NeurIPS}, 2017.
 \bibitem{targetscan} V. Agarwal, G. W. Bell, J.-W. Nam, and D. P. Bartel. Predicting
 effective microRNA target sites in mammalian mRNAs. \emph{eLife}, 4:e05005, 2015.
 \url{https://doi.org/10.7554/eLife.05005}.
+\bibitem{rfam} Rfam. RNA families catalog. \url{https://rfam.org/}.
 \bibitem{mirbase} miRBase. Official mature FASTA and genome-coordinate GFF downloads.
 \url{https://www.mirbase.org/download/}. Accessed November 14, 2026.
+\bibitem{ncrnainter} H. Zhang et al. ncRNAInter: a novel strategy based on graph
+neural network to discover interactions between lncRNA and miRNA.
+\emph{Briefings in Bioinformatics}, 23(6):bbac411, 2022.
+\url{https://doi.org/10.1093/bib/bbac411}.
+\bibitem{spgnn} Z. Wang et al. Sequence pre-training-based graph neural network
+for predicting lncRNA-miRNA associations. \emph{Briefings in Bioinformatics},
+24(5):bbad317, 2023. \url{https://doi.org/10.1093/bib/bbad317}.
 \bibitem{deeplmi} Z. Huang et al. DeepLMI: deep feature mining with a globally enhanced
 graph convolutional network for robust lncRNA--miRNA interaction prediction.
 \emph{Bioinformatics}, 42(4):btag145, 2026.
@@ -616,12 +727,16 @@ the grouping comparison comes from
 \path{docs/completed_experiments/one_week_tests_20261110/leakage_summary.json}.
 The new sensitivity coefficients, bounds, probes, witnesses and hashes reside
 under \path{docs/completed_experiments/final_project_20261114/} in the
-local evidence bundle. The ZIP carries compact receipts and curve coefficients;
+repository evidence directory. The GitHub repository carries compact receipts and curve coefficients;
 raw sequences, training graphs, embeddings and checkpoints remain excluded.
 The 30-fit training extension and validation lock are documented under
 \path{docs/completed_experiments/arm_training_20261114/}. This compact evidence
 includes the six-method summary, per-trial validation receipts, test scores,
-query losses, mixture witnesses, local verification and the 646-test receipt.
+query losses, mixture witnesses, local verification and the original 646-test receipt.
+A later complete Seeklab checkout passed 672 tests (zero failures/errors/skips);
+the receipt is in \path{docs/completed_experiments/protein_adaptive_20261114/pytest.xml}.
+This larger software test count includes the separate protein pilot and is not
+additional RNA biological evidence.
 The original fitted runner is preserved with the receipt-serialization
 correction; it is not a separate model or additional experimental result.
 
@@ -635,6 +750,37 @@ they are data-gated, not disproven. Exact motif editing worked as a constrained
 computational tool but did not establish a new general algorithm. These
 searches are historical context, not additional independent confirmation of
 the final predictor.
+
+\section{Full controlled-training commands}
+Restore historical inputs described in the README and reproduction guide,
+and use a new YAML run name for a fresh run. These Bash snippets invoke all
+30 controlled fits; they are not a minimal-install promise.
+\begin{lstlisting}
+python scripts/run_arm_training.py prepare
+for seed in 11 23 37; do
+  python scripts/run_arm_training.py fit --mode ordinary --seed "$seed"
+  python scripts/run_arm_training.py fit --mode no_pairing --seed "$seed"
+done
+for mode in random independent grid exact; do
+  for weight in 0.03 0.1; do
+    for seed in 11 23 37; do
+      python scripts/run_arm_training.py fit --mode "$mode" --weight "$weight" --seed "$seed"
+    done
+  done
+done
+python scripts/run_arm_training.py select
+python scripts/run_arm_training.py finish
+\end{lstlisting}
+For a new source snapshot, the construction entry points are:
+\begin{lstlisting}
+python scripts/download_data.py
+python scripts/build_graph.py
+python scripts/report_links.py
+\end{lstlisting}
+A new snapshot does not automatically reproduce the historical metrics.
+Before RNA training, verify \texttt{rna\_fm\_used: true} in the configured
+\texttt{feature\_coverage.json}. Learned weights and large frozen inputs are
+restored separately from the authorized research environment.
 
 \section{Compact demonstration protocol}
 Open \texttt{demo.html} from the submission directory in a browser. Select an
